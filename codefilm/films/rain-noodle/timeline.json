@@ -1,0 +1,147 @@
+{
+  "title": "ร้านริมซอย",
+  "title_en": "The Soi Corner Stall",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "duration": 52,
+  "letterbox_bar": 138,
+  "shots": [
+    {
+      "id": "S1",
+      "name": "city",
+      "start": 0.0,
+      "end": 7.5,
+      "what": "Establishing: Bangkok at dusk in the rain, a skytrain passes, title"
+    },
+    {
+      "id": "S2",
+      "name": "stall",
+      "start": 7.5,
+      "end": 14.5,
+      "what": "Wide: the noodle cart under a blue tarp, the auntie stirs the pot, a cat sleeps"
+    },
+    {
+      "id": "S3",
+      "name": "walk",
+      "start": 14.5,
+      "end": 21.5,
+      "what": "Tracking: the girl hurries through the rain with a folder over her head"
+    },
+    {
+      "id": "S4",
+      "name": "arrive",
+      "start": 21.5,
+      "end": 28.5,
+      "what": "Medium: she reaches the stall, shakes off the rain, the auntie invites her in, she wais"
+    },
+    {
+      "id": "S5",
+      "name": "bowl",
+      "start": 28.5,
+      "end": 35.5,
+      "what": "Close-up: a bowl of noodles lands on the table"
+    },
+    {
+      "id": "S6",
+      "name": "thanks",
+      "start": 35.5,
+      "end": 42.5,
+      "what": "Close-up: surprise, then a happy smile"
+    },
+    {
+      "id": "S7",
+      "name": "clear",
+      "start": 42.5,
+      "end": 52.0,
+      "what": "Wide: the rain stops, the moon comes out, end title"
+    }
+  ],
+  "dissolves": [
+    {
+      "at": 42.5,
+      "len": 0.9
+    }
+  ],
+  "rain": [
+    [
+      0,
+      1
+    ],
+    [
+      42.5,
+      1
+    ],
+    [
+      47.5,
+      0
+    ]
+  ],
+  "cues": {
+    "lightning": 5.2,
+    "thunder": 5.75,
+    "train": [
+      2.0,
+      7.4
+    ],
+    "stir": [
+      {
+        "start": 7.5,
+        "end": 14.5,
+        "period": 1.75
+      },
+      {
+        "start": 21.5,
+        "end": 23.4,
+        "period": 1.75
+      }
+    ],
+    "walk": [
+      {
+        "start": 14.5,
+        "end": 21.5,
+        "period": 0.875
+      },
+      {
+        "start": 21.5,
+        "end": 22.8,
+        "period": 0.875
+      }
+    ],
+    "splash": 18.875,
+    "shake": 23.6,
+    "bowl": 29.375,
+    "chopsticks": 30.25,
+    "smile": 37.25,
+    "chime": 47.2
+  },
+  "subtitles": [
+    {
+      "start": 24.2,
+      "end": 26.9,
+      "who": "ป้า",
+      "text": "เปียกหมดเลยหนู มานั่งก่อนสิ"
+    },
+    {
+      "start": 30.7,
+      "end": 34.4,
+      "who": "ป้า",
+      "text": "ชามนี้ป้าเลี้ยงเอง กินร้อน ๆ นะ"
+    },
+    {
+      "start": 37.6,
+      "end": 40.4,
+      "who": "หนู",
+      "text": "ขอบคุณค่ะป้า"
+    }
+  ],
+  "music": {
+    "bpm": 68.5714,
+    "beat": 0.875,
+    "bar": 3.5,
+    "start": 0.5,
+    "swell": 37.25,
+    "end": 52.0,
+    "note": "Every cut sits on a bar line (0.5 + 3.5k s); footsteps fall on eighth notes, ladle clinks on beats."
+  }
+}

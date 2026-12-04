@@ -1,0 +1,6 @@
+# render output (stills, segments, intermediate audio); the finished film is copied to media/
+codefilm/films/*/out/
+codefilm/node_modules/
+out/
+refs/
+__pycache__/

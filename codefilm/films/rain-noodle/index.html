@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>ร้านริมซอย — a film made only with code</title>
+<style>
+  @font-face { font-family: 'Kanit'; font-weight: 400; src: url('../../fonts/Kanit-Regular.ttf'); }
+  @font-face { font-family: 'Kanit'; font-weight: 500; src: url('../../fonts/Kanit-Medium.ttf'); }
+  @font-face { font-family: 'Kanit'; font-weight: 600; src: url('../../fonts/Kanit-SemiBold.ttf'); }
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #stage svg { display: block; }
+  #ui { position: fixed; left: 8px; bottom: 8px; font: 12px monospace; color: #9ab; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="ui"></div>
+<script src="../../engine/lib.js"></script>
+<script src="characters.js"></script>
+<script src="props.js"></script>
+<script src="shots.js"></script>
+<script>
+(function () {
+  const { g, rect, el, key, clamp, prog } = CF;
+  const stage = document.getElementById('stage');
+
+  function shotAt(t) {
+    return TL.shots.find((s) => t >= s.start && t < s.end) || TL.shots[TL.shots.length - 1];
+  }
+
+  function subtitles(t) {
+    let out = '';
+    const y = TL.height - TL.letterbox_bar - 46;
+    for (const s of TL.subtitles) {
+      if (t < s.start - 0.2 || t > s.end + 0.2) continue;
+      const a = Math.min(clamp((t - s.start) / 0.18), clamp((s.end - t) / 0.18));
+      const who = s.who ? `<tspan fill="#ffd27a">${s.who}: </tspan>` : '';
+      out += el('text', { x: 960, y, fill: '#ffffff', fontFamily: 'Kanit', fontWeight: 500, fontSize: 46, textAnchor: 'middle', opacity: a,
+        stroke: '#141820', strokeWidth: 9, paintOrder: 'stroke', strokeLinejoin: 'round' }, who + s.text);
+    }
+    return out;
+  }
+
+  // the frame for time t
+  function frame(t) {
+    const shot = shotAt(t);
+    let pic = SHOTS[shot.id](t);
+    // dissolves: blend in the neighbouring shot around a cut
+    for (const d of TL.dissolves || []) {
+      const k = prog(t, d.at - d.len / 2, d.at + d.len / 2);
+      if (k > 0 && k < 1) {
+        const prev = TL.shots.find((s) => s.end === d.at), next = TL.shots.find((s) => s.start === d.at);
+        pic = SHOTS[prev.id](t) + g({ opacity: CF.ease.inOutSine(k) }, SHOTS[next.id](t));
+      }
+    }
+    const fade = Math.min(clamp(t / 1.0), clamp((TL.duration - t) / 1.1));
+    const bar = TL.letterbox_bar;
+    const fr = Math.floor(t * TL.fps);
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${TL.width}" height="${TL.height}" viewBox="0 0 ${TL.width} ${TL.height}">
+      ${PROPS.defs()}
+      <defs>
+        <mask id="warmMask"><rect width="1920" height="1080" fill="black"/><ellipse cx="1060" cy="560" rx="520" ry="420" fill="url(#maskGrad)"/></mask>
+        <radialGradient id="maskGrad"><stop offset="0" stop-color="white"/><stop offset="1" stop-color="black"/></radialGradient>
+        <filter id="grain" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="${fr % 12}" result="n"/>
+          <feColorMatrix type="saturate" values="0"/>
+        </filter>
+      </defs>
+      ${pic}
+      ${rect(0, 0, 1920, 1080, { fill: 'url(#vignette)' })}
+      ${rect(0, 0, 1920, 1080, { filter: 'url(#grain)', opacity: 0.07, style: 'mix-blend-mode:overlay' })}
+      ${subtitles(t)}
+      ${rect(0, 0, 1920, 1080, { fill: '#000000', opacity: 1 - fade })}
+      ${rect(0, 0, 1920, bar, { fill: '#000' })}${rect(0, 1080 - bar, 1920, bar, { fill: '#000' })}
+    </svg>`;
+  }
+
+  window.FILM_READY = (async () => {
+    window.TL = await (await fetch('timeline.json')).json();
+    await Promise.all([400, 500, 600].map((w) => document.fonts.load(`${w} 40px Kanit`, 'ก๋วยเตี๋ยว')));
+    await document.fonts.ready;
+    window.FILM = { duration: TL.duration, fps: TL.fps, width: TL.width, height: TL.height,
+      seek(t) { stage.innerHTML = frame(t); } };
+    // preview in a normal browser: ?t=12.3 shows one frame, otherwise it plays in real time
+    if (!navigator.webdriver) {
+      const q = new URLSearchParams(location.search);
+      if (q.has('t')) FILM.seek(+q.get('t'));
+      else { const t0 = performance.now(); const loop = () => { const t = ((performance.now() - t0) / 1000) % TL.duration; FILM.seek(t); document.getElementById('ui').textContent = t.toFixed(2); requestAnimationFrame(loop); }; loop(); }
+    }
+    return true;
+  })();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#556}svg{display:block}</style></head>
+<body><div id="stage"></div>
+<script src="../../engine/lib.js"></script>
+<script src="../rain-noodle/characters.js"></script>
+<script>
+const {g,T,rect}=CF;
+const defs=`<defs><pattern id="phakhaoma" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#d8443c"/><rect width="8" height="16" fill="#e9e2d0" opacity=".55"/><rect width="16" height="8" fill="#2f5aa0" opacity=".45"/></pattern><filter id="soft"><feGaussianBlur stdDeviation="4"/></filter></defs>`;
+window.FILM={duration:1,fps:30,width:1920,height:1080,seek(t){
+ const {girl,auntie,cat}=CHAR;
+ document.getElementById('stage').innerHTML=`<svg width="1920" height="1080" viewBox="0 0 1920 1080">${defs}${rect(0,0,1920,1080,{fill:'#9fb3bd'})}
+ ${girl({x:200,y:900,s:1.3,pose:'down'})}
+ ${girl({x:500,y:900,s:1.3,pose:'folder',walk:1.2,eyes:'closed',mouth:'flat'})}
+ ${girl({x:800,y:900,s:1.3,pose:'wai',eyes:'happy',mouth:'grin',blush:0.9,bow:8})}
+ ${girl({x:1100,y:900,s:1.3,pose:'down',eyes:'wide',mouth:'o',wet:1,t:0.3})}
+ ${auntie({x:1500,y:800,s:1.3,right:[100,-30],talk:0.6})}
+ ${cat({x:1750,y:950,s:1.3,t:0})}
+ </svg>`;}};
+window.FILM_READY=document.fonts.ready;
+</script></body></html>

@@ -1,0 +1,16 @@
+{
+  "name": "codefilm",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Animated short films made only with code: SVG drawn by JS, rendered frame by frame in headless Chromium, encoded with ffmpeg; soundtrack synthesised in Python.",
+  "type": "module",
+  "scripts": {
+    "audio": "python3 films/rain-noodle/audio.py",
+    "still": "node engine/render.mjs films/rain-noodle --still",
+    "render": "python3 films/rain-noodle/audio.py && node engine/render.mjs films/rain-noodle --workers 4 --audio films/rain-noodle/out/audio.wav --out ../media/rain-noodle.mp4",
+    "sheet": "node engine/render.mjs films/_character-sheet --still 0"
+  },
+  "dependencies": {
+    "playwright": "^1.50.0"
+  }
+}

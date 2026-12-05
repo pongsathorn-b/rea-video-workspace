@@ -10,6 +10,20 @@
    "why": [
     "category materials drawn from food 25%, gems 25%, materials 25%, space 25% (equal: no audience data yet)",
     "soap: never used"
+   ],
+   "checks": [
+    {
+     "preset": "test",
+     "ok": false,
+     "at": "2026-12-05T10:36:23+00:00",
+     "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/47509968986"
+    },
+    {
+     "preset": "test",
+     "ok": true,
+     "at": "2026-12-05T10:54:04+00:00",
+     "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/47510061986"
+    }
    ]
   },
   {
@@ -29,6 +43,18 @@
      "ok": true,
      "at": "2026-12-05T10:30:46+00:00",
      "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/47506882040"
+    },
+    {
+     "preset": "test",
+     "ok": false,
+     "at": "2026-12-05T10:36:23+00:00",
+     "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/47509968986"
+    },
+    {
+     "preset": "test",
+     "ok": true,
+     "at": "2026-12-05T10:54:04+00:00",
+     "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/47510061986"
     }
    ]
   },

@@ -1,0 +1,71 @@
+# Render a codefilm film on GitHub's own runners (no GPU: WebGL runs in SwiftShader) and attach the MP4 as an artifact.
+# Run it from the Actions tab (Run workflow -> film name), or push changes to a film on a claude/** branch.
+name: render-film
+
+on:
+  workflow_dispatch:
+    inputs:
+      film:
+        description: "Film folder under codefilm/films/"
+        default: carrot-slice
+        required: true
+  push:
+    branches: ["claude/**"]
+    paths: ["codefilm/films/carrot-slice/**", "codefilm/engine/**", ".github/workflows/render-film.yml"]
+
+concurrency:
+  group: render-${{ github.ref }}-${{ inputs.film || 'carrot-slice' }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env:
+      FILM: ${{ inputs.film || 'carrot-slice' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: codefilm/package-lock.json
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install ffmpeg, Python and Node dependencies, Chromium
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          pip install -q numpy==2.1.3 scipy==1.14.1
+          cd codefilm && npm ci --no-audit --no-fund && npx playwright install --with-deps chromium
+
+      - name: Machine
+        run: echo "cpus=$(nproc)  mem=$(free -g | awk '/Mem/{print $2}')G" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Render (retried and resumed on failure)
+        run: |
+          start=$(date +%s)
+          for attempt in 1 2 3; do
+            codefilm/build.sh "$FILM" "out/$FILM.mp4" && break
+            [ "$attempt" = 3 ] && exit 1
+            echo "::warning::render attempt $attempt failed, resuming"
+          done
+          echo "render_seconds=$(( $(date +%s) - start ))" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Check the result and make a contact sheet
+        run: |
+          f="out/$FILM.mp4"
+          ffprobe -v error -show_entries format=duration,size:stream=codec_type,width,height,nb_frames -of compact "$f" | tee -a "$GITHUB_STEP_SUMMARY"
+          ffprobe -v error -select_streams a -show_entries stream=codec_type -of csv=p=0 "$f" | grep -q audio || { echo "no audio stream"; exit 1; }
+          ffmpeg -v error -y -i "$f" -vf "fps=1/5,scale=270:-1,tile=6x2" -frames:v 1 "out/$FILM-contact.jpg"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.FILM }}-${{ github.run_number }}
+          path: |
+            out/${{ env.FILM }}.mp4
+            out/${{ env.FILM }}-contact.jpg
+          retention-days: 30

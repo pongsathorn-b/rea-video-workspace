@@ -1,4 +1,4 @@
-# how-to: reverse-engineer reference videos, remake them in code
+# rea-video-workspace: reverse-engineer reference videos, remake them in code
 
 The user sends reference videos (YouTube, TikTok, …) and asks to "rea" them (break them down with the `rea-video` skill),
 then to make a new video in the same style. There will be many cases, of many kinds: keep every case in the same layout.

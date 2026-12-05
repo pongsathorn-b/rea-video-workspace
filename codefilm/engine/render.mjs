@@ -13,8 +13,9 @@
 //   node engine/render.mjs films/rain-noodle --workers 4 --audio out/audio.wav
 //   node engine/render.mjs films/carrot-slice --events                # FILM.events() -> out/events.json (sound cues)
 //
-// Each worker is a headless Chromium page that renders a contiguous block of frames and pipes JPEGs into
-// its own ffmpeg; the blocks are joined with the concat demuxer (no re-encode) and the audio is muxed in.
+// Workers (headless Chromium pages) take chunks of frames from a queue and pipe JPEGs into one ffmpeg per chunk;
+// failed chunks are retried, a rerun resumes from finished chunks, the joined video's frame count is verified,
+// then the audio is muxed in.  Options: --chunk N (frames per chunk) --retries N (default 2) --frame-timeout S (default 120)
 import { createRequire } from 'node:module';
 import http from 'node:http';
 import fs from 'node:fs';
@@ -28,7 +29,8 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 function parseArgs(argv) {
-  const a = { film: null, workers: 4, still: null, stills: null, from: null, to: null, audio: null, crf: 16, scale: 1 };
+  const a = { film: null, workers: 4, still: null, stills: null, from: null, to: null, audio: null, crf: 16, scale: 1,
+    chunk: 0, retries: 2, frameTimeout: 120 };
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i];
     const v = () => argv[++i];
@@ -42,6 +44,9 @@ function parseArgs(argv) {
     else if (k === '--scale') a.scale = +v();
     else if (k === '--out') a.out = v();
     else if (k === '--events') a.events = true;
+    else if (k === '--chunk') a.chunk = +v();
+    else if (k === '--retries') a.retries = +v();
+    else if (k === '--frame-timeout') a.frameTimeout = +v();
     else if (!a.film) a.film = k;
     else throw new Error(`unknown argument ${k}`);
   }
@@ -100,17 +105,27 @@ async function main() {
   const url = `http://127.0.0.1:${srv.address().port}/${rel}/index.html`;
   // WebGL films (three.js) need a software GL in headless mode; SwiftShader via ANGLE works everywhere.
   const glArgs = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'];
-  let browser;
-  try { browser = await chromium.launch({ args: glArgs }); }
-  catch (e) {   // the npm playwright may expect a browser build that is not downloaded; use a preinstalled Chromium
-    const exe = [process.env.CHROMIUM_PATH, '/opt/pw-browsers/chromium/chrome-linux/chrome', '/opt/pw-browsers/chromium']
-      .find((f) => f && fs.existsSync(f) && fs.statSync(f).isFile());
-    if (!exe) throw e;
-    browser = await chromium.launch({ args: glArgs, executablePath: exe });
+  async function launch() {
+    try { return await chromium.launch({ args: glArgs }); }
+    catch (e) {   // the npm playwright may expect a browser build that is not downloaded; use a preinstalled Chromium
+      const exe = [process.env.CHROMIUM_PATH, '/opt/pw-browsers/chromium/chrome-linux/chrome', '/opt/pw-browsers/chromium']
+        .find((f) => f && fs.existsSync(f) && fs.statSync(f).isFile());
+      if (!exe) throw e;
+      return chromium.launch({ args: glArgs, executablePath: exe });
+    }
+  }
+  let browser = await launch();
+  let relaunching = null;
+  async function liveBrowser() {      // a crashed browser is relaunched once, shared by all workers
+    if (browser.isConnected()) return browser;
+    relaunching ??= launch().then((b) => { browser = b; relaunching = null; return b; });
+    return relaunching;
   }
   try {
     if (args.events) {   // sound cues computed by the film itself: FILM.events() -> out/events.json (for audio.py)
       const { page } = await openFilm(browser, url, 1);
+      const has = await page.evaluate(() => typeof FILM.events === 'function');
+      if (!has) { console.log('  this film has no FILM.events(); nothing to export'); return; }
       const ev = await page.evaluate(() => FILM.events());
       const f = path.join(outDir, 'events.json');
       fs.writeFileSync(f, JSON.stringify(ev));
@@ -135,43 +150,99 @@ async function main() {
     const f0 = Math.round((args.from ?? 0) * fps);
     const f1 = Math.round((args.to ?? duration) * fps);
     const total = f1 - f0;
-    const W = Math.max(1, Math.min(args.workers, total));
-    const per = Math.ceil(total / W);
-    const segs = [];
-    const t0 = Date.now();
-    let rendered = 0;
-    const tick = setInterval(() => {
-      const s = (Date.now() - t0) / 1000;
-      process.stdout.write(`\r  ${rendered}/${total} frames  ${(rendered / s).toFixed(1)} fps  ${s.toFixed(0)}s   `);
-    }, 1000);
-    await Promise.all(Array.from({ length: W }, async (_, w) => {
-      const a = f0 + w * per;
-      const b = Math.min(f1, a + per);
-      if (a >= b) return;
-      const seg = path.join(outDir, `seg_${String(w).padStart(2, '0')}.mp4`);
-      segs[w] = seg;
-      const { page } = await openFilm(browser, url, 1);
-      const { ff, done } = ffmpegSegment(seg, fps, args.crf);
-      for (let f = a; f < b; f++) {
-        await page.evaluate((t) => FILM.seek(t), f / fps);
-        const buf = await page.screenshot({ type: 'jpeg', quality: 95 });
-        await write(ff.stdin, buf);
-        rendered++;
-      }
-      ff.stdin.end();
-      await done;
-      await page.close();
-    }));
-    clearInterval(tick);
-    console.log(`\n  rendered ${total} frames in ${((Date.now() - t0) / 1000).toFixed(1)}s`);
 
-    const list = path.join(outDir, 'segments.txt');
-    fs.writeFileSync(list, segs.filter(Boolean).map((s) => `file '${s}'`).join('\n'));
+    // Reliability: frames are cut into chunks; each chunk becomes its own segment, marked done with a `.ok` file.
+    // A failed chunk (page error, browser crash, ffmpeg error, hung frame) is retried on a fresh page; rerunning the
+    // same command after a crash resumes from the chunks already done. The final video is checked frame by frame count.
+    const CHUNK = args.chunk || Math.max(30, Math.min(240, Math.ceil(total / (args.workers * 6))));
+    const segDir = path.join(outDir, `segs_${f0}-${f1}@${fps}_c${CHUNK}`);
+    fs.mkdirSync(segDir, { recursive: true });
+    const chunks = [];
+    for (let a = f0, i = 0; a < f1; a += CHUNK, i++) chunks.push({ i, a, b: Math.min(f1, a + CHUNK), seg: path.join(segDir, `seg_${String(i).padStart(4, '0')}.mp4`) });
+    const ok = (c) => fs.existsSync(c.seg + '.ok');
+    const queue = chunks.filter((c) => !ok(c));
+    let rendered = chunks.filter(ok).reduce((n, c) => n + c.b - c.a, 0);
+    if (rendered) console.log(`  resuming: ${rendered}/${total} frames already rendered in ${path.relative(process.cwd(), segDir)}`);
+    const W = Math.max(1, Math.min(args.workers, queue.length));
+    const t0 = Date.now();
+    const startDone = rendered;
+    const report = () => {
+      const s = (Date.now() - t0) / 1000, r = (rendered - startDone) / Math.max(s, 1e-3);
+      const eta = r > 0 ? (total - rendered) / r : 0;
+      return `${rendered}/${total} frames  ${r.toFixed(2)} fps  ${s.toFixed(0)}s elapsed  ~${(eta / 60).toFixed(1)} min left`;
+    };
+    const tick = setInterval(() => {
+      if (process.stdout.isTTY) process.stdout.write(`\r  ${report()}   `);
+    }, 1000);
+    const tickLog = process.stdout.isTTY ? null : setInterval(() => console.log(`  ${report()}`), 30000);
+    const withTimeout = (p, ms, what) => {   // the timer is cleared, so it never keeps the process alive
+      let timer;
+      const guard = new Promise((_, rej) => { timer = setTimeout(() => rej(new Error(`${what} timed out after ${ms / 1000}s`)), ms); });
+      return Promise.race([p, guard]).finally(() => clearTimeout(timer));
+    };
+
+    async function renderChunk(c, state) {
+      if (!state.page || state.page.isClosed()) {
+        const b = await liveBrowser();
+        state.page = (await withTimeout(openFilm(b, url, 1), 120000, 'opening the film page')).page;
+        state.err = null;
+        state.page.on('pageerror', (e) => { state.err = e; });
+        state.page.on('crash', () => { state.err = new Error('page crashed'); });
+      }
+      const page = state.page;
+      const { ff, done } = ffmpegSegment(c.seg, fps, args.crf);
+      let ffErr = null;
+      done.catch((e) => { ffErr = e; });
+      let n = 0;
+      try {
+        for (let f = c.a; f < c.b; f++) {
+          await withTimeout(page.evaluate((t) => FILM.seek(t), f / fps), args.frameTimeout * 1000, `frame ${f}`);
+          if (state.err) throw new Error(`page error at frame ${f}: ${state.err.message}`);
+          const buf = await withTimeout(page.screenshot({ type: 'jpeg', quality: 95 }), args.frameTimeout * 1000, `screenshot ${f}`);
+          if (ffErr) throw ffErr;
+          await write(ff.stdin, buf);
+          n++; rendered++;
+        }
+        ff.stdin.end();
+        await done;
+        fs.writeFileSync(c.seg + '.ok', String(c.b - c.a));
+      } catch (e) {
+        rendered -= n;
+        try { ff.stdin.destroy(); ff.kill('SIGKILL'); } catch {}
+        fs.rmSync(c.seg, { force: true });
+        try { await state.page.close(); } catch {}
+        state.page = null;
+        throw e;
+      }
+    }
+
+    let failed = null;
+    await Promise.all(Array.from({ length: W }, async () => {
+      const state = { page: null, err: null };
+      while (queue.length && !failed) {
+        const c = queue.shift();
+        for (let attempt = 1; ; attempt++) {
+          try { await renderChunk(c, state); break; }
+          catch (e) {
+            console.error(`\n  ! chunk ${c.i} (frames ${c.a}-${c.b - 1}) attempt ${attempt}/${args.retries + 1} failed: ${e.message}`);
+            if (attempt > args.retries) { failed = e; break; }
+          }
+        }
+      }
+      if (state.page) await state.page.close().catch(() => {});
+    }));
+    clearInterval(tick); if (tickLog) clearInterval(tickLog);
+    if (failed) throw new Error(`render failed; rerun the same command to resume (${chunks.filter(ok).length}/${chunks.length} chunks done)`);
+    console.log(`\n  rendered ${total - startDone} frames in ${((Date.now() - t0) / 1000).toFixed(1)}s`);
+
+    const list = path.join(segDir, 'segments.txt');
+    fs.writeFileSync(list, chunks.map((c) => `file '${c.seg}'`).join('\n'));
     const video = path.join(outDir, args.from !== null || args.to !== null ? 'range.mp4' : 'video.mp4');
     await run('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', list, '-c', 'copy', video]);
-    for (const s of segs.filter(Boolean)) fs.rmSync(s);
-    fs.rmSync(list);
-    console.log(`  video: ${video}`);
+    const frames = await countFrames(video);
+    if (frames !== total) throw new Error(`video has ${frames} frames, expected ${total}; segments kept in ${segDir}`);
+    fs.rmSync(segDir, { recursive: true, force: true });
+    console.log(`  video: ${video} (${frames} frames, checked)`);
 
     if (args.audio) {
       const final = args.out ? path.resolve(args.out) : path.join(outDir, 'film.mp4');
@@ -183,6 +254,14 @@ async function main() {
     await browser.close();
     srv.close();
   }
+}
+
+function countFrames(file) {
+  return new Promise((res, rej) => {
+    const p = spawn('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-count_packets', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', file]);
+    let out = ''; p.stdout.on('data', (d) => (out += d));
+    p.on('close', (c) => (c === 0 ? res(parseInt(out, 10)) : rej(new Error('ffprobe failed'))));
+  });
 }
 
 function run(cmd, argv) {

@@ -53,6 +53,13 @@ A film is a folder with `index.html` that defines `window.FILM = { duration, fps
 - Letterbox 2.39:1 (138 px bars at 1080p), vignette, light animated grain (`feTurbulence` seed = frame % 12).
 - Depth: blur far layers (`url(#blur3)`), blurred foreground plants at parallax 1.45, bokeh circles for close-ups.
 
+## Reliability (local and CI)
+
+- One command per film: `codefilm/build.sh <film> [out.mp4]` (events → audio.py → render → ffprobe). CI runs the same script
+  (`.github/workflows/render-film.yml`: Actions tab → Run workflow → film name; MP4 + contact sheet come back as an artifact).
+- The renderer works in chunks: a failed chunk (page error, crash, ffmpeg error, frame over `--frame-timeout`) is retried (`--retries`, default 2);
+  rerunning the same command resumes from finished chunks; the joined video's frame count is checked. A JS error in `seek` fails the chunk.
+
 ## Pitfalls already hit
 
 - **SVG blur on thin shapes renders as hard bars**: a filter region in object-bounding-box units collapses on near-zero-width paths.

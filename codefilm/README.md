@@ -44,7 +44,7 @@ node engine/render.mjs films/rain-noodle --workers 4 \
 
 ```bash
 npm run carrot:still     # ดูภาพนิ่ง
-npm run carrot:render    # events -> audio.wav -> ../media/carrot-slice.mp4 (WebGL แบบซอฟต์แวร์ ~1 fps ต่อ worker)
+./build.sh carrot-slice  # คำสั่งเดียวจบ: events -> audio.wav -> ../media/carrot-slice.mp4 (ถ้าพังกลางทาง รันซ้ำแล้วทำต่อจากเดิม)
 ```
 
 ## หนังตัวอย่าง: "ร้านริมซอย" (52 วินาที, 1080p, 30fps)

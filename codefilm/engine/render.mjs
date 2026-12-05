@@ -276,7 +276,7 @@ async function main() {
     if (args.audio) {
       const final = args.out ? path.resolve(args.out) : path.join(outDir, 'film.mp4');
       await run('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-i', video, '-i', path.resolve(args.audio),
-        '-c:v', 'copy', '-af', 'apad', '-c:a', 'aac', '-b:a', '192k', '-shortest',   // apad: a sound a hair short never cuts frames '-movflags', '+faststart', final]);
+        '-c:v', 'copy', '-af', 'apad', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', final]);   // apad: a sound a hair short never cuts frames
       console.log(`  film:  ${final}`);
     }
   } finally {

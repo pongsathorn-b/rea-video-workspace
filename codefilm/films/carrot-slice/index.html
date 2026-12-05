@@ -41,7 +41,7 @@ const { clamp, lerp, ease, rng } = CF;
 const L = CFG.carrot.length, R = CFG.carrot.radius;
 
 // ------------------------------------------------------------------ renderer, camera, lights
-const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, stencil: true });   // stencil: solid cut faces
 renderer.setPixelRatio(1);
 renderer.setSize(W, H);
 renderer.shadowMap.enabled = true;
@@ -116,99 +116,197 @@ const board = new THREE.Mesh(new THREE.BoxGeometry(12, 0.14, 2.9), new THREE.Mes
 board.position.set(0.3, -0.07, 0.25); board.receiveShadow = true; board.castShadow = true; frame.add(board);
 
 // ------------------------------------------------------------------ the carrot
+// Two solid pieces: the crown (top UC of the length, keeps its leaves, never diced) and the body (sliced and diced).
+// The body is cut by a clipping plane; the cut face is a real solid cap drawn with the stencil buffer
+// (back faces +1, front faces -1 → where the count is non-zero the camera ray is inside the carrot → draw the cap there).
+const UC = CFG.carrot.crown ?? 0.06;          // crown fraction of the length
+const XC = -L / 2 + UC * L;                   // crown / body boundary (frame x)
+const LB = L - UC * L;                        // body length
+const BODY_CX = (XC + L / 2) / 2;             // body centre (frame x)
 function radiusAt(u) {          // u: 0 = crown, 1 = tip
   let r = R * (1 - 0.86 * Math.pow(u, 1.45));
   if (u < 0.05) r *= Math.sqrt(1 - Math.pow((0.05 - u) / 0.05, 2) * 0.75);
   if (u > 0.965) r *= Math.sqrt(Math.max(0, 1 - Math.pow((u - 0.965) / 0.035, 2)));
   return Math.max(r, 0);
 }
-const prof = [];
-for (let i = 0; i <= 140; i++) { const u = i / 140; prof.push(new THREE.Vector2(Math.max(radiusAt(u), 0.0005), -L / 2 + u * L)); }
-const carrotGeo = new THREE.LatheGeometry(prof, 80);
-carrotGeo.rotateZ(Math.PI / 2);
-carrotGeo.rotateY(Math.PI);      // crown at -X, tip at +X
-
-const U = { uCuts: { value: 0 }, uSlices: { value: 9 }, uLen: { value: L }, uR: { value: R }, uCapN: { value: new THREE.Vector3() } };
-const clipPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 10);   // keeps the part of the carrot behind the last lengthwise cut
-const carrotMat = new THREE.MeshStandardMaterial({ color: '#e46c16', roughness: 0.46, side: THREE.DoubleSide,
-  clippingPlanes: [clipPlane], clipShadows: true });
-carrotMat.onBeforeCompile = (sh) => {
-  Object.assign(sh.uniforms, U);
-  sh.vertexShader = sh.vertexShader
-    .replace('#include <common>', '#include <common>\nuniform float uLen; varying float vAx; varying vec3 vObj;')
-    .replace('#include <begin_vertex>', '#include <begin_vertex>\nvAx = (position.x + uLen*0.5) / uLen; vObj = position;');
-  sh.fragmentShader = sh.fragmentShader
-    .replace('#include <common>', '#include <common>\nvarying float vAx; varying vec3 vObj; uniform float uCuts; uniform float uSlices; uniform float uR; uniform vec3 uCapN;')
-    .replace('#include <color_fragment>', `#include <color_fragment>
-      float rr = uR * (1.0 - 0.86 * pow(clamp(vAx, 0.0, 1.0), 1.45));
-      if (gl_FrontFacing) {
-        // skin: fine growth rings, darker toward the tip
-        float ring = sin(vAx * 240.0 + sin(atan(vObj.z, vObj.y) * 3.0) * 1.6);
-        diffuseColor.rgb *= 0.92 + 0.08 * smoothstep(0.55, 1.0, ring);
-        diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.86, 0.72, 0.6), smoothstep(0.75, 1.0, vAx) * 0.45);
-      } else {
-        // the cut face (inside of the clipped shell): paler core, deep orange rim
-        float d = length(vObj.yz) / max(rr, 1e-4);
-        vec3 rim = vec3(0.93, 0.43, 0.08), mid = vec3(0.96, 0.55, 0.16), core = vec3(0.98, 0.72, 0.36);
-        diffuseColor.rgb = mix(core, mid, smoothstep(0.36, 0.48, d));
-        diffuseColor.rgb = mix(diffuseColor.rgb, rim, smoothstep(0.86, 0.95, d));
-        diffuseColor.rgb = pow(diffuseColor.rgb, vec3(2.2));   // sRGB -> linear
-      }
-      // slice lines: slice k sits at vAx = 1 - k/uSlices (cut from the tip). When they get denser than a few
-      // pixels, their coverage is drawn as an average tone, so the cut part of the carrot darkens like the reference.
-      float sp = 1.0 / uSlices;
-      float pxw = max(fwidth(vAx), 1e-6);
-      float spacingPx = sp / pxw;
-      float dl = abs(fract(vAx * uSlices + 0.5) - 0.5) * sp;
-      float crisp = 1.0 - smoothstep(0.0, pxw * 1.25, dl);
-      float avg = clamp(1.6 / spacingPx, 0.0, 1.0);
-      float line = mix(avg, crisp, smoothstep(1.6, 4.0, spacingPx));
-      float cutZone = step(1.0 - (uCuts + 0.5) * sp, vAx) * step(vAx, 1.0 - 0.5 * sp);
-      diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.42, 0.2, 0.08), line * cutZone * 0.85);`)
-    .replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nif (!gl_FrontFacing) normal = uCapN;');
-};
-const carrot = new THREE.Mesh(carrotGeo, carrotMat);
-carrot.castShadow = true; carrot.receiveShadow = true;
-carrot.position.y = R;
-frame.add(carrot);
-
-// leafy top, lying back over the board from the crown
-const leaves = new THREE.Group();
-{
-  const stemMat = new THREE.MeshStandardMaterial({ color: '#4f9236', roughness: 0.7 });
-  const leafMat = new THREE.MeshStandardMaterial({ color: '#3d8a2c', roughness: 0.6, side: THREE.DoubleSide });
-  const r = rng(3);
-  for (let i = 0; i < 7; i++) {
-    const s = new THREE.Group();
-    const len = 0.5 + r() * 0.35;
-    const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.02, len, 6), stemMat);
-    stem.position.y = len / 2; stem.castShadow = true; s.add(stem);
-    for (let j = 0; j < 5; j++) {
-      const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.065, 8, 6), leafMat);
-      leaf.scale.set(0.5, 1.3, 0.16);
-      leaf.position.set((j % 2 ? 1 : -1) * 0.045, len * (0.45 + j * 0.12), 0);
-      leaf.rotation.z = (j % 2 ? -1 : 1) * 0.75;
-      leaf.castShadow = true; s.add(leaf);
-    }
-    s.rotation.z = Math.PI / 2 + 0.25 + r() * 0.45;   // lean back over the board, away from the carrot
-    s.rotation.x = (r() - 0.5) * 1.3;
-    leaves.add(s);
+const xOf = (u) => -L / 2 + u * L;
+function latheRange(u0, u1, steps, domeStart) {
+  const pts = [];
+  if (domeStart) {     // close the crown end with a shallow dome
+    const r0 = radiusAt(0);
+    for (const [f, dx] of [[0.0, -0.02], [0.45, -0.017], [0.75, -0.011], [0.92, -0.005]]) pts.push(new THREE.Vector2(Math.max(r0 * f, 0.0001), xOf(0) + dx));
   }
-  leaves.position.set(-L / 2 + 0.02, R * 0.95, 0);
-  frame.add(leaves);
+  for (let i = 0; i <= steps; i++) { const u = u0 + (u1 - u0) * i / steps; pts.push(new THREE.Vector2(Math.max(radiusAt(u), 0.0001), xOf(u))); }
+  const g = new THREE.LatheGeometry(pts, 96);
+  g.rotateZ(Math.PI / 2);
+  g.rotateY(Math.PI);      // crown at -X, tip at +X
+  return g;
+}
+function discAt(u, facing) {      // flat disc closing a piece at u, facing +x (1) or -x (-1)
+  const g = new THREE.CircleGeometry(radiusAt(u), 96);
+  g.rotateY(facing > 0 ? Math.PI / 2 : -Math.PI / 2);
+  g.translate(xOf(u), 0, 0);
+  return g;
 }
 
-// ------------------------------------------------------------------ the knife (a long chef's knife)
-const BLADE = 1.9;
-function makeKnife(opacity) {
+const U = { uCuts: { value: 0 }, uSlices: { value: 9 }, uLen: { value: L }, uR: { value: R }, uUC: { value: UC },
+            uToLocal: { value: new THREE.Matrix4() } };
+const clipPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 10);   // keeps the part of the body behind the last lengthwise cut
+
+// shared GLSL: body coordinate vb (0 at the crown boundary, 1 at the tip) and the slice-line coverage at a point
+const GLSL_SLICES = `
+  float sliceLine(float u) {
+    float vb = (u - uUC) / (1.0 - uUC);
+    float sp = 1.0 / uSlices;
+    float pxw = max(fwidth(vb), 1e-6);
+    float spacingPx = sp / pxw;
+    float dl = abs(fract(vb * uSlices + 0.5) - 0.5) * sp;
+    float crisp = 1.0 - smoothstep(0.0, pxw * 1.25, dl);
+    float avg = clamp(1.6 / spacingPx, 0.0, 1.0);
+    float line = mix(avg, crisp, smoothstep(1.6, 4.0, spacingPx));
+    // slice k sits at vb = 1 - k/uSlices (cut from the tip); only the slices made so far are drawn.
+    // When they are denser than a few pixels their coverage is drawn as an average tone, so the cut part darkens.
+    float cutZone = step(1.0 - (uCuts + 0.5) * sp, vb) * step(vb, 1.0 - 0.5 * sp);
+    return line * cutZone;
+  }`;
+
+function makeSkinMat(clip) {
+  const m = new THREE.MeshStandardMaterial({ color: '#e46c16', roughness: 0.46, clippingPlanes: clip ? [clipPlane] : [], clipShadows: true });
+  m.onBeforeCompile = (sh) => {
+    Object.assign(sh.uniforms, U);
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', '#include <common>\nuniform float uLen; varying float vAx; varying vec3 vObj;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvAx = (position.x + uLen*0.5) / uLen; vObj = position;');
+    sh.fragmentShader = sh.fragmentShader
+      .replace('#include <common>', '#include <common>\nvarying float vAx; varying vec3 vObj; uniform float uCuts; uniform float uSlices; uniform float uUC;' + GLSL_SLICES)
+      .replace('#include <color_fragment>', `#include <color_fragment>
+        float ring = sin(vAx * 240.0 + sin(atan(vObj.z, vObj.y) * 3.0) * 1.6);       // fine growth rings
+        diffuseColor.rgb *= 0.92 + 0.08 * smoothstep(0.55, 1.0, ring);
+        diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.86, 0.72, 0.6), smoothstep(0.75, 1.0, vAx) * 0.45);
+        diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.42, 0.2, 0.08), sliceLine(vAx) * 0.85);`);
+  };
+  return m;
+}
+// cut-face material: colour from the position inside the carrot (deep orange rim, orange flesh, pale core), slice lines across it
+function makeCapMat({ clip = false, stencil = false } = {}) {
+  const m = new THREE.MeshStandardMaterial({ roughness: 0.62, clippingPlanes: clip ? [clipPlane] : [], clipShadows: true });
+  if (stencil) Object.assign(m, { stencilWrite: true, stencilRef: 0, stencilFunc: THREE.NotEqualStencilFunc,
+    stencilFail: THREE.ReplaceStencilOp, stencilZFail: THREE.ReplaceStencilOp, stencilZPass: THREE.ReplaceStencilOp });
+  m.onBeforeCompile = (sh) => {
+    Object.assign(sh.uniforms, U);
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vWorld;')
+      .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+    sh.fragmentShader = sh.fragmentShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vWorld; uniform mat4 uToLocal; uniform float uLen; uniform float uR; uniform float uCuts; uniform float uSlices; uniform float uUC;' + GLSL_SLICES)
+      .replace('#include <color_fragment>', `#include <color_fragment>
+        vec3 lp = (uToLocal * vec4(vWorld, 1.0)).xyz;          // position in the carrot's own space
+        float u = clamp((lp.x + uLen * 0.5) / uLen, 0.0, 1.0);
+        float rr = max(uR * (1.0 - 0.86 * pow(u, 1.45)), 1e-4);
+        float d = length(lp.yz) / rr;
+        vec3 rim = vec3(0.90, 0.40, 0.07), mid = vec3(0.96, 0.55, 0.16), core = vec3(0.99, 0.74, 0.40);
+        vec3 c = mix(core, mid, smoothstep(0.34, 0.46, d));
+        c = mix(c, rim, smoothstep(0.84, 0.94, d));
+        c *= 0.985 + 0.015 * sin(d * 60.0);                      // faint rings in the flesh
+        diffuseColor.rgb = pow(c, vec3(2.2));                    // sRGB -> linear
+        diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.55, 0.35, 0.2), sliceLine(u) * 0.7);`);
+  };
+  return m;
+}
+
+// crown piece (fixed, keeps the leaves)
+const crown = new THREE.Group();
+crown.position.y = R;
+frame.add(crown);
+{
+  const side = new THREE.Mesh(latheRange(0, UC, 12, true), makeSkinMat(false));
+  const face = new THREE.Mesh(discAt(UC, +1), makeCapMat());
+  for (const m of [side, face]) { m.castShadow = true; m.receiveShadow = true; crown.add(m); }
+}
+// body (sliced, then cut lengthwise)
+const carrot = new THREE.Group();
+carrot.position.y = R;
+frame.add(carrot);
+const bodyGeos = [latheRange(UC, 1, 140, false), discAt(UC, -1)];
+{
+  const side = new THREE.Mesh(bodyGeos[0], makeSkinMat(true));
+  const face = new THREE.Mesh(bodyGeos[1], makeCapMat({ clip: true }));
+  for (const m of [side, face]) { m.castShadow = true; m.receiveShadow = true; carrot.add(m); }
+  const base = { depthWrite: false, depthTest: false, colorWrite: false, stencilWrite: true, stencilFunc: THREE.AlwaysStencilFunc, clippingPlanes: [clipPlane] };
+  const back = new THREE.MeshBasicMaterial({ ...base, side: THREE.BackSide,
+    stencilFail: THREE.IncrementWrapStencilOp, stencilZFail: THREE.IncrementWrapStencilOp, stencilZPass: THREE.IncrementWrapStencilOp });
+  const front = new THREE.MeshBasicMaterial({ ...base, side: THREE.FrontSide,
+    stencilFail: THREE.DecrementWrapStencilOp, stencilZFail: THREE.DecrementWrapStencilOp, stencilZPass: THREE.DecrementWrapStencilOp });
+  for (const g of bodyGeos) for (const m of [back, front]) { const sm = new THREE.Mesh(g, m); sm.renderOrder = 1; carrot.add(sm); }
+}
+const cap = new THREE.Mesh(new THREE.PlaneGeometry(LB * 1.3, 4 * R), makeCapMat({ stencil: true }));
+cap.renderOrder = 2; cap.receiveShadow = true;
+cap.onAfterRender = (r) => r.clearStencil();
+frame.add(cap);
+
+// leafy top: stems leave the centre of the crown, rise back and away, then droop; feathery leaflets along them
+const leaves = new THREE.Group();
+leaves.position.set(-L / 2 - 0.02, 0, 0);
+crown.add(leaves);
+{
+  const r = rng(3);
+  const stemMat = new THREE.MeshStandardMaterial({ color: '#5a9a3a', roughness: 0.65 });
+  const leafMat = new THREE.MeshStandardMaterial({ color: '#3f8c2e', roughness: 0.6 });
+  const stub = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.09, 0.05, 20), new THREE.MeshStandardMaterial({ color: '#6f8f3a', roughness: 0.7 }));
+  stub.rotation.z = Math.PI / 2; stub.position.x = -0.005; stub.castShadow = true; leaves.add(stub);
+  const leafGeo = new THREE.SphereGeometry(1, 8, 6);
+  const LEAFLETS = 900;
+  const lf = new THREE.InstancedMesh(leafGeo, leafMat, LEAFLETS);
+  lf.castShadow = true; lf.receiveShadow = true;
+  let n = 0;
+  const m4l = new THREE.Matrix4(), ql = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0);
+  const STEMS = 9;
+  for (let i = 0; i < STEMS; i++) {
+    const az = (i / (STEMS - 1) - 0.5) * 1.4 - 0.25 + (r() - 0.5) * 0.2;   // spread around -x, biased away from the camera
+    const el = 0.32 + r() * 0.3;                                         // rise angle
+    const len = 0.85 + r() * 0.45;
+    const dir = new THREE.Vector3(-Math.cos(el) * Math.cos(az), Math.sin(el), Math.cos(el) * Math.sin(az));
+    const p0 = new THREE.Vector3((r() - 0.5) * 0.02, (r() - 0.5) * 0.06, (r() - 0.5) * 0.06);
+    const p1 = p0.clone().addScaledVector(dir, len * 0.35);
+    const p2 = p0.clone().addScaledVector(dir, len * 0.7); p2.y -= len * 0.05;
+    const p3 = p0.clone().addScaledVector(dir, len); p3.y -= len * (0.22 + r() * 0.1);
+    p3.y = Math.max(p3.y, -R + 0.03);                                    // never through the board
+    const curve = new THREE.CatmullRomCurve3([p0, p1, p2, p3]);
+    const stem = new THREE.Mesh(new THREE.TubeGeometry(curve, 24, 0.012, 6, false), stemMat);
+    stem.castShadow = true; leaves.add(stem);
+    // pinnate leaflets from 35% of the stem to its end: pairs of small feathery lobes, smaller toward the tip
+    for (let t = 0.35; t <= 1.001 && n < LEAFLETS - 6; t += 0.065) {
+      const p = curve.getPoint(Math.min(t, 1)), T = curve.getTangent(Math.min(t, 1)).normalize();
+      const S = new THREE.Vector3().crossVectors(T, up).normalize();
+      const size = 0.06 * (1.15 - 0.6 * t);
+      for (const side of [-1, 1]) {
+        const d = T.clone().multiplyScalar(0.55).addScaledVector(S, side * 0.85).normalize();
+        for (let k = 0; k < 3; k++) {          // three lobes per leaflet = feathery look
+          const c = p.clone().addScaledVector(d, size * (0.7 + k * 0.85)).addScaledVector(T, size * 0.25 * k);
+          ql.setFromUnitVectors(new THREE.Vector3(1, 0, 0), d);
+          ql.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), (r() - 0.5) * 0.8));
+          m4l.compose(c, ql, new THREE.Vector3(size * 0.55, size * 0.12, size * 0.28));
+          lf.setMatrixAt(n++, m4l);
+        }
+      }
+    }
+  }
+  lf.count = n;
+  leaves.add(lf);
+}
+
+// ------------------------------------------------------------------ the knives (a chef's knife; a longer one for the lengthwise cuts)
+const BLADE = 1.9;                 // slicing knife: across the carrot
+const BLADE_D = LB * 1.18;         // lengthwise knife: always longer than the body it cuts
+function makeKnife(opacity, blade) {
   const g = new THREE.Group();
   const tr = opacity < 1;
   const shape = new THREE.Shape();
-  shape.moveTo(0, 0); shape.lineTo(BLADE - 0.3, 0); shape.quadraticCurveTo(BLADE - 0.04, 0.02, BLADE, 0.22);
+  shape.moveTo(0, 0); shape.lineTo(blade - 0.3, 0); shape.quadraticCurveTo(blade - 0.04, 0.02, blade, 0.22);
   shape.lineTo(0.05, 0.36); shape.lineTo(0, 0.36); shape.lineTo(0, 0);
-  const blade = new THREE.Mesh(new THREE.ExtrudeGeometry(shape, { depth: 0.012, bevelEnabled: true, bevelThickness: 0.004, bevelSize: 0.004, bevelSegments: 1 }),
+  const bladeMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(shape, { depth: 0.012, bevelEnabled: true, bevelThickness: 0.004, bevelSize: 0.004, bevelSegments: 1 }),
     new THREE.MeshStandardMaterial({ color: '#cdd3d8', metalness: 0.9, roughness: 0.22, transparent: tr, opacity, envMapIntensity: 1.5, depthWrite: !tr }));
-  blade.position.z = -0.006; blade.castShadow = !tr; g.add(blade);
+  bladeMesh.position.z = -0.006; bladeMesh.castShadow = !tr; g.add(bladeMesh);
   const handle = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.11, 0.06),
     new THREE.MeshStandardMaterial({ color: '#4a2817', roughness: 0.5, transparent: tr, opacity, depthWrite: !tr }));
   handle.position.set(-0.25, 0.24, 0); handle.castShadow = !tr; g.add(handle);
@@ -220,16 +318,18 @@ function makeKnife(opacity) {
   const h = new THREE.Group(); h.add(g); frame.add(h);
   return h;
 }
-const knife = makeKnife(1);
 const GHOSTS = 7;
-const ghosts = Array.from({ length: GHOSTS }, () => makeKnife(0.16));
-// slicing pose: blade runs across the carrot (along Z), handle at the back. Dicing pose: blade along the carrot, handle past the tip.
-function poseKnife(h, mode, x, y, z = 0, s = 1) {
+const KN = {
+  slice: { knife: makeKnife(1, BLADE), ghosts: Array.from({ length: GHOSTS }, () => makeKnife(0.16, BLADE)) },
+  dice: { knife: makeKnife(1, BLADE_D), ghosts: Array.from({ length: GHOSTS }, () => makeKnife(0.16, BLADE_D)) },
+};
+// slicing pose: blade across the carrot (along Z), handle at the back.
+// dicing pose: blade along the body, centred on it, handle past the tip.
+function poseKnife(h, mode, x, y, z = 0) {
   const k = h.children[0];
   h.position.set(x, y, z);
-  h.scale.setScalar(s);
-  if (mode === 'slice') { k.rotation.set(0, -Math.PI / 2, 0); k.position.set(0, 0, -1.15); h.rotation.set(0, 0, 0); }
-  else { k.rotation.set(0, Math.PI, 0); k.position.set(0, 0, 0); h.rotation.set(0, 0, 0); }
+  if (mode === 'slice') { k.rotation.set(0, -Math.PI / 2, 0); k.position.set(0, 0, -1.15); }
+  else { k.rotation.set(0, Math.PI, 0); k.position.set(0, 0, 0); }
 }
 
 // ------------------------------------------------------------------ cubes (one instanced mesh)
@@ -242,7 +342,7 @@ frame.add(cubes);
 const COL_RIM = new THREE.Color('#e0620f'), COL_MID = new THREE.Color('#ee8a2a'), COL_CORE = new THREE.Color('#f6b35c');
 
 let VOL = 0;
-for (let i = 0; i < 4000; i++) { const r0 = radiusAt((i + 0.5) / 4000); VOL += Math.PI * r0 * r0 * (L / 4000); }
+for (let i = 0; i < 4000; i++) { const u = UC + (1 - UC) * (i + 0.5) / 4000, r0 = radiusAt(u); VOL += Math.PI * r0 * r0 * (LB / 4000); }
 
 // ------------------------------------------------------------------ timeline (audio.py uses the same formulas)
 const PH = CFG.phases;
@@ -256,17 +356,17 @@ const ROUNDS = CFG.rounds.map((r, i) => {
 const DURATION = acc;
 const sliceTime = (k, RD) => 0.25 + (RD.Ts - 0.25) * Math.pow(k / RD.slice, 0.75);          // impact of slice k (1-based)
 const diceTime = (j, RD) => RD.Ts + 0.2 + (RD.Td - 0.2) * Math.pow(j / RD.dice, 0.8);       // impact of lengthwise cut j
-const sliceX = (k, RD) => L / 2 - (k / (RD.slice + 1)) * L;
+const sliceX = (k, RD) => L / 2 - (k / (RD.slice + 1)) * LB;
 const diceZ = (j, RD) => R - (j / (RD.dice + 1)) * 2 * R;
 
 const cache = new Map();
 function roundData(RD) {
   if (cache.has(RD.i)) return cache.get(RD.i);
-  const s = L / (RD.slice + 1);                    // true cube edge
+  const s = LB / (RD.slice + 1);                   // true cube edge
   const sVis = Math.max(s, Math.cbrt(VOL / (MAXI * 0.9)));
   const r = rng(100 + RD.i);
   const cells = [];
-  for (let x = L / 2 - sVis / 2; x > -L / 2; x -= sVis) {
+  for (let x = L / 2 - sVis / 2; x > XC; x -= sVis) {
     const rad = radiusAt((x + L / 2) / L);
     for (let y = -rad + sVis / 2; y < rad; y += sVis) for (let z = -rad + sVis / 2; z < rad; z += sVis) {
       const d = Math.hypot(y, z);
@@ -340,11 +440,11 @@ function strokeAt(tt, RD) {
   const ph = clamp((tt - t0) / (t1 - t0));
   const top = 2 * R + Math.min(0.45, 0.05 + 1.2 * dt);
   const z = j === 1 ? lerp(R + 0.4, diceZ(1, RD), ease.inOutSine(ph)) : lerp(diceZ(j - 1, RD), diceZ(j, RD), ease.inOutSine(clamp(ph * 1.6)));
-  return { mode: 'dice', z, y: top * Math.pow(Math.sin(Math.PI * ph), 0.6), slide: Math.sin(Math.PI * ph) * 0.22, dt };
+  return { mode: 'dice', z, y: top * Math.pow(Math.sin(Math.PI * ph), 0.6), slide: Math.sin(Math.PI * ph) * 0.12, dt };
 }
 function applyStroke(h, st) {
   if (st.mode === 'slice') poseKnife(h, 'slice', st.x, st.y);
-  else poseKnife(h, 'dice', L / 2 + 0.3 + st.slide, st.y, st.z, 1.15);
+  else poseKnife(h, 'dice', BODY_CX + BLADE_D / 2 + st.slide, st.y, st.z);
 }
 const setOpacity = (h, a, solid) => h.children[0].traverse((o) => {
   if (!o.material) return;
@@ -379,24 +479,27 @@ function seek(t) {
   frame.updateMatrixWorld(true);
   clipPlane.set(new THREE.Vector3(0, 0, -1), zc).applyMatrix4(frame.matrixWorld);
   carrot.visible = nd < RD.dice;
-  U.uCapN.value.set(0, 0, 1).transformDirection(frame.matrixWorld).transformDirection(camera.matrixWorldInverse);
-  // the leafy top drops onto the board once the carrot is gone
-  const lf = clamp((tau - diceTime(RD.dice, RD)) / 0.4);
-  leaves.position.y = lerp(R * 0.95, 0.06, ease.inQuad(lf));
-  leaves.position.x = -L / 2 + 0.02 - 0.12 * lf;
+  cap.visible = carrot.visible && nd > 0;
+  cap.position.set(BODY_CX, R, zc);
+  carrot.updateMatrixWorld(true);
+  U.uToLocal.value.copy(carrot.matrixWorld).invert();
 
-  // knife, plus a fan of ghost knives (motion blur) once strokes are shorter than ~0.16 s
+  // knife (slicing or lengthwise), plus a fan of ghost knives (motion blur) once strokes are shorter than ~0.16 s
   const st = strokeAt(tau, RD);
-  knife.visible = tau < RD.Ts + RD.Td + 0.6;
-  applyStroke(knife, st);
+  const active = tau < RD.Ts + RD.Td + 0.6;
   const blur = clamp((0.16 - st.dt) / 0.12);
-  setOpacity(knife, 1 - 0.7 * blur, blur < 0.5);
-  ghosts.forEach((g, i) => {
-    g.visible = knife.visible && blur > 0;
-    if (!g.visible) return;
-    applyStroke(g, strokeAt(tau - (i + 1) * 0.0045 * (1 + 4 * blur), RD));
-    setOpacity(g, 0.22 * blur * (1 - i / (GHOSTS + 1)), false);
-  });
+  for (const mode of ['slice', 'dice']) {
+    const K = KN[mode], on = active && st.mode === mode;
+    K.knife.visible = on;
+    if (on) { applyStroke(K.knife, st); setOpacity(K.knife, 1 - 0.7 * blur, blur < 0.5); }
+    K.ghosts.forEach((g, i) => {
+      const gs = on && blur > 0 ? strokeAt(tau - (i + 1) * 0.0045 * (1 + 4 * blur), RD) : null;
+      g.visible = !!gs && gs.mode === mode;
+      if (!g.visible) return;
+      applyStroke(g, gs);
+      setOpacity(g, 0.22 * blur * (1 - i / (GHOSTS + 1)), false);
+    });
+  }
 
   // cubes
   let released = 0;

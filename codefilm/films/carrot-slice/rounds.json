@@ -4,7 +4,7 @@
   "width": 1080,
   "height": 1920,
   "max_visible_cubes": 42000,
-  "carrot": { "length": 2.5, "radius": 0.36 },
+  "carrot": { "length": 2.5, "radius": 0.36, "crown": 0.06 },
   "phases": { "slice": 0.48, "dice": 0.42, "note": "fractions of (dur - hold); the rest lets the last cubes land" },
   "rounds": [
     { "slice": 8,   "dice": 2,   "dur": 4.8,  "hold": 0.4 },
@@ -14,5 +14,5 @@
     { "slice": 389, "dice": 111, "dur": 12.0, "hold": 0.6 },
     { "slice": 777, "dice": 223, "dur": 15.5, "hold": 3.5 }
   ],
-  "note": "Each round: `slice` cuts across the carrot (tip to crown, accelerating), then `dice` lengthwise cuts from the front face backwards; every lengthwise cut drops the slab in front of it as cubes. CUTS = slice + dice. Cube edge = length/(slice+1); CUBES = carrot volume / edge^3 (exact cell count while it fits on screen, the same formula rounded to thousands beyond 100,000)."
+  "note": "Each round: `slice` cuts across the carrot (tip to crown, accelerating), then `dice` lengthwise cuts from the front face backwards; every lengthwise cut drops the slab in front of it as cubes. CUTS = slice + dice. The crown (first `crown` of the length, with the leaves) is kept whole. Cube edge = body length/(slice+1); CUBES = body volume / edge^3 (exact cell count while it fits on screen, the same formula rounded to thousands beyond 100,000)."
 }

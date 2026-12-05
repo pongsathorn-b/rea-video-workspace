@@ -40,7 +40,10 @@ A film is a folder with `index.html` that defines `window.FILM = { duration, fps
   three is in `codefilm/node_modules` (served from the codefilm root), imported via an import map: `"three": "../../node_modules/three/build/three.module.js"`.
 - No physics engine stepping: give each body a closed-form path (start → target, eased fall + arc + spin). Precompute per-round data once and cache it by round.
 - Many small objects = one `InstancedMesh`. Scale an instance to 0 to hide it. Cap the visible count (~40k renders at ~1 fps per worker in SwiftShader).
-- Cutting effects without CSG: a moving `clippingPlanes` plane on a `DoubleSide` material, with `!gl_FrontFacing` fragments shaded as the cut face (override `normal`).
+- Cutting effects without CSG: a moving `clippingPlanes` plane, and a **stencil cap** for a solid cut face (back faces +1 / front faces -1 into the
+  stencil, then a plane on the cut drawn where stencil != 0; needs `WebGLRenderer({ stencil: true })`, off by default since r163). Shading only the
+  inside of the shell looks hollow. Colour the cap from the point's position inside the object (same function as the cube colours).
+- Props scale with the object: the knife blade is longer than the object it cuts and centred on it; garnish (leaves) attaches at the object's axis.
   Line patterns denser than a pixel: blend to their average coverage in the shader (`fwidth`) instead of aliasing.
 - Sound cues come from the page: implement `FILM.events()` and run `render.mjs <film> --events` → `out/events.json`, then `audio.py` reads it.
 - Textures: draw on a `<canvas>` (wood grain, bricks) → `CanvasTexture`. Lighting: one shadowed key + `HemisphereLight` + `RoomEnvironment` PMREM.

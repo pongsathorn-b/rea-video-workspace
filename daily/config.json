@@ -1,5 +1,5 @@
 {
-  "note": "Daily channel settings. Edit freely; the scripts read this file.",
+  "note": "Daily channel settings. Edit freely; the scripts read this file. channel_id: uploads stop if the YouTube token is for another channel.",
   "preset": "daily",
   "language": "en",
   "timezone": "Asia/Bangkok",
@@ -9,5 +9,14 @@
   "max_category_streak": 2,
   "explore": 0.2,
   "score_after_hours": 48,
-  "hashtags": ["#shorts", "#satisfying", "#asmr", "#oddlysatisfying"]
+  "hashtags": [
+    "#shorts",
+    "#satisfying",
+    "#asmr",
+    "#oddlysatisfying"
+  ],
+  "channel": "clickclip",
+  "channel_id": "",
+  "uploads_per_run": 2,
+  "upload_days_ahead": 2
 }

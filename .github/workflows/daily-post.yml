@@ -1,0 +1,44 @@
+# Daily, after approval: upload the next approved episodes to YouTube (scheduled for 18:00 Bangkok), post the first
+# comment once a video is public, read views/likes/comments for the feedback loop, refresh daily/REPORT.md.
+# Needs the secret YT_TOKEN_JSON (the channel's youtube-publish token). Without it every step is skipped.
+# The weekly "daily" workflow renders and asks for approval; nothing reaches YouTube without that approval.
+name: daily-post
+
+on:
+  schedule:
+    - cron: "41 3 * * *"     # 10:41 Bangkok: uploads for today and the next days
+    - cron: "37 11 * * *"    # 18:37 Bangkok: today's video is public -> first comment, stats
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: "Dry run: say what would happen, upload nothing"
+        default: "false"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Upload, comment, stats
+        env:
+          YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd scripts/daily
+          if [ "${{ inputs.dry }}" = "true" ]; then python3 post.py --dry; else python3 post.py; fi
+      - name: Feedback report, commit the ledger
+        if: always()
+        run: |
+          python3 scripts/daily/score.py > /dev/null
+          scripts/daily/commit-ledger.sh "daily: posted $(date -u +%F)"

@@ -8,9 +8,12 @@
     "audio": "python3 films/rain-noodle/audio.py",
     "still": "node engine/render.mjs films/rain-noodle --still",
     "render": "python3 films/rain-noodle/audio.py && node engine/render.mjs films/rain-noodle --workers 4 --audio films/rain-noodle/out/audio.wav --out ../media/rain-noodle.mp4",
-    "sheet": "node engine/render.mjs films/_character-sheet --still 0"
+    "sheet": "node engine/render.mjs films/_character-sheet --still 0",
+    "carrot:still": "node engine/render.mjs films/carrot-slice --stills 3.4,11,43.5,61",
+    "carrot:render": "node engine/render.mjs films/carrot-slice --events && python3 films/carrot-slice/audio.py && node engine/render.mjs films/carrot-slice --workers 4 --audio films/carrot-slice/out/audio.wav --out ../media/carrot-slice.mp4"
   },
   "dependencies": {
-    "playwright": "^1.50.0"
+    "playwright": "^1.50.0",
+    "three": "^0.170.0"
   }
 }

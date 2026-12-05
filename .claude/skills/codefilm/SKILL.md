@@ -5,7 +5,8 @@ description: Make an animated short film (or explainer / motion-graphics clip) e
 
 # codefilm: animated films made only with code
 
-Engine: `codefilm/engine/` (`render.mjs` renderer, `lib.js` helpers). Example film: `codefilm/films/rain-noodle/`.
+Engine: `codefilm/engine/` (`render.mjs` renderer, `lib.js` helpers). Example films: `codefilm/films/rain-noodle/` (2D SVG, 16:9),
+`codefilm/films/carrot-slice/` (3D three.js/WebGL, 9:16 satisfying/ASMR loop with counters).
 Setup once: `bash codefilm/setup.sh` (Playwright + Chromium, numpy/scipy, rea-video).
 
 ## The contract
@@ -33,6 +34,17 @@ A film is a folder with `index.html` that defines `window.FILM = { duration, fps
 8. **Render**: `node engine/render.mjs <film> --workers 4 --audio <film>/out/audio.wav --out media/<name>.mp4` (~1560 frames in a couple of minutes).
 9. **Verify** with rea-video on the result: shots should split at your cuts and the picture should classify as code render / 2D animation, not AI or live action.
 
+## 3D films (three.js), see `films/carrot-slice/`
+
+- Same contract: `seek(t)` sets every transform from `t` and calls `renderer.render()` once. Use `WebGLRenderer({ preserveDrawingBuffer: true })` and `setPixelRatio(1)`.
+  three is in `codefilm/node_modules` (served from the codefilm root), imported via an import map: `"three": "../../node_modules/three/build/three.module.js"`.
+- No physics engine stepping: give each body a closed-form path (start → target, eased fall + arc + spin). Precompute per-round data once and cache it by round.
+- Many small objects = one `InstancedMesh`. Scale an instance to 0 to hide it. Cap the visible count (~40k renders at ~1 fps per worker in SwiftShader).
+- Cutting effects without CSG: a moving `clippingPlanes` plane on a `DoubleSide` material, with `!gl_FrontFacing` fragments shaded as the cut face (override `normal`).
+  Line patterns denser than a pixel: blend to their average coverage in the shader (`fwidth`) instead of aliasing.
+- Sound cues come from the page: implement `FILM.events()` and run `render.mjs <film> --events` → `out/events.json`, then `audio.py` reads it.
+- Textures: draw on a `<canvas>` (wood grain, bricks) → `CanvasTexture`. Lighting: one shadowed key + `HemisphereLight` + `RoomEnvironment` PMREM.
+
 ## House style used so far (flat-vector, cozy, rainy)
 
 - Outline `#2d2a33`, 3 px at character scale; flat fills + one shade shape; pink blush `#f19b94` ellipses; dot eyes with a white highlight.
@@ -49,4 +61,8 @@ A film is a folder with `index.html` that defines `window.FILM = { duration, fps
 - **Fonts from `file://` are blocked by CORS** — the renderer serves the repo over a local HTTP server; keep fonts under `codefilm/fonts/` (Kanit, OFL).
 - ESM `import 'playwright'` ignores a global install; `render.mjs` uses `createRequire`.
 - An element in front of a character must be drawn after it (the tarp lip vs. the auntie's head; the table vs. a seated character).
+- **WebGL headless**: the renderer launches Chromium with `--use-angle=swiftshader --enable-unsafe-swiftshader`; without it WebGL may be unavailable.
+  If the npm Playwright wants a browser build that is not downloaded, it falls back to `CHROMIUM_PATH` or `/opt/pw-browsers/chromium`.
+- **Shader colours are linear**: convert sRGB picks with `pow(c, 2.2)` or they look washed out.
+- **Piles hide what is behind them**: put heaps in front of the object, camera high enough to see over.
 - Keep the camera framing in mind when placing sky objects (moon, title): compute the visible world box `cy ± 402 / z`.

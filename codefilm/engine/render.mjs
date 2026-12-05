@@ -11,6 +11,7 @@
 //   node engine/render.mjs films/rain-noodle --stills 1,5,9          # several PNGs
 //   node engine/render.mjs films/rain-noodle --from 10 --to 20       # render a time range only
 //   node engine/render.mjs films/rain-noodle --workers 4 --audio out/audio.wav
+//   node engine/render.mjs films/carrot-slice --events                # FILM.events() -> out/events.json (sound cues)
 //
 // Each worker is a headless Chromium page that renders a contiguous block of frames and pipes JPEGs into
 // its own ffmpeg; the blocks are joined with the concat demuxer (no re-encode) and the audio is muxed in.
@@ -40,6 +41,7 @@ function parseArgs(argv) {
     else if (k === '--crf') a.crf = +v();
     else if (k === '--scale') a.scale = +v();
     else if (k === '--out') a.out = v();
+    else if (k === '--events') a.events = true;
     else if (!a.film) a.film = k;
     else throw new Error(`unknown argument ${k}`);
   }
@@ -96,8 +98,25 @@ async function main() {
   fs.mkdirSync(outDir, { recursive: true });
   const srv = await serve(ROOT);
   const url = `http://127.0.0.1:${srv.address().port}/${rel}/index.html`;
-  const browser = await chromium.launch();
+  // WebGL films (three.js) need a software GL in headless mode; SwiftShader via ANGLE works everywhere.
+  const glArgs = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'];
+  let browser;
+  try { browser = await chromium.launch({ args: glArgs }); }
+  catch (e) {   // the npm playwright may expect a browser build that is not downloaded; use a preinstalled Chromium
+    const exe = [process.env.CHROMIUM_PATH, '/opt/pw-browsers/chromium/chrome-linux/chrome', '/opt/pw-browsers/chromium']
+      .find((f) => f && fs.existsSync(f) && fs.statSync(f).isFile());
+    if (!exe) throw e;
+    browser = await chromium.launch({ args: glArgs, executablePath: exe });
+  }
   try {
+    if (args.events) {   // sound cues computed by the film itself: FILM.events() -> out/events.json (for audio.py)
+      const { page } = await openFilm(browser, url, 1);
+      const ev = await page.evaluate(() => FILM.events());
+      const f = path.join(outDir, 'events.json');
+      fs.writeFileSync(f, JSON.stringify(ev));
+      console.log(f);
+      return;
+    }
     if (args.still !== null || args.stills) {
       const ts = args.stills || [args.still];
       const { page } = await openFilm(browser, url, args.scale);

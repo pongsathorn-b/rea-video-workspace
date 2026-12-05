@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Carrot: infinite slice (code-only 3D)</title>
+<style>
+  @font-face { font-family: 'Kanit'; font-weight: 600; src: url('../../fonts/Kanit-SemiBold.ttf'); }
+  html, body { margin: 0; background: #111; overflow: hidden; }
+  #wrap { position: relative; width: 1080px; height: 1920px; }
+  canvas { display: block; }
+  .shade { position: absolute; inset: 0; pointer-events: none;
+           background: radial-gradient(ellipse 85% 70% at 50% 46%, rgba(0,0,0,0) 60%, rgba(0,0,0,.42) 100%),
+                       linear-gradient(rgba(0,0,0,0) 74%, rgba(0,0,0,.5) 100%); }
+  .count { position: absolute; left: 0; width: 1080px; text-align: center; font-family: 'Kanit'; font-weight: 600; color: #fff;
+           text-shadow: 0 4px 16px rgba(0,0,0,.6); line-height: 1; }
+  .count .n { font-size: 124px; letter-spacing: 1px; }
+  .count .l { font-size: 44px; color: #f2a33a; letter-spacing: 2px; margin-top: 4px; }
+  #cuts { top: 150px; }
+  #cubes { top: 1600px; }
+  #cubes .n { font-size: 84px; }
+  #cubes .l { font-size: 38px; }
+</style>
+<script type="importmap">{ "imports": { "three": "../../node_modules/three/build/three.module.js", "three/addons/": "../../node_modules/three/examples/jsm/" } }</script>
+</head>
+<body>
+<div id="wrap">
+  <div class="shade"></div>
+  <div class="count" id="cuts"><div class="n">0</div><div class="l">CUTS</div></div>
+  <div class="count" id="cubes"><div class="n">0</div><div class="l">CUBES</div></div>
+</div>
+<script src="../../engine/lib.js"></script>
+<script type="module">
+// Everything on screen is built here from code: geometry, canvas-drawn textures, lights, the counters.
+// FILM.seek(t) is a pure function of t, so any frame can be rendered in any order by any worker.
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const CFG = await (await fetch('rounds.json')).json();
+const W = CFG.width, H = CFG.height;
+const { clamp, lerp, ease, rng } = CF;
+const L = CFG.carrot.length, R = CFG.carrot.radius;
+
+// ------------------------------------------------------------------ renderer, camera, lights
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(W, H);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.localClippingEnabled = true;
+document.getElementById('wrap').prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#151714');
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.3;
+
+const camera = new THREE.PerspectiveCamera(30, W / H, 0.1, 60);
+const CAM = { pos: new THREE.Vector3(0.1, 7.6, 9.6), look: new THREE.Vector3(0.1, 0.0, 0.3) };
+
+const key = new THREE.DirectionalLight('#fff0d6', 2.7);
+key.position.set(-3.0, 6.0, 2.6);
+key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+Object.assign(key.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3, near: 1, far: 16 });
+key.shadow.bias = -0.0003; key.shadow.normalBias = 0.006; key.shadow.radius = 3;
+scene.add(key);
+scene.add(new THREE.HemisphereLight('#dfe6ff', '#3b2b1c', 0.5));
+
+// ------------------------------------------------------------------ procedural textures (drawn on a canvas by code)
+function canvasTex(w, h, draw, repeat = [1, 1]) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...repeat);
+  t.anisotropy = 8;
+  return t;
+}
+const woodTex = canvasTex(2048, 512, (g, w, h) => {
+  const r = rng(5);
+  g.fillStyle = '#dcae72'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 220; i++) {           // long grain lines along the plank
+    const y = r() * h, a = 0.04 + r() * 0.1, th = 1 + r() * 2.5;
+    g.strokeStyle = r() > 0.45 ? `rgba(160,100,48,${a})` : `rgba(255,228,178,${a})`;
+    g.lineWidth = th; g.beginPath(); g.moveTo(0, y);
+    for (let x = 0; x <= w; x += 32) g.lineTo(x, y + Math.sin(x * 0.004 + i) * 7 + Math.sin(x * 0.021 + i * 3) * 1.5);
+    g.stroke();
+  }
+}, [2, 1]);
+const brickTex = canvasTex(1024, 1024, (g, w, h) => {
+  const r = rng(9);
+  g.fillStyle = '#1a1d19'; g.fillRect(0, 0, w, h);
+  const bw = 256, bh = 96;
+  for (let row = 0; row < h / bh; row++) for (let col = -1; col < w / bw + 1; col++) {
+    const x = col * bw + (row % 2) * bw / 2, y = row * bh, v = 38 + r() * 12;
+    g.fillStyle = `rgb(${v - 4},${v + 5},${v - 5})`;
+    g.fillRect(x + 6, y + 6, bw - 12, bh - 12);
+  }
+}, [3, 2]);
+
+// ------------------------------------------------------------------ set: wall, counter, board
+const wall = new THREE.Mesh(new THREE.PlaneGeometry(16, 9), new THREE.MeshStandardMaterial({ map: brickTex, roughness: 0.95 }));
+wall.position.set(0, 1.8, -3.0); wall.receiveShadow = true; scene.add(wall);
+const counter = new THREE.Mesh(new THREE.BoxGeometry(16, 1.0, 6), new THREE.MeshStandardMaterial({ color: '#242522', roughness: 0.9 }));
+counter.position.set(0, -0.64, 0); counter.receiveShadow = true; scene.add(counter);
+
+// the carrot's own frame: local +X runs along the carrot (crown at -X, tip at +X), +Z points toward the camera
+const frame = new THREE.Group();
+frame.rotation.y = -0.6;
+frame.position.set(0.05, 0, 0.1);
+scene.add(frame);
+const board = new THREE.Mesh(new THREE.BoxGeometry(12, 0.14, 2.9), new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.6 }));
+board.position.set(0.3, -0.07, 0.25); board.receiveShadow = true; board.castShadow = true; frame.add(board);
+
+// ------------------------------------------------------------------ the carrot
+function radiusAt(u) {          // u: 0 = crown, 1 = tip
+  let r = R * (1 - 0.86 * Math.pow(u, 1.45));
+  if (u < 0.05) r *= Math.sqrt(1 - Math.pow((0.05 - u) / 0.05, 2) * 0.75);
+  if (u > 0.965) r *= Math.sqrt(Math.max(0, 1 - Math.pow((u - 0.965) / 0.035, 2)));
+  return Math.max(r, 0);
+}
+const prof = [];
+for (let i = 0; i <= 140; i++) { const u = i / 140; prof.push(new THREE.Vector2(Math.max(radiusAt(u), 0.0005), -L / 2 + u * L)); }
+const carrotGeo = new THREE.LatheGeometry(prof, 80);
+carrotGeo.rotateZ(Math.PI / 2);
+carrotGeo.rotateY(Math.PI);      // crown at -X, tip at +X
+
+const U = { uCuts: { value: 0 }, uSlices: { value: 9 }, uLen: { value: L }, uR: { value: R }, uCapN: { value: new THREE.Vector3() } };
+const clipPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 10);   // keeps the part of the carrot behind the last lengthwise cut
+const carrotMat = new THREE.MeshStandardMaterial({ color: '#e46c16', roughness: 0.46, side: THREE.DoubleSide,
+  clippingPlanes: [clipPlane], clipShadows: true });
+carrotMat.onBeforeCompile = (sh) => {
+  Object.assign(sh.uniforms, U);
+  sh.vertexShader = sh.vertexShader
+    .replace('#include <common>', '#include <common>\nuniform float uLen; varying float vAx; varying vec3 vObj;')
+    .replace('#include <begin_vertex>', '#include <begin_vertex>\nvAx = (position.x + uLen*0.5) / uLen; vObj = position;');
+  sh.fragmentShader = sh.fragmentShader
+    .replace('#include <common>', '#include <common>\nvarying float vAx; varying vec3 vObj; uniform float uCuts; uniform float uSlices; uniform float uR; uniform vec3 uCapN;')
+    .replace('#include <color_fragment>', `#include <color_fragment>
+      float rr = uR * (1.0 - 0.86 * pow(clamp(vAx, 0.0, 1.0), 1.45));
+      if (gl_FrontFacing) {
+        // skin: fine growth rings, darker toward the tip
+        float ring = sin(vAx * 240.0 + sin(atan(vObj.z, vObj.y) * 3.0) * 1.6);
+        diffuseColor.rgb *= 0.92 + 0.08 * smoothstep(0.55, 1.0, ring);
+        diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.86, 0.72, 0.6), smoothstep(0.75, 1.0, vAx) * 0.45);
+      } else {
+        // the cut face (inside of the clipped shell): paler core, deep orange rim
+        float d = length(vObj.yz) / max(rr, 1e-4);
+        vec3 rim = vec3(0.93, 0.43, 0.08), mid = vec3(0.96, 0.55, 0.16), core = vec3(0.98, 0.72, 0.36);
+        diffuseColor.rgb = mix(core, mid, smoothstep(0.36, 0.48, d));
+        diffuseColor.rgb = mix(diffuseColor.rgb, rim, smoothstep(0.86, 0.95, d));
+        diffuseColor.rgb = pow(diffuseColor.rgb, vec3(2.2));   // sRGB -> linear
+      }
+      // slice lines: slice k sits at vAx = 1 - k/uSlices (cut from the tip). When they get denser than a few
+      // pixels, their coverage is drawn as an average tone, so the cut part of the carrot darkens like the reference.
+      float sp = 1.0 / uSlices;
+      float pxw = max(fwidth(vAx), 1e-6);
+      float spacingPx = sp / pxw;
+      float dl = abs(fract(vAx * uSlices + 0.5) - 0.5) * sp;
+      float crisp = 1.0 - smoothstep(0.0, pxw * 1.25, dl);
+      float avg = clamp(1.6 / spacingPx, 0.0, 1.0);
+      float line = mix(avg, crisp, smoothstep(1.6, 4.0, spacingPx));
+      float cutZone = step(1.0 - (uCuts + 0.5) * sp, vAx) * step(vAx, 1.0 - 0.5 * sp);
+      diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.42, 0.2, 0.08), line * cutZone * 0.85);`)
+    .replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nif (!gl_FrontFacing) normal = uCapN;');
+};
+const carrot = new THREE.Mesh(carrotGeo, carrotMat);
+carrot.castShadow = true; carrot.receiveShadow = true;
+carrot.position.y = R;
+frame.add(carrot);
+
+// leafy top, lying back over the board from the crown
+const leaves = new THREE.Group();
+{
+  const stemMat = new THREE.MeshStandardMaterial({ color: '#4f9236', roughness: 0.7 });
+  const leafMat = new THREE.MeshStandardMaterial({ color: '#3d8a2c', roughness: 0.6, side: THREE.DoubleSide });
+  const r = rng(3);
+  for (let i = 0; i < 7; i++) {
+    const s = new THREE.Group();
+    const len = 0.5 + r() * 0.35;
+    const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.02, len, 6), stemMat);
+    stem.position.y = len / 2; stem.castShadow = true; s.add(stem);
+    for (let j = 0; j < 5; j++) {
+      const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.065, 8, 6), leafMat);
+      leaf.scale.set(0.5, 1.3, 0.16);
+      leaf.position.set((j % 2 ? 1 : -1) * 0.045, len * (0.45 + j * 0.12), 0);
+      leaf.rotation.z = (j % 2 ? -1 : 1) * 0.75;
+      leaf.castShadow = true; s.add(leaf);
+    }
+    s.rotation.z = Math.PI / 2 + 0.25 + r() * 0.45;   // lean back over the board, away from the carrot
+    s.rotation.x = (r() - 0.5) * 1.3;
+    leaves.add(s);
+  }
+  leaves.position.set(-L / 2 + 0.02, R * 0.95, 0);
+  frame.add(leaves);
+}
+
+// ------------------------------------------------------------------ the knife (a long chef's knife)
+const BLADE = 1.9;
+function makeKnife(opacity) {
+  const g = new THREE.Group();
+  const tr = opacity < 1;
+  const shape = new THREE.Shape();
+  shape.moveTo(0, 0); shape.lineTo(BLADE - 0.3, 0); shape.quadraticCurveTo(BLADE - 0.04, 0.02, BLADE, 0.22);
+  shape.lineTo(0.05, 0.36); shape.lineTo(0, 0.36); shape.lineTo(0, 0);
+  const blade = new THREE.Mesh(new THREE.ExtrudeGeometry(shape, { depth: 0.012, bevelEnabled: true, bevelThickness: 0.004, bevelSize: 0.004, bevelSegments: 1 }),
+    new THREE.MeshStandardMaterial({ color: '#cdd3d8', metalness: 0.9, roughness: 0.22, transparent: tr, opacity, envMapIntensity: 1.5, depthWrite: !tr }));
+  blade.position.z = -0.006; blade.castShadow = !tr; g.add(blade);
+  const handle = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.11, 0.06),
+    new THREE.MeshStandardMaterial({ color: '#4a2817', roughness: 0.5, transparent: tr, opacity, depthWrite: !tr }));
+  handle.position.set(-0.25, 0.24, 0); handle.castShadow = !tr; g.add(handle);
+  for (const x of [-0.08, -0.25, -0.42]) {
+    const rv = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.065, 10),
+      new THREE.MeshStandardMaterial({ color: '#c8ccd0', metalness: 1, roughness: 0.3, transparent: tr, opacity, depthWrite: !tr }));
+    rv.rotation.x = Math.PI / 2; rv.position.set(x, 0.24, 0); g.add(rv);
+  }
+  const h = new THREE.Group(); h.add(g); frame.add(h);
+  return h;
+}
+const knife = makeKnife(1);
+const GHOSTS = 7;
+const ghosts = Array.from({ length: GHOSTS }, () => makeKnife(0.16));
+// slicing pose: blade runs across the carrot (along Z), handle at the back. Dicing pose: blade along the carrot, handle past the tip.
+function poseKnife(h, mode, x, y, z = 0, s = 1) {
+  const k = h.children[0];
+  h.position.set(x, y, z);
+  h.scale.setScalar(s);
+  if (mode === 'slice') { k.rotation.set(0, -Math.PI / 2, 0); k.position.set(0, 0, -1.15); h.rotation.set(0, 0, 0); }
+  else { k.rotation.set(0, Math.PI, 0); k.position.set(0, 0, 0); h.rotation.set(0, 0, 0); }
+}
+
+// ------------------------------------------------------------------ cubes (one instanced mesh)
+const MAXI = CFG.max_visible_cubes;
+const cubes = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ roughness: 0.5 }), MAXI);
+cubes.castShadow = true; cubes.receiveShadow = true;
+cubes.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+cubes.frustumCulled = false;
+frame.add(cubes);
+const COL_RIM = new THREE.Color('#e0620f'), COL_MID = new THREE.Color('#ee8a2a'), COL_CORE = new THREE.Color('#f6b35c');
+
+let VOL = 0;
+for (let i = 0; i < 4000; i++) { const r0 = radiusAt((i + 0.5) / 4000); VOL += Math.PI * r0 * r0 * (L / 4000); }
+
+// ------------------------------------------------------------------ timeline (audio.py uses the same formulas)
+const PH = CFG.phases;
+let acc = 0;
+const ROUNDS = CFG.rounds.map((r, i) => {
+  const act = r.dur - r.hold;
+  const o = { ...r, i, start: acc, Ts: PH.slice * act, Td: PH.dice * act, act };
+  acc += r.dur; o.end = acc;
+  return o;
+});
+const DURATION = acc;
+const sliceTime = (k, RD) => 0.25 + (RD.Ts - 0.25) * Math.pow(k / RD.slice, 0.75);          // impact of slice k (1-based)
+const diceTime = (j, RD) => RD.Ts + 0.2 + (RD.Td - 0.2) * Math.pow(j / RD.dice, 0.8);       // impact of lengthwise cut j
+const sliceX = (k, RD) => L / 2 - (k / (RD.slice + 1)) * L;
+const diceZ = (j, RD) => R - (j / (RD.dice + 1)) * 2 * R;
+
+const cache = new Map();
+function roundData(RD) {
+  if (cache.has(RD.i)) return cache.get(RD.i);
+  const s = L / (RD.slice + 1);                    // true cube edge
+  const sVis = Math.max(s, Math.cbrt(VOL / (MAXI * 0.9)));
+  const r = rng(100 + RD.i);
+  const cells = [];
+  for (let x = L / 2 - sVis / 2; x > -L / 2; x -= sVis) {
+    const rad = radiusAt((x + L / 2) / L);
+    for (let y = -rad + sVis / 2; y < rad; y += sVis) for (let z = -rad + sVis / 2; z < rad; z += sVis) {
+      const d = Math.hypot(y, z);
+      if (d <= rad && cells.length < MAXI) cells.push({ x, y: y + R, z, d: d / Math.max(rad, 1e-6) });
+    }
+  }
+  const n = cells.length;
+  const exact = sVis === s;
+  const trueCount = exact ? n : VOL / (s * s * s);
+  // release: a cell drops with the first lengthwise cut that passes behind its centre (front slabs go first)
+  cells.forEach((c) => {
+    let j = 1;
+    while (j <= RD.dice && diceZ(j, RD) >= c.z) j++;
+    j = Math.min(j, RD.dice);
+    c.tRel = diceTime(j, RD) + 0.02 + r() * 0.12 + (1 - c.y / (2 * R)) * 0.05;
+    c.dur = 0.42 + r() * 0.26;
+  });
+  // heap: elliptic cone in front of where the carrot lay, volume matched to the cubes (loose packing)
+  const V = n * sVis ** 3 * 1.45;
+  const k3 = Math.cbrt(V / (Math.PI / 3 * 0.62 * 0.78 * 0.85));
+  const A = k3, B = 0.62 * k3, Hh = 0.78 * k3, cx = 0.05, cz = R * 0.8 + B * 0.7;   // in front of the carrot, so what is left stays visible
+  const targets = [];
+  while (targets.length < n) {
+    const x = (r() * 2 - 1) * A, z = (r() * 2 - 1) * B, y = r() * Hh;
+    const rho = Math.hypot(x / A, z / B);
+    const h = Hh * Math.pow(Math.max(0, 1 - rho), 0.9);
+    if (y < h) targets.push({ x: x + cx, y: y + sVis * 0.45, z: z + cz });
+  }
+  targets.sort((a, b) => a.y - b.y);
+  const byRel = cells.map((c, i) => i).sort((a, b) => cells[a].tRel - cells[b].tRel);
+  const CH = Math.max(8, Math.ceil(n / 60));
+  for (let c0 = 0; c0 < n; c0 += CH) {     // keep x roughly continuous inside each layer of the heap
+    const ids = byRel.slice(c0, c0 + CH).sort((a, b) => cells[a].x - cells[b].x);
+    const tg = targets.slice(c0, c0 + CH).sort((a, b) => a.x - b.x);
+    ids.forEach((ci, q) => { cells[ci].t = tg[q]; });
+  }
+  cells.forEach((c) => {
+    c.rx = (r() - 0.5) * 5; c.ry = (r() - 0.5) * 3; c.rz = (r() - 0.5) * 5;
+    c.restY = (r() - 0.5) * 1.2;
+    c.arc = 0.06 + r() * 0.16;
+    c.col = (c.d > 0.82 ? COL_RIM : c.d > 0.42 ? COL_MID : COL_CORE).clone().multiplyScalar(0.88 + r() * 0.2);
+  });
+  const D = { s, sVis, cells, trueCount, exact };
+  cache.set(RD.i, D);
+  return D;
+}
+
+// ------------------------------------------------------------------ knife strokes
+// state of the knife at time tt inside a round: which stroke, where, how high, how long the stroke is
+function strokeAt(tt, RD) {
+  const nS = RD.slice, nD = RD.dice;
+  if (tt < RD.Ts + 0.1) {
+    let k = 1; while (k <= nS && sliceTime(k, RD) <= tt) k++;
+    if (k > nS) {     // after the last slice: lift away before the lengthwise pass
+      const ph = clamp((tt - sliceTime(nS, RD)) / Math.max(0.05, RD.Ts + 0.1 - sliceTime(nS, RD)));
+      return { mode: 'slice', x: sliceX(nS, RD) - 0.1 * ph, y: lerp(0, 1.1, ease.outCubic(ph)), dt: 1 };
+    }
+    const t0 = k === 1 ? 0 : sliceTime(k - 1, RD), t1 = sliceTime(k, RD), dt = k === 1 ? 1 : t1 - t0;
+    const ph = clamp((tt - t0) / (t1 - t0));
+    const top = 2 * R + Math.min(0.5, 0.06 + 1.3 * dt);
+    const x = k === 1 ? lerp(L / 2 + 0.3, sliceX(1, RD), ease.inOutSine(clamp(ph * 1.5)))
+                      : lerp(sliceX(k - 1, RD), sliceX(k, RD), ease.inOutSine(clamp(ph * 1.6)));
+    return { mode: 'slice', x, y: top * Math.pow(Math.sin(Math.PI * ph), 0.6), dt };
+  }
+  let j = 1; while (j <= nD && diceTime(j, RD) <= tt) j++;
+  if (j > nD) {
+    const ph = clamp((tt - diceTime(nD, RD)) / 0.5);
+    return { mode: 'dice', z: diceZ(nD, RD) - 0.1 * ph, y: lerp(0, 1.6, ease.inOutCubic(ph)), slide: 0, dt: 1 };
+  }
+  const t0 = j === 1 ? RD.Ts + 0.1 : diceTime(j - 1, RD), t1 = diceTime(j, RD), dt = j === 1 ? 1 : t1 - t0;
+  const ph = clamp((tt - t0) / (t1 - t0));
+  const top = 2 * R + Math.min(0.45, 0.05 + 1.2 * dt);
+  const z = j === 1 ? lerp(R + 0.4, diceZ(1, RD), ease.inOutSine(ph)) : lerp(diceZ(j - 1, RD), diceZ(j, RD), ease.inOutSine(clamp(ph * 1.6)));
+  return { mode: 'dice', z, y: top * Math.pow(Math.sin(Math.PI * ph), 0.6), slide: Math.sin(Math.PI * ph) * 0.22, dt };
+}
+function applyStroke(h, st) {
+  if (st.mode === 'slice') poseKnife(h, 'slice', st.x, st.y);
+  else poseKnife(h, 'dice', L / 2 + 0.3 + st.slide, st.y, st.z, 1.15);
+}
+const setOpacity = (h, a, solid) => h.children[0].traverse((o) => {
+  if (!o.material) return;
+  o.material.opacity = a; o.material.transparent = !solid; o.material.depthWrite = solid;
+});
+
+// ------------------------------------------------------------------ seek
+const fmt = (v) => Math.round(v).toLocaleString('en-US');
+const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e3 = new THREE.Euler(), p3 = new THREE.Vector3(), s3 = new THREE.Vector3();
+const elCuts = document.querySelector('#cuts .n'), elCubes = document.querySelector('#cubes .n');
+let colorsFor = -1;
+
+function seek(t) {
+  t = clamp(t, 0, DURATION - 1e-4);
+  const RD = ROUNDS.find((r) => t < r.end) || ROUNDS[ROUNDS.length - 1];
+  const tau = t - RD.start;
+  const D = roundData(RD);
+  U.uSlices.value = RD.slice + 1;
+
+  let ns = 0; while (ns < RD.slice && sliceTime(ns + 1, RD) <= tau) ns++;
+  let nd = 0; while (nd < RD.dice && diceTime(nd + 1, RD) <= tau) nd++;
+  U.uCuts.value = ns;
+  elCuts.textContent = fmt(ns + nd);
+
+  // camera first (the cut-face normal is given in view space)
+  camera.position.copy(CAM.pos).add(new THREE.Vector3(Math.sin(t * 0.21) * 0.04, Math.sin(t * 0.17) * 0.02, 0));
+  camera.lookAt(CAM.look);
+  camera.updateMatrixWorld();
+
+  // remaining carrot: everything behind the last lengthwise cut
+  const zc = nd === 0 ? 10 : diceZ(nd, RD);
+  frame.updateMatrixWorld(true);
+  clipPlane.set(new THREE.Vector3(0, 0, -1), zc).applyMatrix4(frame.matrixWorld);
+  carrot.visible = nd < RD.dice;
+  U.uCapN.value.set(0, 0, 1).transformDirection(frame.matrixWorld).transformDirection(camera.matrixWorldInverse);
+  // the leafy top drops onto the board once the carrot is gone
+  const lf = clamp((tau - diceTime(RD.dice, RD)) / 0.4);
+  leaves.position.y = lerp(R * 0.95, 0.06, ease.inQuad(lf));
+  leaves.position.x = -L / 2 + 0.02 - 0.12 * lf;
+
+  // knife, plus a fan of ghost knives (motion blur) once strokes are shorter than ~0.16 s
+  const st = strokeAt(tau, RD);
+  knife.visible = tau < RD.Ts + RD.Td + 0.6;
+  applyStroke(knife, st);
+  const blur = clamp((0.16 - st.dt) / 0.12);
+  setOpacity(knife, 1 - 0.7 * blur, blur < 0.5);
+  ghosts.forEach((g, i) => {
+    g.visible = knife.visible && blur > 0;
+    if (!g.visible) return;
+    applyStroke(g, strokeAt(tau - (i + 1) * 0.0045 * (1 + 4 * blur), RD));
+    setOpacity(g, 0.22 * blur * (1 - i / (GHOSTS + 1)), false);
+  });
+
+  // cubes
+  let released = 0;
+  const n = D.cells.length;
+  for (let i = 0; i < n; i++) {
+    const c = D.cells[i];
+    if (tau < c.tRel) {         // still part of the carrot (the carrot mesh draws it)
+      p3.set(c.x, c.y, c.z); q.identity(); s3.setScalar(0);
+    } else {
+      released++;
+      const k = clamp((tau - c.tRel) / c.dur);
+      const kh = ease.outSine(k), kv = ease.inQuad(k);
+      p3.set(lerp(c.x, c.t.x, kh), k >= 1 ? c.t.y : lerp(c.y, c.t.y, kv) + Math.sin(Math.PI * k) * c.arc, lerp(c.z, c.t.z, kh));
+      const kr = ease.outCubic(k);
+      e3.set(c.rx * kr, c.ry * kr + c.restY, c.rz * kr);
+      q.setFromEuler(e3);
+      s3.setScalar(D.sVis * 0.97);
+    }
+    m4.compose(p3, q, s3);
+    cubes.setMatrixAt(i, m4);
+  }
+  if (colorsFor !== RD.i) { D.cells.forEach((c, i) => cubes.setColorAt(i, c.col)); cubes.instanceColor.needsUpdate = true; colorsFor = RD.i; }
+  cubes.count = n;
+  cubes.instanceMatrix.needsUpdate = true;
+  const shown = D.exact ? released : D.trueCount * released / n;
+  elCubes.textContent = shown > 100000 ? '≈ ' + fmt(Math.round(shown / 1000) * 1000) : fmt(shown);
+
+  renderer.render(scene, camera);
+}
+
+// sound cues for audio.py: every knife impact and every cube landing (time, size), straight from the same formulas
+function events() {
+  return ROUNDS.map((RD) => {
+    const D = roundData(RD);
+    const slices = Array.from({ length: RD.slice }, (_, i) => +(RD.start + sliceTime(i + 1, RD)).toFixed(4));
+    const dice = Array.from({ length: RD.dice }, (_, i) => +(RD.start + diceTime(i + 1, RD)).toFixed(4));
+    const lands = D.cells.map((c) => +(RD.start + c.tRel + c.dur).toFixed(4)).sort((a, b) => a - b);
+    return { start: RD.start, end: RD.end, slices, dice, lands, cube: D.sVis, exact: D.exact };
+  });
+}
+window.FILM = { duration: DURATION, fps: CFG.fps, width: W, height: H, seek, rounds: ROUNDS, events };
+window.FILM_READY = document.fonts.load('600 40px Kanit').then(() => document.fonts.ready).then(() => { seek(0); return true; });
+if (!navigator.webdriver) { const t0 = performance.now(); const loop = () => { seek(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); }; loop(); }
+</script>
+</body>
+</html>

@@ -12,6 +12,8 @@
     inSine: (k) => 1 - Math.cos((k * Math.PI) / 2),
     outSine: (k) => Math.sin((k * Math.PI) / 2),
     inOutSine: (k) => -(Math.cos(Math.PI * k) - 1) / 2,
+    inQuad: (k) => k * k,
+    outQuad: (k) => 1 - (1 - k) * (1 - k),
     inCubic: (k) => k * k * k,
     outCubic: (k) => 1 - Math.pow(1 - k, 3),
     inOutCubic: (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2),

@@ -34,8 +34,18 @@ node engine/render.mjs films/rain-noodle --workers 4 \
 | `films/rain-noodle/props.js` | ตึกแถว, เสาไฟสายไฟพันกัน, รถเข็นก๋วยเตี๋ยว, ผ้าใบฟ้า, เก้าอี้แดง, ชามตราไก่, เครื่องปรุง |
 | `films/rain-noodle/shots.js` | 7 ช็อต ช็อตละหนึ่งฟังก์ชัน `S1(t) … S7(t)` |
 | `films/rain-noodle/audio.py` | ซาวด์แทร็กสังเคราะห์ทั้งหมด |
+| `films/carrot-slice/` | หนัง 3D แนวตั้ง (three.js/WebGL): `rounds.json` = สคริปต์ทั้งเรื่อง, `index.html` = ฉากและแครอท/มีด/ลูกเต๋า, `audio.py` = เสียงมีด เสียงลูกเต๋าตก และเพลง (อ่านเวลาจาก `out/events.json`) |
 | `films/_character-sheet/` | ดูตัวละครทุกท่าในภาพเดียว ใช้ตอนออกแบบ |
 | `fonts/` | ฟอนต์ Kanit (OFL) สำหรับซับไทย |
+
+## หนัง 3D: "Carrot: infinite slice" (62 วินาที, 1080×1920)
+
+ทำตามสไตล์คลิป TikTok หั่นหัวหอมไม่สิ้นสุด แต่ใช้แครอทแทน รายละเอียดอยู่ใน [`docs/analysis-infinite-slice.md`](../docs/analysis-infinite-slice.md)
+
+```bash
+npm run carrot:still     # ดูภาพนิ่ง
+npm run carrot:render    # events -> audio.wav -> ../media/carrot-slice.mp4 (WebGL แบบซอฟต์แวร์ ~1 fps ต่อ worker)
+```
 
 ## หนังตัวอย่าง: "ร้านริมซอย" (52 วินาที, 1080p, 30fps)
 

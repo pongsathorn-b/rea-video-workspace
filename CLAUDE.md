@@ -24,6 +24,9 @@ then to make a new video in the same style. There will be many cases, of many ki
 1. `scripts/new-case.sh <slug> <url>`. If downloading is blocked (bot checks), say so; do not work around the site's protections.
 2. `rea-video review out/<id>`: look at every shot sheet and strip, fill `out/<id>/review_answers.json`, then `rea-video apply-review out/<id> --by claude`.
    Check what the object really is (the video title and hashtags help), the structure, the overlays, the audio (BPM, key, what the SFX land on), and the hook.
+   When the music matters (a beat, a song), run `scripts/beat/analyse.py refs/<id>/ref.mp4 -o out/<id>/beat --breakdown out/<id>/breakdown.json`
+   (Demucs stems, beat_this bars, drum grid, swing, bass, key, vocal timing; setup: `scripts/beat/setup.sh`) and copy `beat.md` to `cases/<id>/beat/`.
+   Trust it over rea-video's BPM (rea-video halves/thirds swung tempos).
 3. Copy `review_answers.json` and `rea-video summary` into `cases/<id>/rea-video/`, then write `cases/<id>/README.md` from the template.
 4. Make the remake in `codefilm/films/<film>/` with the codefilm skill: new content, same visual language. No AI image/video generation, no stock assets.
    Check stills before the full render. Render to `media/<film>.mp4`, fill `remake` in `case.json`, set `"status": "done"`.

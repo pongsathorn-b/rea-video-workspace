@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wizard School Castle: block-by-block build timelapse (code-only voxels)</title>
+<style>
+  @font-face { font-family: 'Kanit'; font-weight: 600; src: url('../../fonts/Kanit-SemiBold.ttf'); }
+  @font-face { font-family: 'Kanit'; font-weight: 500; src: url('../../fonts/Kanit-Medium.ttf'); }
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #wrap { position: relative; width: 1080px; height: 1920px; }
+  canvas { display: block; }
+  .cap { position: absolute; left: 90px; width: 900px; text-align: center; font-family: 'Kanit'; font-weight: 600; color: #fff;
+         line-height: 1.12; text-shadow: 0 3px 3px rgba(0,0,0,.55), 0 0 22px rgba(0,0,0,.35); opacity: 0; }
+  #hook { top: 250px; font-size: 70px; }
+  #title { top: 230px; font-size: 92px; letter-spacing: 2px; }
+  #title small { display: block; font-weight: 500; font-size: 42px; letter-spacing: 1px; color: #ffe2a8; margin-top: 10px; }
+  .shade { position: absolute; inset: 0; pointer-events: none;
+           background: radial-gradient(ellipse 90% 75% at 50% 50%, rgba(0,0,0,0) 62%, rgba(0,0,0,.28) 100%); }
+</style>
+<script type="importmap">{ "imports": { "three": "../../node_modules/three/build/three.module.js", "three/addons/": "../../node_modules/three/examples/jsm/" } }</script>
+</head>
+<body>
+<div id="wrap">
+  <div class="shade"></div>
+  <div class="cap" id="hook">“Just build a small school<br>at spawn,” they said</div>
+  <div class="cap" id="title">THE WIZARD SCHOOL<small>every block placed by code</small></div>
+</div>
+<script src="../../engine/lib.js"></script>
+<script type="module">
+// Voxel build timelapse, 9:16. Terrain, castle, trees and clouds are meshes of block faces built from world.js;
+// each castle face carries the time its block is placed (and the time a neighbour covers it), and the vertex shader
+// pops it in. FILM.seek(t) only sets uniforms, the sun and the camera, so any frame renders in any order.
+import * as THREE from 'three';
+import { G, EXT, BOTTOM, MAT, TILES, GLOWS, height, blockAt, hash3, CASTLE, STAGES, TREES, CLOUDS, CLOUD } from './world.js';
+
+const W = 1080, H = 1920, FPS = 30, DURATION = 37.5, POP = 0.22;
+const { clamp, lerp, ease } = CF;
+const smooth = (a, b, x) => { const k = clamp((x - a) / (b - a)); return k * k * (3 - 2 * k); };
+
+// ------------------------------------------------------------------ renderer
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(W, H);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.getElementById('wrap').prepend(renderer.domElement);
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2('#bcd7ee', 0.0042);
+const camera = new THREE.PerspectiveCamera(58, W / H, 0.5, 3000);
+
+// ------------------------------------------------------------------ block texture atlas (16 px tiles, drawn by code)
+// each tile is repeated 4x4 in a 64 px cell and faces sample only the centre, so mipmaps do not bleed into neighbours
+const CELL = 64;
+const atlasCanvas = document.createElement('canvas');
+atlasCanvas.width = CELL * TILES; atlasCanvas.height = CELL;
+{
+  const g = atlasCanvas.getContext('2d');
+  const tile = document.createElement('canvas'); tile.width = tile.height = 16;
+  const tg = tile.getContext('2d');
+  const R = CF.rng(42);
+  const px = (x, y, c) => { tg.fillStyle = c; tg.fillRect(x, y, 1, 1); };
+  const rgb = (h) => CF.hex2rgb(h);
+  const shadeOf = (h, f) => { const [r, gg, b] = rgb(h); return `rgb(${r * f | 0},${gg * f | 0},${b * f | 0})`; };
+  const speckle = (base, lo, hi) => { for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) px(x, y, shadeOf(base, lo + (hi - lo) * R())); };
+  const bricks = (base, mortar, bh, bw) => {
+    speckle(base, 0.86, 1.06);
+    for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
+      const row = Math.floor(y / bh), off = (row % 2) * (bw / 2);
+      if (y % bh === bh - 1 || (x + off) % bw === bw - 1) px(x, y, shadeOf(mortar, 0.9 + 0.15 * R()));
+    }
+  };
+  const draw = {
+    [MAT.grassTop]: () => speckle('#6faa3e', 0.82, 1.1),
+    [MAT.grassSide]: () => { speckle('#8a6142', 0.8, 1.08); for (let x = 0; x < 16; x++) { const d = 3 + (R() * 2.2 | 0); for (let y = 0; y < d; y++) px(x, y, shadeOf('#6faa3e', 0.82 + 0.25 * R())); } },
+    [MAT.dirt]: () => speckle('#8a6142', 0.78, 1.1),
+    [MAT.rock]: () => { speckle('#8d8f92', 0.8, 1.08); for (let i = 0; i < 9; i++) { const x = R() * 15 | 0, y = R() * 15 | 0; px(x, y, '#6b6d70'); px(x + 1, y, '#76787b'); } },
+    [MAT.sand]: () => speckle('#dccf9d', 0.9, 1.06),
+    [MAT.stone]: () => bricks('#c9c3b5', '#8f8a7f', 4, 8),
+    [MAT.darkStone]: () => bricks('#77736c', '#4f4c47', 4, 8),
+    [MAT.slate]: () => { speckle('#4a5566', 0.85, 1.08); for (let y = 3; y < 16; y += 4) for (let x = 0; x < 16; x++) px(x, y, '#323a47'); },
+    [MAT.window]: () => { tg.fillStyle = '#2b3442'; tg.fillRect(0, 0, 16, 16); tg.fillStyle = '#5a6f88'; tg.fillRect(2, 2, 12, 13);
+      tg.fillStyle = '#3f4d61'; tg.fillRect(7, 2, 2, 13); tg.fillRect(2, 8, 12, 1); tg.fillStyle = '#8ea6c2'; tg.fillRect(3, 3, 3, 2); },
+    [MAT.plank]: () => { speckle('#a87c4f', 0.85, 1.05); for (let y = 3; y < 16; y += 4) for (let x = 0; x < 16; x++) px(x, y, '#6d4e30'); },
+    [MAT.log]: () => { speckle('#5e4630', 0.8, 1.05); for (let x = 1; x < 16; x += 3) for (let y = 0; y < 16; y++) if (R() > 0.3) px(x, y, '#3f2f20'); },
+    [MAT.leaves]: () => { speckle('#3f7a2c', 0.6, 1.15); },
+    [MAT.red]: () => speckle('#b3342e', 0.88, 1.05),
+    [MAT.green]: () => speckle('#2f7d4a', 0.88, 1.05),
+    [MAT.blue]: () => speckle('#2d4f9c', 0.88, 1.05),
+    [MAT.yellow]: () => speckle('#d8ae2c', 0.88, 1.05),
+    [MAT.lantern]: () => { tg.fillStyle = '#3a2c1d'; tg.fillRect(0, 0, 16, 16); tg.fillStyle = '#ffcf6a'; tg.fillRect(3, 3, 10, 10); tg.fillStyle = '#fff1bf'; tg.fillRect(5, 5, 6, 6); },
+    [MAT.path]: () => { speckle('#a39a88', 0.82, 1.06); for (let y = 0; y < 16; y += 8) for (let x = 0; x < 16; x++) px(x, y, '#7c7567'); },
+    [MAT.clock]: () => { tg.fillStyle = '#e8e2cc'; tg.fillRect(0, 0, 16, 16); tg.fillStyle = '#3b3328'; tg.fillRect(7, 3, 2, 6); tg.fillRect(8, 7, 5, 2); },
+    [MAT.gravel]: () => speckle('#8c8781', 0.7, 1.15),
+  };
+  for (let i = 0; i < TILES; i++) {
+    tg.clearRect(0, 0, 16, 16); draw[i]();
+    for (let a = 0; a < 4; a++) for (let b = 0; b < 4; b++) g.drawImage(tile, i * CELL + a * 16, b * 16);
+  }
+}
+const atlas = new THREE.CanvasTexture(atlasCanvas);
+atlas.colorSpace = THREE.SRGBColorSpace;
+atlas.magFilter = THREE.NearestFilter; atlas.minFilter = THREE.LinearMipmapLinearFilter; atlas.anisotropy = 8;
+
+// ------------------------------------------------------------------ face mesher
+// cube faces: origin, U, V (U x V = normal, so corners o, o+U, o+U+V, o+V are counter-clockwise from outside)
+const FACES = [
+  { d: [1, 0, 0], o: [1, 0, 1], U: [0, 0, -1], V: [0, 1, 0] }, { d: [-1, 0, 0], o: [0, 0, 0], U: [0, 0, 1], V: [0, 1, 0] },
+  { d: [0, 0, 1], o: [0, 0, 1], U: [1, 0, 0], V: [0, 1, 0] }, { d: [0, 0, -1], o: [1, 0, 0], U: [-1, 0, 0], V: [0, 1, 0] },
+  { d: [0, 1, 0], o: [0, 1, 1], U: [1, 0, 0], V: [0, 0, -1] }, { d: [0, -1, 0], o: [0, 0, 0], U: [1, 0, 0], V: [0, 0, 1] },
+];
+function mesher(extra = false) {
+  const P = [], N = [], UV = [], C = [], I = [], T = [], CEN = [], GL = [];
+  return {
+    // x,y,z: cell; f: face index; tile; sx,sy,sz: size (for clouds); opts: { t0, t1, glow }
+    face(x, y, z, f, tile, tint = 1, s = [1, 1, 1], o = null) {
+      const F = FACES[f], b = P.length / 3;
+      const u0 = (tile * CELL + 24) / (CELL * TILES), u1 = (tile * CELL + 40) / (CELL * TILES);
+      for (const [cu, cv] of [[0, 0], [1, 0], [1, 1], [0, 1]]) {
+        P.push(x + (F.o[0] + F.U[0] * cu + F.V[0] * cv) * s[0], y + (F.o[1] + F.U[1] * cu + F.V[1] * cv) * s[1], z + (F.o[2] + F.U[2] * cu + F.V[2] * cv) * s[2]);
+        N.push(...F.d); UV.push(cu ? u1 : u0, cv ? 40 / CELL : 24 / CELL); C.push(tint, tint, tint);
+        if (extra) { T.push(o.t0, o.t1); CEN.push(x + 0.5, y + 0.5, z + 0.5); GL.push(o.glow); }
+      }
+      I.push(b, b + 1, b + 2, b, b + 2, b + 3);
+    },
+    geometry() {
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
+      g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3));
+      g.setAttribute('uv', new THREE.Float32BufferAttribute(UV, 2));
+      g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3));
+      if (extra) { g.setAttribute('aTime', new THREE.Float32BufferAttribute(T, 2)); g.setAttribute('aCenter', new THREE.Float32BufferAttribute(CEN, 3)); g.setAttribute('aGlow', new THREE.Float32BufferAttribute(GL, 1)); }
+      g.setIndex(I);
+      return g;
+    },
+    count: () => I.length / 6,
+  };
+}
+
+// ------------------------------------------------------------------ terrain
+const HM = new Int16Array((2 * EXT) * (2 * EXT));
+for (let x = -EXT; x < EXT; x++) for (let z = -EXT; z < EXT; z++) HM[(x + EXT) * 2 * EXT + (z + EXT)] = height(x, z);
+const hAt = (x, z) => (x < -EXT || z < -EXT || x >= EXT || z >= EXT) ? BOTTOM : HM[(x + EXT) * 2 * EXT + (z + EXT)];
+const terrainSolid = (x, y, z) => y >= BOTTOM && y < hAt(x, z);
+const tint = (x, y, z) => 0.9 + 0.12 * hash3(x, y, z);
+const terrainM = mesher();
+for (let x = -EXT; x < EXT; x++) for (let z = -EXT; z < EXT; z++) {
+  const h = hAt(x, z), sandy = h <= 2;
+  const drop = h - Math.min(hAt(x + 1, z), hAt(x - 1, z), hAt(x, z + 1), hAt(x, z - 1));
+  const bare = !sandy && drop >= 3 && hash3(x, h, z) > 0.25;                    // steep cliff columns are bare rock
+  terrainM.face(x, h - 1, z, 4, h <= -1 ? MAT.gravel : sandy ? MAT.sand : bare ? MAT.rock : MAT.grassTop, tint(x, h, z));
+  for (let f = 0; f < 4; f++) {
+    const hn = Math.max(hAt(x + FACES[f].d[0], z + FACES[f].d[2]), BOTTOM);
+    for (let y = hn; y < h; y++) {
+      const m = h <= -1 ? MAT.gravel : sandy ? MAT.sand : bare ? MAT.rock : y === h - 1 ? MAT.grassSide : y >= h - 3 ? MAT.dirt : MAT.rock;
+      terrainM.face(x, y, z, f, m, tint(x, y, z));
+    }
+  }
+}
+const blockMat = new THREE.MeshStandardMaterial({ map: atlas, vertexColors: true, roughness: 0.92, metalness: 0 });
+const terrain = new THREE.Mesh(terrainM.geometry(), blockMat);
+terrain.receiveShadow = true; terrain.castShadow = true;
+scene.add(terrain);
+
+// ------------------------------------------------------------------ trees (static)
+const treeCells = new Map();
+for (const t of TREES) {
+  for (let k = 0; k < t.trunk; k++) treeCells.set(`${t.x},${t.y + k},${t.z}`, MAT.log);
+  const cy = t.y + t.trunk;
+  for (let dx = -t.r; dx <= t.r; dx++) for (let dy = -1; dy <= t.r; dy++) for (let dz = -t.r; dz <= t.r; dz++) {
+    const d = Math.hypot(dx, dy * 1.2, dz);
+    if (d > t.r + 0.5 || (d > t.r - 0.3 && hash3(t.x + dx, cy + dy, t.z + dz) > 0.6)) continue;
+    const k = `${t.x + dx},${cy + dy},${t.z + dz}`;
+    if (!treeCells.has(k)) treeCells.set(k, MAT.leaves);
+  }
+}
+const treeM = mesher();
+for (const [k, m] of treeCells) {
+  const [x, y, z] = k.split(',').map(Number);
+  for (let f = 0; f < 6; f++) {
+    const [dx, dy, dz] = FACES[f].d;
+    if (treeCells.has(`${x + dx},${y + dy},${z + dz}`) || terrainSolid(x + dx, y + dy, z + dz)) continue;
+    treeM.face(x, y, z, f, m, m === MAT.leaves ? 0.8 + 0.35 * hash3(x, y, z) : 1);
+  }
+}
+const trees = new THREE.Mesh(treeM.geometry(), blockMat);
+trees.castShadow = trees.receiveShadow = true;
+scene.add(trees);
+
+// ------------------------------------------------------------------ the castle: one mesh, every face knows when it appears / gets covered
+const castleM = mesher(true);
+const glowAt = (b) => GLOWS.has(b.m) ? (b.m === MAT.clock ? 30.6 : 30.8 + 3.4 * hash3(b.x, b.y + 3, b.z)) : 0;
+for (const b of CASTLE) {
+  for (let f = 0; f < 6; f++) {
+    const [dx, dy, dz] = FACES[f].d, nx = b.x + dx, ny = b.y + dy, nz = b.z + dz;
+    if (terrainSolid(nx, ny, nz)) continue;
+    const nb = blockAt(nx, ny, nz);
+    if (nb && nb.t <= b.t) continue;
+    castleM.face(b.x, b.y, b.z, f, b.m, tint(b.x, b.y, b.z), undefined, { t0: b.t, t1: nb ? nb.t + POP : 1e6, glow: glowAt(b) });
+  }
+}
+const U = { uT: { value: 0 }, uGlow: { value: 0 } };
+const popChunk = `#include <begin_vertex>
+  float s = clamp((uT - aTime.x) / ${POP.toFixed(3)}, 0.0, 1.0);
+  if (uT >= aTime.y) s = 0.0;
+  float e = s <= 0.0 ? 0.0 : 1.0 + 2.70158 * pow(s - 1.0, 3.0) + 1.70158 * pow(s - 1.0, 2.0);
+  transformed = aCenter + (transformed - aCenter) * e;`;
+const popHead = 'attribute vec2 aTime; attribute vec3 aCenter; attribute float aGlow; uniform float uT;\n';
+const castleMat = blockMat.clone();
+castleMat.onBeforeCompile = (sh) => {
+  Object.assign(sh.uniforms, U);
+  sh.vertexShader = popHead + 'varying float vGlowOn;\n' + sh.vertexShader.replace('#include <begin_vertex>',
+    popChunk + '\n  vGlowOn = aGlow > 0.0 ? smoothstep(aGlow, aGlow + 0.35, uT) : 0.0;');
+  sh.fragmentShader = 'uniform float uGlow; varying float vGlowOn;\n' + sh.fragmentShader.replace('#include <emissivemap_fragment>',
+    '#include <emissivemap_fragment>\n  totalEmissiveRadiance += vec3(1.0, 0.62, 0.25) * vGlowOn * uGlow * (0.35 + diffuseColor.r * 2.2);');
+};
+const castleDepth = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
+castleDepth.onBeforeCompile = (sh) => {
+  Object.assign(sh.uniforms, U);
+  sh.vertexShader = popHead + sh.vertexShader.replace('#include <begin_vertex>', popChunk);
+};
+const castle = new THREE.Mesh(castleM.geometry(), castleMat);
+castle.customDepthMaterial = castleDepth;
+castle.castShadow = castle.receiveShadow = true;
+castle.frustumCulled = false;
+scene.add(castle);
+
+// ------------------------------------------------------------------ clouds (flat block clouds that drift)
+const cloudSet = new Set(CLOUDS.map(([x, z]) => x + ',' + z));
+const cloudM = mesher();
+for (const [x, z] of CLOUDS) for (let f = 0; f < 6; f++) {
+  const [dx, , dz] = FACES[f].d;
+  if (f < 4 && cloudSet.has(`${x + dx},${z + dz}`)) continue;
+  cloudM.face(x, 0, z, f, MAT.sand, 1, [1, 1, 1]);
+}
+const cloudGeo = cloudM.geometry();
+cloudGeo.scale(CLOUD.cell, CLOUD.thick, CLOUD.cell);
+const cloudMat = new THREE.MeshLambertMaterial({ color: '#ffffff', emissive: '#ffffff', emissiveIntensity: 0.35, transparent: true, opacity: 0.82, depthWrite: false });
+const clouds = new THREE.Mesh(cloudGeo, cloudMat);
+clouds.position.y = CLOUD.y;
+scene.add(clouds);
+
+// ------------------------------------------------------------------ sky dome and water
+const SKY = { zen: { value: new THREE.Color() }, hor: { value: new THREE.Color() }, sun: { value: new THREE.Vector3() }, sunCol: { value: new THREE.Color() },
+  night: { value: 0 }, moon: { value: new THREE.Vector3(-0.35, 0.55, -0.76).normalize() } };
+const sky = new THREE.Mesh(new THREE.SphereGeometry(2000, 48, 24), new THREE.ShaderMaterial({
+  side: THREE.BackSide, depthWrite: false, fog: false, uniforms: SKY,
+  vertexShader: 'varying vec3 vDir; void main(){ vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+  fragmentShader: `uniform vec3 zen, hor, sun, sunCol, moon; uniform float night; varying vec3 vDir;
+    float h(vec3 p){ return fract(sin(dot(p, vec3(12.9898, 78.233, 37.719))) * 43758.5453); }
+    void main(){
+      vec3 d = normalize(vDir); float y = d.y;
+      vec3 c = mix(hor, zen, pow(clamp(y, 0.0, 1.0), 0.45));
+      if (y < 0.0) c = hor * (1.0 + y * 0.6);
+      float sd = max(dot(d, sun), 0.0);
+      c += sunCol * (pow(sd, 6.0) * 0.35 + pow(sd, 60.0) * 0.6) * (1.0 - night);
+      c += sunCol * smoothstep(0.9993, 0.9996, sd) * 6.0 * (1.0 - night);
+      vec3 cell = floor(d * 380.0); float s = h(cell);
+      c += vec3(0.9, 0.95, 1.0) * step(0.9965, s) * (0.4 + 0.6 * h(cell + 3.1)) * night * smoothstep(0.02, 0.25, y) * 1.6;
+      c += vec3(0.85, 0.9, 1.0) * smoothstep(0.99955, 0.9998, dot(d, moon)) * 1.4 * night + vec3(0.25, 0.3, 0.45) * pow(max(dot(d, moon), 0.0), 40.0) * night;
+      gl_FragColor = vec4(c, 1.0);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+    }`,
+}));
+sky.renderOrder = -10;
+scene.add(sky);
+
+const WATER = { uT: U.uT, zen: SKY.zen, hor: SKY.hor, sun: SKY.sun, sunCol: SKY.sunCol, night: SKY.night,
+  deep: { value: new THREE.Color('#1b5a86') }, fogCol: { value: new THREE.Color() }, fogD: { value: 0.0042 } };
+const water = new THREE.Mesh(new THREE.PlaneGeometry(1600, 1600).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({
+  transparent: true, uniforms: WATER,
+  vertexShader: 'varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
+  fragmentShader: `uniform float uT, night, fogD; uniform vec3 zen, hor, sun, sunCol, deep, fogCol; varying vec3 vW;
+    void main(){
+      vec2 p = vW.xz; float t = uT;
+      float nx = 0.05 * sin(p.x * 0.31 + t * 1.3) + 0.035 * sin(p.y * 0.52 - t * 1.7 + p.x * 0.2) + 0.02 * sin((p.x + p.y) * 1.1 + t * 2.6);
+      float nz = 0.05 * sin(p.y * 0.29 - t * 1.1) + 0.035 * sin(p.x * 0.47 + t * 1.9 - p.y * 0.3) + 0.02 * sin((p.x - p.y) * 0.9 - t * 2.2);
+      vec3 n = normalize(vec3(nx, 1.0, nz));
+      vec3 v = normalize(cameraPosition - vW);
+      float fr = 0.02 + 0.6 * pow(1.0 - max(dot(n, v), 0.0), 5.0);
+      vec3 r = reflect(-v, n);
+      vec3 sk = mix(hor, zen, pow(clamp(r.y, 0.0, 1.0), 0.3));
+      vec3 c = mix(deep * (0.35 + 0.65 * (1.0 - night * 0.8)), sk, fr);
+      c += sunCol * pow(max(dot(r, sun), 0.0), 220.0) * 3.0 * (1.0 - night);
+      float d = length(cameraPosition - vW); float f = 1.0 - exp(-pow(fogD * d, 2.0));
+      gl_FragColor = vec4(mix(c, fogCol, f), mix(0.72, 1.0, max(fr, f)));
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+    }`,
+}));
+water.position.y = 0.82;
+scene.add(water);
+
+// ------------------------------------------------------------------ light
+const key = new THREE.DirectionalLight('#ffffff', 3);
+key.castShadow = true;
+key.shadow.mapSize.set(4096, 4096);
+Object.assign(key.shadow.camera, { left: -95, right: 95, top: 95, bottom: -95, near: 10, far: 500 });
+key.shadow.bias = -0.0004; key.shadow.normalBias = 0.06; key.shadow.radius = 2;
+key.target.position.set(0, G, -2);
+scene.add(key, key.target);
+const hemi = new THREE.HemisphereLight('#bcd7ee', '#6b6450', 0.6);
+scene.add(hemi);
+
+// ------------------------------------------------------------------ time of day: one long day while building, then sunset and night
+const C = (h) => new THREE.Color(h);
+const PAL = {
+  day: { zen: C('#3f7fd6'), hor: C('#c4dcf0') }, set: { zen: C('#3e5590'), hor: C('#f3a463') }, night: { zen: C('#081028'), hor: C('#22305a') },
+};
+const sunAz = (t) => CF.key(t, [[0, 0.5], [29, 2.85], [33.5, 3.24], [DURATION, 3.42]], 'linear');
+function sky3(t) {
+  const a = sunAz(t);
+  const sun = new THREE.Vector3(Math.cos(a), Math.sin(a) * 0.766, Math.sin(a) * 0.643).normalize();
+  const el = sun.y;
+  const kSet = 1 - smooth(0.06, 0.34, el), kNight = 1 - smooth(-0.13, 0.0, el);
+  const zen = PAL.day.zen.clone().lerp(PAL.set.zen, kSet).lerp(PAL.night.zen, kNight);
+  const hor = PAL.day.hor.clone().lerp(PAL.set.hor, kSet).lerp(PAL.night.hor, kNight);
+  return { sun, el, kSet, kNight, zen, hor };
+}
+
+// ------------------------------------------------------------------ camera: six drone moves, cut on the bar (120 BPM, 3/4 -> 1.5 s bars)
+const SHOTS = [
+  { t0: 0, t1: 6, az: [-1.05, -0.86], r: [118, 104], h: [100, 86], look: [[-6, G, -2], [-6, G, -2]] },
+  { t0: 6, t1: 12, az: [-1.3, -1.12], r: [100, 90], h: [30, 36], look: [[-2, G + 10, 0], [-2, G + 12, 0]] },
+  { t0: 12, t1: 18, az: [0.72, 1.02], r: [100, 94], h: [74, 66], look: [[-4, G + 10, -4], [-4, G + 13, -4]] },
+  { t0: 18, t1: 24, az: [-0.2, 0.12], r: [84, 76], h: [38, 50], look: [[-6, G + 20, -6], [-6, G + 24, -6]] },
+  { t0: 24, t1: 30, az: [1.78, 1.5], r: [112, 104], h: [42, 50], look: [[14, G + 8, 0], [10, G + 10, 0]] },
+  { t0: 30, t1: DURATION, az: [-0.95, -0.42], r: [78, 190], h: [34, 128], look: [[-6, G + 14, -4], [-4, G + 2, -4]], e: 'inOutSine' },
+];
+function cameraAt(t) {
+  const S = SHOTS.find((s) => t < s.t1) || SHOTS[SHOTS.length - 1];
+  const k = clamp((t - S.t0) / (S.t1 - S.t0));
+  const e = ease[S.e || 'linear'](k) * 0.85 + k * 0.15;
+  const az = lerp(S.az[0], S.az[1], e), r = lerp(S.r[0], S.r[1], e), h = lerp(S.h[0], S.h[1], e);
+  const L = S.look[0].map((v, i) => lerp(v, S.look[1][i], e));
+  camera.position.set(L[0] + Math.sin(az) * r, h, L[2] + Math.cos(az) * r);
+  camera.lookAt(L[0], L[1], L[2]);
+  return S;
+}
+
+// ------------------------------------------------------------------ overlays
+const hook = document.getElementById('hook'), title = document.getElementById('title');
+function overlays(t) {
+  hook.style.opacity = smooth(0.15, 0.5, t) * (1 - smooth(5.3, 5.8, t));
+  hook.style.transform = `scale(${0.94 + 0.06 * ease.outBack(clamp((t - 0.15) / 0.4))})`;
+  title.style.opacity = smooth(32.2, 33.0, t);
+  title.style.transform = `translateY(${(1 - ease.outCubic(clamp((t - 32.2) / 0.9))) * 30}px)`;
+}
+
+// ------------------------------------------------------------------ seek
+function seek(t) {
+  t = clamp(t, 0, DURATION - 1e-4);
+  U.uT.value = t;
+  const S = sky3(t);
+  SKY.zen.value.copy(S.zen); SKY.hor.value.copy(S.hor); SKY.sun.value.copy(S.sun); SKY.night.value = S.kNight;
+  const sunCol = C('#fff2dc').lerp(C('#ff9d55'), S.kSet);
+  SKY.sunCol.value.copy(sunCol);
+  scene.fog.color.copy(S.hor); WATER.fogCol.value.copy(S.hor);
+  const sunK = smooth(-0.03, 0.1, S.el), moonK = S.kNight;
+  if (sunK > 0.02) { key.position.copy(S.sun).multiplyScalar(300).add(key.target.position); key.color.copy(sunCol); key.intensity = 3.1 * sunK; }
+  else { key.position.copy(SKY.moon.value).multiplyScalar(300).add(key.target.position); key.color.set('#8ea4ff'); key.intensity = 1.1 * moonK; }
+  hemi.color.copy(S.zen).lerp(C('#ffffff'), 0.35);
+  hemi.intensity = 0.55 + 0.85 * (1 - S.kNight) - 0.25 * S.kSet;
+  cloudMat.color.copy(C('#ffffff').lerp(C('#ffc49a'), S.kSet).lerp(C('#2a3350'), S.kNight));
+  cloudMat.emissive.copy(cloudMat.color);
+  clouds.position.x = t * 2.2 - 40;
+  U.uGlow.value = 0.25 + 3.2 * smooth(29, 34, t);
+  renderer.toneMappingExposure = 1.0 + 0.9 * S.kNight;
+  cameraAt(t);
+  sky.position.copy(camera.position);
+  overlays(t);
+  renderer.render(scene, camera);
+}
+
+// sound cues for audio.py: block placements (binned), stage starts, cuts, window lights
+function events() {
+  const bins = new Map();
+  for (const b of CASTLE) { const k = Math.round(b.t * 20); bins.set(k, (bins.get(k) || 0) + 1); }
+  const places = [...bins.entries()].sort((a, b) => a[0] - b[0]).map(([k, n]) => [+(k / 20).toFixed(3), n]);
+  const lights = CASTLE.filter((b) => GLOWS.has(b.m)).map(glowAt).filter((g) => g > 0).sort((a, b) => a - b);
+  return { duration: DURATION, places, stages: STAGES, cuts: SHOTS.map((s) => s.t0).slice(1), lights: lights.filter((_, i) => i % 6 === 0).map((v) => +v.toFixed(3)),
+           blocks: CASTLE.length, faces: castleM.count() };
+}
+window.FILM = { duration: DURATION, fps: FPS, width: W, height: H, seek, events };
+window.FILM_READY = document.fonts.load('600 40px Kanit').then(() => document.fonts.load('500 40px Kanit')).then(() => { seek(0); return true; });
+if (!navigator.webdriver) { const t0 = performance.now(); const loop = () => { seek(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); }; loop(); }
+</script>
+</body>
+</html>

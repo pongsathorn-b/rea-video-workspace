@@ -1,0 +1,18 @@
+{
+  "id": "003-minecraft-timelapse-castle",
+  "title": "Minecraft build timelapse short: a fantasy citadel rises block by block (ItsMeMx, “Minas Tirith in Minecraft Timelapse!”)",
+  "reference": {
+    "url": "https://www.youtube.com/shorts/_Kwq7eGAQd0",
+    "creator": "ItsMeMx (@itsmemx)",
+    "platform": "YouTube Shorts",
+    "format": "9:16"
+  },
+  "analysed": "2026-12-05",
+  "made_with": "Not decomposed: YouTube asked to sign in (bot check), so only the public thumbnails and the 25/50/75 % preview frames were seen. Game capture with a shader pack, drone camera, quote hook caption",
+  "remake": {
+    "film": "codefilm/films/wizard-castle",
+    "video": "media/wizard-castle.mp4",
+    "title": "Wizard School Castle: block-by-block timelapse (37.5 s, 1080×1920, three.js voxels)"
+  },
+  "status": "done (breakdown pending: reference not downloaded)"
+}

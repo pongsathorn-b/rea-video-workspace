@@ -40,7 +40,7 @@ node engine/render.mjs films/rain-noodle --workers 4 \
 
 ## หนัง 3D: "Carrot: infinite slice" (62 วินาที, 1080×1920)
 
-ทำตามสไตล์คลิป TikTok หั่นหัวหอมไม่สิ้นสุด แต่ใช้แครอทแทน รายละเอียดอยู่ใน [`docs/analysis-infinite-slice.md`](../docs/analysis-infinite-slice.md)
+ทำตามสไตล์คลิป TikTok หั่นมะพร้าวไม่สิ้นสุด (@infiniteslice2) แต่ใช้แครอทแทน รายละเอียดอยู่ใน [`cases/002-infinite-slice-coconut`](../cases/002-infinite-slice-coconut/README.md)
 
 ```bash
 npm run carrot:still     # ดูภาพนิ่ง
@@ -66,7 +66,7 @@ npm run carrot:render    # events -> audio.wav -> ../media/carrot-slice.mp4 (Web
 ใน Claude Code พิมพ์ประมาณว่า *"ทำหนังสั้น codefilm เรื่อง …"* แล้ว skill `codefilm` (`.claude/skills/codefilm/SKILL.md`) จะพาทำตามขั้นตอน:
 เขียน timeline → ออกแบบตัวละครบน character sheet → ทำ props → ทำช็อต → ดูภาพนิ่งแล้วแก้ → ทำเสียง → เรนเดอร์ → ตรวจกลับด้วย rea-video
 
-ถ้ามีคลิปตัวอย่างที่อยากได้สไตล์แบบเดียวกัน ให้แยกช็อตด้วย `rea-video` ก่อน ดู `docs/analysis-kreycin-claude-animation.md`
+ถ้ามีคลิปตัวอย่างที่อยากได้สไตล์แบบเดียวกัน ให้เปิดเคสใหม่ด้วย `scripts/new-case.sh` (ดาวน์โหลด + แยกช็อตด้วย `rea-video`) ดูตัวอย่างใน [`cases/`](../cases)
 
 ## ทางเลือกอื่นที่ทำแนวเดียวกัน
 

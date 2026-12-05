@@ -47,7 +47,7 @@
 
 ## พิสูจน์: ทำคลิปสไตล์เดียวกันขึ้นมาเอง
 
-ดู `codefilm/` และไฟล์หนัง `media/rain-noodle.mp4` ในรีโปนี้ เป็นหนังสั้น 52 วินาทีเรื่อง **"ร้านริมซอย"** ที่ทำด้วยวิธีเดียวกันทั้งหมด:
+ดู `codefilm/` และไฟล์หนัง [`media/rain-noodle.mp4`](../../media/rain-noodle.mp4) ในรีโปนี้ เป็นหนังสั้น 52 วินาทีเรื่อง **"ร้านริมซอย"** ที่ทำด้วยวิธีเดียวกันทั้งหมด:
 ภาพทุก pixel มาจากโค้ด SVG ส่วนเสียงทุกเสียง (ฝน ฟ้าร้อง รถไฟฟ้า เปียโน ช้อนกระทบหม้อ ฯลฯ) สังเคราะห์จากโค้ด Python ไม่มีไฟล์ภาพ ไม่มีไฟล์เสียง และไม่ได้ใช้ AI สร้างภาพหรือวิดีโอเลย
 เรื่องและตัวละครเป็นของใหม่ทั้งหมด (ไม่ได้ลอกฉากหรือตัวละครของคลิปต้นฉบับ) แต่ใช้ภาษาภาพเดียวกัน: flat vector, เส้นขอบเข้ม, แก้มชมพู, ฝน, พาเลตฟ้าเทาตัดไฟส้ม, letterbox
 
@@ -55,15 +55,15 @@
 
 ## รันกับไฟล์จริง
 
-ถ้ามีไฟล์ MP4 ของคลิปต้นฉบับ (เช่นดาวน์โหลดบนเครื่องตัวเอง) ให้วางไว้ที่ `refs/kreycin.mp4` แล้วรัน:
+ถ้ามีไฟล์ MP4 ของคลิปต้นฉบับ (เช่นดาวน์โหลดบนเครื่องตัวเอง) ให้วางไว้ที่ `refs/001-kreycin-claude-animation/ref.mp4` แล้วรัน:
 
 ```bash
 bash codefilm/setup.sh                     # ครั้งแรกครั้งเดียว
-rea-video survey refs/kreycin.mp4 -o out/kreycin            # ให้ agent ดูภาพช่วยตัดช็อต
-rea-video decompose refs/kreycin.mp4 -o out/kreycin --lang en
-rea-video review out/kreycin && rea-video apply-review out/kreycin --by claude
-rea-video summary out/kreycin/breakdown.json
+rea-video survey refs/001-kreycin-claude-animation/ref.mp4 -o out/001-kreycin-claude-animation            # ให้ agent ดูภาพช่วยตัดช็อต
+rea-video decompose refs/001-kreycin-claude-animation/ref.mp4 -o out/001-kreycin-claude-animation --lang en
+rea-video review out/001-kreycin-claude-animation && rea-video apply-review out/001-kreycin-claude-animation --by claude
+rea-video summary out/001-kreycin-claude-animation/breakdown.json
 ```
 
-ผลที่ได้: `out/kreycin/report.html` (รายงานให้คนอ่าน), `VIDEO.md` (ให้ AI อ่าน), `video/rhythm.md` (จังหวะคัตและ keyframe ทีละช็อต) และ `stems/` (แยกเสียงพูด เพลง และเอฟเฟกต์)
+ผลที่ได้: `out/001-kreycin-claude-animation/report.html` (รายงานให้คนอ่าน), `VIDEO.md` (ให้ AI อ่าน), `video/rhythm.md` (จังหวะคัตและ keyframe ทีละช็อต) และ `stems/` (แยกเสียงพูด เพลง และเอฟเฟกต์)
 ถ้าจะทำซ้ำแบบเฟรมต่อเฟรม ให้เอา `video/rhythm.md` มาเป็น `timeline.json` ของ codefilm ได้เลย

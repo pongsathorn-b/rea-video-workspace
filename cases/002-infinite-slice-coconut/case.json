@@ -1,0 +1,18 @@
+{
+  "id": "002-infinite-slice-coconut",
+  "title": "Infinite slice: a coconut cut 10 → 1,000 times, CUTS/CUBES counters",
+  "reference": {
+    "url": "https://vt.tiktok.com/ZSsnRJFVR/",
+    "creator": "@infiniteslice2",
+    "platform": "TikTok",
+    "format": "9:16"
+  },
+  "analysed": "2026-12-05",
+  "made_with": "3D render (100 %), counters composited, stock-style music bed 148 BPM A minor",
+  "remake": {
+    "film": "codefilm/films/carrot-slice",
+    "video": "media/carrot-slice.mp4",
+    "title": "Carrot: infinite slice (62 s, 1080×1920, three.js)"
+  },
+  "status": "done"
+}

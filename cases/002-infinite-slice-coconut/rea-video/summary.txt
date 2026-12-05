@@ -1,0 +1,25 @@
+ref.mp4 | 62.1s 720x1280 30.0fps
+Verdict: Mixed production: 3D render 100%; overlays: subtitles, title (composited in code / an editor); audio: music 147.7BPM (to confirm, leaning stock library music) + 12 sound effects; packaging: 10 sound effects land on text / sticker pops
+Confidence: 0.867
+VLM: claude reviewed 6/6 shots by eye; merged into the verdict
+Narrative: #1 grab attention → #2-5 more cuts = more → #6 deliver the conclusion
+
+Platform transcode: Douyin/TikTok (noise evidence unusable; native 30fps without duplicate frames: False)
+Metadata: aigc={'label': '', 'meaning': 'unknown value', 'content_producer': '', 'produce_id': '', 'content_propagator': '', 'propagate_id': ''} hints={'platform': ['Douyin/TikTok']}
+# 1    0.00-   4.60 cg_3d          0.87 (runner-up code_render 0.09) | material:rendered by the creator | overlays:subtitle | smooth_move
+# 2    4.60-  13.57 cg_3d          0.86 (runner-up code_render 0.09) | material:rendered by the creator | overlays:subtitle,title | smooth_move
+# 3   13.57-  23.47 cg_3d          0.86 (runner-up code_render 0.09) | material:rendered by the creator | overlays:subtitle,title | static_with_subject_motion
+# 4   23.47-  34.57 cg_3d          0.87 (runner-up code_render 0.09) | material:rendered by the creator | overlays:subtitle,title | handheld_like
+# 5   34.57-  46.60 cg_3d          0.87 (runner-up code_render 0.09) | material:rendered by the creator | overlays:subtitle,title | handheld_like
+# 6   46.60-  62.10 cg_3d          0.87 (runner-up code_render 0.09) | material:rendered by the creator | overlays:subtitle,title | smooth_move
+
+Character A coconut | round brown coconut (shell drawn with fine lines), white flesh inside | shots 1,2,3,4,5,6
+Scene S1 kitchen counter  | wood board diagonal, dark brick wall | shots 1,2,3,4,5,6
+
+Voice: False (0.097) | Music: True 147.7BPM Aminor | SFX: 12 | beat-synced: False
+Sound sources: Video type: music bed only (no voice) → music: stock library music (leaning, to confirm); SFX: added in post from an SFX library / editor (leaning, to confirm)
+Stems: stems/original.wav (original) stems/vocals.wav (voice) stems/music.wav (music)
+
+Packaging: counter ×149: "1", "CUTS", "0", "CUBES", "2", "3" …
+Packaging: SFX hits on: counter_in ×10
+Packaging files: packaging/overlays.ass packaging/timeline.json

@@ -1,14 +1,14 @@
 # ตรวจย้อนกลับ: ให้ rea-video วิเคราะห์หนัง "ร้านริมซอย"
 
-เพื่อพิสูจน์ว่าหนังของเราเป็นงาน "เรนเดอร์จากโค้ด" จริง เราเอา `media/rain-noodle.mp4` ไปให้ [rea-video](https://github.com/JuneYaooo/rea-video) วิเคราะห์ย้อนกลับตามขั้นตอนใน skill ของมัน:
+เพื่อพิสูจน์ว่าหนังของเราเป็นงาน "เรนเดอร์จากโค้ด" จริง เราเอา [`media/rain-noodle.mp4`](../../../media/rain-noodle.mp4) ไปให้ [rea-video](https://github.com/JuneYaooo/rea-video) วิเคราะห์ย้อนกลับตามขั้นตอนใน skill ของมัน:
 
 ```bash
-rea-video decompose media/rain-noodle.mp4 -o out/rain-noodle --lang en --ocr-lang en   # วิเคราะห์ด้วยเครื่องมืออย่างเดียว ไม่มี VLM
-rea-video review out/rain-noodle                                                      # Claude ดูภาพทีละช็อต (ทำหน้าที่แทน VLM)
-rea-video apply-review out/rain-noodle --by claude
+rea-video decompose media/rain-noodle.mp4 -o out/001-remake-check-rain-noodle --lang en --ocr-lang en   # วิเคราะห์ด้วยเครื่องมืออย่างเดียว ไม่มี VLM
+rea-video review out/001-remake-check-rain-noodle                                                      # Claude ดูภาพทีละช็อต (ทำหน้าที่แทน VLM)
+rea-video apply-review out/001-remake-check-rain-noodle --by claude
 ```
 
-รายงานเต็ม: [`rea-video-rain-noodle/report.html`](rea-video-rain-noodle/report.html) · ภาพรวมทุกช็อต: [`storyboard.jpg`](rea-video-rain-noodle/storyboard.jpg)
+รายงานเต็ม: [`report/report.html`](report/report.html) · ภาพรวมทุกช็อต: [`storyboard.jpg`](report/storyboard.jpg)
 
 ## ผล
 

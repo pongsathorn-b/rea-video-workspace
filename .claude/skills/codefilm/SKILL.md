@@ -17,8 +17,8 @@ A film is a folder with `index.html` that defines `window.FILM = { duration, fps
 
 ## Workflow
 
-1. **Reference (if the user gives a video):** break it down with the `rea-video` skill first
-   (`rea-video decompose ref.mp4 -o out/ref --lang en`, then `review` / `apply-review`). Use `video/rhythm.md` for cut times and keyframes,
+1. **Reference (if the user gives a video):** open a case first (`scripts/new-case.sh <slug> <url>`, see `CLAUDE.md`), which downloads it to
+   `refs/<id>/` and runs `rea-video decompose` into `out/<id>/`; then `review` / `apply-review` and write `cases/<id>/README.md`. Use `video/rhythm.md` for cut times and keyframes,
    the shot keyframe images for layout and palette. Never copy the reference's characters, story or footage — keep the visual language, make the content new.
 2. **`timeline.json` first.** Shots (start/end/what), dissolves, rain/weather curve, every sound cue (footsteps, impacts), subtitles, music grid.
    Put cuts on bar lines of the music (`bar = 240 / bpm`), footsteps on eighth notes, impacts on beats. Both `shots.js` and `audio.py` read this file.
@@ -31,7 +31,7 @@ A film is a folder with `index.html` that defines `window.FILM = { duration, fps
 6. **Look at stills before rendering**: `node engine/render.mjs <film> --stills 4,10.5,19,24.5` → `<film>/out/still_*.png`. Read the PNGs, fix, repeat.
 7. **Soundtrack** (`audio.py`): synthesise everything (rain = shaped noise, impacts = decaying partials, piano = additive synthesis, reverb = convolution with
    a synthetic IR). Verify each cue lands: measure transient energy at the cue times.
-8. **Render**: `node engine/render.mjs <film> --workers 4 --audio <film>/out/audio.wav --out media/<name>.mp4` (~1560 frames in a couple of minutes).
+8. **Render**: `node engine/render.mjs <film> --workers 4 --audio <film>/out/audio.wav --out ../media/<film>.mp4`, then fill `remake` in the case's `case.json` and run `scripts/build-index.py` (~1560 frames in a couple of minutes).
 9. **Verify** with rea-video on the result: shots should split at your cuts and the picture should classify as code render / 2D animation, not AI or live action.
 
 ## 3D films (three.js), see `films/carrot-slice/`

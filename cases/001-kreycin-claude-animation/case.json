@@ -1,0 +1,21 @@
+{
+  "id": "001-kreycin-claude-animation",
+  "title": "Kreycin: a rainy cozy animated short made 100% with Claude",
+  "reference": {
+    "url": "https://youtu.be/_g7sFMynQ3E",
+    "creator": "Kreycin",
+    "platform": "YouTube",
+    "format": "16:9"
+  },
+  "analysed": "2026-12-04",
+  "made_with": "Code-only 2D flat-vector animation (Claude writing SVG/HTML, rendered to video)",
+  "remake": {
+    "film": "codefilm/films/rain-noodle",
+    "video": "media/rain-noodle.mp4",
+    "title": "ร้านริมซอย (52 s, 1920×1080)"
+  },
+  "extra": [
+    { "title": "rea-video reverse check of the remake", "path": "remake-check/README.md" }
+  ],
+  "status": "done"
+}

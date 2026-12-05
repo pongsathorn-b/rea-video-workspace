@@ -3,7 +3,7 @@
 
   python3 scripts/daily/post.py            upload, first comments, stats
   python3 scripts/daily/post.py --dry      say what would happen, change nothing
-  python3 scripts/daily/post.py --now 2026-12-06    publish that day's rendered episode right now (public), not at its time
+  python3 scripts/daily/post.py --now 2026-12-06    that day's episode goes public right now (uploads it, or unschedules it if already up)
 
 1. Upload: each `approved` episode whose day is today or within `upload_days_ahead` days, at most `uploads_per_run`
    per run (YouTube gives 10,000 quota units a day; one upload + thumbnail costs about 1,650). The video goes up
@@ -43,12 +43,21 @@ def main():
 
     if NOW:      # by hand: this day goes up now, public
         e = next((x for x in led['episodes'] if x['date'] == NOW), None)
-        if not e or e['status'] not in ('rendered', 'approved') or e.get('video_id'):
+        if e and e['status'] == 'scheduled' and e.get('video_id'):       # already up, waiting for its time: public now
+            if DRY:
+                print(f"PUBLIC  {NOW} {e['video_id']} (dry run)")
+            else:
+                yt.make_public(e['video_id'])
+                e.update(status='published', published_at=now.isoformat())
+                save(LEDGER, led)
+                print(f"PUBLIC  {NOW} {e['obj']} -> {e['url']} (was scheduled)")
+        elif not e or e['status'] not in ('rendered', 'approved') or e.get('video_id'):
             print(f"::error::{NOW} is not a rendered episode waiting for upload ({e and e['status']})")
             return 1
-        e.update(status='approved', approved_at=now_utc(), publish_now=True)
-        if not DRY:
-            save(LEDGER, led)
+        else:
+            e.update(status='approved', approved_at=now_utc(), publish_now=True)
+            if not DRY:
+                save(LEDGER, led)
 
     # 1. uploads
     todo = sorted((e for e in led['episodes'] if e['status'] == 'approved' and not e.get('video_id')), key=lambda e: e['date'])

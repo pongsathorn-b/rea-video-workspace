@@ -71,6 +71,11 @@ class Client:
                     raise
                 time.sleep(10 * (attempt + 1))
 
+    def make_public(self, video_id, made_for_kids=False):
+        """A scheduled (private + publishAt) video goes public now."""
+        return self.call('PUT', 'videos?part=status', {'id': video_id, 'status': {
+            'privacyStatus': 'public', 'selfDeclaredMadeForKids': made_for_kids, 'embeddable': True, 'containsSyntheticMedia': False}})
+
     def thumbnail(self, video_id, jpg):
         req = urllib.request.Request(UPLOAD + f'thumbnails/set?videoId={video_id}&uploadType=media', method='POST',
                                      data=open(jpg, 'rb').read(), headers={'Content-Type': 'image/jpeg'})

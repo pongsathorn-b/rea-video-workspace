@@ -1,6 +1,19 @@
 {
  "episodes": [
   {
+   "date": "2026-12-05",
+   "obj": "earth",
+   "category": "space",
+   "seed": 261153,
+   "status": "planned",
+   "planned_at": "2026-12-05T09:44:35+00:00",
+   "why": [
+    "category space drawn from food 33%, materials 33%, space 33% (equal: no audience data yet)",
+    "earth: never used",
+    "moved from 2026-12-13 to today by hand: owner asked for Earth now"
+   ]
+  },
+  {
    "date": "2026-12-06",
    "obj": "mars",
    "category": "space",
@@ -135,18 +148,6 @@
    "why": [
     "category food drawn from food 33%, materials 33%, space 33% (equal: no audience data yet)",
     "jelly: never used"
-   ]
-  },
-  {
-   "date": "2026-12-13",
-   "obj": "earth",
-   "category": "space",
-   "seed": 261153,
-   "status": "planned",
-   "planned_at": "2026-12-05T09:44:35+00:00",
-   "why": [
-    "category space drawn from food 33%, materials 33%, space 33% (equal: no audience data yet)",
-    "earth: never used"
    ]
   }
  ]

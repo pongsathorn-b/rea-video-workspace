@@ -3,6 +3,7 @@
 
   python3 scripts/daily/post.py            upload, first comments, stats
   python3 scripts/daily/post.py --dry      say what would happen, change nothing
+  python3 scripts/daily/post.py --thumb 2026-12-05,2026-12-06   set the cover again from the release's thumb.jpg (after replacing it)
   python3 scripts/daily/post.py --now 2026-12-06    that day's episode goes public right now (uploads it, or unschedules it if already up)
 
 1. Upload: each `approved` episode whose day is today or within `upload_days_ahead` days, at most `uploads_per_run`
@@ -23,6 +24,7 @@ from youtube import Client, YouTubeError, token_data
 
 DRY = '--dry' in sys.argv
 NOW = sys.argv[sys.argv.index('--now') + 1] if '--now' in sys.argv else None
+THUMB = sys.argv[sys.argv.index('--thumb') + 1].split(',') if '--thumb' in sys.argv else []
 
 
 def main():
@@ -58,6 +60,21 @@ def main():
             e.update(status='approved', approved_at=now_utc(), publish_now=True)
             if not DRY:
                 save(LEDGER, led)
+
+    for date in THUMB:       # by hand: a new cover for videos already up
+        e = next((x for x in led['episodes'] if x['date'] == date and x.get('video_id')), None)
+        if not e:
+            print(f"::warning::{date} has no uploaded video: no cover set"); continue
+        if DRY:
+            print(f"THUMB   {date} (dry run)"); continue
+        folder = os.path.join(EPISODES_OUT, date)
+        subprocess.run(['gh', 'release', 'download', e.get('release', f"ep-{date}"), '-D', folder, '--clobber', '-p', 'thumb.jpg'], check=True)
+        try:
+            yt.thumbnail(e['video_id'], os.path.join(folder, 'thumb.jpg'))
+            e['thumbnail'] = True; save(LEDGER, led)
+            print(f"THUMB   {date} {e['obj']}: new cover set")
+        except YouTubeError as err:
+            print(f"::error::thumbnail {date}: {err}"); failed = True
 
     # 1. uploads
     todo = sorted((e for e in led['episodes'] if e['status'] == 'approved' and not e.get('video_id')), key=lambda e: e['date'])

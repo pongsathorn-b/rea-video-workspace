@@ -34,9 +34,11 @@ prep() {        # everything except the frames: a few minutes
   cp "$fout/${p}_info.json" "$out/info.json"
   python3 codefilm/$film/audio.py "$fout/${p}_events.json" "$fout/${p}_raw.wav"
   python3 scripts/daily/loudnorm.py "$fout/${p}_raw.wav" "$out/audio.wav"
-  render --query "$q&xsec=0.5&clean=1" --prefix "${p}_cut" --stills 0.1
+  # cover: the object whole, and the first round's big cubes on the board (clean = no counters)
+  t1=$(python3 -c "import json; r=json.load(open('$out/info.json'))['rounds'][0]; print(f\"{max(1.0, r['end'] - 0.6):.2f}\")")
+  render --query "$q&clean=1" --prefix "${p}_thm" --stills "0.20,$t1"
   python3 scripts/daily/metadata.py "$date" "$out/info.json" "$out/metadata.json" > /dev/null
-  python3 scripts/daily/thumb.py "$fout/${p}_cut_0.10.png" "$out/metadata.json" "$out/thumb.jpg"
+  python3 scripts/daily/thumb.py "$fout/${p}_thm_0.20.png" "$fout/${p}_thm_$t1.png" "$out/metadata.json" "$out/info.json" "$out/thumb.jpg"
 }
 
 mux() {         # picture + normalised sound -> episode.mp4

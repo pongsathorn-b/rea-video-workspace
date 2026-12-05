@@ -1,16 +1,21 @@
 #!/usr/bin/env python3
-"""Thumbnail: the object cut open (a still of the film with &xsec&clean) + two lines of big text.
+"""Thumbnail (cover): BEFORE / AFTER split by a knife slash, the object's name, the cut count, the cube count.
 
-  python3 scripts/daily/thumb.py <cutaway.png> <metadata.json> <out thumb.jpg>
-Output 1080x1920 JPEG under 2 MB (YouTube's limit).
+  python3 scripts/daily/thumb.py <whole.png> <cubes.png> <metadata.json> <info.json> <out thumb.jpg>
+
+whole.png: the object untouched (a clean still near t=0); cubes.png: the first round's chunky cubes on the board
+(a clean still just before round 1 ends). Both 1080x1920 from the film with &clean=1.
+Output 1080x1920 JPEG under 2 MB (YouTube's limit). Big, bright, three short lines: readable at feed size.
 """
 import json, os, sys
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
 FONT = os.path.join(os.path.dirname(__file__), '..', '..', 'codefilm', 'fonts', 'Kanit-SemiBold.ttf')
+W, H = 1080, 1920
+YELLOW, WHITE, BLACK = (255, 214, 0), (255, 255, 255), (0, 0, 0)
 
 
-def fit_font(draw, text, max_w, size):
+def font_fit(draw, text, max_w, size):
     while size > 40:
         f = ImageFont.truetype(FONT, size)
         if draw.textlength(text, font=f) <= max_w:
@@ -19,26 +24,71 @@ def fit_font(draw, text, max_w, size):
     return ImageFont.truetype(FONT, size)
 
 
-def main(src, md_path, out):
-    md = json.load(open(md_path))
-    im = Image.open(src).convert('RGB')
-    W, H = im.size
-    # darken top and bottom so the text reads on any object
-    shade = Image.new('L', (W, H), 0)
-    d = ImageDraw.Draw(shade)
+def zoom(im, k, cx=0.5, cy=0.5):
+    """Crop a 1/k window around (cx, cy) and scale back to full size."""
+    w, h = im.size
+    cw, ch = w / k, h / k
+    x0 = min(max(0, cx * w - cw / 2), w - cw)
+    y0 = min(max(0, cy * h - ch / 2), h - ch)
+    return im.crop((int(x0), int(y0), int(x0 + cw), int(y0 + ch))).resize((W, H), Image.LANCZOS)
+
+
+def pop(im):
+    im = ImageEnhance.Color(im).enhance(1.3)
+    im = ImageEnhance.Contrast(im).enhance(1.12)
+    return ImageEnhance.Brightness(im).enhance(1.05)
+
+
+def text_layer(text, f, fill, stroke, angle=0, pad=60):
+    """Text with a thick outline and a soft drop shadow, on its own transparent layer (can be rotated)."""
+    d = ImageDraw.Draw(Image.new('RGBA', (1, 1)))
+    l, t, r, b = d.textbbox((0, 0), text, font=f, stroke_width=stroke)
+    lay = Image.new('RGBA', (r - l + 2 * pad, b - t + 2 * pad), (0, 0, 0, 0))
+    sh = Image.new('RGBA', lay.size, (0, 0, 0, 0))
+    ImageDraw.Draw(sh).text((pad - l + 8, pad - t + 12), text, font=f, fill=(0, 0, 0, 200), stroke_width=stroke, stroke_fill=(0, 0, 0, 200))
+    lay.alpha_composite(sh.filter(ImageFilter.GaussianBlur(10)))
+    ImageDraw.Draw(lay).text((pad - l, pad - t), text, font=f, fill=fill, stroke_width=stroke, stroke_fill=BLACK)
+    return lay.rotate(angle, resample=Image.BICUBIC, expand=True) if angle else lay
+
+
+def paste_center(im, lay, cx, cy):
+    im.alpha_composite(lay, (int(cx - lay.width / 2), int(cy - lay.height / 2)))
+
+
+def main(whole, cubes, md_path, info_path, out):
+    md, info = json.load(open(md_path)), json.load(open(info_path))
+    cuts = sum(r['cuts'] for r in info['rounds'])
+    name = info['name'].upper()
+    top = pop(zoom(Image.open(whole).convert('RGB'), 1.2, 0.5, 0.625))
+    bot = pop(zoom(Image.open(cubes).convert('RGB'), 1.2, 0.5, 0.42))
+
+    # diagonal slash: before above, after below
+    y1, y2 = 1190, 1010       # the line runs from (0, y1) to (W, y2)
+    mask = Image.new('L', (W, H), 0)
+    ImageDraw.Draw(mask).polygon([(0, y1), (W, y2), (W, H), (0, H)], fill=255)
+    im = Image.composite(bot, top, mask).convert('RGBA')
+    # darken behind the text at the very top and bottom
+    shade = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(shade)
     for y in range(H):
-        a = max(0, 1 - y / (H * 0.3)) ** 1.5 * 170 + max(0, (y - H * 0.72) / (H * 0.28)) ** 1.5 * 190
-        d.line([(0, y), (W, y)], fill=int(min(255, a)))
-    im = Image.composite(Image.new('RGB', (W, H), (0, 0, 0)), im, shade)
-    draw = ImageDraw.Draw(im)
-    for text, y, size, color in [(md['thumbnail_text']['top'], 170, 150, (255, 255, 255)), (md['thumbnail_text']['bottom'], 1600, 120, (242, 163, 58))]:
-        f = fit_font(draw, text, W - 100, size)
-        w = draw.textlength(text, font=f)
-        x = (W - w) / 2
-        glow = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-        ImageDraw.Draw(glow).text((x, y), text, font=f, fill=(0, 0, 0, 230), stroke_width=14, stroke_fill=(0, 0, 0, 230))
-        im.paste(glow.filter(ImageFilter.GaussianBlur(8)), (0, 0), glow.filter(ImageFilter.GaussianBlur(8)))
-        draw.text((x, y), text, font=f, fill=color, stroke_width=6, stroke_fill=(0, 0, 0))
+        a = max(0, 1 - y / 420) ** 1.6 * 175 + max(0, (y - 1560) / 360) ** 1.6 * 200
+        sd.line([(0, y), (W, y)], fill=(0, 0, 0, int(min(255, a))))
+    im.alpha_composite(shade)
+    # the slash itself: a white blade line with a glow
+    glow = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(glow).line([(0, y1), (W, y2)], fill=(255, 255, 255, 255), width=26)
+    im.alpha_composite(glow.filter(ImageFilter.GaussianBlur(14)))
+    ImageDraw.Draw(im).line([(0, y1), (W, y2)], fill=WHITE, width=10)
+
+    d = ImageDraw.Draw(im)
+    paste_center(im, text_layer(name, font_fit(d, name, W - 120, 250), WHITE, 12), W / 2, 175)
+    band = f'{cuts:,} CUTS'
+    ang = 9.5      # matches the slash
+    paste_center(im, text_layer(band, font_fit(d, band, W - 160, 190), YELLOW, 12, ang), W / 2, (y1 + y2) / 2)
+    tag = md['thumbnail_text']['bottom']          # e.g. 244 MILLION CUBES
+    paste_center(im, text_layer(tag, font_fit(d, tag, W - 110, 120), WHITE, 9), W / 2, 1790)
+
+    im = im.convert('RGB')
     q = 92
     while True:
         im.save(out, quality=q, optimize=True)
@@ -49,4 +99,4 @@ def main(src, md_path, out):
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:4])
+    main(*sys.argv[1:6])

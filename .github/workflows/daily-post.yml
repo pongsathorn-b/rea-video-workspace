@@ -13,6 +13,9 @@ on:
       dry:
         description: "Dry run: say what would happen, upload nothing"
         default: "false"
+      thumb:
+        description: "Set the cover again from each release's thumb.jpg, for these days (YYYY-MM-DD,YYYY-MM-DD)"
+        default: ""
       now:
         description: "Publish this day's rendered episode right now, public (YYYY-MM-DD). Empty = normal schedule"
         default: ""
@@ -39,7 +42,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd scripts/daily
-          args=(); [ "${{ inputs.dry }}" = "true" ] && args+=(--dry); [ -n "${{ inputs.now }}" ] && args+=(--now "${{ inputs.now }}")
+          args=(); [ "${{ inputs.dry }}" = "true" ] && args+=(--dry); [ -n "${{ inputs.now }}" ] && args+=(--now "${{ inputs.now }}"); [ -n "${{ inputs.thumb }}" ] && args+=(--thumb "${{ inputs.thumb }}")
           python3 post.py "${args[@]}"
       - name: Feedback report, commit the ledger
         if: always()

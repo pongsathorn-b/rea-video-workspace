@@ -5,7 +5,7 @@
    "obj": "mars",
    "category": "space",
    "seed": 261146,
-   "status": "rendered",
+   "status": "approved",
    "planned_at": "2026-12-05T14:47:12+00:00",
    "why": [
     "category space drawn from food 25%, gems 25%, materials 25%, space 25% (equal: no audience data yet)",
@@ -13,7 +13,8 @@
    ],
    "release": "ep-2026-12-06",
    "rendered_at": "2026-12-05T15:07:52+00:00",
-   "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/47532454384"
+   "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/47532454384",
+   "approved_at": "2026-12-05T15:08:04+00:00"
   },
   {
    "date": "2026-12-07",

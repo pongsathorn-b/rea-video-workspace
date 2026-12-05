@@ -1,7 +1,7 @@
 # Daily episodes: plan the coming week, render every day in parallel, keep each episode as a GitHub Release,
-# then wait for a person to approve before anything is published.
+# then publish: every episode that passed QA is approved automatically and goes to YouTube on its day.
 #
-#   Sunday 02:23 UTC (automatic)  plan the next 7 days -> render 7 episodes -> Releases ep-YYYY-MM-DD -> approval
+#   Sunday 02:23 UTC (automatic)  plan the next 7 days -> render 7 episodes -> Releases ep-YYYY-MM-DD -> YouTube
 #   Actions tab -> daily -> Run workflow   the same by hand (start date, number of days, preset "test" for an 8 s check)
 #
 # GitHub's machines have no GPU: one machine draws about 0.15 frames a second, so a 62 s episode (1,869 frames) would take
@@ -9,9 +9,9 @@
 # (render), then joined with its sound, titled, checked and released (assemble). 7 days x 8 parts = 56 jobs, 20 at a time.
 #
 # Where things are:  daily/episodes.json (the ledger: what each day is, its status)   daily/REPORT.md (what the audience likes)
-# Approval: the "publish" job uses the environment "production"; add yourself as a required reviewer in
-#   Settings -> Environments -> production. GitHub then notifies you and waits for your click.
-# After approval the first days are uploaded at once (scheduled for 18:00 Bangkok); daily-post.yml uploads the rest one
+# No manual approval (the owner's choice): QA (scripts/daily/qa.py) is the gate. To review by hand again, add
+#   `environment: production` to the publish job and a required reviewer in Settings -> Environments -> production.
+# The first days are uploaded at once (scheduled for 18:00 Bangkok); daily-post.yml uploads the rest one
 # or two a day (YouTube quota), posts the first comments and reads the stats. Secret: YT_TOKEN_JSON (youtube-publish token).
 name: daily
 
@@ -205,12 +205,11 @@ jobs:
   publish:
     needs: record
     runs-on: ubuntu-24.04
-    environment: production      # waits here for a person's approval
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.ref }}
-      - name: Approved, upload the first days
+      - name: Approve what passed QA, upload the first days
         env:
           YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON }}
           GH_TOKEN: ${{ github.token }}

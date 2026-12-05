@@ -60,7 +60,7 @@ scripts/new-case.sh <ชื่อสั้น> <ลิงก์คลิป>    
    จึงแบ่งเฟรมแต่ละตอนให้ 8 เครื่องวาดพร้อมกัน (`part K/8`) แล้วต่อกัน (`assemble`) + เสียงตามวัสดุ + ปรับความดัง -14 LUFS +
    ชื่อ/คำอธิบาย/คอมเมนต์แรก/แท็ก ภาษาอังกฤษ (`metadata.py`) + ปก (`thumb.py`) + ตรวจคุณภาพ 15 ข้อ (`qa.py`)
 4. เก็บแต่ละตอนเป็น **GitHub Release** `ep-YYYY-MM-DD` (วิดีโอ, ปก, contact sheet, metadata) ถ้าพังเปิด issue ให้
-5. **รอคนกดอนุมัติ** (environment `production`) -> อัปโหลด 2 วันแรกขึ้นช่อง clickclip (King-ling) ตั้งเวลา 18:00 น.
+5. **อนุมัติอัตโนมัติ** ทุกตอนที่ผ่านการตรวจคุณภาพ (ไม่ต้องกด) -> อัปโหลด 2 วันแรกขึ้นช่อง clickclip (King-ling) ตั้งเวลา 18:00 น.
 6. **ทุกวัน** (`.github/workflows/daily-post.yml`, 10:41 และ 18:37 น.): อัปโหลดตอนถัดไปวันละ 1–2 ตอน (โควตา YouTube),
    โพสต์คอมเมนต์แรกเมื่อคลิปขึ้นแล้ว, ดึงยอดวิว/ไลก์/คอมเมนต์เข้า feedback loop (`scripts/daily/post.py`).
    ใช้ secret `YT_TOKEN_JSON` (ไฟล์ token ของ youtube-publish) และอัปโหลดเฉพาะช่องที่ตรงกับ `channel_id` ใน `daily/config.json`

@@ -5,7 +5,7 @@
   "timezone": "Asia/Bangkok",
   "publish_time": "18:00",
   "made_for_kids": false,
-  "cooldown_days": 30,
+  "cooldown_days": 21,
   "max_category_streak": 2,
   "explore": 0.2,
   "score_after_hours": 48,

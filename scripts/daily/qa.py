@@ -28,7 +28,7 @@ def main(d):
     want_frames = round(info['duration'] * fps)
     dur = float(pr.get('format', {}).get('duration', 0))
     check('video 1080x1920 h264', v.get('codec_name') == 'h264' and v.get('width') == 1080 and v.get('height') == 1920, f"{v.get('codec_name')} {v.get('width')}x{v.get('height')}")
-    check('frame count', abs(int(v.get('nb_read_frames', 0)) - want_frames) <= 1, f"{v.get('nb_read_frames')} / {want_frames}")
+    check('frame count', int(v.get('nb_read_frames', 0)) == want_frames, f"{v.get('nb_read_frames')} / {want_frames}")
     check('duration', abs(dur - info['duration']) < 0.15, f'{dur:.2f}s / {info["duration"]:.2f}s')
     check('duration fits Shorts (<= 180 s)', dur <= 180, f'{dur:.1f}s')
     check('audio aac stereo 48k', a.get('codec_name') == 'aac' and a.get('channels') == 2 and a.get('sample_rate') == '48000',

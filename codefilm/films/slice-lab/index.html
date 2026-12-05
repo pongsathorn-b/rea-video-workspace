@@ -39,7 +39,7 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { MarchingCubes } from 'three/addons/objects/MarchingCubes.js';
-import { OBJECTS, GLSL_LIB } from './objects.js';
+import { OBJECTS, GLSL_LIB } from '../../objects/objects.js';
 
 const W = 1080, H = 1920, FPS = 30;
 const { clamp, lerp, ease, rng } = CF;
@@ -161,6 +161,8 @@ scene.add(frame);
 
 // ------------------------------------------------------------------ materials
 const LOOKP = { roughness: 0.5, ...OBJ.look };
+// look.glow: the object lights itself with its own colours (the Sun); added after the colour is set
+const GLOW = LOOKP.glow ? ` totalEmissiveRadiance += diffuseColor.rgb * ${LOOKP.glow.toFixed(3)};` : '';
 const U = { uCuts: { value: 0 }, uSlices: { value: 9 }, uXmin: { value: XMIN }, uXext: { value: XEXT }, uCube: { value: 0.1 },
             uToLocal: { value: new THREE.Matrix4() } };
 const clipPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 100);
@@ -193,7 +195,7 @@ function makeSkinMat() {
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvObj = position;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vObj;' + GLSL_HEAD)
       .replace('#include <color_fragment>', `#include <color_fragment>
-        diffuseColor.rgb = pow(skinColor(vObj), vec3(2.2));
+        diffuseColor.rgb = pow(skinColor(vObj), vec3(2.2));${GLOW}
         diffuseColor.rgb *= 1.0 - 0.6 * sliceLine((vObj.x - uXmin) / uXext);`);
   };
   return m;
@@ -210,7 +212,7 @@ function makeCapMat() {
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWorld; uniform mat4 uToLocal;' + GLSL_HEAD)
       .replace('#include <color_fragment>', `#include <color_fragment>
         vec3 lp = (uToLocal * vec4(vWorld, 1.0)).xyz;
-        diffuseColor.rgb = pow(fleshColor(lp), vec3(2.2));
+        diffuseColor.rgb = pow(fleshColor(lp), vec3(2.2));${GLOW}
         diffuseColor.rgb *= 1.0 - 0.45 * sliceLine((lp.x - uXmin) / uXext);`);
   };
   return m;
@@ -223,7 +225,7 @@ function makeCubeMat() {
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvObj = aOrig + position * uCube; vShade = 0.9 + 0.2 * fract(sin(dot(aOrig, vec3(12.9898, 78.233, 37.719))) * 43758.5453);');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vObj; varying float vShade;' + GLSL_HEAD)
       .replace('#include <color_fragment>', `#include <color_fragment>
-        diffuseColor.rgb = pow(fleshColor(vObj) * vShade, vec3(2.2));`);
+        diffuseColor.rgb = pow(fleshColor(vObj) * vShade, vec3(2.2));${GLOW}`);
   };
   return m;
 }

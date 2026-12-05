@@ -4,6 +4,10 @@
 #   Sunday 02:23 UTC (automatic)  plan the next 7 days -> render 7 episodes -> Releases ep-YYYY-MM-DD -> approval
 #   Actions tab -> daily -> Run workflow   the same by hand (start date, number of days, preset "test" for an 8 s check)
 #
+# GitHub's machines have no GPU: one machine draws about 0.15 frames a second, so a 62 s episode (1,869 frames) would take
+# about 4 hours. Each episode is therefore cut into `parts` frame ranges drawn on separate machines at the same time
+# (render), then joined with its sound, titled, checked and released (assemble). 7 days x 8 parts = 56 jobs, 20 at a time.
+#
 # Where things are:  daily/episodes.json (the ledger: what each day is, its status)   daily/REPORT.md (what the audience likes)
 # Approval: the "publish" job uses the environment "production"; add yourself as a required reviewer in
 #   Settings -> Environments -> production. GitHub then notifies you and waits for your click.
@@ -24,6 +28,9 @@ on:
       preset:
         description: "daily (62 s episodes) or test (8 s, to check the pipeline)"
         default: "daily"
+      parts:
+        description: "Machines per episode (frames are split between them)"
+        default: "8"
 
 permissions:
   contents: write     # commit the ledger, create releases
@@ -38,6 +45,7 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       dates: ${{ steps.pick.outputs.dates }}
+      parts: ${{ steps.pick.outputs.parts }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -51,6 +59,7 @@ jobs:
           python3 scripts/daily/pick.py --start "$start" --days "${{ inputs.days || 7 }}" | tee pick.log
           dates=$(sed -n 's/^DATES=//p' pick.log)
           echo "dates=$(python3 -c 'import json,sys; print(json.dumps([d for d in sys.argv[1].split(",") if d]))' "$dates")" >> "$GITHUB_OUTPUT"
+          echo "parts=$(python3 -c 'import json,sys; print(json.dumps(list(range(int(sys.argv[1])))))' "${{ inputs.parts || 8 }}")" >> "$GITHUB_OUTPUT"
           { echo '### Plan'; echo '```'; grep -v '^DATES=' pick.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: Commit the plan
         run: |
@@ -60,16 +69,60 @@ jobs:
     needs: plan
     if: needs.plan.outputs.dates != '[]'
     runs-on: ubuntu-24.04
-    timeout-minutes: 330
+    timeout-minutes: 300
     strategy:
       fail-fast: false
-      max-parallel: 7
+      matrix:
+        date: ${{ fromJSON(needs.plan.outputs.dates) }}
+        part: ${{ fromJSON(needs.plan.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}      # the branch head, with the plan just committed
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: codefilm/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install ffmpeg, Node dependencies, Chromium
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          cd codefilm && npm ci --no-audit --no-fund && npx playwright install --with-deps chromium
+      - name: Draw frames of part ${{ matrix.part }} (retried and resumed on failure)
+        env:
+          PRESET: ${{ inputs.preset || 'daily' }}
+        run: |
+          n=$(python3 -c 'import json,sys; print(len(json.loads(sys.argv[1])))' '${{ needs.plan.outputs.parts }}')
+          start=$(date +%s)
+          for attempt in 1 2 3; do
+            scripts/daily/build-episode.sh "${{ matrix.date }}" part "${{ matrix.part }}/$n" && break
+            [ "$attempt" = 3 ] && exit 1
+            echo "::warning::attempt $attempt failed, resuming"
+          done
+          echo "part ${{ matrix.part }}/$n of ${{ matrix.date }}: $(( $(date +%s) - start )) s on $(nproc) CPUs" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.date }}-${{ matrix.part }}
+          path: out/episodes/${{ matrix.date }}/parts/part_${{ matrix.part }}.mp4
+          retention-days: 3
+          compression-level: 0
+
+  assemble:
+    needs: [plan, render]
+    if: always() && needs.plan.outputs.dates != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
       matrix:
         date: ${{ fromJSON(needs.plan.outputs.dates) }}
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.ref }}      # the branch head, with the plan just committed
+          ref: ${{ github.ref }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -83,18 +136,17 @@ jobs:
           sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
           pip install -q numpy==2.1.3 scipy==1.14.1 pillow==11.0.0
           cd codefilm && npm ci --no-audit --no-fund && npx playwright install --with-deps chromium
-      - name: Build the episode (retried and resumed on failure)
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: part-${{ matrix.date }}-*
+          merge-multiple: true
+          path: out/episodes/${{ matrix.date }}/parts
+      - name: Sound, title, thumbnail, join the parts, QA
         env:
           PRESET: ${{ inputs.preset || 'daily' }}
         run: |
-          echo "cpus=$(nproc)" >> "$GITHUB_STEP_SUMMARY"
-          start=$(date +%s)
-          for attempt in 1 2 3; do
-            scripts/daily/build-episode.sh "${{ matrix.date }}" && break
-            [ "$attempt" = 3 ] && exit 1
-            echo "::warning::attempt $attempt failed, resuming"
-          done
-          echo "build_seconds=$(( $(date +%s) - start ))" | tee -a "$GITHUB_STEP_SUMMARY" out/episodes/${{ matrix.date }}/build.txt
+          scripts/daily/build-episode.sh "${{ matrix.date }}" prep
+          scripts/daily/build-episode.sh "${{ matrix.date }}" assemble
       - name: Keep the episode as a release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -126,7 +178,7 @@ jobs:
           retention-days: 30
 
   record:
-    needs: [plan, render]
+    needs: [plan, assemble]
     if: always() && needs.plan.outputs.dates != '[]'
     runs-on: ubuntu-24.04
     steps:

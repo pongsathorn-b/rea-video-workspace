@@ -427,5 +427,250 @@ export const OBJECTS = {
         return c * (0.92 + 0.12 * smoothstep(0.7, 0.75, fbm(p * 9.0 + 3.0)));
       }`,
   },
+  // ---------------------------------------------------------------- more of the solar system
+  venus: planet('Venus', 0.8, { sound: 'rocky_planet' }, `
+      vec3 skinColor(vec3 p) {     // sulfuric-acid cloud deck: pale yellow with sideways chevrons
+        vec3 q = normalize(tq(p));
+        float w = fbm(vec3(q.x * 2.0, q.y * 7.0, q.z * 2.0) + fbm(q * 3.0) * 1.5);
+        vec3 c = mix(vec3(0.93, 0.84, 0.62), vec3(0.8, 0.64, 0.4), smoothstep(0.35, 0.7, w));
+        return c * (0.94 + 0.08 * vnoise(q * 30.0));
+      }
+      vec3 fleshColor(vec3 p) {
+        float r = length(p) / 0.8;
+        if (r > 0.95) return vec3(0.36, 0.3, 0.26) * (0.9 + 0.15 * vnoise(p * 30.0));             // basalt crust
+        if (r > 0.52) return mix(vec3(0.96, 0.45, 0.15), vec3(0.7, 0.2, 0.08), smoothstep(0.52, 0.95, r));   // mantle
+        return mix(vec3(1.0, 0.9, 0.55), vec3(1.0, 0.7, 0.25), r / 0.52);                         // iron core
+      }`),
+  mercury: planet('Mercury', 0.8, { sound: 'rocky_planet', craters: [12, 60, 0.04, 0.24, 0.12] }, `
+      vec3 skinColor(vec3 p) {
+        vec3 n = normalize(tq(p));
+        vec3 c = mix(vec3(0.46, 0.43, 0.4), vec3(0.62, 0.58, 0.53), fbm(n * 6.0));
+        c = mix(c, vec3(0.78, 0.76, 0.72), smoothstep(0.66, 0.74, fbm(n * 9.0 + 4.0)) * 0.6);   // bright rays
+        return c * (0.88 + 0.18 * vnoise(n * 50.0));
+      }
+      vec3 fleshColor(vec3 p) {     // a thin rocky shell around a huge iron core (85% of the radius)
+        float r = length(p) / 0.8;
+        if (r > 0.96) return vec3(0.52, 0.49, 0.45) * (0.9 + 0.15 * vnoise(p * 40.0));          // crust
+        if (r > 0.85) return vec3(0.5, 0.28, 0.2) * (0.92 + 0.12 * vnoise(p * 25.0));           // mantle
+        if (r > 0.4) return mix(vec3(1.0, 0.62, 0.2), vec3(0.85, 0.4, 0.12), smoothstep(0.4, 0.85, r));   // liquid outer core
+        return vec3(1.0, 0.9, 0.62);                                                               // solid inner core
+      }`),
+  uranus: planet('Uranus', 0.8, { sound: 'ice_giant' }, `
+      vec3 skinColor(vec3 p) {     // pale cyan; its bands run pole to pole because the planet lies on its side
+        vec3 q = normalize(tq(p));
+        float b = sin(q.x * 10.0 + fbm(q * 2.5) * 1.5);
+        vec3 c = mix(vec3(0.62, 0.86, 0.9), vec3(0.72, 0.92, 0.94), 0.5 + 0.5 * b);
+        return mix(c, vec3(0.86, 0.97, 0.98), smoothstep(0.85, 0.97, q.x) * 0.7);
+      }
+      vec3 fleshColor(vec3 p) {
+        float r = length(p) / 0.8;
+        if (r > 0.97) return skinColor(p);
+        if (r > 0.8) return mix(vec3(0.5, 0.8, 0.88), vec3(0.62, 0.88, 0.92), smoothstep(0.8, 0.97, r));    // hydrogen-helium-methane
+        if (r > 0.25) return mix(vec3(0.18, 0.55, 0.6), vec3(0.38, 0.74, 0.74), smoothstep(0.25, 0.8, r));  // water-ammonia ice mantle
+        return vec3(0.5, 0.38, 0.3);                                                                          // rocky core
+      }`),
+  pluto: planet('Pluto', 0.8, { sound: 'ice_giant', craters: [5, 18, 0.05, 0.18, 0.08] }, `
+      vec3 skinColor(vec3 p) {
+        vec3 q = normalize(tq(p));
+        vec3 c = mix(vec3(0.78, 0.66, 0.54), vec3(0.88, 0.8, 0.7), fbm(q * 5.0));
+        c = mix(c, vec3(0.42, 0.24, 0.16), smoothstep(0.55, 0.62, fbm(q * 2.0 + 6.0)) * smoothstep(0.2, -0.3, q.y) * 0.9);   // dark red belt
+        vec2 h = vec2((atan(q.z, q.x) - 0.9) / 0.42, (q.y - 0.12) / 0.42) * 1.25 + vec2(0.0, 0.25);
+        float heart = pow(dot(h, h) - 1.0, 3.0) - h.x * h.x * h.y * h.y * h.y;               // the nitrogen-ice "heart"
+        return mix(c, vec3(0.97, 0.95, 0.92), smoothstep(0.02, -0.02, heart + 0.05 * (fbm(q * 9.0) - 0.5)));
+      }
+      vec3 fleshColor(vec3 p) {
+        float r = length(p) / 0.8;
+        if (r > 0.96) return vec3(0.92, 0.88, 0.84);                                               // nitrogen and methane ice
+        if (r > 0.78) return mix(vec3(0.72, 0.84, 0.92), vec3(0.86, 0.92, 0.96), smoothstep(0.78, 0.96, r));   // water-ice shell
+        if (r > 0.7) return vec3(0.2, 0.42, 0.7);                                                  // possible ocean
+        return mix(vec3(0.42, 0.32, 0.26), vec3(0.55, 0.42, 0.32), r / 0.7);                       // rocky core
+      }`),
+  sun: planet('The Sun', 0.8, { sound: 'gas_giant', look: { roughness: 1, glow: 0.75 } }, `
+      vec3 skinColor(vec3 p) {     // photosphere: granulation and a few sunspots
+        vec3 q = normalize(tq(p));
+        float g = vnoise(q * 45.0) * 0.6 + fbm(q * 12.0) * 0.4;
+        vec3 c = mix(vec3(1.0, 0.5, 0.06), vec3(1.0, 0.82, 0.3), g);
+        float spot = smoothstep(0.72, 0.78, fbm(q * 4.0 + 11.0)) * smoothstep(0.55, 0.2, abs(q.y));
+        return mix(c, vec3(0.35, 0.12, 0.04), spot);
+      }
+      vec3 fleshColor(vec3 p) {
+        float r = length(p) / 0.8;
+        if (r > 0.97) return skinColor(p);
+        if (r > 0.7) {                                                                               // convection zone: boiling cells
+          float cell = vnoise(p * 14.0 + vec3(0.0, r * 6.0, 0.0));
+          return mix(vec3(0.95, 0.28, 0.05), vec3(1.0, 0.55, 0.12), cell);
+        }
+        if (r > 0.25) return mix(vec3(1.0, 0.86, 0.4), vec3(1.0, 0.56, 0.12), smoothstep(0.25, 0.7, r));   // radiative zone
+        return mix(vec3(1.0, 1.0, 0.92), vec3(1.0, 0.92, 0.6), r / 0.25);                          // core: fusion
+      }`),
+  io: planet('Io', 0.8, { sound: 'rocky_planet' }, `
+      vec3 skinColor(vec3 p) {     // sulfur plains, red and black volcano rings, white frost
+        vec3 q = normalize(tq(p));
+        vec3 c = mix(vec3(0.92, 0.82, 0.38), vec3(0.85, 0.66, 0.3), fbm(q * 5.0));
+        c = mix(c, vec3(0.95, 0.94, 0.86), smoothstep(0.6, 0.68, fbm(q * 3.0 + 2.0)) * 0.7);
+        vec3 g = floor(q * 4.0); vec3 f = fract(q * 4.0) - 0.5;
+        float h = hash13(g), d = length(f + (vec3(hash13(g + 3.0), hash13(g + 7.0), hash13(g + 9.0)) - 0.5) * 0.4);
+        if (h < 0.55) { c = mix(c, vec3(0.75, 0.3, 0.15), smoothstep(0.32, 0.22, d) * 0.8); c = mix(c, vec3(0.12, 0.08, 0.06), smoothstep(0.1, 0.06, d)); }
+        return c;
+      }
+      vec3 fleshColor(vec3 p) {
+        float r = length(p) / 0.8;
+        if (r > 0.94) return vec3(0.82, 0.74, 0.42) * (0.9 + 0.15 * vnoise(p * 30.0));            // sulfur-silicate crust
+        if (r > 0.52) return mix(vec3(1.0, 0.5, 0.1), vec3(0.85, 0.22, 0.06), smoothstep(0.52, 0.94, r) + 0.2 * (vnoise(p * 12.0) - 0.5));   // partly molten mantle
+        return vec3(0.66, 0.6, 0.55);                                                              // iron core
+      }`),
+  europa: planet('Europa', 0.8, { sound: 'ice_giant' }, `
+      vec3 skinColor(vec3 p) {     // white-beige ice crossed by long reddish cracks
+        vec3 q = normalize(tq(p));
+        vec3 c = mix(vec3(0.9, 0.87, 0.8), vec3(0.8, 0.74, 0.64), fbm(q * 4.0));
+        float lines = 0.0;
+        for (int i = 0; i < 3; i++) {
+          float f = fbm(q * (2.0 + float(i)) + float(i) * 5.0);
+          lines = max(lines, smoothstep(0.012, 0.0, abs(f - 0.5)));
+        }
+        return mix(c, vec3(0.55, 0.32, 0.2), lines * 0.85);
+      }
+      vec3 fleshColor(vec3 p) {
+        float r = length(p) / 0.8;
+        if (r > 0.93) return vec3(0.88, 0.92, 0.96) * (0.95 + 0.06 * vnoise(p * 30.0));           // ice shell
+        if (r > 0.84) return mix(vec3(0.05, 0.22, 0.55), vec3(0.12, 0.38, 0.72), smoothstep(0.84, 0.93, r));   // salty ocean
+        if (r > 0.4) return vec3(0.5, 0.38, 0.28) * (0.9 + 0.15 * vnoise(p * 15.0));              // rocky mantle
+        return vec3(0.75, 0.68, 0.6);                                                              // iron core
+      }`),
+  titan: planet('Titan', 0.8, { sound: 'ice_giant' }, `
+      vec3 skinColor(vec3 p) {     // thick orange haze
+        vec3 q = normalize(tq(p));
+        vec3 c = mix(vec3(0.85, 0.56, 0.22), vec3(0.95, 0.72, 0.36), 0.5 + 0.5 * sin(q.y * 6.0 + fbm(q * 2.0)));
+        return mix(c, vec3(0.6, 0.42, 0.2), smoothstep(0.6, 0.7, fbm(q * 3.0 + 4.0)) * 0.3);
+      }
+      vec3 fleshColor(vec3 p) {
+        float r = length(p) / 0.8;
+        if (r > 0.95) return skinColor(p);                                                          // haze
+        if (r > 0.86) return vec3(0.82, 0.8, 0.74);                                                // ice crust
+        if (r > 0.76) return vec3(0.1, 0.3, 0.6);                                                  // subsurface ocean
+        if (r > 0.55) return vec3(0.6, 0.76, 0.86);                                                // high-pressure ice
+        return vec3(0.46, 0.36, 0.28) * (0.9 + 0.15 * vnoise(p * 15.0));                           // rock
+      }`),
+  ganymede: planet('Ganymede', 0.8, { sound: 'ice_giant', craters: [9, 30, 0.04, 0.16, 0.07] }, `
+      vec3 skinColor(vec3 p) {     // dark old regions and bright grooved terrain
+        vec3 q = normalize(tq(p));
+        float dark = smoothstep(0.48, 0.56, fbm(q * 2.2 + 3.0));
+        vec3 c = mix(vec3(0.72, 0.68, 0.62), vec3(0.4, 0.36, 0.32), dark);
+        c *= 0.92 + 0.1 * sin(dot(q, vec3(40.0, 13.0, 27.0)) + fbm(q * 6.0) * 4.0) * (1.0 - dark);
+        return c * (0.9 + 0.12 * vnoise(q * 50.0));
+      }
+      vec3 fleshColor(vec3 p) {
+        float r = length(p) / 0.8;
+        if (r > 0.9) return vec3(0.78, 0.8, 0.82) * (0.94 + 0.08 * vnoise(p * 30.0));            // ice crust
+        if (r > 0.82) return vec3(0.12, 0.34, 0.64);                                               // ocean
+        if (r > 0.6) return vec3(0.62, 0.74, 0.84);                                                // deep ice
+        if (r > 0.3) return vec3(0.5, 0.38, 0.28) * (0.9 + 0.15 * vnoise(p * 15.0));              // rocky mantle
+        return vec3(1.0, 0.72, 0.3);                                                               // iron core
+      }`),
+  // ---------------------------------------------------------------- more fruit
+  orange: {
+    sound: 'juicy', name: 'Orange', bounds: [[-0.84, -0.84, -0.84], [0.84, 0.84, 0.84]],
+    sdf: (x, y, z) => hypot(x, y, z * 1.04) - 0.78 + 0.008 * (noise3(x * 28, y * 28, z * 28) - 0.5),
+    look: { roughness: 0.55, clearcoat: 0.25 },
+    glsl: `
+      vec3 skinColor(vec3 p) {
+        if (p.z > 0.72 && length(p.xy) < 0.06) return vec3(0.35, 0.4, 0.12);                       // stem end (toward the camera)
+        return vec3(1.0, 0.52, 0.05) * (0.88 + 0.16 * vnoise(p * 70.0));
+      }
+      vec3 fleshColor(vec3 p) {     // segments around the Z axis, so the lengthwise cuts show the classic star
+        float r = length(p) / 0.78, rxy = length(p.xy);
+        if (r > 0.95) return vec3(1.0, 0.52, 0.05);                                                 // peel
+        if (r > 0.88 || rxy < 0.07) return vec3(0.99, 0.95, 0.84);                                  // pith
+        float a = atan(p.y, p.x) / 6.2832 * 11.0 + 0.5;
+        if (abs(fract(a) - 0.5) > 0.465) return vec3(0.99, 0.88, 0.68);                             // segment walls
+        float v = vnoise(vec3(rxy * 30.0, p.z * 12.0, a * 6.0));                                    // juice sacs
+        return mix(vec3(1.0, 0.56, 0.08), vec3(1.0, 0.72, 0.2), v);
+      }`,
+  },
+  avocado: {
+    sound: 'soft', name: 'Avocado', bounds: [[-1.05, -0.85, -0.85], [1.05, 0.85, 0.85]],
+    sdf(x, y, z) { const s = 1 - 0.3 * x; return sd.ellipsoid(x, y / s, z / s, 1.0, 0.58, 0.58) * min(s, 1) + 0.006 * (noise3(x * 20, y * 20, z * 20) - 0.5); },
+    look: { roughness: 0.75 },
+    glsl: `
+      vec3 skinColor(vec3 p) { return mix(vec3(0.1, 0.15, 0.06), vec3(0.24, 0.3, 0.1), fbm(p * 25.0)); }
+      vec3 fleshColor(vec3 p) {
+        float d = length(p - vec3(-0.25, 0.0, 0.0));
+        if (d < 0.36) return d < 0.33 ? vec3(0.9, 0.8, 0.6) : vec3(0.5, 0.3, 0.16);                // seed and its brown coat
+        float s = 1.0 - 0.3 * p.x;
+        float e = length(vec3(p.x, p.y / s, p.z / s) / vec3(1.0, 0.58, 0.58));
+        if (e > 0.965) return vec3(0.12, 0.16, 0.06);                                               // skin
+        vec3 c = mix(vec3(0.94, 0.92, 0.55), vec3(0.62, 0.78, 0.25), smoothstep(0.55, 0.85, e));
+        return mix(c, vec3(0.3, 0.5, 0.1), smoothstep(0.88, 0.95, e));
+      }`,
+  },
+  dragonfruit: {
+    sound: 'juicy', name: 'Dragon fruit', bounds: [[-1.1, -0.7, -0.7], [1.1, 0.7, 0.7]],
+    sdf: (x, y, z) => sd.ellipsoid(x, y, z, 1.05, 0.64, 0.64),
+    look: { roughness: 0.4, clearcoat: 0.4 },
+    glsl: `
+      vec3 skinColor(vec3 p) {      // magenta skin with green-tipped scales
+        float a = atan(p.z, p.y) * 1.6, u = p.x * 2.6 + 0.5 * floor(a);
+        vec2 f = vec2(fract(u) - 0.5, fract(a) - 0.5);
+        float scale = smoothstep(0.32, 0.18, length(f * vec2(1.0, 1.6)));
+        vec3 c = vec3(0.86, 0.12, 0.45) * (0.9 + 0.1 * vnoise(p * 20.0));
+        return mix(c, mix(vec3(0.95, 0.25, 0.5), vec3(0.55, 0.75, 0.2), smoothstep(0.0, 0.25, f.x)), scale);
+      }
+      vec3 fleshColor(vec3 p) {
+        float e = length(p / vec3(1.05, 0.64, 0.64));
+        if (e > 0.95) return vec3(0.86, 0.12, 0.45);                                                // skin
+        if (e > 0.91) return vec3(0.98, 0.72, 0.82);                                                // pink rind
+        vec3 g = floor(p / 0.065), f = fract(p / 0.065) - 0.5 - 0.6 * (vec3(hash13(g + 1.7), hash13(g + 5.3), hash13(g + 9.1)) - 0.5);
+        if (hash13(g) < 0.6 && length(f) < 0.3) return vec3(0.05, 0.04, 0.04);                     // tiny black seeds
+        return vec3(0.97, 0.96, 0.93);
+      }`,
+  },
+  // ---------------------------------------------------------------- more gems
+  geode: {
+    sound: 'stone', name: 'Geode', bounds: [[-1.15, -0.9, -1.0], [1.15, 0.9, 1.0]],
+    sdf(x, y, z) {     // a lumpy rock with a crystal-lined hollow inside
+      const outer = sd.ellipsoid(x, y, z, 1.02, 0.78, 0.88) + 0.1 * (noise3(x * 2.5, y * 2.5, z * 2.5) - 0.5);
+      const cave = sd.ellipsoid(x, y, z, 0.6, 0.4, 0.48) + 0.06 * (noise3(x * 14, y * 14, z * 14) - 0.5);
+      return max(outer, -cave) * 0.85;
+    },
+    look: { roughness: 0.8 },
+    glsl: `
+      float caveE(vec3 p) { return length(p / vec3(0.6, 0.4, 0.48)); }
+      vec3 amethyst(vec3 p) {
+        float h = hash13(floor(p * 28.0));
+        return mix(vec3(0.42, 0.16, 0.58), vec3(0.86, 0.72, 0.96), h * h) * (0.85 + 0.3 * vnoise(p * 60.0));
+      }
+      vec3 skinColor(vec3 p) {
+        if (caveE(p) < 1.2) return amethyst(p);                                                     // the hollow's crystal lining
+        return mix(vec3(0.5, 0.45, 0.4), vec3(0.66, 0.6, 0.52), fbm(p * 4.0)) * (0.85 + 0.25 * vnoise(p * 30.0));
+      }
+      vec3 fleshColor(vec3 p) {
+        float e = caveE(p) + 0.04 * fbm(p * 8.0);
+        if (e < 1.2) return amethyst(p);                                                            // crystals
+        if (e < 1.42) return mix(vec3(0.62, 0.7, 0.8), vec3(0.95, 0.96, 0.98), 0.5 + 0.5 * sin(e * 90.0));   // agate bands
+        return mix(vec3(0.5, 0.46, 0.42), vec3(0.62, 0.57, 0.5), fbm(p * 6.0));                     // rock shell
+      }`,
+  },
+  diamond: {
+    sound: 'glass', name: 'Diamond', bounds: [[-0.86, -0.06, -0.86], [0.86, 0.97, 0.86]],
+    sdf(x, y, z) {     // round brilliant, resting on its table: table at y=0, girdle at 0.21-0.25, culet at 0.9 (about 41 degree pavilion)
+      const a = atan2(z, x), r = hypot(x, z);
+      const facet = (n, off) => { const w = (2 * Math.PI) / n; return r * cos(((((a + off) % w) + w) % w) - w / 2); };
+      const rc = facet(16, 0), rp = facet(8, Math.PI / 8);
+      const crown = (rc - 0.8) * 0.549 + (0.21 - y) * 0.836;       // table-down crown, from the girdle (0.8, 0.21) to the table (0.45, 0)
+      const pav = (rp - 0.8) * 0.631 + (y - 0.25) * 0.776;          // pavilion up to the point
+      return max(-y, crown, pav, rc - 0.8);
+    },
+    look: { roughness: 0.0, clearcoat: 1, transmission: 1, thickness: 0.9, ior: 2.42, dispersion: 8, attenuationColor: '#f4f8ff', attenuationDistance: 3, flatShading: true, envMapIntensity: 3.2 },
+    capLook: { roughness: 0.2, clearcoat: 1 },
+    glsl: `
+      vec3 skinColor(vec3 p) { return vec3(1.0); }
+      vec3 fleshColor(vec3 p) {     // clear stone: cool grey-blue with bright internal reflections and a little "fire"
+        float f = fract(dot(p, vec3(3.1, 4.7, 2.3)) + fbm(p * 3.0));
+        vec3 c = mix(vec3(0.62, 0.72, 0.84), vec3(0.9, 0.95, 1.0), smoothstep(0.35, 0.65, fbm(p * 5.0)));
+        c = mix(c, vec3(1.0), smoothstep(0.9, 0.97, f));
+        vec3 fire = 0.5 + 0.5 * cos(6.2832 * (f * 2.0 + vec3(0.0, 0.33, 0.67)));
+        return mix(c, fire, 0.18 * smoothstep(0.75, 0.85, f) * smoothstep(1.0, 0.9, f));
+      }`,
+  },
 };
 OBJECTS.planet = OBJECTS.earth;   // old name

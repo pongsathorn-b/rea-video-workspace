@@ -10,6 +10,8 @@
 //   node engine/render.mjs films/rain-noodle --still 12.5            # one PNG at t=12.5s (for checking)
 //   node engine/render.mjs films/rain-noodle --stills 1,5,9          # several PNGs
 //   node engine/render.mjs films/rain-noodle --from 10 --to 20       # render a time range only
+//   node engine/render.mjs films/rain-noodle --frames 0:450 --out part0.mp4   # exact frame range [a, b), video only
+//   node engine/render.mjs films/rain-noodle --part 2/6 --out part2.mp4       # third of six equal parts (for several machines)
 //   node engine/render.mjs films/rain-noodle --workers 4 --audio out/audio.wav
 //   node engine/render.mjs films/carrot-slice --events                # FILM.events() -> out/events.json (sound cues)
 //   node engine/render.mjs films/infinite-slice --info --query obj=moon --prefix moon   # FILM.info() -> out/moon_info.json
@@ -41,6 +43,8 @@ function parseArgs(argv) {
     else if (k === '--stills') a.stills = v().split(',').map(Number);
     else if (k === '--from') a.from = +v();
     else if (k === '--to') a.to = +v();
+    else if (k === '--frames') a.frames = v().split(':').map(Number);
+    else if (k === '--part') a.part = v().split('/').map(Number);
     else if (k === '--audio') a.audio = v();
     else if (k === '--crf') a.crf = +v();
     else if (k === '--scale') a.scale = +v();
@@ -161,8 +165,13 @@ async function main() {
     const probe = await openFilm(browser, url, 1);
     const { duration, fps } = probe.meta;
     await probe.page.close();
-    const f0 = Math.round((args.from ?? 0) * fps);
-    const f1 = Math.round((args.to ?? duration) * fps);
+    const all = Math.round(duration * fps);
+    let f0 = Math.round((args.from ?? 0) * fps);
+    let f1 = Math.round((args.to ?? duration) * fps);
+    if (args.frames) [f0, f1] = args.frames;
+    if (args.part) { const [k, n] = args.part; f0 = Math.floor((k * all) / n); f1 = Math.floor(((k + 1) * all) / n); }
+    const ranged = args.from != null || args.to != null || !!args.frames || !!args.part;
+    console.log(`  frames ${f0}-${f1 - 1} of ${all}`);
     const total = f1 - f0;
 
     // Reliability: frames are cut into chunks; each chunk becomes its own segment, marked done with a `.ok` file.
@@ -252,17 +261,22 @@ async function main() {
 
     const list = path.join(segDir, 'segments.txt');
     fs.writeFileSync(list, chunks.map((c) => `file '${c.seg}'`).join('\n'));
-    const video = path.join(outDir, args.from !== null || args.to !== null ? 'range.mp4' : 'video.mp4');
+    const video = path.join(outDir, ranged ? `range${qkey}_${f0}-${f1}.mp4` : 'video.mp4');
     await run('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', list, '-c', 'copy', video]);
     const frames = await countFrames(video);
     if (frames !== total) throw new Error(`video has ${frames} frames, expected ${total}; segments kept in ${segDir}`);
     fs.rmSync(segDir, { recursive: true, force: true });
     console.log(`  video: ${video} (${frames} frames, checked)`);
 
+    if (!args.audio && args.out) {     // video only (a part of a film, joined later): move it where it was asked for
+      fs.mkdirSync(path.dirname(path.resolve(args.out)), { recursive: true });
+      fs.copyFileSync(video, path.resolve(args.out)); fs.rmSync(video);
+      console.log(`  part:  ${path.resolve(args.out)}`);
+    }
     if (args.audio) {
       const final = args.out ? path.resolve(args.out) : path.join(outDir, 'film.mp4');
       await run('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-i', video, '-i', path.resolve(args.audio),
-        '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', final]);
+        '-c:v', 'copy', '-af', 'apad', '-c:a', 'aac', '-b:a', '192k', '-shortest',   // apad: a sound a hair short never cuts frames '-movflags', '+faststart', final]);
       console.log(`  film:  ${final}`);
     }
   } finally {

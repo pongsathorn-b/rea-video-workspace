@@ -1,11 +1,11 @@
 # slice-lab: ทดสอบว่า engine หั่นวัตถุอะไรได้บ้าง
 
-หน้าเดียว ใช้ได้กับทุกวัตถุ วัตถุหนึ่งชิ้น (`objects.js`) คือโค้ด 3 อย่าง:
+หน้าเดียว ใช้ได้กับทุกวัตถุ วัตถุหนึ่งชิ้น (`codefilm/objects/objects.js`, ใช้ร่วมกับ infinite-slice) คือโค้ด 3 อย่าง:
 
 - `sdf(x,y,z)`: รูปทรงแบบ signed distance (ข้างในติดลบ) ใช้สร้างผิวด้วย marching cubes และใช้ตัดสินว่าลูกเต๋าลูกไหนมีอยู่จริง
 - `glsl`: `skinColor(p)` สีผิวนอก และ `fleshColor(p)` สีเนื้อข้างใน (ใช้กับหน้าตัดและลูกเต๋าทุกลูก)
 - `look`: ค่าวัสดุ (roughness, clearcoat, transmission สำหรับของใส)
-- `sound`: ชื่อโปรไฟล์เสียงใน `audio.py`
+- `sound`: ชื่อโปรไฟล์เสียงใน `codefilm/objects/sounds.py`
 
 ```bash
 node engine/render.mjs films/slice-lab --query obj=cheese --prefix cheese --stills 0.1,1.8,4.7,7.9   # หั่น 1 รอบ
@@ -27,7 +27,7 @@ node engine/render.mjs films/slice-lab --query obj=stone --prefix stone --audio 
 กล้องวัดจากจุดบนผิววัตถุจริงที่ฉายลงจอ (ไม่ใช่กล่อง bounding box) แล้วถอยจนวัตถุกว้าง `fill` ของจอ และไม่สูงเกินช่องว่างระหว่างตัวนับ CUTS กับ CUBES
 ตอนหั่นเต๋ากล้องเลื่อนไปที่กองลูกเต๋า แล้ว fit กองแบบเดียวกัน วัตถุทุกชิ้นจึงเต็มเฟรมเท่ากัน ไม่ว่าจะเล็กหรือใหญ่
 
-## เสียงตามวัสดุ (`audio.py`)
+## เสียงตามวัสดุ (`codefilm/objects/sounds.py`)
 
 สังเคราะห์จากตัวเลขล้วน (numpy) ไม่มีไฟล์เสียงสำเร็จรูป ทุกโปรไฟล์มี 4 ส่วน: มีดผ่านเนื้อ (`cut`), มีดหั่นยาวลงเขียง (`chop`), ลูกเต๋าตก 1 ลูก (`land`), เสียงพื้นตอนเต๋าร่วงพร้อมกันหลายพันลูก (`bed`)
 

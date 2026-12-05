@@ -14,7 +14,10 @@ from common import ledger, catalogue, config, episode, obj_entry, save
 TITLE_NAME = {'earth': 'Earth', 'mars': 'Mars', 'jupiter': 'Jupiter', 'saturn': 'Saturn', 'neptune': 'Neptune', 'moon': 'the Moon',
               'watermelon': 'a Watermelon', 'kiwi': 'a Kiwi', 'cheese': 'Swiss Cheese', 'cake': 'a Layer Cake', 'jelly': 'a Jelly',
               'chocolate': 'a Chocolate Bar', 'egg': 'a Boiled Egg', 'soap': 'a Bar of Soap', 'candle': 'a Candle', 'wood': 'a Log',
-              'stone': 'a Granite Stone', 'crystal': 'an Amethyst Crystal'}
+              'stone': 'a Granite Stone', 'crystal': 'an Amethyst Crystal',
+              'venus': 'Venus', 'mercury': 'Mercury', 'uranus': 'Uranus', 'pluto': 'Pluto', 'sun': 'the Sun', 'io': 'Io',
+              'europa': 'Europa', 'titan': 'Titan', 'ganymede': 'Ganymede', 'orange': 'an Orange', 'avocado': 'an Avocado',
+              'dragonfruit': 'a Dragon Fruit', 'geode': 'a Geode', 'diamond': 'a Diamond'}
 
 
 def big(n):

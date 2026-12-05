@@ -48,6 +48,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          pip install -q pillow
           (cd codefilm && npm ci --no-audit --no-fund && npx playwright install --with-deps chromium)
           for d in $(echo "${{ inputs.thumb }}" | tr ',' ' '); do scripts/daily/rethumb.sh "$d"; done
       - name: Upload, comment, stats

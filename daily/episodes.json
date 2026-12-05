@@ -5,7 +5,7 @@
    "obj": "mars",
    "category": "space",
    "seed": 261146,
-   "status": "scheduled",
+   "status": "published",
    "planned_at": "2026-12-05T14:47:12+00:00",
    "why": [
     "category space drawn from food 25%, gems 25%, materials 25%, space 25% (equal: no audience data yet)",
@@ -18,7 +18,7 @@
    "video_id": "ShytSidFXsY",
    "url": "https://youtube.com/shorts/ShytSidFXsY",
    "uploaded_at": "2026-12-05T15:08:11+00:00",
-   "published_at": "2026-12-06T11:00:00+00:00",
+   "published_at": "2026-12-05T15:09:19.200239+00:00",
    "first_comment": "Round 1 or round 6: which one was more satisfying? 👇",
    "title": "Mars vs 2,967 Knife Cuts 🔴",
    "thumbnail": true,
@@ -26,8 +26,9 @@
     "views": 0,
     "likes": 0,
     "comments": 0,
-    "updated": "2026-12-05T15:08:14+00:00"
-   }
+    "updated": "2026-12-05T15:09:21+00:00"
+   },
+   "comment_id": "UgwNhzUhyrBhX0OAEjp4AaABAg"
   },
   {
    "date": "2026-12-07",

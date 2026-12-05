@@ -204,7 +204,7 @@ const U = { uT: { value: 0 }, uGlow: { value: 0 } };
 const popChunk = `#include <begin_vertex>
   float s = clamp((uT - aTime.x) / ${POP.toFixed(3)}, 0.0, 1.0);
   if (uT >= aTime.y) s = 0.0;
-  float e = s <= 0.0 ? 0.0 : 1.0 + 2.70158 * pow(s - 1.0, 3.0) + 1.70158 * pow(s - 1.0, 2.0);
+  float q = 1.0 - s; float e = s <= 0.0 ? 0.0 : 1.0 - q * q * q;   // outCubic, never larger than the block (no pow() on negatives: undefined in GLSL)
   transformed = aCenter + (transformed - aCenter) * e;`;
 const popHead = 'attribute vec2 aTime; attribute vec3 aCenter; attribute float aGlow; uniform float uT;\n';
 const castleMat = blockMat.clone();

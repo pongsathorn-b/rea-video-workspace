@@ -26,7 +26,7 @@ No Minecraft textures or assets are used: all 20 block textures are drawn by cod
 | File | What it does |
 |---|---|
 | `world.js` | The block world as pure data: a terrain heightmap (a cliff plateau in a lake, forest on the shore, rugged stepped cliffs), ≈20k castle blocks built from helpers (`hall`, `tower`, `cone`, `gable`) and a build time for every block: plan (first layer) 1.2–6 s → walls 6–12.4 → towers 12–18.4 → roofs/spires 18–24.4 → details (bridge, flags, lanterns, keeper's hut) 23.6–28.6 |
-| `index.html` | three.js. Terrain/trees/clouds are merged meshes of visible faces only. The castle is one mesh where every face carries `aTime = (time placed, time covered by a neighbour)` and its block centre; the vertex shader makes the block pop in (outBack) and hides faces that get covered. The shadow pass uses the same shader. Sky dome shader (day → sunset → night, stars, moon), Fresnel water shader, a sun moving through one whole day during the build (shadows sweep like a timelapse), and windows/lanterns lighting up one by one at dusk. 6 drone shots cut on the bar |
+| `index.html` | three.js. Terrain/trees/clouds are merged meshes of visible faces only. The castle is one mesh where every face carries `aTime = (time placed, time covered by a neighbour)` and its block centre; the vertex shader grows the block in (outCubic, never bigger than the block) and hides faces that get covered. The shadow pass uses the same shader. Sky dome shader (day → sunset → night, stars, moon), Fresnel water shader, a sun moving through one whole day during the build (shadows sweep like a timelapse), and windows/lanterns lighting up one by one at dusk. 6 drone shots cut on the bar |
 | `audio.py` | An original waltz in D minor, 120 BPM in 3/4 (1.5 s bars = shot lengths): music box → strings + bass (walls) → flute + timpani (towers) → D major + choir pad at sunset. A stone "tock" for each batch of placed blocks (wood during the detail stage), a whoosh before each cut, and a glassy chime as windows light up |
 
 ```bash
@@ -40,5 +40,6 @@ node engine/render.mjs films/wizard-castle --stills 3,15,31,37    # check stills
 - **9:16 is narrow sideways.** A wide castle has to be shot from a high three-quarter angle or along its long axis so the long side runs into depth (the reference does the same).
 - **Steep cliffs need bare-rock tops**: grass on top of every step makes regular staircase stripes. Make columns that drop ≥3 blocks rock.
 - **Sand under water makes the lake look pale.** Use dark gravel below the water line.
+- **Do not use `pow()` on a negative number in GLSL** (undefined): the outBack `pow(s - 1.0, 3.0)` on SwiftShader returned a positive value, so new blocks started about 5× too large and shrank (they looked like mushrooms). Use `q*q*q` and grow without overshoot (outCubic).
 - **The world must be built once** (≈0.1 s); the first frame is slow because of shader compilation and the 4096 px shadow map in SwiftShader (~0.6 s/frame).
 - The setup script skips `npm install` if Playwright is already installed globally, so three.js is missing (404 → FILM never appears). Run `npm install` in `codefilm/` first.

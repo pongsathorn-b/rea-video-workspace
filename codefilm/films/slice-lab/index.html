@@ -105,8 +105,11 @@ scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.35;
 
 const camera = new THREE.PerspectiveCamera(30, W / H, 0.1, 80);
-const LOOK = new THREE.Vector3(0.1 * FIT, YEXT * 0.28, 0.3 * FIT);
-const CAMPOS = LOOK.clone().add(new THREE.Vector3(0, 7.6, 9.3).multiplyScalar(FIT));
+// the camera looks at the object (centred in frame), then glides to the heap while the cubes fall
+const ZOOM = +(params.get('zoom') || 0.8);
+const CAMOFF = new THREE.Vector3(0, 7.6, 9.3).multiplyScalar(FIT * ZOOM);
+const XSEC = params.has('xsec') ? +params.get('xsec') || 0.5 : 0;    // cutaway still: object cut at this depth, no cubes, no knife
+const LOOK0 = new THREE.Vector3(), LOOK1 = new THREE.Vector3(), LOOK = new THREE.Vector3();
 
 const key = new THREE.DirectionalLight('#fff0d6', 2.7);
 key.position.set(-3.0, 6.0, 2.6).multiplyScalar(FIT);
@@ -309,9 +312,12 @@ cells.forEach((c) => {
   }
   targets.sort((a, b) => a.y - b.y);
   // board: from just behind the object to past the front of the heap
-  const zBack = -ZMAXf - 0.5, zFront = Math.max(ZMAXf + 0.6, cz + B + 0.5), BD = zFront - zBack;
+  const half = Math.max(ZMAXf + 0.6, cz + B + 0.5), zBack = -half, zFront = half, BD = 2 * half;   // the object sits in the middle of the board
+  frame.updateMatrixWorld(true);
+  LOOK0.set(0, YEXT * 0.42, 0).applyMatrix4(frame.matrixWorld);
+  LOOK1.set(cx, Hh * 0.35, cz).applyMatrix4(frame.matrixWorld);
   const board = new THREE.Mesh(new THREE.BoxGeometry(12 * FIT, 0.14, BD), new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.6 }));
-  board.position.set(0.3, -0.07, (zBack + zFront) / 2); board.receiveShadow = true; board.castShadow = true; frame.add(board);
+  board.position.set(0, -0.07, 0); board.receiveShadow = true; board.castShadow = true; frame.add(board);
   const byRel = cells.map((c, i) => i).sort((a, b) => cells[a].tRel - cells[b].tRel);
   const CH = Math.max(8, Math.ceil(n / 60));
   for (let c0 = 0; c0 < n; c0 += CH) {
@@ -368,11 +374,11 @@ function seek(t) {
   U.uCuts.value = ns;
   elCuts.textContent = fmt(ns + nd);
 
-  camera.position.copy(CAMPOS).add(new THREE.Vector3(Math.sin(t * 0.21) * 0.04, Math.sin(t * 0.17) * 0.02, 0));
+  LOOK.lerpVectors(LOOK0, LOOK1, XSEC ? 0 : ease.inOutSine(clamp((tau - RD.Ts) / (RD.Td + 0.8))));
+  camera.position.copy(LOOK).add(CAMOFF).add(new THREE.Vector3(Math.sin(t * 0.21) * 0.04, Math.sin(t * 0.17) * 0.02, 0));
   camera.lookAt(LOOK);
   camera.updateMatrixWorld();
 
-  const XSEC = params.has('xsec') ? +params.get('xsec') || 0.5 : 0;    // cutaway still: object cut at this depth, no cubes, no knife
   if (XSEC) nd = 0;
   const zc = XSEC ? ZMAXf - XSEC * ZEXT : nd === 0 ? 100 : diceZ(nd);
   frame.updateMatrixWorld(true);

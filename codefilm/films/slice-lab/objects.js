@@ -65,6 +65,43 @@ const HOLES = (() => {
 })();
 const SAT_T = 0.3;   // Saturn ring tilt (radians, about X)
 
+// planets: a sphere (optionally oblate, optionally cratered); colours use tq(p) = p with the axis tilted away from the camera
+const TILT = 0.6;
+function craterField(seed, count, a0, a1, depth) {
+  const r = rngSeq(seed), list = [];
+  for (let i = 0; i < count; i++) {
+    const u = r() * 2 - 1, th = r() * Math.PI * 2, s = sqrt(1 - u * u);
+    const a = a0 + (a1 - a0) * Math.pow(r(), 2.2);
+    list.push([s * cos(th), u, s * sin(th), a, a * depth]);
+  }
+  return (nx, ny, nz) => {      // radial offset (negative = dug in) at unit direction n
+    let h = 0;
+    for (const [cx, cy, cz, a, d] of list) {
+      const ang = Math.acos(clamp(nx * cx + ny * cy + nz * cz, -1, 1));
+      if (ang > a * 1.6) continue;
+      const t = ang / a;
+      h += t < 1 ? -d * (1 - t * t) + d * 0.3 * Math.exp(-((t - 1) ** 2) / 0.04) : d * 0.3 * Math.exp(-((t - 1) ** 2) / 0.04);
+    }
+    return h;
+  };
+}
+function planet(name, R, opt, glsl) {
+  const ob = opt.oblate || 1, cr = opt.craters ? craterField(...opt.craters) : null;
+  return {
+    name, bounds: [[-R - 0.06, -R - 0.06, -R - 0.06], [R + 0.06, R + 0.06, R + 0.06]], slices: 32,
+    sdf(x, y, z) {
+      if (ob !== 1) return sd.ellipsoid(x, y, z, R, R * ob, R);
+      const L = hypot(x, y, z);
+      if (!cr || L < 0.6 * R || L > 1.2 * R) return L - R;
+      // tilt the crater pattern the same way as the colours (rotation about X)
+      const nx = x / L, ny = (y * cos(TILT) - z * sin(TILT)) / L, nz = (y * sin(TILT) + z * cos(TILT)) / L;
+      return (L - R - R * cr(nx, ny, nz)) * 0.9;
+    },
+    look: { roughness: 0.7, clearcoat: 0.15, ...(opt.look || {}) },
+    glsl: `vec3 tq(vec3 p) { float c = cos(${TILT}), s = sin(${TILT}); return vec3(p.x, p.y * c - p.z * s, p.y * s + p.z * c); }\n` + glsl,
+  };
+}
+
 export const OBJECTS = {
   watermelon: {
     name: 'Watermelon', bounds: [[-1.2, -0.76, -0.76], [1.2, 0.76, 0.76]],
@@ -257,29 +294,62 @@ export const OBJECTS = {
         return d < 0.33 ? yolk : vec3(0.99, 0.99, 0.96);
       }`,
   },
-  planet: {
-    name: 'Planet Earth', bounds: [[-0.85, -0.85, -0.85], [0.85, 0.85, 0.85]],
-    sdf: (x, y, z) => hypot(x, y, z) - 0.8,
-    look: { roughness: 0.55, clearcoat: 0.3 },
-    glsl: `
+  // ---------------------------------------------------------------- planets: surface on the outside, real layers inside
+  earth: planet('Earth', 0.8, { craters: null }, `
       vec3 skinColor(vec3 p) {
-        vec3 n = normalize(p);
-        vec3 ocean = mix(vec3(0.06, 0.22, 0.52), vec3(0.12, 0.4, 0.7), fbm(n * 5.0));
+        vec3 n = normalize(tq(p));
+        vec3 ocean = mix(vec3(0.05, 0.2, 0.5), vec3(0.12, 0.4, 0.7), fbm(n * 5.0));
         vec3 ground = mix(vec3(0.25, 0.5, 0.18), vec3(0.62, 0.52, 0.3), smoothstep(0.55, 0.7, fbm(n * 4.0 + 1.0)));
-        vec3 c = fbm(n * 2.2 + 3.0) > 0.52 ? ground : ocean;
+        vec3 w = n * 2.0 + vec3(fbm(n * 3.0 + 5.0), fbm(n * 3.0 + 9.0), fbm(n * 3.0 + 13.0)) * 1.4;   // warped: no blocky coasts
+        vec3 c = mix(ocean, ground, smoothstep(0.5, 0.53, fbm(w + 3.0)));
         if (abs(n.y) > 0.93 + 0.03 * fbm(n * 8.0)) c = vec3(0.95, 0.97, 1.0);
         return mix(c, vec3(1.0), smoothstep(0.6, 0.75, fbm(n * 3.5 + 9.0)) * 0.7);
       }
       vec3 fleshColor(vec3 p) {
         float r = length(p) / 0.8;
-        if (r > 0.95) return vec3(0.45, 0.33, 0.22);                                      // crust
-        if (r > 0.55) return mix(vec3(0.98, 0.5, 0.14), vec3(0.72, 0.18, 0.07), smoothstep(0.55, 0.95, r));   // mantle
-        if (r > 0.3) return vec3(1.0, 0.74, 0.22);                                        // outer core
-        return vec3(1.0, 0.96, 0.72);                                                     // inner core
-      }`,
-  },
+        if (r > 0.93) return vec3(0.45, 0.33, 0.22);                                                        // crust
+        if (r > 0.55) return mix(vec3(0.98, 0.5, 0.14), vec3(0.72, 0.18, 0.07), smoothstep(0.55, 0.93, r));  // mantle
+        if (r > 0.3) return vec3(1.0, 0.74, 0.22);                                                           // outer core
+        return vec3(1.0, 0.96, 0.72);                                                                        // inner core
+      }`),
+  mars: planet('Mars', 0.8, { craters: [7, 26, 0.05, 0.22, 0.09] }, `
+      vec3 skinColor(vec3 p) {
+        vec3 n = normalize(tq(p));
+        vec3 c = mix(vec3(0.78, 0.4, 0.21), vec3(0.88, 0.58, 0.36), fbm(n * 6.0));
+        c = mix(c, vec3(0.5, 0.27, 0.16), smoothstep(0.5, 0.68, fbm(n * 2.0 + fbm(n * 5.0) * 1.2 + 4.0)) * 0.7);   // dark plains
+        c *= 0.9 + 0.15 * vnoise(n * 40.0);
+        if (n.y > 0.95 + 0.02 * fbm(n * 9.0)) c = vec3(0.97, 0.95, 0.92);                         // polar cap
+        return c;
+      }
+      vec3 fleshColor(vec3 p) {
+        float r = length(p) / 0.8;
+        if (r > 0.92) return vec3(0.55, 0.3, 0.18) * (0.9 + 0.2 * vnoise(p * 30.0));             // crust
+        if (r > 0.5) return mix(vec3(0.62, 0.22, 0.1), vec3(0.88, 0.45, 0.2), smoothstep(0.92, 0.5, r));   // mantle
+        return mix(vec3(1.0, 0.88, 0.5), vec3(0.95, 0.66, 0.3), r / 0.5);                         // iron core
+      }`),
+  jupiter: planet('Jupiter', 0.8, { oblate: 0.94 }, `
+      vec3 bands(vec3 p) {
+        vec3 q = normalize(tq(p));
+        float w = fbm(vec3(q.x * 3.0, q.y * 14.0, q.z * 3.0));
+        float t = sin(q.y * 30.0 + w * 3.5);
+        vec3 c = mix(vec3(0.9, 0.85, 0.74), vec3(0.74, 0.58, 0.44), smoothstep(-0.6, 0.9, t));
+        c = mix(c, vec3(0.85, 0.62, 0.42), smoothstep(0.5, 0.9, sin(q.y * 9.0 + 1.0)) * 0.4);
+        float lon = atan(q.z, q.x);
+        vec2 e = vec2((lon - 1.05) / 0.32, (q.y + 0.32) / 0.11);                                  // the big storm
+        float d = length(e);
+        if (d < 1.0) c = mix(c, mix(vec3(0.76, 0.42, 0.3), vec3(0.86, 0.6, 0.46), fbm(vec3(e * 3.0, d * 4.0))), smoothstep(1.0, 0.6, d));
+        return c;
+      }
+      vec3 skinColor(vec3 p) { return bands(p); }
+      vec3 fleshColor(vec3 p) {
+        float r = length(p) / 0.8;
+        if (r > 0.95) return bands(p);                                                             // cloud tops
+        if (r > 0.72) return mix(vec3(0.83, 0.7, 0.52), vec3(0.97, 0.92, 0.8), smoothstep(0.72, 0.95, r));   // molecular hydrogen
+        if (r > 0.2) return mix(vec3(0.42, 0.5, 0.66), vec3(0.62, 0.7, 0.82), smoothstep(0.2, 0.72, r)) * (0.95 + 0.1 * vnoise(p * 20.0));   // metallic hydrogen
+        return vec3(0.6, 0.36, 0.22);                                                              // rocky core
+      }`),
   saturn: {
-    name: 'Saturn', bounds: [[-1.45, -0.8, -1.45], [1.45, 0.8, 1.45]],
+    name: 'Saturn', bounds: [[-1.45, -0.8, -1.45], [1.45, 0.8, 1.45]], cellPad: 0.5,
     sdf(x, y, z) {
       const planet = sd.ellipsoid(x, y, z, 0.62, 0.57, 0.62);
       const qy = y * cos(SAT_T) - z * sin(SAT_T), qz = y * sin(SAT_T) + z * cos(SAT_T);
@@ -296,17 +366,50 @@ export const OBJECTS = {
         if (rad > 1.12 && rad < 1.17) c *= 0.35;           // Cassini division
         return c;
       }
-      vec3 skinColor(vec3 p) {
-        if (length(p) > 0.7) return ringColor(p);
-        float b = sin(p.y * 16.0 + fbm(p * 3.0) * 2.0);
-        return mix(vec3(0.88, 0.78, 0.56), vec3(0.72, 0.56, 0.36), smoothstep(-0.3, 0.8, b));
+      vec3 bands(vec3 p) {
+        float qy = p.y * cos(${SAT_T}) - p.z * sin(${SAT_T});
+        float b = sin(qy * 18.0 + fbm(p * 3.0) * 2.0);
+        return mix(vec3(0.92, 0.83, 0.6), vec3(0.76, 0.6, 0.38), smoothstep(-0.3, 0.8, b));
       }
+      vec3 skinColor(vec3 p) { return length(p) > 0.7 ? ringColor(p) : bands(p); }
       vec3 fleshColor(vec3 p) {
         if (length(p) > 0.7) return ringColor(p);
-        float t = length(p) / 0.6;
-        return mix(vec3(1.0, 0.88, 0.5), vec3(0.85, 0.52, 0.28), t) * (t < 0.3 ? 1.15 : 1.0);
+        float r = length(p) / 0.6;
+        if (r > 0.95) return bands(p);
+        if (r > 0.6) return mix(vec3(0.9, 0.8, 0.58), vec3(0.98, 0.93, 0.78), smoothstep(0.6, 0.95, r));
+        if (r > 0.22) return mix(vec3(0.5, 0.56, 0.68), vec3(0.66, 0.72, 0.8), smoothstep(0.22, 0.6, r));
+        return vec3(0.62, 0.4, 0.24);
       }`,
   },
+  neptune: planet('Neptune', 0.8, {}, `
+      vec3 skinColor(vec3 p) {
+        vec3 q = normalize(tq(p));
+        vec3 c = mix(vec3(0.16, 0.3, 0.8), vec3(0.3, 0.5, 0.95), 0.5 + 0.5 * sin(q.y * 14.0 + fbm(q * 3.0) * 2.0));
+        float streak = smoothstep(0.62, 0.72, fbm(vec3(q.x * 2.0, q.y * 22.0, q.z * 2.0)));
+        c = mix(c, vec3(0.92, 0.96, 1.0), streak * 0.8);
+        vec2 e = vec2((atan(q.z, q.x) - 0.8) / 0.28, (q.y + 0.25) / 0.12);
+        return mix(c, vec3(0.08, 0.14, 0.42), smoothstep(1.0, 0.7, length(e)));                     // dark storm
+      }
+      vec3 fleshColor(vec3 p) {
+        float r = length(p) / 0.8;
+        if (r > 0.97) return skinColor(p);
+        if (r > 0.82) return mix(vec3(0.3, 0.5, 0.92), vec3(0.42, 0.62, 0.98), smoothstep(0.82, 0.97, r));   // hydrogen-helium atmosphere
+        if (r > 0.3) return mix(vec3(0.3, 0.68, 0.78), vec3(0.6, 0.88, 0.92), smoothstep(0.3, 0.82, r));     // water-ammonia ice mantle
+        return vec3(0.55, 0.4, 0.3);                                                                          // rocky core
+      }`),
+  moon: planet('The Moon', 0.8, { craters: [3, 48, 0.05, 0.32, 0.13] }, `
+      vec3 skinColor(vec3 p) {
+        vec3 n = normalize(tq(p));
+        vec3 c = mix(vec3(0.6, 0.6, 0.58), vec3(0.74, 0.73, 0.7), fbm(n * 7.0));
+        c = mix(c, vec3(0.36, 0.36, 0.37), smoothstep(0.53, 0.6, fbm(n * 2.3 + 2.0)) * 0.9);    // maria
+        return c * (0.88 + 0.18 * vnoise(n * 60.0));
+      }
+      vec3 fleshColor(vec3 p) {
+        float r = length(p) / 0.8;
+        if (r > 0.92) return vec3(0.66, 0.65, 0.62) * (0.9 + 0.15 * vnoise(p * 40.0));          // crust
+        if (r > 0.25) return mix(vec3(0.62, 0.48, 0.36), vec3(0.4, 0.38, 0.36), smoothstep(0.25, 0.92, r));   // mantle
+        return vec3(0.98, 0.62, 0.25);                                                             // small iron core
+      }`),
   crystal: {
     name: 'Quartz crystal', bounds: [[-1.25, -0.42, -0.42], [1.25, 0.42, 0.42]],
     sdf(x, y, z) {      // hexagonal prism along X with pointed terminations
@@ -325,3 +428,4 @@ export const OBJECTS = {
       }`,
   },
 };
+OBJECTS.planet = OBJECTS.earth;   // old name

@@ -13,4 +13,6 @@ node engine/render.mjs films/slice-lab --query "obj=cheese&xsec=0.5" --prefix ch
 
 พารามิเตอร์ใน URL: `obj`, `slices` (จำนวนครั้งที่หั่นขวาง), `res` (ความละเอียด marching cubes, ค่าเริ่มต้น 112), `xsec` (ความลึกที่ผ่า 0–1)
 
-ผลทดสอบ 14 วัตถุ: `media/slice-lab-test-A.jpg`, `media/slice-lab-test-B.jpg`
+ผลทดสอบ 14 วัตถุ: `media/slice-lab-test-A.jpg`, `media/slice-lab-test-B.jpg`; ชุดดาวเคราะห์ (earth, mars, jupiter, saturn, neptune, moon): `media/slice-lab-planets.jpg`
+
+วัตถุวางกลางเขียง กล้องเริ่มที่วัตถุ แล้วค่อยๆ เลื่อนไปที่กองลูกเต๋าตอนหั่นเต๋า (`zoom` ใน URL ปรับระยะกล้อง ค่าเริ่มต้น 0.8)

@@ -2,7 +2,7 @@
 
 Reference: <https://www.instagram.com/reel/DgFFrKfiKd7/> by Say it bruv, series "Languages on garage" (46.4 s, 720×1280, 30 fps).
 Caption: *"Thai is easy, innit? 🇹🇭👵 … Dex said 'nam-yai-lai' 💀 Can you say it 3x fast?"* #ThaiIsEasy #LearnThai #LanguageChallenge #ukgarage
-Remake: not made yet (see the recipe in section 2).
+Remake: [`media/soldier-cement.mp4`](../../media/soldier-cement.mp4), **ทหารถือปืนแบกปูนไปโบกตึก** (46.7 s, 1080×1920, 30 fps), made only from code (`codefilm/films/soldier-cement/`): voxel 3D in three.js, a pixel-font overlay, and a soundtrack synthesised in Python, voice included. No AI generation, no samples, no stock assets.
 
 ## 1. What rea-video says about the reference
 
@@ -74,18 +74,46 @@ hats        ▓ ▓ █ · █ · █ ▓ · ▓ ▓ · █ · █ ·    8ths + 
 
 **Why it's viral (sound side):** (1) the tongue-twister is the hook melody, so hearing it once makes you try it; (2) 22 s of build with no drums, then a hard drop after you've learned the line; (3) 2-step swing at 134 BPM is a familiar UK sound that clashes funnily with a Thai granny sentence; (4) the 1-bar stop and the "One more go!" re-drop restart the energy halfway; (5) the bVI–bVII–i loop and the outro line loop cleanly back to the start.
 
-## 3. Remake recipe (code only, same visual language, new content)
+## 3. The remake: `codefilm/films/soldier-cement/`
 
-- **New line, same format:** another Thai tongue-twister (e.g. ยักษ์ใหญ่ไล่ยักษ์เล็ก, or ระนองระยองยะลา) with a gloss card per word, the 3x challenge on a beat drop, a fail, a correction, a callback ending.
-- **Picture:** three.js scene of box-built characters (heads, torsos, limbs as `BoxGeometry` with canvas-drawn shirt patterns), a mouth rectangle driven by the vocal envelope, head bob on the beat, a night market of box shophouses with canvas-drawn Thai signs. Shots = camera moves from `shots.json`.
-- **Overlays:** HTML on top of the canvas, pixel font, 3-layer subtitles from one script file that also times the mouth flaps.
-- **Audio:** UK garage beat synthesised in Python from section 2: 134 BPM, 64 % swing, kick on 1 and 3+, clap 2/4, sub bass G♭–A♭–B♭ loop, G♭maj7–A♭7–B♭m7 stabs; no drums for 12 bars, drop on bar 13, 1-bar stop, re-drop. The new tongue-twister should be pitched on the minor pentatonic like the original. The voice is the hard part: no AI generation allowed, so either the user records it, or the remake uses on-screen text + a beat-only rap rhythm (chopped synth "vocal" blips).
+**New line, same format.** ทหารถือปืนแบกปูนไปโบกตึก (*Tha-haan thue puen, baek puun pai bok tuek*, "a soldier holds a gun, carries cement to plaster a building"). Like the reference it has 9 syllables, and its trap is one vowel: ปืน *puen* (gun) vs ปูน *puun* (cement). New cast and set: two voxel hosts of our own (Nok: green bucket hat, orange shades, mint flower shirt; Bam: backwards cap, yellow hoodie, mic) and a voxel soldier at a Bangkok building site at sunset (bamboo scaffold, brick wall, tangled power lines, Thai shop signs, a หมูปิ้ง cart).
+
+| bars | time | picture | sound |
+|---|---|---|---|
+| 1–3 | 0–5.4 s | wide dolly-in over the soi; hook line, then "Thai is easy, innit?" | pads only; the line sung slowly by Nok |
+| 4–8 | 5.4–14.3 s | 8 gloss cards (Soldier? *Tha-haan* ทหาร … Building? *Tuek* ตึก), then the trap card *Puen ≠ Puun* | Nok asks in English, Bam answers the Thai word; a blip on every card |
+| 9–12 | 14.3–21.5 s | two-shot, "Say it three times fast. Go!", chant ×3 with a 1x/2x/3x badge | riser + snare pickup; **cut one beat before the drop** |
+| 13–16 | 21.5–28.7 s | **DROP**: low orbit following the soldier plastering the wall; one patch of plaster per trowel stroke | 2-step drums + sub bass enter on bar 13 beat 1; English rap verse; trowel scrapes on beats 2 and 4 |
+| 17 | 28.7–30.4 s | **STOP**: push-in on the hosts, "Nah, I've got this. One more go!" | tape stop, then voice only |
+| 18–19 | 30.4–34.0 s | re-drop: the line with its meaning, then "Ngai mak, chai mai? (so easy, right?)" | full groove back |
+| 20–21 | 34.0–37.6 s | **fail**: close-up Nok scratching his head, "Tha-haan thue PUUN… baek PUEN…?"; behind him the soldier now holds the sack like a gun and carries the gun on his shoulder; pixel skull | flat tones, off the grid; chiptune "wah-wah" |
+| 22–23 | 37.6–41.2 s | Bam: "Mai chai! (no!)" + the clean line; the soldier swaps back | |
+| 24–26 | 41.2–46.7 s | "Thai is easy, chai mai?", "555" (Thai for hahaha), pull back to the plastered building, the soldier salutes | drums out, pads ring, fade |
+
+| File | What it does |
+|---|---|
+| `make_script.py` → `script.json` | **The single timeline.** Bar grid (134 BPM), every syllable (time, length, who, onset consonant, vowel, final, start/end pitch from its Thai tone), subtitle lines, gloss cards, SFX, shots, the music arrangement. Both the page and `audio.py` read it, so mouths, highlights and the voice cannot drift apart. |
+| `index.html` | three.js voxel scene: characters from `BoxGeometry` with pivots (legs, hips, arms, neck), canvas-drawn shirt patterns (pixel-filtered), sunglasses or eyes, a mouth box that snaps between 3 shapes from the syllable envelope, beat bounce/nod/arm pumps that follow whether the drums are playing. The wall's 32 plaster patches appear one per trowel stroke in a snake order, and the soldier slides to the next patch after each stroke. The overlay is drawn at 1/2.5 scale with Kanit, alpha-thresholded so every pixel is solid, then scaled up with nearest-neighbour: a pixel font that also does Thai. The active word lights up in both the romanised and the Thai line. |
+| `audio.py` | Everything synthesised. **Voice:** additive formant synthesis (harmonics of f0 weighted by F1–F3 of the vowel, diphthongs glide, nasal finals close to /n/, dead syllables end in a glottal stop), consonants as shaped noise bursts, Thai tones as pitch contours on the B♭ minor pentatonic (high = A♭4, mid = F4, low = D♭4, rising glides up, the last word falls to B♭3). Nok sings the notes, Bam a fifth lower. **Music:** the section 2 recipe (2-step kick on 1 and the "and" of 3, claps on 2/4, hats with 64 % swing and beat 3 empty, G♭–A♭–B♭ sub bass, G♭maj7–A♭7–B♭m7 pads and organ stabs, sidechain pump), drums held to bar 13, tape stop into the bar-17 break. The music ducks ~4 dB under the voice. |
+
+```bash
+cd codefilm
+python3 films/soldier-cement/make_script.py                       # timeline
+node engine/render.mjs films/soldier-cement --stills 0.3,11,23.5,36.6   # check frames
+WORKERS=4 ./build.sh soldier-cement                                 # audio + frames -> media/soldier-cement.mp4
+```
+
+**Checked with the same tools as the reference.** `scripts/beat/analyse.py` on the soundtrack gives 133.9 BPM, B♭ minor (0.84), bass G♭1–A♭1–B♭1, drums entering at 21.48 s. The voice's pitch track follows the planned tone contours (high *Tha*, rising *haan*/*thue*, flat *puen*/*puun* on F4, low *baek*/*bok*, *tuek* down to B♭3).
 
 ## 4. Lessons
 
 - **Check BPM by genre.** rea-video read 89 BPM; the drum stem gives 134.0 (89 × 1.5). Swung 2-step garage fools onset-based trackers into 2/3 tempo. `scripts/beat/analyse.py` now does this check with Demucs + beat_this.
 - **beat_this beat times are quantised to 20 ms frames**: alternating 0.44/0.46 s intervals. Fit tempo from the mean interval (or a line fit), never the median, or 50 beats drift a whole bar. One stray half-bar downbeat also wrecks a naive downbeat line fit: take the bar phase as a circular mean.
 - **Stems change the story.** rea-video said "music from 14 s"; on the stems, pads play from 0 s and the drums only from 22.4 s. Where the drums enter is the real structure of a beat-driven reel.
+- **A voice from code is possible.** Formant synthesis plus tone contours gives a game-character "singing" voice that follows Thai tones and sits in the song's key. Thai speakers will hear the melody and rhythm more than the words; for real words, record a person and drop the WAV into the mix in place of `voice_bus()`.
+- **Pixel font for Thai:** draw at low resolution with a normal Thai font, then threshold the alpha (lower threshold for Thai, about 85/255, or the vowel and tone marks break up) and upscale with nearest-neighbour.
+- **Keep the orbit clear:** a camera orbiting one character passed through the hosts' bodies. Hide characters that are not in the shot, and move props out of the orbit path.
+- `codefilm/setup.sh` skips `npm install` when Playwright is installed globally, so `node_modules/three` was missing and the page hung without an error. Run `npm install` in `codefilm/` (with `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1`).
 - Frame-by-frame zoom (`rea-video tiles … --every 0.1`) is how to settle "AI or 3D": here textures stayed glued to rigid boxes. "Made with AI" can still be true for the assets or the code; record both.
 - "Listening" = `stems/vocals.wav` + Whisper (`faster-whisper`, model `small`, fed a 16 kHz float array from ffmpeg because the bundled PyAV rejects file paths) + spectral-flux tempo. Good enough for words, tempo and SFX timing, not for naming a song.
 - `cases/_template/` has no `rea-video/` folder, so `new-case.sh` could not write `summary.txt`; the script now creates it.

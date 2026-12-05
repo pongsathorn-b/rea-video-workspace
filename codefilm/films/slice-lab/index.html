@@ -9,10 +9,11 @@
   #wrap { position: relative; width: 1080px; height: 1920px; }
   canvas { display: block; }
   .shade { position: absolute; inset: 0; pointer-events: none;
-           background: radial-gradient(ellipse 85% 70% at 50% 46%, rgba(0,0,0,0) 60%, rgba(0,0,0,.42) 100%),
+           background: linear-gradient(rgba(0,0,0,.38) 0%, rgba(0,0,0,0) 20%),
+                       radial-gradient(ellipse 85% 70% at 50% 46%, rgba(0,0,0,0) 60%, rgba(0,0,0,.42) 100%),
                        linear-gradient(rgba(0,0,0,0) 74%, rgba(0,0,0,.5) 100%); }
   .count { position: absolute; left: 0; width: 1080px; text-align: center; font-family: 'Kanit'; font-weight: 600; color: #fff;
-           text-shadow: 0 4px 16px rgba(0,0,0,.6); line-height: 1; }
+           text-shadow: 0 0 4px rgba(0,0,0,.85), 0 2px 3px rgba(0,0,0,.7), 0 4px 18px rgba(0,0,0,.6); line-height: 1; }
   .count .n { font-size: 124px; letter-spacing: 1px; }
   .count .l { font-size: 44px; color: #f2a33a; letter-spacing: 2px; margin-top: 4px; }
   #cuts { top: 150px; }
@@ -106,8 +107,8 @@ scene.environmentIntensity = 0.35;
 
 const camera = new THREE.PerspectiveCamera(30, W / H, 0.1, 80);
 // the camera looks at the object (centred in frame), then glides to the heap while the cubes fall
-const ZOOM = +(params.get('zoom') || 0.8);
-const CAMOFF = new THREE.Vector3(0, 7.6, 9.3).multiplyScalar(FIT * ZOOM);
+const FILL = +(params.get('fill') || 0.8);          // object width as a fraction of the frame width
+const CAMDIR = new THREE.Vector3(0, 7.6, 9.3).normalize();
 const XSEC = params.has('xsec') ? +params.get('xsec') || 0.5 : 0;    // cutaway still: object cut at this depth, no cubes, no knife
 const LOOK0 = new THREE.Vector3(), LOOK1 = new THREE.Vector3(), LOOK = new THREE.Vector3();
 
@@ -314,7 +315,7 @@ cells.forEach((c) => {
   // board: from just behind the object to past the front of the heap
   const half = Math.max(ZMAXf + 0.6, cz + B + 0.5), zBack = -half, zFront = half, BD = 2 * half;   // the object sits in the middle of the board
   frame.updateMatrixWorld(true);
-  LOOK0.set(0, YEXT * 0.42, 0).applyMatrix4(frame.matrixWorld);
+  LOOK0.set(0, YEXT * 0.5, 0).applyMatrix4(frame.matrixWorld);
   LOOK1.set(cx, Hh * 0.35, cz).applyMatrix4(frame.matrixWorld);
   const board = new THREE.Mesh(new THREE.BoxGeometry(12 * FIT, 0.14, BD), new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.6 }));
   board.position.set(0, -0.07, 0); board.receiveShadow = true; board.castShadow = true; frame.add(board);
@@ -333,6 +334,33 @@ boxGeo.setAttribute('aOrig', new THREE.InstancedBufferAttribute(new Float32Array
 cubes.castShadow = true; cubes.receiveShadow = true; cubes.frustumCulled = false;
 cubes.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
 frame.add(cubes);
+
+// ------------------------------------------------------------------ camera fit: the object (then the heap) fills the frame
+// Measured on real surface points projected by the camera, not on a bounding box, so a sphere fills as much as a block.
+// Width: FILL of the frame. Height: stays between the CUTS and CUBES counters (~60% of the half-height each way).
+function fitView(look, pts, fx, fy) {     // moves `look` to the centre of what is seen and returns the distance
+  let d = 10;
+  const v = new THREE.Vector3(), right = new THREE.Vector3(), up = new THREE.Vector3();
+  for (let it = 0; it < 8; it++) {
+    camera.position.copy(look).addScaledVector(CAMDIR, d); camera.lookAt(look); camera.updateMatrixWorld();
+    let x0 = 1, x1 = -1, y0 = 1, y1 = -1;
+    for (const p of pts) { v.copy(p).project(camera); x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y); }
+    const hh = d * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)), hw = hh * camera.aspect;
+    right.setFromMatrixColumn(camera.matrixWorld, 0); up.setFromMatrixColumn(camera.matrixWorld, 1);
+    look.addScaledVector(right, (x0 + x1) / 2 * hw).addScaledVector(up, (y0 + y1) / 2 * hh);
+    d *= Math.max((x1 - x0) / 2 / fx, (y1 - y0) / 2 / fy);
+  }
+  return d;
+}
+obj.updateMatrixWorld(true);
+const surfPts = [];
+{ const P = geo.attributes.position, step = Math.max(1, Math.floor(P.count / 4000));
+  for (let i = 0; i < P.count; i += step) surfPts.push(new THREE.Vector3().fromBufferAttribute(P, i).applyMatrix4(obj.matrixWorld)); }
+const heapPts = [];
+{ const step = Math.max(1, Math.floor(n / 4000));
+  for (let i = 0; i < n; i += step) heapPts.push(new THREE.Vector3(cells[i].t.x, cells[i].t.y + S / 2, cells[i].t.z).applyMatrix4(frame.matrixWorld)); }
+const D0 = fitView(LOOK0, surfPts, FILL, 0.6);
+const D1 = n ? fitView(LOOK1, heapPts, Math.min(0.9, FILL + 0.08), 0.6) : D0;
 
 // ------------------------------------------------------------------ knife strokes
 function strokeAt(tt) {
@@ -374,8 +402,9 @@ function seek(t) {
   U.uCuts.value = ns;
   elCuts.textContent = fmt(ns + nd);
 
-  LOOK.lerpVectors(LOOK0, LOOK1, XSEC ? 0 : ease.inOutSine(clamp((tau - RD.Ts) / (RD.Td + 0.8))));
-  camera.position.copy(LOOK).add(CAMOFF).add(new THREE.Vector3(Math.sin(t * 0.21) * 0.04, Math.sin(t * 0.17) * 0.02, 0));
+  const cw = XSEC ? 0 : ease.inOutSine(clamp((tau - RD.Ts) / (RD.Td + 0.8)));
+  LOOK.lerpVectors(LOOK0, LOOK1, cw);
+  camera.position.copy(LOOK).addScaledVector(CAMDIR, lerp(D0, D1, cw)).add(new THREE.Vector3(Math.sin(t * 0.21) * 0.04, Math.sin(t * 0.17) * 0.02, 0));
   camera.lookAt(LOOK);
   camera.updateMatrixWorld();
 
@@ -422,7 +451,14 @@ function seek(t) {
   elCubes.textContent = fmt(released);
   renderer.render(scene, camera);
 }
-window.FILM = { duration: DURATION, fps: FPS, width: W, height: H, seek, info: { name: OBJ.name, tris: geo.attributes.position.count / 3, cubes: n, slices: N, dice: M } };
+// sound cues for audio.py: knife impacts and cube landings from the same formulas as the picture, plus the material's sound profile
+function events() {
+  return { name: OBJ.name, sound: OBJ.sound || 'crisp', duration: DURATION, cube: S,
+    slices: Array.from({ length: N }, (_, i) => +sliceTime(i + 1).toFixed(4)),
+    dice: Array.from({ length: M }, (_, i) => +diceTime(i + 1).toFixed(4)),
+    lands: cells.map((c) => +(c.tRel + c.dur).toFixed(4)).sort((a, b) => a - b) };
+}
+window.FILM = { duration: DURATION, fps: FPS, width: W, height: H, seek, events, info: { name: OBJ.name, tris: geo.attributes.position.count / 3, cubes: n, slices: N, dice: M } };
 window.FILM_READY = document.fonts.load('600 40px Kanit').then(() => document.fonts.ready).then(() => { seek(0); return true; });
 if (!navigator.webdriver) { const t0 = performance.now(); const loop = () => { seek(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); }; loop(); }
 </script>

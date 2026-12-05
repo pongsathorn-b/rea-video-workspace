@@ -130,7 +130,7 @@ async function main() {
       const has = await page.evaluate(() => typeof FILM.events === 'function');
       if (!has) { console.log('  this film has no FILM.events(); nothing to export'); return; }
       const ev = await page.evaluate(() => FILM.events());
-      const f = path.join(outDir, 'events.json');
+      const f = path.join(outDir, args.prefix ? `${args.prefix}_events.json` : 'events.json');
       fs.writeFileSync(f, JSON.stringify(ev));
       console.log(f);
       return;
@@ -158,7 +158,8 @@ async function main() {
     // A failed chunk (page error, browser crash, ffmpeg error, hung frame) is retried on a fresh page; rerunning the
     // same command after a crash resumes from the chunks already done. The final video is checked frame by frame count.
     const CHUNK = args.chunk || Math.max(30, Math.min(240, Math.ceil(total / (args.workers * 6))));
-    const segDir = path.join(outDir, `segs_${f0}-${f1}@${fps}_c${CHUNK}`);
+    const qkey = args.query ? '_' + args.query.replace(/[^a-zA-Z0-9=]+/g, '-') : '';      // different ?query = different film: never share chunks
+    const segDir = path.join(outDir, `segs${qkey}_${f0}-${f1}@${fps}_c${CHUNK}`);
     fs.mkdirSync(segDir, { recursive: true });
     const chunks = [];
     for (let a = f0, i = 0; a < f1; a += CHUNK, i++) chunks.push({ i, a, b: Math.min(f1, a + CHUNK), seg: path.join(segDir, `seg_${String(i).padStart(4, '0')}.mp4`) });

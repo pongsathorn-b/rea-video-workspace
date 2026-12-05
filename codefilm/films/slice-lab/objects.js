@@ -88,7 +88,7 @@ function craterField(seed, count, a0, a1, depth) {
 function planet(name, R, opt, glsl) {
   const ob = opt.oblate || 1, cr = opt.craters ? craterField(...opt.craters) : null;
   return {
-    name, bounds: [[-R - 0.06, -R - 0.06, -R - 0.06], [R + 0.06, R + 0.06, R + 0.06]], slices: 32,
+    name, sound: opt.sound, bounds: [[-R - 0.06, -R - 0.06, -R - 0.06], [R + 0.06, R + 0.06, R + 0.06]], slices: 32,
     sdf(x, y, z) {
       if (ob !== 1) return sd.ellipsoid(x, y, z, R, R * ob, R);
       const L = hypot(x, y, z);
@@ -104,7 +104,7 @@ function planet(name, R, opt, glsl) {
 
 export const OBJECTS = {
   watermelon: {
-    name: 'Watermelon', bounds: [[-1.2, -0.76, -0.76], [1.2, 0.76, 0.76]],
+    sound: 'juicy', name: 'Watermelon', bounds: [[-1.2, -0.76, -0.76], [1.2, 0.76, 0.76]],
     sdf: (x, y, z) => sd.ellipsoid(x, y, z, 1.15, 0.72, 0.72),
     look: { roughness: 0.42, clearcoat: 0.3 },
     glsl: `
@@ -126,7 +126,7 @@ export const OBJECTS = {
       }`,
   },
   kiwi: {
-    name: 'Kiwi', bounds: [[-1.0, -0.66, -0.66], [1.0, 0.66, 0.66]],
+    sound: 'juicy', name: 'Kiwi', bounds: [[-1.0, -0.66, -0.66], [1.0, 0.66, 0.66]],
     sdf: (x, y, z) => sd.ellipsoid(x, y, z, 0.95, 0.62, 0.62),
     look: { roughness: 0.85 },
     glsl: `
@@ -142,7 +142,7 @@ export const OBJECTS = {
       }`,
   },
   cheese: {
-    name: 'Swiss cheese', bounds: [[-1.15, -0.05, -0.8], [1.15, 0.8, 0.8]],
+    sound: 'soft', name: 'Swiss cheese', bounds: [[-1.15, -0.05, -0.8], [1.15, 0.8, 0.8]],
     sdf(x, y, z) {
       let d = sd.roundBox(x, y - 0.375, z, 1.1, 0.375, 0.75, 0.03);
       d = max(d, (abs(z) - 0.75 * (1.1 - x) / 2.2) * 0.947);
@@ -155,7 +155,7 @@ export const OBJECTS = {
       vec3 fleshColor(vec3 p) { return vec3(0.99, 0.86, 0.44) * (0.95 + 0.08 * fbm(p * 8.0)); }`,
   },
   cake: {
-    name: 'Layer cake', bounds: [[-1.0, -0.05, -1.0], [1.0, 0.85, 1.0]],
+    sound: 'fluffy', name: 'Layer cake', bounds: [[-1.0, -0.05, -1.0], [1.0, 0.85, 1.0]],
     sdf: (x, y, z) => sd.cylY(x, y - 0.4, z, 0.89, 0.34) - 0.06,
     look: { roughness: 0.7 },
     glsl: `
@@ -181,7 +181,7 @@ export const OBJECTS = {
       }`,
   },
   soap: {
-    name: 'Soap bar', bounds: [[-1.1, -0.05, -0.65], [1.1, 0.7, 0.65]],
+    sound: 'soft', name: 'Soap bar', bounds: [[-1.1, -0.05, -0.65], [1.1, 0.7, 0.65]],
     sdf: (x, y, z) => sd.roundBox(x, y - 0.32, z, 1.05, 0.32, 0.6, 0.2),
     look: { roughness: 0.3, clearcoat: 0.5 },
     glsl: `
@@ -192,7 +192,7 @@ export const OBJECTS = {
       vec3 skinColor(vec3 p) { return mix(fleshColor(p), vec3(0.85, 0.75, 0.95), 0.5); }`,
   },
   candle: {
-    name: 'Pillar candle', bounds: [[-0.62, -0.05, -0.62], [0.62, 1.5, 0.62]],
+    sound: 'wax', name: 'Pillar candle', bounds: [[-0.62, -0.05, -0.62], [0.62, 1.5, 0.62]],
     sdf(x, y, z) {
       let d = sd.cylY(x, y - 0.625, z, 0.5, 0.575) - 0.05;
       d = max(d, -(hypot(x, y - 1.66, z) - 0.45));                     // melted dip on top
@@ -211,7 +211,7 @@ export const OBJECTS = {
       }`,
   },
   wood: {
-    name: 'Wood log', bounds: [[-1.2, -0.6, -0.6], [1.2, 0.6, 0.6]],
+    sound: 'wood', name: 'Wood log', bounds: [[-1.2, -0.6, -0.6], [1.2, 0.6, 0.6]],
     sdf: (x, y, z) => sd.cylX(x, y, z, 0.5, 1.12) - 0.02 + 0.012 * (noise3(x * 2, y * 9, z * 9) - 0.5),
     look: { roughness: 0.85 },
     glsl: `
@@ -231,7 +231,7 @@ export const OBJECTS = {
       }`,
   },
   stone: {
-    name: 'Granite stone', bounds: [[-1.45, -0.85, -1.05], [1.45, 0.85, 1.05]],
+    sound: 'stone', name: 'Granite stone', bounds: [[-1.45, -0.85, -1.05], [1.45, 0.85, 1.05]],
     sdf: (x, y, z) => sd.ellipsoid(x, y, z, 1.25, 0.62, 0.85) + 0.11 * (noise3(x * 2.2, y * 2.2, z * 2.2) - 0.5) + 0.04 * (noise3(x * 5 + 3, y * 5, z * 5) - 0.5),
     look: { roughness: 0.8 },
     glsl: `
@@ -248,7 +248,7 @@ export const OBJECTS = {
       }`,
   },
   jelly: {
-    name: 'Jelly', bounds: [[-0.95, -0.05, -0.95], [0.95, 0.85, 0.95]],
+    sound: 'jelly', name: 'Jelly', bounds: [[-0.95, -0.05, -0.95], [0.95, 0.85, 0.95]],
     sdf(x, y, z) {
       const a = atan2(z, x), r = (0.82 + 0.06 * cos(10 * a)) * (1 - 0.22 * clamp(y / 0.8, 0, 1));
       return max((hypot(x, z) - r) * 0.85, -y, y - 0.8);
@@ -265,7 +265,7 @@ export const OBJECTS = {
       }`,
   },
   chocolate: {
-    name: 'Chocolate bar', bounds: [[-1.2, -0.05, -0.62], [1.2, 0.26, 0.62]],
+    sound: 'snap', name: 'Chocolate bar', bounds: [[-1.2, -0.05, -0.62], [1.2, 0.26, 0.62]],
     sdf(x, y, z) {
       const base = sd.roundBox(x, y - 0.04, z, 1.15, 0.04, 0.55, 0.02);
       const cx = -0.95 + clamp(round((x + 0.95) / 0.38), 0, 5) * 0.38, cz = -0.36 + clamp(round((z + 0.36) / 0.36), 0, 2) * 0.36;
@@ -283,7 +283,7 @@ export const OBJECTS = {
       }`,
   },
   egg: {
-    name: 'Boiled egg', bounds: [[-1.0, -0.7, -0.7], [1.0, 0.7, 0.7]],
+    sound: 'soft', name: 'Boiled egg', bounds: [[-1.0, -0.7, -0.7], [1.0, 0.7, 0.7]],
     sdf(x, y, z) { const s = 1 + 0.13 * (x / 0.92); return sd.ellipsoid(x, y / s, z / s, 0.92, 0.62, 0.62) * min(s, 1); },
     look: { roughness: 0.25, clearcoat: 0.6 },
     glsl: `
@@ -295,7 +295,7 @@ export const OBJECTS = {
       }`,
   },
   // ---------------------------------------------------------------- planets: surface on the outside, real layers inside
-  earth: planet('Earth', 0.8, { craters: null }, `
+  earth: planet('Earth', 0.8, { sound: 'rocky_planet' }, `
       vec3 skinColor(vec3 p) {
         vec3 n = normalize(tq(p));
         vec3 ocean = mix(vec3(0.05, 0.2, 0.5), vec3(0.12, 0.4, 0.7), fbm(n * 5.0));
@@ -312,7 +312,7 @@ export const OBJECTS = {
         if (r > 0.3) return vec3(1.0, 0.74, 0.22);                                                           // outer core
         return vec3(1.0, 0.96, 0.72);                                                                        // inner core
       }`),
-  mars: planet('Mars', 0.8, { craters: [7, 26, 0.05, 0.22, 0.09] }, `
+  mars: planet('Mars', 0.8, { sound: 'rocky_planet', craters: [7, 26, 0.05, 0.22, 0.09] }, `
       vec3 skinColor(vec3 p) {
         vec3 n = normalize(tq(p));
         vec3 c = mix(vec3(0.78, 0.4, 0.21), vec3(0.88, 0.58, 0.36), fbm(n * 6.0));
@@ -327,7 +327,7 @@ export const OBJECTS = {
         if (r > 0.5) return mix(vec3(0.62, 0.22, 0.1), vec3(0.88, 0.45, 0.2), smoothstep(0.92, 0.5, r));   // mantle
         return mix(vec3(1.0, 0.88, 0.5), vec3(0.95, 0.66, 0.3), r / 0.5);                         // iron core
       }`),
-  jupiter: planet('Jupiter', 0.8, { oblate: 0.94 }, `
+  jupiter: planet('Jupiter', 0.8, { sound: 'gas_giant', oblate: 0.94 }, `
       vec3 bands(vec3 p) {
         vec3 q = normalize(tq(p));
         float w = fbm(vec3(q.x * 3.0, q.y * 14.0, q.z * 3.0));
@@ -349,7 +349,7 @@ export const OBJECTS = {
         return vec3(0.6, 0.36, 0.22);                                                              // rocky core
       }`),
   saturn: {
-    name: 'Saturn', bounds: [[-1.45, -0.8, -1.45], [1.45, 0.8, 1.45]], cellPad: 0.5,
+    sound: 'gas_giant', name: 'Saturn', bounds: [[-1.45, -0.8, -1.45], [1.45, 0.8, 1.45]], cellPad: 0.5,
     sdf(x, y, z) {
       const planet = sd.ellipsoid(x, y, z, 0.62, 0.57, 0.62);
       const qy = y * cos(SAT_T) - z * sin(SAT_T), qz = y * sin(SAT_T) + z * cos(SAT_T);
@@ -381,7 +381,7 @@ export const OBJECTS = {
         return vec3(0.62, 0.4, 0.24);
       }`,
   },
-  neptune: planet('Neptune', 0.8, {}, `
+  neptune: planet('Neptune', 0.8, { sound: 'ice_giant' }, `
       vec3 skinColor(vec3 p) {
         vec3 q = normalize(tq(p));
         vec3 c = mix(vec3(0.16, 0.3, 0.8), vec3(0.3, 0.5, 0.95), 0.5 + 0.5 * sin(q.y * 14.0 + fbm(q * 3.0) * 2.0));
@@ -397,7 +397,7 @@ export const OBJECTS = {
         if (r > 0.3) return mix(vec3(0.3, 0.68, 0.78), vec3(0.6, 0.88, 0.92), smoothstep(0.3, 0.82, r));     // water-ammonia ice mantle
         return vec3(0.55, 0.4, 0.3);                                                                          // rocky core
       }`),
-  moon: planet('The Moon', 0.8, { craters: [3, 48, 0.05, 0.32, 0.13] }, `
+  moon: planet('The Moon', 0.8, { sound: 'stone', craters: [3, 48, 0.05, 0.32, 0.13] }, `
       vec3 skinColor(vec3 p) {
         vec3 n = normalize(tq(p));
         vec3 c = mix(vec3(0.6, 0.6, 0.58), vec3(0.74, 0.73, 0.7), fbm(n * 7.0));
@@ -411,7 +411,7 @@ export const OBJECTS = {
         return vec3(0.98, 0.62, 0.25);                                                             // small iron core
       }`),
   crystal: {
-    name: 'Quartz crystal', bounds: [[-1.25, -0.42, -0.42], [1.25, 0.42, 0.42]],
+    sound: 'glass', name: 'Quartz crystal', bounds: [[-1.25, -0.42, -0.42], [1.25, 0.42, 0.42]],
     sdf(x, y, z) {      // hexagonal prism along X with pointed terminations
       const half = 0.8, tip = 0.4, R0 = 0.36;
       const r = R0 * clamp((half + tip - abs(x)) / tip, 0, 1);

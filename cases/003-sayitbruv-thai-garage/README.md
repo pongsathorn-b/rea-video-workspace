@@ -103,6 +103,8 @@ node engine/render.mjs films/soldier-cement --stills 0.3,11,23.5,36.6   # check 
 WORKERS=4 ./build.sh soldier-cement                                 # audio + frames -> media/soldier-cement.mp4
 ```
 
+**rea-video on the finished film** (`rea-video decompose media/soldier-cement.mp4`): 3D render 100 %, 134.2 BPM, shot boundaries at the planned cuts (14.33, 21.07, 28.67, 34.03, 37.63, 41.20 s) plus two subtitle-driven splits in bars 18–19. Its "AI-generated music" label is only its default guess for a bed it cannot trace; the track is synthesised in `audio.py`.
+
 **Checked with the same tools as the reference.** `scripts/beat/analyse.py` on the soundtrack gives 133.9 BPM, B♭ minor (0.84), bass G♭1–A♭1–B♭1, drums entering at 21.48 s. The voice's pitch track follows the planned tone contours (high *Tha*, rising *haan*/*thue*, flat *puen*/*puun* on F4, low *baek*/*bok*, *tuek* down to B♭3).
 
 ## 4. Lessons

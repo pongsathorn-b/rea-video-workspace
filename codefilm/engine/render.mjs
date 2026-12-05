@@ -12,6 +12,7 @@
 //   node engine/render.mjs films/rain-noodle --from 10 --to 20       # render a time range only
 //   node engine/render.mjs films/rain-noodle --workers 4 --audio out/audio.wav
 //   node engine/render.mjs films/carrot-slice --events                # FILM.events() -> out/events.json (sound cues)
+//   node engine/render.mjs films/slice-lab --query obj=cheese --prefix cheese --stills 1,5   # URL query + still file prefix
 //
 // Workers (headless Chromium pages) take chunks of frames from a queue and pipe JPEGs into one ffmpeg per chunk;
 // failed chunks are retried, a rerun resumes from finished chunks, the joined video's frame count is verified,
@@ -45,6 +46,8 @@ function parseArgs(argv) {
     else if (k === '--out') a.out = v();
     else if (k === '--events') a.events = true;
     else if (k === '--chunk') a.chunk = +v();
+    else if (k === '--query') a.query = v();
+    else if (k === '--prefix') a.prefix = v();
     else if (k === '--retries') a.retries = +v();
     else if (k === '--frame-timeout') a.frameTimeout = +v();
     else if (!a.film) a.film = k;
@@ -102,7 +105,7 @@ async function main() {
   const outDir = path.join(filmDir, 'out');
   fs.mkdirSync(outDir, { recursive: true });
   const srv = await serve(ROOT);
-  const url = `http://127.0.0.1:${srv.address().port}/${rel}/index.html`;
+  const url = `http://127.0.0.1:${srv.address().port}/${rel}/index.html` + (args.query ? `?${args.query}` : '');   // --query obj=cheese
   // WebGL films (three.js) need a software GL in headless mode; SwiftShader via ANGLE works everywhere.
   const glArgs = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'];
   async function launch() {
@@ -137,7 +140,7 @@ async function main() {
       const { page } = await openFilm(browser, url, args.scale);
       for (const t of ts) {
         await page.evaluate((t) => FILM.seek(t), t);
-        const f = path.join(outDir, `still_${t.toFixed(2)}.png`);
+        const f = path.join(outDir, `${args.prefix || 'still'}_${t.toFixed(2)}.png`);
         await page.screenshot({ path: f });
         console.log(f);
       }

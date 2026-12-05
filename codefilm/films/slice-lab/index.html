@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Slice lab: any object, sliced and diced (code-only 3D)</title>
+<style>
+  @font-face { font-family: 'Kanit'; font-weight: 600; src: url('../../fonts/Kanit-SemiBold.ttf'); }
+  html, body { margin: 0; background: #111; overflow: hidden; }
+  #wrap { position: relative; width: 1080px; height: 1920px; }
+  canvas { display: block; }
+  .shade { position: absolute; inset: 0; pointer-events: none;
+           background: radial-gradient(ellipse 85% 70% at 50% 46%, rgba(0,0,0,0) 60%, rgba(0,0,0,.42) 100%),
+                       linear-gradient(rgba(0,0,0,0) 74%, rgba(0,0,0,.5) 100%); }
+  .count { position: absolute; left: 0; width: 1080px; text-align: center; font-family: 'Kanit'; font-weight: 600; color: #fff;
+           text-shadow: 0 4px 16px rgba(0,0,0,.6); line-height: 1; }
+  .count .n { font-size: 124px; letter-spacing: 1px; }
+  .count .l { font-size: 44px; color: #f2a33a; letter-spacing: 2px; margin-top: 4px; }
+  #cuts { top: 150px; }
+  #cubes { top: 1600px; }
+  #cubes .n { font-size: 84px; }
+  #cubes .l { font-size: 38px; }
+  #name { position: absolute; top: 62px; width: 1080px; text-align: center; font-family: 'Kanit'; font-weight: 600;
+          font-size: 40px; color: rgba(255,255,255,.75); letter-spacing: 3px; text-transform: uppercase; }
+</style>
+<script type="importmap">{ "imports": { "three": "../../node_modules/three/build/three.module.js", "three/addons/": "../../node_modules/three/examples/jsm/" } }</script>
+</head>
+<body>
+<div id="wrap">
+  <div class="shade"></div>
+  <div id="name"></div>
+  <div class="count" id="cuts"><div class="n">0</div><div class="l">CUTS</div></div>
+  <div class="count" id="cubes"><div class="n">0</div><div class="l">CUBES</div></div>
+</div>
+<script src="../../engine/lib.js"></script>
+<script type="module">
+// One engine, any solid object. The object (objects.js) is only: a signed distance function, two colour functions, a material.
+// Surface = marching cubes on the SDF. Cut face = stencil cap coloured by fleshColor. Cubes = SDF cells coloured by fleshColor.
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { MarchingCubes } from 'three/addons/objects/MarchingCubes.js';
+import { OBJECTS, GLSL_LIB } from './objects.js';
+
+const W = 1080, H = 1920, FPS = 30;
+const { clamp, lerp, ease, rng } = CF;
+const params = new URLSearchParams(location.search);
+const OBJ = OBJECTS[params.get('obj') || 'watermelon'];
+document.getElementById('name').textContent = OBJ.name;
+
+// ------------------------------------------------------------------ surface from the SDF (marching cubes)
+const RES = +(params.get('res') || OBJ.res || 112);
+const [B0, B1] = OBJ.bounds;
+const C = B0.map((v, i) => (v + B1[i]) / 2), HALF = B0.map((v, i) => (B1[i] - v) / 2 * 1.12);
+const geo = (() => {
+  const mc = new MarchingCubes(RES, new THREE.MeshBasicMaterial(), false, false, 700000);
+  mc.isolation = 0;
+  const hs = RES / 2;
+  for (let k = 0; k < RES; k++) for (let j = 0; j < RES; j++) for (let i = 0; i < RES; i++) {
+    const x = C[0] + (i - hs) / hs * HALF[0], y = C[1] + (j - hs) / hs * HALF[1], z = C[2] + (k - hs) / hs * HALF[2];
+    mc.field[i + j * RES + k * RES * RES] = -OBJ.sdf(x, y, z);
+  }
+  mc.update();
+  const n = mc.count, pos = new Float32Array(n * 3), nor = new Float32Array(n * 3);
+  for (let v = 0; v < n; v++) for (let a = 0; a < 3; a++) {
+    pos[v * 3 + a] = C[a] + mc.positionArray[v * 3 + a] * HALF[a];
+    nor[v * 3 + a] = mc.normalArray[v * 3 + a] / HALF[a];
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+  g.normalizeNormals();
+  // make sure triangles wind counter-clockwise seen from outside (the stencil cap and FrontSide depend on it)
+  let agree = 0;
+  for (let t = 0; t < Math.min(n / 3, 3000); t++) {
+    const a = new THREE.Vector3().fromArray(pos, t * 9), b = new THREE.Vector3().fromArray(pos, t * 9 + 3), c = new THREE.Vector3().fromArray(pos, t * 9 + 6);
+    const fn = b.sub(a).cross(c.sub(a));
+    agree += Math.sign(fn.dot(new THREE.Vector3().fromArray(g.attributes.normal.array, t * 9)));
+  }
+  if (agree < 0) for (let t = 0; t < n / 3; t++) for (let a = 0; a < 3; a++) {
+    const i1 = t * 9 + 3 + a, i2 = t * 9 + 6 + a; [pos[i1], pos[i2]] = [pos[i2], pos[i1]];
+  }
+  g.computeBoundingBox();
+  return g;
+})();
+const BB = geo.boundingBox;
+const XMIN = BB.min.x, XEXT = BB.max.x - BB.min.x, YEXT = BB.max.y - BB.min.y, ZEXT = BB.max.z - BB.min.z;
+const OFF = new THREE.Vector3(-(BB.min.x + BB.max.x) / 2, -BB.min.y, -(BB.min.z + BB.max.z) / 2);   // object frame -> board frame
+const XMAXf = XEXT / 2, ZMAXf = ZEXT / 2, YTOP = YEXT;
+const FIT = Math.max(XEXT / 2.5, ZEXT / 1.8, YEXT / 1.15, 0.8);
+
+// ------------------------------------------------------------------ renderer, camera, lights
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, stencil: true });
+renderer.setPixelRatio(1);
+renderer.setSize(W, H);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.localClippingEnabled = true;
+document.getElementById('wrap').prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#151714');
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.35;
+
+const camera = new THREE.PerspectiveCamera(30, W / H, 0.1, 80);
+const LOOK = new THREE.Vector3(0.1 * FIT, YEXT * 0.28, 0.3 * FIT);
+const CAMPOS = LOOK.clone().add(new THREE.Vector3(0, 7.6, 9.3).multiplyScalar(FIT));
+
+const key = new THREE.DirectionalLight('#fff0d6', 2.7);
+key.position.set(-3.0, 6.0, 2.6).multiplyScalar(FIT);
+key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+const SH = 3 * FIT;
+Object.assign(key.shadow.camera, { left: -SH, right: SH, top: SH, bottom: -SH, near: 1, far: 16 * FIT });
+key.shadow.bias = -0.0003; key.shadow.normalBias = 0.006; key.shadow.radius = 3;
+scene.add(key);
+scene.add(new THREE.HemisphereLight('#dfe6ff', '#3b2b1c', 0.5));
+
+function canvasTex(w, h, draw, repeat = [1, 1]) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...repeat); t.anisotropy = 8;
+  return t;
+}
+const woodTex = canvasTex(2048, 512, (g, w, h) => {
+  const r = rng(5);
+  g.fillStyle = '#dcae72'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 220; i++) {
+    const y = r() * h, a = 0.04 + r() * 0.1, th = 1 + r() * 2.5;
+    g.strokeStyle = r() > 0.45 ? `rgba(160,100,48,${a})` : `rgba(255,228,178,${a})`;
+    g.lineWidth = th; g.beginPath(); g.moveTo(0, y);
+    for (let x = 0; x <= w; x += 32) g.lineTo(x, y + Math.sin(x * 0.004 + i) * 7 + Math.sin(x * 0.021 + i * 3) * 1.5);
+    g.stroke();
+  }
+}, [2, 1]);
+const brickTex = canvasTex(1024, 1024, (g, w, h) => {
+  const r = rng(9);
+  g.fillStyle = '#1a1d19'; g.fillRect(0, 0, w, h);
+  const bw = 256, bh = 96;
+  for (let row = 0; row < h / bh; row++) for (let col = -1; col < w / bw + 1; col++) {
+    const x = col * bw + (row % 2) * bw / 2, y = row * bh, v = 38 + r() * 12;
+    g.fillStyle = `rgb(${v - 4},${v + 5},${v - 5})`; g.fillRect(x + 6, y + 6, bw - 12, bh - 12);
+  }
+}, [3, 2]);
+const wall = new THREE.Mesh(new THREE.PlaneGeometry(16 * FIT, 9 * FIT), new THREE.MeshStandardMaterial({ map: brickTex, roughness: 0.95 }));
+wall.position.set(0, 1.8 * FIT, -3.0 * FIT); wall.receiveShadow = true; scene.add(wall);
+const counter = new THREE.Mesh(new THREE.BoxGeometry(16 * FIT, 1.0, 8 * FIT), new THREE.MeshStandardMaterial({ color: '#242522', roughness: 0.9 }));
+counter.position.set(0, -0.64, 0); counter.receiveShadow = true; scene.add(counter);
+
+const frame = new THREE.Group();
+frame.rotation.y = -0.6;
+scene.add(frame);
+
+
+// ------------------------------------------------------------------ materials
+const LOOKP = { roughness: 0.5, ...OBJ.look };
+const U = { uCuts: { value: 0 }, uSlices: { value: 9 }, uXmin: { value: XMIN }, uXext: { value: XEXT }, uCube: { value: 0.1 },
+            uToLocal: { value: new THREE.Matrix4() } };
+const clipPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 100);
+const GLSL_HEAD = `uniform float uCuts; uniform float uSlices; uniform float uXmin; uniform float uXext;
+  ${GLSL_LIB}
+  ${OBJ.glsl}
+  float sliceLine(float vb) {
+    float sp = 1.0 / uSlices;
+    float pxw = max(fwidth(vb), 1e-6), spacingPx = sp / pxw;
+    float dl = abs(fract(vb * uSlices + 0.5) - 0.5) * sp;
+    float crisp = 1.0 - smoothstep(0.0, pxw * 1.25, dl);
+    float line = mix(clamp(1.6 / spacingPx, 0.0, 1.0), crisp, smoothstep(1.6, 4.0, spacingPx));
+    return line * step(1.0 - (uCuts + 0.5) * sp, vb) * step(vb, 1.0 - 0.5 * sp);
+  }`;
+function physical(extra = {}) {
+  const p = { ...LOOKP, ...extra };
+  const m = new THREE.MeshPhysicalMaterial({ roughness: p.roughness, clearcoat: p.clearcoat || 0, clearcoatRoughness: 0.15,
+    iridescence: p.iridescence || 0, flatShading: !!p.flatShading, envMapIntensity: p.envMapIntensity ?? 1,
+    transparent: !!p.transparent, opacity: p.opacity ?? 1, clippingPlanes: p.clip ? [clipPlane] : [], clipShadows: true });
+  if (p.transmission) Object.assign(m, { transmission: p.transmission, thickness: p.thickness ?? 0.5, ior: p.ior ?? 1.5,
+    dispersion: p.dispersion ?? 0, attenuationDistance: p.attenuationDistance ?? Infinity,
+    attenuationColor: new THREE.Color(p.attenuationColor ?? '#ffffff') });
+  return m;
+}
+function makeSkinMat() {
+  const m = physical({ clip: true });
+  m.onBeforeCompile = (sh) => {
+    Object.assign(sh.uniforms, U);
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vObj;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvObj = position;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vObj;' + GLSL_HEAD)
+      .replace('#include <color_fragment>', `#include <color_fragment>
+        diffuseColor.rgb = pow(skinColor(vObj), vec3(2.2));
+        diffuseColor.rgb *= 1.0 - 0.6 * sliceLine((vObj.x - uXmin) / uXext);`);
+  };
+  return m;
+}
+function makeCapMat() {
+  const m = physical({ roughness: Math.max(0.35, LOOKP.roughness), clearcoat: 0, iridescence: 0, flatShading: false, transmission: 0, ...(OBJ.capLook || {}),
+    opacity: LOOKP.transparent ? Math.min(1, (LOOKP.opacity ?? 1) + 0.2) : 1 });
+  Object.assign(m, { stencilWrite: true, stencilRef: 0, stencilFunc: THREE.NotEqualStencilFunc,
+    stencilFail: THREE.ReplaceStencilOp, stencilZFail: THREE.ReplaceStencilOp, stencilZPass: THREE.ReplaceStencilOp });
+  m.onBeforeCompile = (sh) => {
+    Object.assign(sh.uniforms, U);
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWorld;')
+      .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWorld; uniform mat4 uToLocal;' + GLSL_HEAD)
+      .replace('#include <color_fragment>', `#include <color_fragment>
+        vec3 lp = (uToLocal * vec4(vWorld, 1.0)).xyz;
+        diffuseColor.rgb = pow(fleshColor(lp), vec3(2.2));
+        diffuseColor.rgb *= 1.0 - 0.45 * sliceLine((lp.x - uXmin) / uXext);`);
+  };
+  return m;
+}
+function makeCubeMat() {
+  const m = physical({ flatShading: false, iridescence: (LOOKP.iridescence || 0) * 0.6 });
+  m.onBeforeCompile = (sh) => {
+    Object.assign(sh.uniforms, U);
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 aOrig; uniform float uCube; varying vec3 vObj; varying float vShade;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvObj = aOrig + position * uCube; vShade = 0.9 + 0.2 * fract(sin(dot(aOrig, vec3(12.9898, 78.233, 37.719))) * 43758.5453);');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vObj; varying float vShade;' + GLSL_HEAD)
+      .replace('#include <color_fragment>', `#include <color_fragment>
+        diffuseColor.rgb = pow(fleshColor(vObj) * vShade, vec3(2.2));`);
+  };
+  return m;
+}
+
+// ------------------------------------------------------------------ the object (clipped), its stencil passes and the cap
+const obj = new THREE.Group();
+obj.position.copy(OFF);
+frame.add(obj);
+{
+  const skin = new THREE.Mesh(geo, makeSkinMat());
+  skin.castShadow = true; skin.receiveShadow = true; obj.add(skin);
+  const base = { depthWrite: false, depthTest: false, colorWrite: false, stencilWrite: true, stencilFunc: THREE.AlwaysStencilFunc, clippingPlanes: [clipPlane] };
+  const back = new THREE.MeshBasicMaterial({ ...base, side: THREE.BackSide,
+    stencilFail: THREE.IncrementWrapStencilOp, stencilZFail: THREE.IncrementWrapStencilOp, stencilZPass: THREE.IncrementWrapStencilOp });
+  const front = new THREE.MeshBasicMaterial({ ...base, side: THREE.FrontSide,
+    stencilFail: THREE.DecrementWrapStencilOp, stencilZFail: THREE.DecrementWrapStencilOp, stencilZPass: THREE.DecrementWrapStencilOp });
+  for (const m of [back, front]) { const sm = new THREE.Mesh(geo, m); sm.renderOrder = 1; obj.add(sm); }
+}
+const cap = new THREE.Mesh(new THREE.PlaneGeometry(XEXT * 1.3, YEXT * 1.3 + 0.2), makeCapMat());
+cap.renderOrder = 2; cap.receiveShadow = true;
+cap.onAfterRender = (r) => r.clearStencil();
+frame.add(cap);
+
+// ------------------------------------------------------------------ knives, sized from the object
+const BLADE_S = Math.max(1.9, ZEXT * 1.5), BLADE_D = Math.max(1.9, XEXT * 1.18);
+function makeKnife(opacity, blade) {
+  const g = new THREE.Group(), tr = opacity < 1;
+  const shape = new THREE.Shape();
+  shape.moveTo(0, 0); shape.lineTo(blade - 0.3, 0); shape.quadraticCurveTo(blade - 0.04, 0.02, blade, 0.22);
+  shape.lineTo(0.05, 0.36); shape.lineTo(0, 0.36); shape.lineTo(0, 0);
+  const bladeMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(shape, { depth: 0.012, bevelEnabled: true, bevelThickness: 0.004, bevelSize: 0.004, bevelSegments: 1 }),
+    new THREE.MeshStandardMaterial({ color: '#cdd3d8', metalness: 0.9, roughness: 0.22, transparent: tr, opacity, envMapIntensity: 1.5, depthWrite: !tr }));
+  bladeMesh.position.z = -0.006; bladeMesh.castShadow = !tr; g.add(bladeMesh);
+  const handle = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.11, 0.06), new THREE.MeshStandardMaterial({ color: '#4a2817', roughness: 0.5, transparent: tr, opacity, depthWrite: !tr }));
+  handle.position.set(-0.25, 0.24, 0); handle.castShadow = !tr; g.add(handle);
+  const h = new THREE.Group(); h.add(g); frame.add(h);
+  return h;
+}
+const GHOSTS = 7;
+const KN = {
+  slice: { knife: makeKnife(1, BLADE_S), ghosts: Array.from({ length: GHOSTS }, () => makeKnife(0.16, BLADE_S)) },
+  dice: { knife: makeKnife(1, BLADE_D), ghosts: Array.from({ length: GHOSTS }, () => makeKnife(0.16, BLADE_D)) },
+};
+function poseKnife(h, mode, x, y, z = 0) {
+  const k = h.children[0];
+  h.position.set(x, y, z);
+  if (mode === 'slice') { k.rotation.set(0, -Math.PI / 2, 0); k.position.set(0, 0, -BLADE_S * 0.6); }
+  else { k.rotation.set(0, Math.PI, 0); k.position.set(0, 0, 0); }
+}
+
+// ------------------------------------------------------------------ one round: N slices across X, M lengthwise cuts across Z
+const N = +(params.get('slices') || OBJ.slices || 32);
+const S = XEXT / (N + 1);
+const M = Math.max(1, Math.round(ZEXT / S) - 1);
+const RD = { slice: N, dice: M, Ts: 3.2, Td: 3.0 };
+const DURATION = RD.Ts + RD.Td + 2.0;
+U.uSlices.value = N + 1; U.uCube.value = S;
+const sliceTime = (k) => 0.25 + (RD.Ts - 0.25) * Math.pow(k / RD.slice, 0.75);
+const diceTime = (j) => RD.Ts + 0.2 + (RD.Td - 0.2) * Math.pow(j / RD.dice, 0.8);
+const sliceX = (k) => XMAXf - (k / (N + 1)) * XEXT;
+const diceZ = (j) => ZMAXf - (j / (M + 1)) * ZEXT;
+
+// cells: every grid cube whose centre is inside the SDF (in board frame; aOrig in object frame)
+const r = rng(100);
+const cells = [];
+const PAD = OBJ.cellPad || 0;
+for (let i = 0; i < N + 1; i++) for (let j = 0; j < Math.ceil(YEXT / S); j++) for (let k = 0; k < M + 1; k++) {
+  const x = XMAXf - (i + 0.5) * S, y = (j + 0.5) * S, z = ZMAXf - (k + 0.5) * S;
+  const ox = x - OFF.x, oy = y - OFF.y, oz = z - OFF.z;
+  if (OBJ.sdf(ox, oy, oz) < PAD * S) cells.push({ x, y, z, o: [ox, oy, oz], k });
+}
+const n = cells.length;
+cells.forEach((c) => {
+  const j = Math.min(c.k + 1, RD.dice);      // drops with the lengthwise cut just behind it
+  c.tRel = diceTime(j) + 0.02 + r() * 0.12 + (1 - c.y / YEXT) * 0.05;
+  c.dur = 0.42 + r() * 0.26;
+});
+{ // heap in front of the board, volume matched to the cubes
+  const V = n * S ** 3 * 1.45;
+  const k3 = Math.cbrt(V / (Math.PI / 3 * 0.62 * 0.78 * 0.85));
+  const A = k3, B = 0.62 * k3, Hh = 0.78 * k3, cx = 0.05, cz = ZMAXf * 0.8 + B * 0.7;
+  const targets = [];
+  while (targets.length < n) {
+    const x = (r() * 2 - 1) * A, z = (r() * 2 - 1) * B, y = r() * Hh;
+    const h = Hh * Math.pow(Math.max(0, 1 - Math.hypot(x / A, z / B)), 0.9);
+    if (y < h) targets.push({ x: x + cx, y: y + S * 0.45, z: z + cz });
+  }
+  targets.sort((a, b) => a.y - b.y);
+  // board: from just behind the object to past the front of the heap
+  const zBack = -ZMAXf - 0.5, zFront = Math.max(ZMAXf + 0.6, cz + B + 0.5), BD = zFront - zBack;
+  const board = new THREE.Mesh(new THREE.BoxGeometry(12 * FIT, 0.14, BD), new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.6 }));
+  board.position.set(0.3, -0.07, (zBack + zFront) / 2); board.receiveShadow = true; board.castShadow = true; frame.add(board);
+  const byRel = cells.map((c, i) => i).sort((a, b) => cells[a].tRel - cells[b].tRel);
+  const CH = Math.max(8, Math.ceil(n / 60));
+  for (let c0 = 0; c0 < n; c0 += CH) {
+    const ids = byRel.slice(c0, c0 + CH).sort((a, b) => cells[a].x - cells[b].x);
+    const tg = targets.slice(c0, c0 + CH).sort((a, b) => a.x - b.x);
+    ids.forEach((ci, q) => { cells[ci].t = tg[q]; });
+  }
+  cells.forEach((c) => { c.rx = (r() - 0.5) * 5; c.ry = (r() - 0.5) * 3; c.rz = (r() - 0.5) * 5; c.restY = (r() - 0.5) * 1.2; c.arc = 0.06 + r() * 0.16; });
+}
+const boxGeo = new THREE.BoxGeometry(1, 1, 1);
+const cubes = new THREE.InstancedMesh(boxGeo, makeCubeMat(), Math.max(1, n));
+boxGeo.setAttribute('aOrig', new THREE.InstancedBufferAttribute(new Float32Array(cells.flatMap((c) => c.o)), 3));
+cubes.castShadow = true; cubes.receiveShadow = true; cubes.frustumCulled = false;
+cubes.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+frame.add(cubes);
+
+// ------------------------------------------------------------------ knife strokes
+function strokeAt(tt) {
+  if (tt < RD.Ts + 0.1) {
+    let k = 1; while (k <= N && sliceTime(k) <= tt) k++;
+    if (k > N) {
+      const ph = clamp((tt - sliceTime(N)) / Math.max(0.05, RD.Ts + 0.1 - sliceTime(N)));
+      return { mode: 'slice', x: sliceX(N) - 0.1 * ph, y: lerp(0, 1.1, ease.outCubic(ph)), dt: 1 };
+    }
+    const t0 = k === 1 ? 0 : sliceTime(k - 1), t1 = sliceTime(k), dt = k === 1 ? 1 : t1 - t0;
+    const ph = clamp((tt - t0) / (t1 - t0));
+    const top = YTOP + Math.min(0.5, 0.06 + 1.3 * dt);
+    const x = k === 1 ? lerp(XMAXf + 0.3, sliceX(1), ease.inOutSine(clamp(ph * 1.5))) : lerp(sliceX(k - 1), sliceX(k), ease.inOutSine(clamp(ph * 1.6)));
+    return { mode: 'slice', x, y: top * Math.pow(Math.sin(Math.PI * ph), 0.6), dt };
+  }
+  let j = 1; while (j <= M && diceTime(j) <= tt) j++;
+  if (j > M) { const ph = clamp((tt - diceTime(M)) / 0.5); return { mode: 'dice', z: diceZ(M) - 0.1 * ph, y: lerp(0, YTOP + 1.0, ease.inOutCubic(ph)), slide: 0, dt: 1 }; }
+  const t0 = j === 1 ? RD.Ts + 0.1 : diceTime(j - 1), t1 = diceTime(j), dt = j === 1 ? 1 : t1 - t0;
+  const ph = clamp((tt - t0) / (t1 - t0));
+  const top = YTOP + Math.min(0.45, 0.05 + 1.2 * dt);
+  const z = j === 1 ? lerp(ZMAXf + 0.4, diceZ(1), ease.inOutSine(ph)) : lerp(diceZ(j - 1), diceZ(j), ease.inOutSine(clamp(ph * 1.6)));
+  return { mode: 'dice', z, y: top * Math.pow(Math.sin(Math.PI * ph), 0.6), slide: Math.sin(Math.PI * ph) * 0.12, dt };
+}
+function applyStroke(h, st) {
+  if (st.mode === 'slice') poseKnife(h, 'slice', st.x, st.y);
+  else poseKnife(h, 'dice', BLADE_D / 2 + st.slide, st.y, st.z);
+}
+const setOpacity = (h, a, solid) => h.children[0].traverse((o) => { if (o.material) { o.material.opacity = a; o.material.transparent = !solid; o.material.depthWrite = solid; } });
+
+// ------------------------------------------------------------------ seek
+const fmt = (v) => Math.round(v).toLocaleString('en-US');
+const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e3 = new THREE.Euler(), p3 = new THREE.Vector3(), s3 = new THREE.Vector3();
+const elCuts = document.querySelector('#cuts .n'), elCubes = document.querySelector('#cubes .n');
+
+function seek(t) {
+  const tau = clamp(t, 0, DURATION - 1e-4);
+  let ns = 0; while (ns < N && sliceTime(ns + 1) <= tau) ns++;
+  let nd = 0; while (nd < M && diceTime(nd + 1) <= tau) nd++;
+  U.uCuts.value = ns;
+  elCuts.textContent = fmt(ns + nd);
+
+  camera.position.copy(CAMPOS).add(new THREE.Vector3(Math.sin(t * 0.21) * 0.04, Math.sin(t * 0.17) * 0.02, 0));
+  camera.lookAt(LOOK);
+  camera.updateMatrixWorld();
+
+  const XSEC = params.has('xsec') ? +params.get('xsec') || 0.5 : 0;    // cutaway still: object cut at this depth, no cubes, no knife
+  if (XSEC) nd = 0;
+  const zc = XSEC ? ZMAXf - XSEC * ZEXT : nd === 0 ? 100 : diceZ(nd);
+  frame.updateMatrixWorld(true);
+  clipPlane.set(new THREE.Vector3(0, 0, -1), zc).applyMatrix4(frame.matrixWorld);
+  obj.visible = nd < M;
+  cap.visible = obj.visible && (nd > 0 || !!XSEC);
+  cap.position.set(0, YEXT / 2, zc);
+  obj.updateMatrixWorld(true);
+  U.uToLocal.value.copy(obj.matrixWorld).invert();
+
+  const st = strokeAt(tau);
+  const active = !XSEC && tau < RD.Ts + RD.Td + 0.6;
+  const blur = clamp((0.16 - st.dt) / 0.12);
+  for (const mode of ['slice', 'dice']) {
+    const K = KN[mode], on = active && st.mode === mode;
+    K.knife.visible = on;
+    if (on) { applyStroke(K.knife, st); setOpacity(K.knife, 1 - 0.7 * blur, blur < 0.5); }
+    K.ghosts.forEach((g, i) => {
+      const gs = on && blur > 0 ? strokeAt(tau - (i + 1) * 0.0045 * (1 + 4 * blur)) : null;
+      g.visible = !!gs && gs.mode === mode;
+      if (g.visible) { applyStroke(g, gs); setOpacity(g, 0.22 * blur * (1 - i / (GHOSTS + 1)), false); }
+    });
+  }
+
+  let released = 0;
+  for (let i = 0; i < n; i++) {
+    const c = cells[i];
+    if (tau < c.tRel) { p3.set(c.x, c.y, c.z); q.identity(); s3.setScalar(0); }
+    else {
+      released++;
+      const k = clamp((tau - c.tRel) / c.dur), kh = ease.outSine(k), kv = ease.inQuad(k);
+      p3.set(lerp(c.x, c.t.x, kh), k >= 1 ? c.t.y : lerp(c.y, c.t.y, kv) + Math.sin(Math.PI * k) * c.arc, lerp(c.z, c.t.z, kh));
+      const kr = ease.outCubic(k);
+      e3.set(c.rx * kr, c.ry * kr + c.restY, c.rz * kr); q.setFromEuler(e3);
+      s3.setScalar(S * 0.97);
+    }
+    m4.compose(p3, q, s3); cubes.setMatrixAt(i, m4);
+  }
+  cubes.count = XSEC ? 0 : n;
+  cubes.instanceMatrix.needsUpdate = true;
+  elCubes.textContent = fmt(released);
+  renderer.render(scene, camera);
+}
+window.FILM = { duration: DURATION, fps: FPS, width: W, height: H, seek, info: { name: OBJ.name, tris: geo.attributes.position.count / 3, cubes: n, slices: N, dice: M } };
+window.FILM_READY = document.fonts.load('600 40px Kanit').then(() => document.fonts.ready).then(() => { seek(0); return true; });
+if (!navigator.webdriver) { const t0 = performance.now(); const loop = () => { seek(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); }; loop(); }
+</script>
+</body>
+</html>

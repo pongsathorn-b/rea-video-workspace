@@ -1,0 +1,801 @@
+{
+ "by": "claude",
+ "shots": [
+  {
+   "id": "shot_001",
+   "time": "0.00-14.00",
+   "label_probs": {
+    "cg_3d": 0.85,
+    "code_render": 0.1,
+    "ai_video": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Blocky voxel-style characters (box head/torso/limbs) keep exact geometry frame to frame: no warping, no texture boiling",
+    "Limbs rotate rigidly at joints like a rigged low-poly model; mouth is a flat pink rectangle that opens/closes (simple lip-flap), not real lip-sync",
+    "Thai signage on stalls (ก๋วยเตี๋ยว, ลำไย) is crisp and correct across frames: AI video would garble it",
+    "Flat colours, soft uniform lighting, simple shadows: real-time engine look (Three.js / Unity / Blender Eevee)"
+   ],
+   "description": "0.0-14.0: wide establishing shot of a purple-night Thai street market (blocky shophouses, stalls, pixel clouds) then the camera dollies in to two blocky guys (Dex in pink beret + yellow shades + plaid shirt; friend in pink shades + purple batik shirt + orange striped trousers) and a tiny white-haired grandma with a cane next to a longan stall. They say the tongue-twister, then a word-by-word gloss card pops on each word: Grandma? Yai / Longan? Lam-yai / Saliva? Flow? Drip? Yoi / Innit?",
+   "narrative": {
+    "role": "hook",
+    "point": "Throws the tongue-twister at you in the first second, then 'Thai is easy, innit?' and breaks every word down"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Dex / friend",
+    "emotion": "playful, cocky",
+    "intensity": "medium",
+    "face": "no facial animation beyond mouth flap; shades hide the eyes",
+    "body": "head bob and arm swings on the beat",
+    "arc": [],
+    "voice": "sung / rapped over garage",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "Yai kin lam-yai, nam-lai yai lai yoi!",
+    "ยายกินลำไย น้ำลายยายไหลย้อย",
+    "Thai is easy, innit?",
+    "Grandma? Yai ยาย",
+    "Longan? Lam-yai ลำไย",
+    "Saliva?",
+    "Flow? Lai ไหล",
+    "Drip? Yoi ย้อย",
+    "Innit?"
+   ]
+  },
+  {
+   "id": "shot_002",
+   "time": "14.00-21.87",
+   "label_probs": {
+    "cg_3d": 0.85,
+    "code_render": 0.1,
+    "ai_video": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Blocky voxel-style characters (box head/torso/limbs) keep exact geometry frame to frame: no warping, no texture boiling",
+    "Limbs rotate rigidly at joints like a rigged low-poly model; mouth is a flat pink rectangle that opens/closes (simple lip-flap), not real lip-sync",
+    "Thai signage on stalls (ก๋วยเตี๋ยว, ลำไย) is crisp and correct across frames: AI video would garble it",
+    "Flat colours, soft uniform lighting, simple shadows: real-time engine look (Three.js / Unity / Blender Eevee)"
+   ],
+   "description": "14.0-21.9: medium two-shot, both guys bob and swing arms; music (UK garage, 134 BPM) drops in at 'Say it three times fast. Go!' and they chant the line three times; grandma waves in the foreground.",
+   "narrative": {
+    "role": "context",
+    "point": "The challenge: say it 3x fast, with the beat now in"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Dex / friend",
+    "emotion": "playful, cocky",
+    "intensity": "medium",
+    "face": "no facial animation beyond mouth flap; shades hide the eyes",
+    "body": "head bob and arm swings on the beat",
+    "arc": [],
+    "voice": "sung / rapped over garage",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "Say it three times fast. Go!",
+    "Yai kin lam-yai, nam-lai yai lai yoi!",
+    "ยายกินลำไย น้ำลายยายไหลย้อย"
+   ]
+  },
+  {
+   "id": "shot_003",
+   "time": "21.87-30.67",
+   "label_probs": {
+    "cg_3d": 0.85,
+    "code_render": 0.1,
+    "ai_video": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Blocky voxel-style characters (box head/torso/limbs) keep exact geometry frame to frame: no warping, no texture boiling",
+    "Limbs rotate rigidly at joints like a rigged low-poly model; mouth is a flat pink rectangle that opens/closes (simple lip-flap), not real lip-sync",
+    "Thai signage on stalls (ก๋วยเตี๋ยว, ลำไย) is crisp and correct across frames: AI video would garble it",
+    "Flat colours, soft uniform lighting, simple shadows: real-time engine look (Three.js / Unity / Blender Eevee)"
+   ],
+   "description": "21.9-30.7: low camera orbits around the pair's legs and torsos (city towers behind) while they rap an English verse: 'Grandma on the step with a bag of fruit, longan in her hand, she's peeling it cute, juice running down, I ain't gonna lie, tried it in Thai and my tongue said bye.' Ends 'Nah, I've got this. One more go!'",
+   "narrative": {
+    "role": "info",
+    "point": "Story verse in English that explains the sentence (grandma, longan, drool) and admits it's hard"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Dex / friend",
+    "emotion": "playful, cocky",
+    "intensity": "medium",
+    "face": "no facial animation beyond mouth flap; shades hide the eyes",
+    "body": "head bob and arm swings on the beat",
+    "arc": [],
+    "voice": "sung / rapped over garage",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "Grandma on the step with a bag of fruit",
+    "longan in her hand, she's peeling it cute.",
+    "juice running down, I ain't gonna lie,",
+    "tried it in Thai and my tongue said bye.",
+    "Nah, I've got this. One more go!"
+   ]
+  },
+  {
+   "id": "shot_004",
+   "time": "30.67-35.07",
+   "label_probs": {
+    "cg_3d": 0.85,
+    "code_render": 0.1,
+    "ai_video": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Blocky voxel-style characters (box head/torso/limbs) keep exact geometry frame to frame: no warping, no texture boiling",
+    "Limbs rotate rigidly at joints like a rigged low-poly model; mouth is a flat pink rectangle that opens/closes (simple lip-flap), not real lip-sync",
+    "Thai signage on stalls (ก๋วยเตี๋ยว, ลำไย) is crisp and correct across frames: AI video would garble it",
+    "Flat colours, soft uniform lighting, simple shadows: real-time engine look (Three.js / Unity / Blender Eevee)"
+   ],
+   "description": "30.7-35.1: back to the medium two-shot; full line with English translation card '(grandma eats longan, grandma's drool drips)', then 'Ngai mak, chai mai? (so easy, right?)' with Thai 'ง่ายมาก ใช่ไหม?'.",
+   "narrative": {
+    "role": "info",
+    "point": "Gives the meaning, sets up confidence before the fail"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Dex / friend",
+    "emotion": "playful, cocky",
+    "intensity": "medium",
+    "face": "no facial animation beyond mouth flap; shades hide the eyes",
+    "body": "head bob and arm swings on the beat",
+    "arc": [],
+    "voice": "sung / rapped over garage",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "Yai kin lam-yai, nam-lai yai lai yoi! (grandma eats longan, grandma's drool drips)",
+    "ยายกินลำไย น้ำลายยายไหลย้อย",
+    "Ngai mak, chai mai? (so easy, right?)",
+    "ง่ายมาก ใช่ไหม?"
+   ]
+  },
+  {
+   "id": "shot_005",
+   "time": "35.07-38.67",
+   "label_probs": {
+    "cg_3d": 0.85,
+    "code_render": 0.1,
+    "ai_video": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Blocky voxel-style characters (box head/torso/limbs) keep exact geometry frame to frame: no warping, no texture boiling",
+    "Limbs rotate rigidly at joints like a rigged low-poly model; mouth is a flat pink rectangle that opens/closes (simple lip-flap), not real lip-sync",
+    "Thai signage on stalls (ก๋วยเตี๋ยว, ลำไย) is crisp and correct across frames: AI video would garble it",
+    "Flat colours, soft uniform lighting, simple shadows: real-time engine look (Three.js / Unity / Blender Eevee)"
+   ],
+   "description": "35.1-38.7: push-in close-up on Dex alone: he stumbles 'Yai... lam... nam-yai-lai?' and a pink pixel skull pops above his head.",
+   "narrative": {
+    "role": "turn",
+    "point": "The fail: he mixes up the tones (the joke the caption plays on)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Dex / friend",
+    "emotion": "confused, failing",
+    "intensity": "medium",
+    "face": "no facial animation beyond mouth flap; shades hide the eyes",
+    "body": "head bob and arm swings on the beat",
+    "arc": [],
+    "voice": "sung / rapped over garage",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "Yai... lam... nam-yai-lai?",
+    "pixel skull icon"
+   ]
+  },
+  {
+   "id": "shot_006",
+   "time": "38.67-42.40",
+   "label_probs": {
+    "cg_3d": 0.85,
+    "code_render": 0.1,
+    "ai_video": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Blocky voxel-style characters (box head/torso/limbs) keep exact geometry frame to frame: no warping, no texture boiling",
+    "Limbs rotate rigidly at joints like a rigged low-poly model; mouth is a flat pink rectangle that opens/closes (simple lip-flap), not real lip-sync",
+    "Thai signage on stalls (ก๋วยเตี๋ยว, ลำไย) is crisp and correct across frames: AI video would garble it",
+    "Flat colours, soft uniform lighting, simple shadows: real-time engine look (Three.js / Unity / Blender Eevee)"
+   ],
+   "description": "38.7-42.4: close-up on the friend in pink shades, who corrects him: 'Mai chai! (no!) Yai kin lam-yai, nam-lai yai lai yoi!' with the Thai line under it.",
+   "narrative": {
+    "role": "conclusion",
+    "point": "The correction, said cleanly: the payoff and the last repetition"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Dex / friend",
+    "emotion": "playful, cocky",
+    "intensity": "medium",
+    "face": "no facial animation beyond mouth flap; shades hide the eyes",
+    "body": "head bob and arm swings on the beat",
+    "arc": [],
+    "voice": "sung / rapped over garage",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "Mai chai! (no!) Yai kin lam-yai, nam-lai yai lai yoi!",
+    "ไม่ใช่! ยายกินลำไย น้ำลายยายไหลย้อย"
+   ]
+  },
+  {
+   "id": "shot_007",
+   "time": "42.40-46.40",
+   "label_probs": {
+    "cg_3d": 0.85,
+    "code_render": 0.1,
+    "ai_video": 0.05
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "Blocky voxel-style characters (box head/torso/limbs) keep exact geometry frame to frame: no warping, no texture boiling",
+    "Limbs rotate rigidly at joints like a rigged low-poly model; mouth is a flat pink rectangle that opens/closes (simple lip-flap), not real lip-sync",
+    "Thai signage on stalls (ก๋วยเตี๋ยว, ลำไย) is crisp and correct across frames: AI video would garble it",
+    "Flat colours, soft uniform lighting, simple shadows: real-time engine look (Three.js / Unity / Blender Eevee)"
+   ],
+   "description": "42.4-46.4: close-up back on Dex, nodding to the beat: 'Thai is easy, chai mai?' (outro, loops back to the opening line).",
+   "narrative": {
+    "role": "cta",
+    "point": "Callback ending that invites the viewer to try it (and loops)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "Dex / friend",
+    "emotion": "playful, cocky",
+    "intensity": "medium",
+    "face": "no facial animation beyond mouth flap; shades hide the eyes",
+    "body": "head bob and arm swings on the beat",
+    "arc": [],
+    "voice": "sung / rapped over garage",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   },
+   "overlay_text": [
+    "Thai is easy, chai mai?"
+   ]
+  }
+ ],
+ "aspects": {
+  "camera": {
+   "setups": "virtual 3D camera: wide establishing dolly-in, medium two-shot, low orbit, push-in close-ups",
+   "gear_guess": "real-time 3D engine (Three.js / Unity / Blender Eevee) with voxel/low-poly assets"
+  },
+  "lighting": {
+   "lighting_overall": "night scene, flat soft ambient + one directional light, purple sky gradient, lit windows; not a shooting plan"
+  },
+  "grade": {
+   "grade_overall": "saturated purple/pink/orange palette"
+  },
+  "editing": {
+   "editing": "7 shots, hard cuts on line changes (not on the beat); camera moves carry the energy; subtitle cards change on each spoken line"
+  },
+  "format": {
+   "format": "9:16 faceless 3D-character language-learning music reel (series 'Languages on garage')"
+  }
+ },
+ "story": {
+  "summary": "Two blocky 3D guys at a Thai night market try the tongue-twister 'ยายกินลำไย น้ำลายยายไหลย้อย' over a UK garage beat; one fails, the other corrects him.",
+  "hook": "0-3s: the tongue-twister itself in big pixel subtitles (Thai + romanised) before any context, then 'Thai is easy, innit?' sarcasm",
+  "highlights": [
+   "Word-by-word gloss cards (Grandma? Yai / Longan? Lam-yai …) at 7-14s teach each word in one beat each",
+   "Beat drop at 14s on 'Say it three times fast. Go!' turns a lesson into a challenge",
+   "Fail moment 35-38s ('nam-yai-lai?' + pixel skull) is the relatable joke and the comment bait ('Can you say it 3x fast?')",
+   "Bilingual 3-layer subtitle (romanised, English meaning, Thai script) so both learners and Thai speakers engage"
+  ]
+ },
+ "cast": {
+  "style": "voxel / blocky low-poly 3D (Crossy-Road-like), flat shading, purple night palette, pixel-font UI",
+  "characters": [
+   {
+    "id": "A",
+    "name": "Dex",
+    "kind": "3D blocky character",
+    "look": "brown skin, pink beret, yellow rectangular shades, red/yellow/purple plaid shirt with gold chain, black/white striped trousers",
+    "role": "tries and fails",
+    "voice": "male, rap/sung",
+    "shots": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     7
+    ]
+   },
+   {
+    "id": "B",
+    "name": "friend",
+    "kind": "3D blocky character",
+    "look": "pale skin, brown hair, pink shades, purple shirt with gold crosses, orange/yellow striped trousers, holds a phone/mic",
+    "role": "corrects Dex",
+    "voice": "sung",
+    "shots": [
+     1,
+     2,
+     3,
+     4,
+     6,
+     7
+    ]
+   },
+   {
+    "id": "C",
+    "name": "grandma (yai)",
+    "kind": "3D blocky character",
+    "look": "tiny, white hair bun, pink top, purple skirt, walking cane",
+    "role": "the 'yai' of the sentence",
+    "voice": "none",
+    "shots": [
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  ],
+  "scenes": [
+   {
+    "id": "S1",
+    "where": "Thai night street market (ก๋วยเตี๋ยว stalls, shophouses, towers)",
+    "when": "night",
+    "look": "purple gradient sky, pixel clouds, lit windows, grey paved plaza",
+    "shots": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   }
+  ],
+  "props": [
+   {
+    "name": "longan stall",
+    "note": "wooden cart with longan bunches, green 'ลำไย' sign",
+    "shots": [
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  ]
+ },
+ "packaging": {
+  "stickers": [],
+  "text": [
+   {
+    "id": "text_002",
+    "kind": ""
+   },
+   {
+    "id": "text_003",
+    "kind": ""
+   },
+   {
+    "id": "text_004",
+    "kind": ""
+   },
+   {
+    "id": "text_007",
+    "kind": ""
+   },
+   {
+    "id": "text_008",
+    "kind": ""
+   },
+   {
+    "id": "text_009",
+    "kind": ""
+   },
+   {
+    "id": "text_010",
+    "kind": ""
+   },
+   {
+    "id": "text_011",
+    "kind": ""
+   },
+   {
+    "id": "text_012",
+    "kind": ""
+   },
+   {
+    "id": "text_013",
+    "kind": ""
+   },
+   {
+    "id": "text_014",
+    "kind": ""
+   },
+   {
+    "id": "text_015",
+    "kind": ""
+   },
+   {
+    "id": "text_016",
+    "kind": ""
+   },
+   {
+    "id": "text_017",
+    "kind": ""
+   },
+   {
+    "id": "text_018",
+    "kind": ""
+   },
+   {
+    "id": "text_019",
+    "kind": ""
+   },
+   {
+    "id": "text_020",
+    "kind": ""
+   },
+   {
+    "id": "text_021",
+    "kind": ""
+   },
+   {
+    "id": "text_024",
+    "kind": ""
+   },
+   {
+    "id": "text_025",
+    "kind": ""
+   },
+   {
+    "id": "text_027",
+    "kind": ""
+   },
+   {
+    "id": "text_028",
+    "kind": ""
+   },
+   {
+    "id": "text_029",
+    "kind": ""
+   },
+   {
+    "id": "text_030",
+    "kind": ""
+   },
+   {
+    "id": "text_031",
+    "kind": ""
+   },
+   {
+    "id": "text_032",
+    "kind": ""
+   },
+   {
+    "id": "text_034",
+    "kind": ""
+   },
+   {
+    "id": "text_035",
+    "kind": ""
+   },
+   {
+    "id": "text_036",
+    "kind": ""
+   },
+   {
+    "id": "text_038",
+    "kind": ""
+   },
+   {
+    "id": "text_040",
+    "kind": ""
+   },
+   {
+    "id": "text_041",
+    "kind": ""
+   },
+   {
+    "id": "text_042",
+    "kind": ""
+   },
+   {
+    "id": "text_043",
+    "kind": ""
+   },
+   {
+    "id": "text_045",
+    "kind": ""
+   },
+   {
+    "id": "text_046",
+    "kind": ""
+   },
+   {
+    "id": "text_048",
+    "kind": ""
+   },
+   {
+    "id": "text_049",
+    "kind": ""
+   },
+   {
+    "id": "text_051",
+    "kind": ""
+   },
+   {
+    "id": "text_052",
+    "kind": ""
+   },
+   {
+    "id": "text_054",
+    "kind": ""
+   },
+   {
+    "id": "text_056",
+    "kind": ""
+   },
+   {
+    "id": "text_057",
+    "kind": ""
+   },
+   {
+    "id": "text_058",
+    "kind": ""
+   },
+   {
+    "id": "text_059",
+    "kind": ""
+   },
+   {
+    "id": "text_063",
+    "kind": ""
+   },
+   {
+    "id": "text_065",
+    "kind": ""
+   },
+   {
+    "id": "text_066",
+    "kind": ""
+   },
+   {
+    "id": "text_067",
+    "kind": ""
+   },
+   {
+    "id": "text_068",
+    "kind": ""
+   },
+   {
+    "id": "text_069",
+    "kind": ""
+   },
+   {
+    "id": "text_070",
+    "kind": ""
+   },
+   {
+    "id": "text_071",
+    "kind": ""
+   },
+   {
+    "id": "text_072",
+    "kind": ""
+   },
+   {
+    "id": "text_073",
+    "kind": ""
+   },
+   {
+    "id": "text_074",
+    "kind": ""
+   },
+   {
+    "id": "text_078",
+    "kind": ""
+   },
+   {
+    "id": "text_093",
+    "kind": ""
+   },
+   {
+    "id": "text_094",
+    "kind": ""
+   },
+   {
+    "id": "text_095",
+    "kind": ""
+   },
+   {
+    "id": "text_096",
+    "kind": ""
+   },
+   {
+    "id": "text_097",
+    "kind": ""
+   },
+   {
+    "id": "text_099",
+    "kind": ""
+   },
+   {
+    "id": "text_100",
+    "kind": ""
+   },
+   {
+    "id": "text_101",
+    "kind": ""
+   },
+   {
+    "id": "text_103",
+    "kind": ""
+   },
+   {
+    "id": "text_104",
+    "kind": ""
+   },
+   {
+    "id": "text_105",
+    "kind": ""
+   },
+   {
+    "id": "text_108",
+    "kind": ""
+   },
+   {
+    "id": "text_109",
+    "kind": ""
+   },
+   {
+    "id": "text_110",
+    "kind": ""
+   },
+   {
+    "id": "text_111",
+    "kind": ""
+   },
+   {
+    "id": "text_112",
+    "kind": ""
+   },
+   {
+    "id": "text_114",
+    "kind": ""
+   },
+   {
+    "id": "text_115",
+    "kind": ""
+   },
+   {
+    "id": "text_116",
+    "kind": ""
+   },
+   {
+    "id": "text_117",
+    "kind": ""
+   },
+   {
+    "id": "text_118",
+    "kind": ""
+   },
+   {
+    "id": "text_120",
+    "kind": ""
+   },
+   {
+    "id": "text_121",
+    "kind": ""
+   }
+  ],
+  "missed": []
+ }
+}

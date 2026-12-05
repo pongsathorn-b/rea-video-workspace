@@ -9,6 +9,7 @@
 |---|---|---|---|---|
 | [001](cases/001-kreycin-claude-animation/README.md) | **Kreycin: a rainy cozy animated short made 100% with Claude**<br>[YouTube](https://youtu.be/_g7sFMynQ3E) · Kreycin · 16:9<br>[rea-video reverse check of the remake](cases/001-kreycin-claude-animation/remake-check/README.md) | Code-only 2D flat-vector animation (Claude writing SVG/HTML, rendered to video) | [ร้านริมซอย (52 s, 1920×1080)](media/rain-noodle.mp4) · [code](codefilm/films/rain-noodle) | done |
 | [002](cases/002-infinite-slice-coconut/README.md) | **Infinite slice: a coconut cut 10 → 1,000 times, CUTS/CUBES counters**<br>[TikTok](https://vt.tiktok.com/ZSsnRJFVR/) · @infiniteslice2 · 9:16 | 3D render (100 %), counters composited, stock-style music bed 148 BPM A minor | [Carrot: infinite slice (62 s, 1080×1920, three.js)](media/carrot-slice.mp4) · [code](codefilm/films/carrot-slice) | done |
+| [003](cases/003-sayitbruv-thai-garage/README.md) | **Say it bruv: Thai tongue-twister 'ยายกินลำไย น้ำลายยายไหลย้อย' over UK garage, blocky 3D characters**<br>[Instagram](https://www.instagram.com/reel/DgFFrKfiKd7/) · Say it bruv (@sayitbruv) · 9:16 | Voxel/low-poly 3D render (100 %), pixel-font bilingual subtitles, UK garage track 134 BPM with sung/rapped vocals | — | analysed |
 <!-- cases:end -->
 
 ## โครงสร้างรีโป

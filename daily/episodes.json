@@ -1,6 +1,18 @@
 {
  "episodes": [
   {
+   "date": "2026-12-06",
+   "obj": "mars",
+   "category": "space",
+   "seed": 261146,
+   "status": "planned",
+   "planned_at": "2026-12-05T14:47:12+00:00",
+   "why": [
+    "category space drawn from food 25%, gems 25%, materials 25%, space 25% (equal: no audience data yet)",
+    "mars: never used"
+   ]
+  },
+  {
    "date": "2026-12-07",
    "obj": "soap",
    "category": "materials",

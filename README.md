@@ -23,10 +23,16 @@ cases/                     หนึ่งโฟลเดอร์ต่อห�
 codefilm/                  เครื่องมือทำหนังจากโค้ด
   engine/                  ตัวเรนเดอร์ (Chromium headless -> ffmpeg) + ตัวช่วย
   films/<film>/            โค้ดของหนังแต่ละเรื่อง (2D SVG หรือ 3D three.js) + audio.py
+  films/infinite-slice/    เครื่องผลิตคลิปรายวัน: หั่นวัตถุใดก็ได้เป็นลูกเต๋าหลายรอบ (rounds/daily.json = 62 วิ, test.json = 8 วิ)
+  films/slice-lab/         ม้านั่งทดสอบรอบเดียว (วัสดุ/เสียงใหม่ลองที่นี่ก่อน)
+  objects/                 วัตถุทั้งหมด (objects.js: รูปทรง SDF + สีผิว/เนื้อ) และเสียงตามวัสดุ (sounds.py)
+daily/                     คลิปรายวัน: catalogue.json (วัตถุที่อนุมัติ), config.json, episodes.json (สมุดบัญชีทุกตอน), REPORT.md
 media/<film>.mp4           หนังที่เรนเดอร์เสร็จแล้ว
 scripts/
   new-case.sh              เปิดเคสใหม่: ดาวน์โหลดคลิป + rea-video decompose
   build-index.py           สร้างตาราง "เคสทั้งหมด" ใหม่จาก cases/*/case.json
+  daily/                   pick / score / build-episode / qa / metadata / thumb (ดูหัวข้อ "คลิปรายวัน")
+.github/workflows/daily.yml  ทุกวันอาทิตย์: วางแผน 7 วัน -> เรนเดอร์ -> Release -> รอคนกดอนุมัติ
 .claude/skills/codefilm/   skill ให้ Claude ทำหนังจากโค้ด
 refs/  out/                (ไม่เข้า git) คลิปต้นแบบที่ดาวน์โหลด และผลงานดิบของ rea-video แยกโฟลเดอร์ตามเคส
 ```
@@ -40,3 +46,26 @@ scripts/new-case.sh <ชื่อสั้น> <ลิงก์คลิป>    
 
 จากนั้นใน Claude Code สั่งได้เลย เช่น *"rea เคส 003 แล้วทำแบบนี้แต่เป็น …"* Claude จะทำตาม [`CLAUDE.md`](CLAUDE.md):
 รีวิวทีละช็อต → เขียน `cases/NNN/README.md` → ทำหนังใน `codefilm/films/` → เรนเดอร์ไปที่ `media/` → อัปเดตตาราง
+
+## คลิปรายวัน (daily)
+
+ทุกวันอาทิตย์ 09:23 น. (เวลาไทย) GitHub Actions จะ
+
+1. **ให้คะแนนคลิปเก่า** (`scripts/daily/score.py`): คลิปละ `log(วิว/มัธยฐาน) + โบนัส %ที่คนดูจบ` แล้วเฉลี่ยต่อหมวดและต่อแท็ก
+   (ดึงเข้าหาศูนย์จนกว่าจะมีข้อมูลพอ) -> `daily/weights.json` และรายงานภาษาไทย `daily/REPORT.md`
+2. **เลือกวัตถุ 7 วัน** (`scripts/daily/pick.py`): สุ่มหมวดตามน้ำหนักจากข้อ 1 (กัน 20% ไว้สำรวจทุกหมวด, หมวดเดียวกันติดกันไม่เกิน 2 วัน)
+   -> ในหมวดเลือกตัวที่ยังไม่เคยลงก่อน แล้วตัวที่แท็กคล้ายคลิปที่คนชอบ; ตัวที่ลงแล้วพัก 30 วัน.
+   ผลลัพธ์ซ้ำได้เสมอ (seed มาจากวันที่) และเหตุผลบันทึกในช่อง `why`
+3. **เรนเดอร์ 7 ตอนพร้อมกัน** (`scripts/daily/build-episode.sh <วันที่>`): ภาพ + เสียงตามวัสดุ + ปรับความดัง -14 LUFS +
+   ชื่อ/คำอธิบาย/คอมเมนต์แรก/แท็ก ภาษาอังกฤษ (`metadata.py`) + ปก (`thumb.py`) + ตรวจคุณภาพ 15 ข้อ (`qa.py`)
+4. เก็บแต่ละตอนเป็น **GitHub Release** `ep-YYYY-MM-DD` (วิดีโอ, ปก, contact sheet, metadata) ถ้าพังเปิด issue ให้
+5. **รอคนกดอนุมัติ** (environment `production`) -> ขั้น P2 จะอัปโหลดขึ้น YouTube ตั้งเวลา 18:00 น.
+
+```bash
+python3 scripts/daily/pick.py --start 2026-12-07 --days 7 --dry   # ดูว่าจะเลือกอะไร (ไม่บันทึก)
+PRESET=test scripts/daily/build-episode.sh 2026-12-08              # สร้าง 1 ตอนแบบสั้น 8 วิ เพื่อทดสอบ -> out/episodes/2026-12-08/
+python3 scripts/daily/stats.py set 2026-12-08 views_48h=12000 avg_view_pct=71   # ใส่ยอดเองจาก YouTube Studio ถ้ายังไม่ต่อ API
+```
+
+เพิ่มวัตถุใหม่: เขียนรูปทรงใน `codefilm/objects/objects.js` (ลองใน slice-lab ก่อน) แล้วเพิ่มใน `daily/catalogue.json`
+พร้อมหมวด แท็ก และ fact (ข้อเท็จจริงจริง ภาษาอังกฤษ). ควรมีวัตถุอย่างน้อย 30 ชิ้น ไม่งั้นจะวนซ้ำเร็วกว่ารอบพัก 30 วัน

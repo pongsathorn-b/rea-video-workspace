@@ -1,0 +1,89 @@
+{
+ "episodes": [
+  {
+   "date": "2026-12-07",
+   "obj": "soap",
+   "category": "materials",
+   "seed": 261147,
+   "status": "planned",
+   "planned_at": "2026-12-05T09:44:35+00:00",
+   "why": [
+    "category materials drawn from food 25%, gems 25%, materials 25%, space 25% (equal: no audience data yet)",
+    "soap: never used"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "obj": "crystal",
+   "category": "gems",
+   "seed": 261148,
+   "status": "planned",
+   "planned_at": "2026-12-05T09:44:35+00:00",
+   "why": [
+    "category gems drawn from food 25%, gems 25%, materials 25%, space 25% (equal: no audience data yet)",
+    "crystal: never used"
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "obj": "kiwi",
+   "category": "food",
+   "seed": 261149,
+   "status": "planned",
+   "planned_at": "2026-12-05T09:44:35+00:00",
+   "why": [
+    "category food drawn from food 33%, materials 33%, space 33% (equal: no audience data yet)",
+    "kiwi: never used"
+   ]
+  },
+  {
+   "date": "2026-12-10",
+   "obj": "egg",
+   "category": "food",
+   "seed": 261150,
+   "status": "planned",
+   "planned_at": "2026-12-05T09:44:35+00:00",
+   "why": [
+    "category food drawn from food 33%, materials 33%, space 33% (equal: no audience data yet)",
+    "egg: never used"
+   ]
+  },
+  {
+   "date": "2026-12-11",
+   "obj": "stone",
+   "category": "materials",
+   "seed": 261151,
+   "status": "planned",
+   "planned_at": "2026-12-05T09:44:35+00:00",
+   "why": [
+    "\"food\" ran 2 days in a row: skipped today",
+    "category materials drawn from materials 50%, space 50% (equal: no audience data yet)",
+    "stone: never used"
+   ]
+  },
+  {
+   "date": "2026-12-12",
+   "obj": "jelly",
+   "category": "food",
+   "seed": 261152,
+   "status": "planned",
+   "planned_at": "2026-12-05T09:44:35+00:00",
+   "why": [
+    "category food drawn from food 33%, materials 33%, space 33% (equal: no audience data yet)",
+    "jelly: never used"
+   ]
+  },
+  {
+   "date": "2026-12-13",
+   "obj": "earth",
+   "category": "space",
+   "seed": 261153,
+   "status": "planned",
+   "planned_at": "2026-12-05T09:44:35+00:00",
+   "why": [
+    "category space drawn from food 33%, materials 33%, space 33% (equal: no audience data yet)",
+    "earth: never used"
+   ]
+  }
+ ]
+}

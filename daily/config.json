@@ -1,0 +1,13 @@
+{
+  "note": "Daily channel settings. Edit freely; the scripts read this file.",
+  "preset": "daily",
+  "language": "en",
+  "timezone": "Asia/Bangkok",
+  "publish_time": "18:00",
+  "made_for_kids": false,
+  "cooldown_days": 30,
+  "max_category_streak": 2,
+  "explore": 0.2,
+  "score_after_hours": 48,
+  "hashtags": ["#shorts", "#satisfying", "#asmr", "#oddlysatisfying"]
+}

@@ -12,6 +12,7 @@
 //   node engine/render.mjs films/rain-noodle --from 10 --to 20       # render a time range only
 //   node engine/render.mjs films/rain-noodle --workers 4 --audio out/audio.wav
 //   node engine/render.mjs films/carrot-slice --events                # FILM.events() -> out/events.json (sound cues)
+//   node engine/render.mjs films/infinite-slice --info --query obj=moon --prefix moon   # FILM.info() -> out/moon_info.json
 //   node engine/render.mjs films/slice-lab --query obj=cheese --prefix cheese --stills 1,5   # URL query + still file prefix
 //
 // Workers (headless Chromium pages) take chunks of frames from a queue and pipe JPEGs into one ffmpeg per chunk;
@@ -45,6 +46,7 @@ function parseArgs(argv) {
     else if (k === '--scale') a.scale = +v();
     else if (k === '--out') a.out = v();
     else if (k === '--events') a.events = true;
+    else if (k === '--info') a.info = true;
     else if (k === '--chunk') a.chunk = +v();
     else if (k === '--query') a.query = v();
     else if (k === '--prefix') a.prefix = v();
@@ -125,6 +127,15 @@ async function main() {
     return relaunching;
   }
   try {
+    if (args.info) {     // numbers the film reports about itself: FILM.info() -> out/[prefix_]info.json (titles, QA)
+      const { page } = await openFilm(browser, url, 1);
+      const has = await page.evaluate(() => typeof FILM.info === 'function');
+      if (!has) throw new Error('this film has no FILM.info()');
+      const f = path.join(outDir, args.prefix ? `${args.prefix}_info.json` : 'info.json');
+      fs.writeFileSync(f, JSON.stringify(await page.evaluate(() => FILM.info()), null, 1));
+      console.log(f);
+      return;
+    }
     if (args.events) {   // sound cues computed by the film itself: FILM.events() -> out/events.json (for audio.py)
       const { page } = await openFilm(browser, url, 1);
       const has = await page.evaluate(() => typeof FILM.events === 'function');

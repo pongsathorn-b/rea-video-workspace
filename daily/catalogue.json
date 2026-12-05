@@ -1,0 +1,29 @@
+{
+  "note": "Objects the daily picker may use. `id` is the key in codefilm/objects/objects.js. Set `approved` to false to keep an object out of the rotation. `fact` is used in the description and the first comment: keep it true and checkable.",
+  "categories": {
+    "space": "Planets and moons: surface outside, real layers inside",
+    "food": "Fruit, desserts and snacks",
+    "materials": "Everyday materials: wax, soap, wood, stone",
+    "gems": "Crystals and gems (glassy, see-through)"
+  },
+  "objects": [
+    { "id": "earth",      "category": "space",     "emoji": "🌍", "tags": ["planet", "rocky", "layers", "earth"],      "approved": true, "fact": "Earth's inner core is a solid ball of iron and nickel about as hot as the surface of the Sun." },
+    { "id": "mars",       "category": "space",     "emoji": "🔴", "tags": ["planet", "rocky", "layers", "mars"],       "approved": true, "fact": "Mars has the tallest volcano in the solar system, Olympus Mons, about two and a half times the height of Mount Everest." },
+    { "id": "jupiter",    "category": "space",     "emoji": "🪐", "tags": ["planet", "gas giant", "layers", "jupiter"], "approved": true, "fact": "Jupiter is so big that about 1,300 Earths could fit inside it." },
+    { "id": "saturn",     "category": "space",     "emoji": "🪐", "tags": ["planet", "gas giant", "rings", "saturn"],  "approved": true, "fact": "Saturn is less dense than water: in a big enough bathtub, it would float." },
+    { "id": "neptune",    "category": "space",     "emoji": "🔵", "tags": ["planet", "ice giant", "layers", "neptune"], "approved": true, "fact": "Neptune has the fastest winds in the solar system, over 2,000 km/h." },
+    { "id": "moon",       "category": "space",     "emoji": "🌕", "tags": ["moon", "rocky", "craters", "layers"],      "approved": true, "fact": "The Moon drifts about 3.8 cm farther from Earth every year." },
+    { "id": "watermelon", "category": "food",      "emoji": "🍉", "tags": ["fruit", "juicy", "watermelon"],           "approved": true, "fact": "A watermelon is about 92% water." },
+    { "id": "kiwi",       "category": "food",      "emoji": "🥝", "tags": ["fruit", "juicy", "kiwi"],                 "approved": true, "fact": "Weight for weight, a kiwifruit has more vitamin C than an orange." },
+    { "id": "cheese",     "category": "food",      "emoji": "🧀", "tags": ["dairy", "soft", "cheese"],                "approved": true, "fact": "The holes in Swiss cheese are called eyes. They are bubbles of gas made by bacteria while the cheese ripens." },
+    { "id": "cake",       "category": "food",      "emoji": "🎂", "tags": ["dessert", "soft", "layers", "cake"],      "approved": true, "fact": "" },
+    { "id": "jelly",      "category": "food",      "emoji": "🍮", "tags": ["dessert", "wobbly", "see-through", "jelly"], "approved": true, "fact": "Gelatin melts at about body temperature, which is why jelly melts in your mouth." },
+    { "id": "chocolate",  "category": "food",      "emoji": "🍫", "tags": ["dessert", "snap", "chocolate"],           "approved": true, "fact": "Cocoa butter melts at around 34 °C, just below body temperature." },
+    { "id": "egg",        "category": "food",      "emoji": "🥚", "tags": ["egg", "soft", "layers"],                  "approved": true, "fact": "The green ring around an overcooked yolk comes from iron and sulfur reacting in the egg." },
+    { "id": "soap",       "category": "materials", "emoji": "🧼", "tags": ["soap", "soft", "satisfying"],             "approved": true, "fact": "Soap works because one end of its molecule grabs oil and the other end grabs water." },
+    { "id": "candle",     "category": "materials", "emoji": "🕯️", "tags": ["wax", "candle"],                          "approved": true, "fact": "The hottest part of a candle flame is the faint blue zone near its base." },
+    { "id": "wood",       "category": "materials", "emoji": "🪵", "tags": ["wood", "hard", "rings"],                  "approved": true, "fact": "You can tell a tree's age by counting its rings: one ring for each year of growth." },
+    { "id": "stone",      "category": "materials", "emoji": "🪨", "tags": ["stone", "hard", "granite"],               "approved": true, "fact": "Granite forms when magma cools slowly deep underground, which is why its crystals are big enough to see." },
+    { "id": "crystal",    "category": "gems",      "emoji": "💎", "tags": ["gem", "see-through", "amethyst", "glassy"], "approved": true, "fact": "Amethyst is quartz coloured purple by traces of iron and natural radiation." }
+  ]
+}

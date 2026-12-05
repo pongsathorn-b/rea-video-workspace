@@ -10,6 +10,10 @@ then to make a new video in the same style. There will be many cases, of many ki
 - `codefilm/` is the engine (`engine/render.mjs`, `engine/lib.js`) and `codefilm/films/<film>/` the code of each remake (one folder per film).
   How to make films: `.claude/skills/codefilm/SKILL.md`.
 - `media/<film>.mp4` holds finished renders (committed).
+- Daily channel: `codefilm/films/infinite-slice/` (production film, `?obj=&preset=&seed=`), `codefilm/objects/` (shared objects + sounds),
+  `daily/` (catalogue, config, `episodes.json` ledger, REPORT.md), `scripts/daily/` (pick, score, build-episode, qa, metadata, thumb),
+  `.github/workflows/daily.yml` (weekly plan -> render -> Releases -> approval). Episode metadata (title, description, first comment,
+  thumbnail text) is English. A new object goes in `objects.js` (try it in `slice-lab`) and `daily/catalogue.json` with a true fact.
 - `refs/<case-id>/` (downloaded reference) and `out/<case-id>/` (raw rea-video output) are gitignored. Never commit the creator's
   video or frames; keep text-only artifacts (review answers, summary) in the case folder.
 - `scripts/new-case.sh <slug> <url>` creates the next numbered case, downloads the video and runs `rea-video decompose`.

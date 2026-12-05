@@ -1,0 +1,168 @@
+# Daily episodes: plan the coming week, render every day in parallel, keep each episode as a GitHub Release,
+# then wait for a person to approve before anything is published.
+#
+#   Sunday 02:23 UTC (automatic)  plan the next 7 days -> render 7 episodes -> Releases ep-YYYY-MM-DD -> approval
+#   Actions tab -> daily -> Run workflow   the same by hand (start date, number of days, preset "test" for an 8 s check)
+#
+# Where things are:  daily/episodes.json (the ledger: what each day is, its status)   daily/REPORT.md (what the audience likes)
+# Approval: the "publish" job uses the environment "production"; add yourself as a required reviewer in
+#   Settings -> Environments -> production. GitHub then notifies you and waits for your click.
+# Publishing to YouTube is step P2: until the YT_* secrets exist the publish job only records the approval.
+name: daily
+
+on:
+  schedule:
+    - cron: "23 2 * * 0"
+  workflow_dispatch:
+    inputs:
+      start:
+        description: "First date (YYYY-MM-DD). Empty = tomorrow"
+        default: ""
+      days:
+        description: "How many days to plan and render"
+        default: "7"
+      preset:
+        description: "daily (62 s episodes) or test (8 s, to check the pipeline)"
+        default: "daily"
+
+permissions:
+  contents: write     # commit the ledger, create releases
+  issues: write       # open an issue when something fails
+
+concurrency:
+  group: daily
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      dates: ${{ steps.pick.outputs.dates }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - id: pick
+        name: Score past videos, pick the objects
+        run: |
+          start="${{ inputs.start }}"; [ -n "$start" ] || start=$(date -u -d tomorrow +%F)
+          python3 scripts/daily/score.py > /dev/null
+          python3 scripts/daily/pick.py --start "$start" --days "${{ inputs.days || 7 }}" | tee pick.log
+          dates=$(sed -n 's/^DATES=//p' pick.log)
+          echo "dates=$(python3 -c 'import json,sys; print(json.dumps([d for d in sys.argv[1].split(",") if d]))' "$dates")" >> "$GITHUB_OUTPUT"
+          { echo '### Plan'; echo '```'; grep -v '^DATES=' pick.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit the plan
+        run: |
+          scripts/daily/commit-ledger.sh "daily: plan from ${{ inputs.start || 'tomorrow' }}"
+
+  render:
+    needs: plan
+    if: needs.plan.outputs.dates != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        date: ${{ fromJSON(needs.plan.outputs.dates) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}      # the branch head, with the plan just committed
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: codefilm/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install ffmpeg, Python and Node dependencies, Chromium
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          pip install -q numpy==2.1.3 scipy==1.14.1 pillow==11.0.0
+          cd codefilm && npm ci --no-audit --no-fund && npx playwright install --with-deps chromium
+      - name: Build the episode (retried and resumed on failure)
+        env:
+          PRESET: ${{ inputs.preset || 'daily' }}
+        run: |
+          echo "cpus=$(nproc)" >> "$GITHUB_STEP_SUMMARY"
+          start=$(date +%s)
+          for attempt in 1 2 3; do
+            scripts/daily/build-episode.sh "${{ matrix.date }}" && break
+            [ "$attempt" = 3 ] && exit 1
+            echo "::warning::attempt $attempt failed, resuming"
+          done
+          echo "build_seconds=$(( $(date +%s) - start ))" | tee -a "$GITHUB_STEP_SUMMARY" out/episodes/${{ matrix.date }}/build.txt
+      - name: Keep the episode as a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRESET: ${{ inputs.preset || 'daily' }}
+        run: |
+          d=out/episodes/${{ matrix.date }}
+          tag="ep-${{ matrix.date }}"; [ "$PRESET" = daily ] || tag="$tag-$PRESET"
+          python3 scripts/daily/release-notes.py "$d" > "$d/notes.md"
+          title="$(python3 -c "import json; print(json.load(open('$d/metadata.json'))['title'])")"
+          files=("$d/episode.mp4" "$d/thumb.jpg" "$d/contact.jpg" "$d/metadata.json" "$d/qa.json" "$d/info.json")
+          if gh release view "$tag" > /dev/null 2>&1; then
+            gh release upload "$tag" "${files[@]}" --clobber && gh release edit "$tag" --notes-file "$d/notes.md"
+          else
+            gh release create "$tag" "${files[@]}" --title "${{ matrix.date }} · $title" --notes-file "$d/notes.md" --prerelease --target "${{ github.ref_name }}"
+          fi
+          echo "release=$tag" >> "$d/build.txt"
+      - name: Result for the ledger
+        if: always()
+        run: |
+          d=out/episodes/${{ matrix.date }}; mkdir -p "$d"
+          ok=$([ -f "$d/qa.json" ] && python3 -c "import json; print(json.load(open('$d/qa.json'))['ok'])" || echo False)
+          echo "{\"date\": \"${{ matrix.date }}\", \"ok\": $( [ "$ok" = True ] && grep -q '^release=' "$d/build.txt" 2>/dev/null && echo true || echo false ), \"run\": \"${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}\"}" > "result-${{ matrix.date }}.json"
+          cat "result-${{ matrix.date }}.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: result-${{ matrix.date }}
+          path: result-${{ matrix.date }}.json
+          retention-days: 30
+
+  record:
+    needs: [plan, render]
+    if: always() && needs.plan.outputs.dates != '[]'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: result-*
+          merge-multiple: true
+          path: results
+      - name: Update the ledger, report failures
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/daily/record.py results ${{ inputs.preset || 'daily' }} | tee record.log
+          if grep -q '^FAILED' record.log; then
+            gh issue create --title "daily: episodes failed ($(date -u +%F))" \
+              --body "$(printf 'Some episodes did not build. Run: %s\n\n```\n%s\n```\n' "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" "$(cat record.log)")"
+          fi
+          scripts/daily/commit-ledger.sh "daily: rendered $(date -u +%F)"
+
+  publish:
+    needs: record
+    runs-on: ubuntu-24.04
+    environment: production      # waits here for a person's approval
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - name: Approved
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+        run: |
+          python3 scripts/daily/record.py --approve ${{ inputs.preset || 'daily' }}
+          if [ -z "$YT_CLIENT_ID" ]; then
+            echo "YouTube is not connected yet (step P2): approval recorded, nothing uploaded." | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+          scripts/daily/commit-ledger.sh "daily: approved $(date -u +%F)"

@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Infinite slice: any object, sliced and diced, round after round (code-only 3D)</title>
+<style>
+  @font-face { font-family: 'Kanit'; font-weight: 600; src: url('../../fonts/Kanit-SemiBold.ttf'); }
+  html, body { margin: 0; background: #111; overflow: hidden; }
+  #wrap { position: relative; width: 1080px; height: 1920px; }
+  canvas { display: block; }
+  .shade { position: absolute; inset: 0; pointer-events: none;
+           background: linear-gradient(rgba(0,0,0,.38) 0%, rgba(0,0,0,0) 20%),
+                       radial-gradient(ellipse 85% 70% at 50% 46%, rgba(0,0,0,0) 60%, rgba(0,0,0,.42) 100%),
+                       linear-gradient(rgba(0,0,0,0) 74%, rgba(0,0,0,.5) 100%); }
+  .count { position: absolute; left: 0; width: 1080px; text-align: center; font-family: 'Kanit'; font-weight: 600; color: #fff;
+           text-shadow: 0 0 4px rgba(0,0,0,.85), 0 2px 3px rgba(0,0,0,.7), 0 4px 18px rgba(0,0,0,.6); line-height: 1; }
+  .count .n { font-size: 124px; letter-spacing: 1px; }
+  .count .l { font-size: 44px; color: #f2a33a; letter-spacing: 2px; margin-top: 4px; }
+  #cuts { top: 150px; }
+  #cubes { top: 1600px; }
+  #cubes .n { font-size: 84px; }
+  #cubes .l { font-size: 38px; }
+  #name { position: absolute; top: 62px; width: 1080px; text-align: center; font-family: 'Kanit'; font-weight: 600;
+          font-size: 40px; color: rgba(255,255,255,.8); letter-spacing: 3px; text-transform: uppercase;
+          text-shadow: 0 0 4px rgba(0,0,0,.8), 0 2px 10px rgba(0,0,0,.6); }
+</style>
+<script type="importmap">{ "imports": { "three": "../../node_modules/three/build/three.module.js", "three/addons/": "../../node_modules/three/examples/jsm/" } }</script>
+</head>
+<body>
+<div id="wrap">
+  <div class="shade"></div>
+  <div id="name"></div>
+  <div class="count" id="cuts"><div class="n">0</div><div class="l">CUTS</div></div>
+  <div class="count" id="cubes"><div class="n">0</div><div class="l">CUBES</div></div>
+</div>
+<script src="../../engine/lib.js"></script>
+<script type="module">
+// The production template. One engine, any solid object, several rounds that slice finer and finer.
+//   ?obj=<id>        object from codefilm/objects/objects.js (an SDF + two colour functions + a material + a sound profile)
+//   &preset=daily    rounds/<preset>.json (daily = 6 rounds, ~62 s; test = 1 round, 8 s)
+//   &seed=<n>        the day's variation: board angle, wall colour, wood tone (small, safe ranges)
+//   &xsec=0.5        cutaway still (object cut open, no knife, no cubes): thumbnails and checks
+//   &clean=1         no counters, no name (thumbnail background)
+// FILM.seek(t) is a pure function of t; FILM.events() gives every knife hit and cube landing to audio.py.
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { MarchingCubes } from 'three/addons/objects/MarchingCubes.js';
+import { OBJECTS, GLSL_LIB } from '../../objects/objects.js';
+
+const params = new URLSearchParams(location.search);
+const OBJ_ID = params.get('obj') || 'watermelon';
+const OBJ = OBJECTS[OBJ_ID];
+if (!OBJ) throw new Error(`unknown object "${OBJ_ID}"`);
+const CFG = await (await fetch(`rounds/${params.get('preset') || 'daily'}.json`)).json();
+const W = 1080, H = 1920, FPS = CFG.fps;
+const SEED = +(params.get('seed') || 1);
+const XSEC = params.has('xsec') ? +params.get('xsec') || 0.5 : 0;
+const FILL = +(params.get('fill') || 0.8);
+const { clamp, lerp, ease, rng } = CF;
+document.getElementById('name').textContent = OBJ.name;
+if (params.has('clean')) for (const id of ['name', 'cuts', 'cubes']) document.getElementById(id).style.display = 'none';   // thumbnails: picture only
+
+// ------------------------------------------------------------------ the day's variation (deterministic from the seed)
+const VR = rng(1000 + SEED);
+const VAR = {
+  yaw: -0.6 + (VR() - 0.5) * 0.3,                       // board angle
+  wall: Math.floor(VR() * 4),                            // wall palette
+  wood: Math.floor(VR() * 3),                            // board tone
+  light: (VR() - 0.5) * 1.2,                             // key light swings a little around the board
+};
+const WALLS = [['#1a1d19', [-4, 5, -5]], ['#1e1a17', [6, 1, -4]], ['#171b20', [-4, 0, 7]], ['#1c1c1c', [0, 0, 0]]];
+const WOODS = [['#dcae72', '160,100,48', '255,228,178'], ['#d2a36a', '140,86,40', '250,220,170'], ['#e3bd88', '170,118,62', '255,236,196']];
+
+// ------------------------------------------------------------------ surface from the SDF (marching cubes) + the object's volume
+const RES = +(params.get('res') || OBJ.res || 112);
+const [B0, B1] = OBJ.bounds;
+const C = B0.map((v, i) => (v + B1[i]) / 2), HALF = B0.map((v, i) => (B1[i] - v) / 2 * 1.12);
+let VOL = 0;
+const geo = (() => {
+  const mc = new MarchingCubes(RES, new THREE.MeshBasicMaterial(), false, false, 700000);
+  mc.isolation = 0;
+  const hs = RES / 2;
+  let inside = 0;
+  for (let k = 0; k < RES; k++) for (let j = 0; j < RES; j++) for (let i = 0; i < RES; i++) {
+    const v = -OBJ.sdf(C[0] + (i - hs) / hs * HALF[0], C[1] + (j - hs) / hs * HALF[1], C[2] + (k - hs) / hs * HALF[2]);
+    mc.field[i + j * RES + k * RES * RES] = v;
+    if (v > 0) inside++;
+  }
+  VOL = inside * (2 * HALF[0] / RES) * (2 * HALF[1] / RES) * (2 * HALF[2] / RES);
+  mc.update();
+  const n = mc.count, pos = new Float32Array(n * 3), nor = new Float32Array(n * 3);
+  for (let v = 0; v < n; v++) for (let a = 0; a < 3; a++) {
+    pos[v * 3 + a] = C[a] + mc.positionArray[v * 3 + a] * HALF[a];
+    nor[v * 3 + a] = mc.normalArray[v * 3 + a] / HALF[a];
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+  g.normalizeNormals();
+  let agree = 0;      // triangles must wind counter-clockwise seen from outside (stencil cap and FrontSide depend on it)
+  for (let t = 0; t < Math.min(n / 3, 3000); t++) {
+    const a = new THREE.Vector3().fromArray(pos, t * 9), b = new THREE.Vector3().fromArray(pos, t * 9 + 3), c = new THREE.Vector3().fromArray(pos, t * 9 + 6);
+    agree += Math.sign(b.sub(a).cross(c.sub(a)).dot(new THREE.Vector3().fromArray(g.attributes.normal.array, t * 9)));
+  }
+  if (agree < 0) for (let t = 0; t < n / 3; t++) for (let a = 0; a < 3; a++) {
+    const i1 = t * 9 + 3 + a, i2 = t * 9 + 6 + a; [pos[i1], pos[i2]] = [pos[i2], pos[i1]];
+  }
+  g.computeBoundingBox();
+  return g;
+})();
+if (geo.attributes.position.count < 30) throw new Error(`object "${OBJ_ID}" produced no surface`);
+const BB = geo.boundingBox;
+const XMIN = BB.min.x, XEXT = BB.max.x - BB.min.x, YEXT = BB.max.y - BB.min.y, ZEXT = BB.max.z - BB.min.z;
+const OFF = new THREE.Vector3(-(BB.min.x + BB.max.x) / 2, -BB.min.y, -(BB.min.z + BB.max.z) / 2);   // object frame -> board frame
+const XMAXf = XEXT / 2, ZMAXf = ZEXT / 2, YTOP = YEXT;
+const FIT = Math.max(XEXT / 2.5, ZEXT / 1.8, YEXT / 1.15, 0.8);
+
+// ------------------------------------------------------------------ renderer, scene, lights
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, stencil: true });
+renderer.setPixelRatio(1);
+renderer.setSize(W, H);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.localClippingEnabled = true;
+document.getElementById('wrap').prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#151714');
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.35;
+const camera = new THREE.PerspectiveCamera(30, W / H, 0.1, 80);
+const CAMDIR = new THREE.Vector3(0, 7.6, 9.3).normalize();
+
+const key = new THREE.DirectionalLight('#fff0d6', 2.7);
+key.position.set(-3.0 * Math.cos(VAR.light) - 2.6 * Math.sin(VAR.light), 6.0, 2.6 * Math.cos(VAR.light) - 3.0 * Math.sin(VAR.light)).multiplyScalar(FIT);
+key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+const SH = 3 * FIT;
+Object.assign(key.shadow.camera, { left: -SH, right: SH, top: SH, bottom: -SH, near: 1, far: 16 * FIT });
+key.shadow.bias = -0.0003; key.shadow.normalBias = 0.006; key.shadow.radius = 3;
+scene.add(key);
+scene.add(new THREE.HemisphereLight('#dfe6ff', '#3b2b1c', 0.5));
+
+function canvasTex(w, h, draw, repeat = [1, 1]) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...repeat); t.anisotropy = 8;
+  return t;
+}
+const woodTex = canvasTex(2048, 512, (g, w, h) => {
+  const r = rng(5), [base, dark, light] = WOODS[VAR.wood];
+  g.fillStyle = base; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 220; i++) {
+    const y = r() * h, a = 0.04 + r() * 0.1, th = 1 + r() * 2.5;
+    g.strokeStyle = r() > 0.45 ? `rgba(${dark},${a})` : `rgba(${light},${a})`;
+    g.lineWidth = th; g.beginPath(); g.moveTo(0, y);
+    for (let x = 0; x <= w; x += 32) g.lineTo(x, y + Math.sin(x * 0.004 + i) * 7 + Math.sin(x * 0.021 + i * 3) * 1.5);
+    g.stroke();
+  }
+}, [2, 1]);
+const brickTex = canvasTex(1024, 1024, (g, w, h) => {
+  const r = rng(9), [mortar, tint] = WALLS[VAR.wall];
+  g.fillStyle = mortar; g.fillRect(0, 0, w, h);
+  const bw = 256, bh = 96;
+  for (let row = 0; row < h / bh; row++) for (let col = -1; col < w / bw + 1; col++) {
+    const x = col * bw + (row % 2) * bw / 2, y = row * bh, v = 38 + r() * 12;
+    g.fillStyle = `rgb(${v + tint[0]},${v + tint[1]},${v + tint[2]})`; g.fillRect(x + 6, y + 6, bw - 12, bh - 12);
+  }
+}, [3, 2]);
+const wall = new THREE.Mesh(new THREE.PlaneGeometry(16 * FIT, 9 * FIT), new THREE.MeshStandardMaterial({ map: brickTex, roughness: 0.95 }));
+wall.position.set(0, 1.8 * FIT, -3.0 * FIT); wall.receiveShadow = true; scene.add(wall);
+const counter = new THREE.Mesh(new THREE.BoxGeometry(16 * FIT, 1.0, 8 * FIT), new THREE.MeshStandardMaterial({ color: '#242522', roughness: 0.9 }));
+counter.position.set(0, -0.64, 0); counter.receiveShadow = true; scene.add(counter);
+const frame = new THREE.Group();
+frame.rotation.y = VAR.yaw;
+scene.add(frame);
+
+// ------------------------------------------------------------------ materials (colours come from the object's GLSL)
+const LOOKP = { roughness: 0.5, ...OBJ.look };
+const U = { uCuts: { value: 0 }, uSlices: { value: 9 }, uXmin: { value: XMIN }, uXext: { value: XEXT }, uCube: { value: 0.1 },
+            uToLocal: { value: new THREE.Matrix4() } };
+const clipPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 100);
+const GLSL_HEAD = `uniform float uCuts; uniform float uSlices; uniform float uXmin; uniform float uXext;
+  ${GLSL_LIB}
+  ${OBJ.glsl}
+  float sliceLine(float vb) {
+    float sp = 1.0 / uSlices;
+    float pxw = max(fwidth(vb), 1e-6), spacingPx = sp / pxw;
+    float dl = abs(fract(vb * uSlices + 0.5) - 0.5) * sp;
+    float crisp = 1.0 - smoothstep(0.0, pxw * 1.25, dl);
+    float line = mix(clamp(1.6 / spacingPx, 0.0, 1.0), crisp, smoothstep(1.6, 4.0, spacingPx));
+    return line * step(1.0 - (uCuts + 0.5) * sp, vb) * step(vb, 1.0 - 0.5 * sp);
+  }`;
+function physical(extra = {}) {
+  const p = { ...LOOKP, ...extra };
+  const m = new THREE.MeshPhysicalMaterial({ roughness: p.roughness, clearcoat: p.clearcoat || 0, clearcoatRoughness: 0.15,
+    iridescence: p.iridescence || 0, flatShading: !!p.flatShading, envMapIntensity: p.envMapIntensity ?? 1,
+    transparent: !!p.transparent, opacity: p.opacity ?? 1, clippingPlanes: p.clip ? [clipPlane] : [], clipShadows: true });
+  if (p.transmission) Object.assign(m, { transmission: p.transmission, thickness: p.thickness ?? 0.5, ior: p.ior ?? 1.5,
+    dispersion: p.dispersion ?? 0, attenuationDistance: p.attenuationDistance ?? Infinity,
+    attenuationColor: new THREE.Color(p.attenuationColor ?? '#ffffff') });
+  return m;
+}
+function withColor(m, vertexDecl, vertexBody, fragDecl, fragBody) {
+  m.onBeforeCompile = (sh) => {
+    Object.assign(sh.uniforms, U);
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n' + vertexDecl)
+      .replace(vertexBody[0], vertexBody[0] + '\n' + vertexBody[1]);
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + fragDecl + GLSL_HEAD)
+      .replace('#include <color_fragment>', '#include <color_fragment>\n' + fragBody);
+  };
+  return m;
+}
+const skinMat = withColor(physical({ clip: true }), 'varying vec3 vObj;', ['#include <begin_vertex>', 'vObj = position;'], 'varying vec3 vObj;',
+  `diffuseColor.rgb = pow(skinColor(vObj), vec3(2.2));
+   diffuseColor.rgb *= 1.0 - 0.6 * sliceLine((vObj.x - uXmin) / uXext);`);
+const capMat = withColor(physical({ roughness: Math.max(0.35, LOOKP.roughness), clearcoat: 0, iridescence: 0, flatShading: false, transmission: 0, ...(OBJ.capLook || {}),
+    opacity: LOOKP.transparent ? Math.min(1, (LOOKP.opacity ?? 1) + 0.2) : 1 }),
+  'varying vec3 vWorld;', ['#include <worldpos_vertex>', 'vWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;'], 'varying vec3 vWorld; uniform mat4 uToLocal;',
+  `vec3 lp = (uToLocal * vec4(vWorld, 1.0)).xyz;
+   diffuseColor.rgb = pow(fleshColor(lp), vec3(2.2));
+   diffuseColor.rgb *= 1.0 - 0.45 * sliceLine((lp.x - uXmin) / uXext);`);
+Object.assign(capMat, { stencilWrite: true, stencilRef: 0, stencilFunc: THREE.NotEqualStencilFunc,
+  stencilFail: THREE.ReplaceStencilOp, stencilZFail: THREE.ReplaceStencilOp, stencilZPass: THREE.ReplaceStencilOp });
+const cubeMat = withColor(physical({ flatShading: false, iridescence: (LOOKP.iridescence || 0) * 0.6 }),
+  'attribute vec3 aOrig; uniform float uCube; varying vec3 vObj; varying float vShade;',
+  ['#include <begin_vertex>', 'vObj = aOrig + position * uCube; vShade = 0.9 + 0.2 * fract(sin(dot(aOrig, vec3(12.9898, 78.233, 37.719))) * 43758.5453);'],
+  'varying vec3 vObj; varying float vShade;',
+  'diffuseColor.rgb = pow(fleshColor(vObj) * vShade, vec3(2.2));');
+
+// ------------------------------------------------------------------ the object (clipped), its stencil passes and the cap
+const obj = new THREE.Group();
+obj.position.copy(OFF);
+frame.add(obj);
+{
+  const skin = new THREE.Mesh(geo, skinMat);
+  skin.castShadow = true; skin.receiveShadow = true; obj.add(skin);
+  const base = { depthWrite: false, depthTest: false, colorWrite: false, stencilWrite: true, stencilFunc: THREE.AlwaysStencilFunc, clippingPlanes: [clipPlane] };
+  const back = new THREE.MeshBasicMaterial({ ...base, side: THREE.BackSide,
+    stencilFail: THREE.IncrementWrapStencilOp, stencilZFail: THREE.IncrementWrapStencilOp, stencilZPass: THREE.IncrementWrapStencilOp });
+  const front = new THREE.MeshBasicMaterial({ ...base, side: THREE.FrontSide,
+    stencilFail: THREE.DecrementWrapStencilOp, stencilZFail: THREE.DecrementWrapStencilOp, stencilZPass: THREE.DecrementWrapStencilOp });
+  for (const m of [back, front]) { const sm = new THREE.Mesh(geo, m); sm.renderOrder = 1; obj.add(sm); }
+}
+const cap = new THREE.Mesh(new THREE.PlaneGeometry(XEXT * 1.3, YEXT * 1.3 + 0.2), capMat);
+cap.renderOrder = 2; cap.receiveShadow = true;
+cap.onAfterRender = (r) => r.clearStencil();
+frame.add(cap);
+
+// ------------------------------------------------------------------ knives, sized from the object
+const BLADE_S = Math.max(1.9, ZEXT * 1.5), BLADE_D = Math.max(1.9, XEXT * 1.18);
+function makeKnife(opacity, blade) {
+  const g = new THREE.Group(), tr = opacity < 1;
+  const shape = new THREE.Shape();
+  shape.moveTo(0, 0); shape.lineTo(blade - 0.3, 0); shape.quadraticCurveTo(blade - 0.04, 0.02, blade, 0.22);
+  shape.lineTo(0.05, 0.36); shape.lineTo(0, 0.36); shape.lineTo(0, 0);
+  const bladeMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(shape, { depth: 0.012, bevelEnabled: true, bevelThickness: 0.004, bevelSize: 0.004, bevelSegments: 1 }),
+    new THREE.MeshStandardMaterial({ color: '#cdd3d8', metalness: 0.9, roughness: 0.22, transparent: tr, opacity, envMapIntensity: 1.5, depthWrite: !tr }));
+  bladeMesh.position.z = -0.006; bladeMesh.castShadow = !tr; g.add(bladeMesh);
+  const handle = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.11, 0.06), new THREE.MeshStandardMaterial({ color: '#4a2817', roughness: 0.5, transparent: tr, opacity, depthWrite: !tr }));
+  handle.position.set(-0.25, 0.24, 0); handle.castShadow = !tr; g.add(handle);
+  for (const x of [-0.08, -0.25, -0.42]) {
+    const rv = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.065, 10),
+      new THREE.MeshStandardMaterial({ color: '#c8ccd0', metalness: 1, roughness: 0.3, transparent: tr, opacity, depthWrite: !tr }));
+    rv.rotation.x = Math.PI / 2; rv.position.set(x, 0.24, 0); g.add(rv);
+  }
+  const h = new THREE.Group(); h.add(g); frame.add(h);
+  return h;
+}
+const GHOSTS = 7;
+const KN = {
+  slice: { knife: makeKnife(1, BLADE_S), ghosts: Array.from({ length: GHOSTS }, () => makeKnife(0.16, BLADE_S)) },
+  dice: { knife: makeKnife(1, BLADE_D), ghosts: Array.from({ length: GHOSTS }, () => makeKnife(0.16, BLADE_D)) },
+};
+function poseKnife(h, mode, x, y, z = 0) {
+  const k = h.children[0];
+  h.position.set(x, y, z);
+  if (mode === 'slice') { k.rotation.set(0, -Math.PI / 2, 0); k.position.set(0, 0, -BLADE_S * 0.6); }
+  else { k.rotation.set(0, Math.PI, 0); k.position.set(0, 0, 0); }
+}
+
+// ------------------------------------------------------------------ rounds
+const MAXI = CFG.max_visible_cubes;
+const PH = CFG.phases;
+let acc = 0;
+const ROUNDS = CFG.rounds.map((r, i) => {
+  const act = r.dur - r.hold;
+  const S = XEXT / (r.slice + 1);                             // true cube edge
+  const M = Math.max(1, Math.round(ZEXT / S) - 1);            // lengthwise cuts: the pieces come out as cubes
+  const o = { ...r, i, act, S, dice: M, Ts: PH.slice * act, Td: PH.dice * act, start: acc };
+  acc += r.dur; o.end = acc;
+  return o;
+});
+const DURATION = acc;
+const sliceTime = (k, RD) => 0.25 + (RD.Ts - 0.25) * Math.pow(k / RD.slice, 0.75);
+const diceTime = (j, RD) => RD.Ts + 0.2 + (RD.Td - 0.2) * Math.pow(j / RD.dice, 0.8);
+const sliceX = (k, RD) => XMAXf - (k / (RD.slice + 1)) * XEXT;
+const diceZ = (j, RD) => ZMAXf - (j / (RD.dice + 1)) * ZEXT;
+
+// heap: an elliptic cone in front of the object, its volume matched to the object (loosely packed); the same every round
+const HEAP = (() => {
+  const k3 = Math.cbrt(VOL * 1.45 / (Math.PI / 3 * 0.62 * 0.78 * 0.85));
+  const A = k3, B = 0.62 * k3, Hh = 0.78 * k3;
+  return { A, B, Hh, cx: 0.05, cz: ZMAXf * 0.8 + B * 0.7 };
+})();
+{ // the board: the object sits in its middle, the heap fits on it
+  const half = Math.max(ZMAXf + 0.6, HEAP.cz + HEAP.B + 0.5);
+  const board = new THREE.Mesh(new THREE.BoxGeometry(12 * FIT, 0.14, 2 * half), new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.6 }));
+  board.position.set(0, -0.07, 0); board.receiveShadow = true; board.castShadow = true; frame.add(board);
+}
+
+const cache = new Map();
+function roundData(RD) {     // the cubes of one round: which exist, when they drop, where they land
+  if (cache.has(RD.i)) return cache.get(RD.i);
+  const S = RD.S;
+  const sVis = Math.max(S, Math.cbrt(VOL / (MAXI * 0.9)));    // drawn cube edge (never more than MAXI cubes on screen)
+  const r = rng(100 + RD.i + 7919 * SEED);
+  const cells = [], PAD = OBJ.cellPad || 0;
+  const nx = Math.floor(XEXT / sVis), ny = Math.ceil(YEXT / sVis), nz = Math.floor(ZEXT / sVis);
+  for (let i = 0; i < nx && cells.length < MAXI; i++) for (let j = 0; j < ny && cells.length < MAXI; j++) for (let k = 0; k < nz && cells.length < MAXI; k++) {
+    const x = XMAXf - (i + 0.5) * sVis, y = (j + 0.5) * sVis, z = ZMAXf - (k + 0.5) * sVis;
+    const ox = x - OFF.x, oy = y - OFF.y, oz = z - OFF.z;
+    if (OBJ.sdf(ox, oy, oz) < PAD * sVis) cells.push({ x, y, z, o: [ox, oy, oz] });
+  }
+  const n = cells.length;
+  const exact = sVis === S;
+  const trueCount = exact ? n : VOL / (S * S * S);
+  cells.forEach((c) => {     // a cell drops with the first lengthwise cut that passes behind its centre (front slabs go first)
+    let j = 1;
+    while (j <= RD.dice && diceZ(j, RD) >= c.z) j++;
+    j = Math.min(j, RD.dice);
+    c.tRel = diceTime(j, RD) + 0.02 + r() * 0.12 + (1 - c.y / YEXT) * 0.05;
+    c.dur = Math.min(0.42 + r() * 0.26, Math.max(0.2, RD.act + RD.hold * 0.7 - c.tRel));   // every cube lands before the round ends
+  });
+  const { A, B, Hh, cx, cz } = HEAP;
+  const targets = [];
+  while (targets.length < n) {
+    const x = (r() * 2 - 1) * A, z = (r() * 2 - 1) * B, y = r() * Hh;
+    const h = Hh * Math.pow(Math.max(0, 1 - Math.hypot(x / A, z / B)), 0.9);
+    if (y < h) targets.push({ x: x + cx, y: y + sVis * 0.45, z: z + cz });
+  }
+  targets.sort((a, b) => a.y - b.y);
+  const byRel = cells.map((c, i) => i).sort((a, b) => cells[a].tRel - cells[b].tRel);
+  const CH = Math.max(8, Math.ceil(n / 60));
+  for (let c0 = 0; c0 < n; c0 += CH) {     // keep x roughly continuous inside each layer of the heap
+    const ids = byRel.slice(c0, c0 + CH).sort((a, b) => cells[a].x - cells[b].x);
+    const tg = targets.slice(c0, c0 + CH).sort((a, b) => a.x - b.x);
+    ids.forEach((ci, q) => { cells[ci].t = tg[q]; });
+  }
+  cells.forEach((c) => { c.rx = (r() - 0.5) * 5; c.ry = (r() - 0.5) * 3; c.rz = (r() - 0.5) * 5; c.restY = (r() - 0.5) * 1.2; c.arc = 0.06 + r() * 0.16; });
+  const D = { sVis, cells, n, exact, trueCount };
+  cache.set(RD.i, D);
+  return D;
+}
+
+const boxGeo = new THREE.BoxGeometry(1, 1, 1);
+const aOrig = new THREE.InstancedBufferAttribute(new Float32Array(MAXI * 3), 3);
+boxGeo.setAttribute('aOrig', aOrig);
+const cubes = new THREE.InstancedMesh(boxGeo, cubeMat, MAXI);
+cubes.castShadow = true; cubes.receiveShadow = true; cubes.frustumCulled = false;
+cubes.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+frame.add(cubes);
+let cubesFor = -1;
+
+// ------------------------------------------------------------------ camera fit: the object (then the heap) fills the frame
+// Measured on surface points projected by the camera (not a bounding box), so every object fills the frame the same way.
+function fitView(look, pts, fx, fy) {     // moves `look` to the centre of what is seen and returns the distance
+  let d = 10;
+  const v = new THREE.Vector3(), right = new THREE.Vector3(), up = new THREE.Vector3();
+  for (let it = 0; it < 8; it++) {
+    camera.position.copy(look).addScaledVector(CAMDIR, d); camera.lookAt(look); camera.updateMatrixWorld();
+    let x0 = 1, x1 = -1, y0 = 1, y1 = -1;
+    for (const p of pts) { v.copy(p).project(camera); x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y); }
+    const hh = d * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)), hw = hh * camera.aspect;
+    right.setFromMatrixColumn(camera.matrixWorld, 0); up.setFromMatrixColumn(camera.matrixWorld, 1);
+    look.addScaledVector(right, (x0 + x1) / 2 * hw).addScaledVector(up, (y0 + y1) / 2 * hh);
+    d *= Math.max((x1 - x0) / 2 / fx, (y1 - y0) / 2 / fy);
+  }
+  return d;
+}
+frame.updateMatrixWorld(true); obj.updateMatrixWorld(true);
+const LOOK0 = new THREE.Vector3(0, YEXT * 0.5, 0).applyMatrix4(frame.matrixWorld);
+const LOOK1 = new THREE.Vector3(HEAP.cx, HEAP.Hh * 0.35, HEAP.cz).applyMatrix4(frame.matrixWorld);
+const surfPts = [];
+{ const P = geo.attributes.position, step = Math.max(1, Math.floor(P.count / 4000));
+  for (let i = 0; i < P.count; i += step) surfPts.push(new THREE.Vector3().fromBufferAttribute(P, i).applyMatrix4(obj.matrixWorld)); }
+const heapPts = [new THREE.Vector3(HEAP.cx, HEAP.Hh, HEAP.cz)];
+for (let a = 0; a < 64; a++) heapPts.push(new THREE.Vector3(HEAP.cx + HEAP.A * Math.cos(a / 64 * 2 * Math.PI), 0.02, HEAP.cz + HEAP.B * Math.sin(a / 64 * 2 * Math.PI)));
+heapPts.forEach((p) => p.applyMatrix4(frame.matrixWorld));
+const D0 = fitView(LOOK0, surfPts, FILL, 0.6);
+const D1 = fitView(LOOK1, heapPts, Math.min(0.9, FILL + 0.08), 0.6);
+
+// ------------------------------------------------------------------ knife strokes
+function strokeAt(tt, RD) {
+  const N = RD.slice, M = RD.dice;
+  if (tt < RD.Ts + 0.1) {
+    let k = 1; while (k <= N && sliceTime(k, RD) <= tt) k++;
+    if (k > N) {
+      const ph = clamp((tt - sliceTime(N, RD)) / Math.max(0.05, RD.Ts + 0.1 - sliceTime(N, RD)));
+      return { mode: 'slice', x: sliceX(N, RD) - 0.1 * ph, y: lerp(0, 1.1, ease.outCubic(ph)), dt: 1 };
+    }
+    const t0 = k === 1 ? 0 : sliceTime(k - 1, RD), t1 = sliceTime(k, RD), dt = k === 1 ? 1 : t1 - t0;
+    const ph = clamp((tt - t0) / (t1 - t0));
+    const top = YTOP + Math.min(0.5, 0.06 + 1.3 * dt);
+    const x = k === 1 ? lerp(XMAXf + 0.3, sliceX(1, RD), ease.inOutSine(clamp(ph * 1.5))) : lerp(sliceX(k - 1, RD), sliceX(k, RD), ease.inOutSine(clamp(ph * 1.6)));
+    return { mode: 'slice', x, y: top * Math.pow(Math.sin(Math.PI * ph), 0.6), dt };
+  }
+  let j = 1; while (j <= M && diceTime(j, RD) <= tt) j++;
+  if (j > M) { const ph = clamp((tt - diceTime(M, RD)) / 0.5); return { mode: 'dice', z: diceZ(M, RD) - 0.1 * ph, y: lerp(0, YTOP + 1.0, ease.inOutCubic(ph)), slide: 0, dt: 1 }; }
+  const t0 = j === 1 ? RD.Ts + 0.1 : diceTime(j - 1, RD), t1 = diceTime(j, RD), dt = j === 1 ? 1 : t1 - t0;
+  const ph = clamp((tt - t0) / (t1 - t0));
+  const top = YTOP + Math.min(0.45, 0.05 + 1.2 * dt);
+  const z = j === 1 ? lerp(ZMAXf + 0.4, diceZ(1, RD), ease.inOutSine(ph)) : lerp(diceZ(j - 1, RD), diceZ(j, RD), ease.inOutSine(clamp(ph * 1.6)));
+  return { mode: 'dice', z, y: top * Math.pow(Math.sin(Math.PI * ph), 0.6), slide: Math.sin(Math.PI * ph) * 0.12, dt };
+}
+function applyStroke(h, st) {
+  if (st.mode === 'slice') poseKnife(h, 'slice', st.x, st.y);
+  else poseKnife(h, 'dice', BLADE_D / 2 + st.slide, st.y, st.z);
+}
+const setOpacity = (h, a, solid) => h.children[0].traverse((o) => { if (o.material) { o.material.opacity = a; o.material.transparent = !solid; o.material.depthWrite = solid; } });
+
+// ------------------------------------------------------------------ seek
+const fmt = (v) => Math.round(v).toLocaleString('en-US');
+const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e3 = new THREE.Euler(), p3 = new THREE.Vector3(), s3 = new THREE.Vector3();
+const elCuts = document.querySelector('#cuts .n'), elCubes = document.querySelector('#cubes .n');
+const LOOK = new THREE.Vector3();
+
+function seek(t) {
+  t = clamp(t, 0, DURATION - 1e-4);
+  const RD = ROUNDS.find((r) => t < r.end) || ROUNDS[ROUNDS.length - 1];
+  const tau = t - RD.start;
+  const D = roundData(RD);
+  U.uSlices.value = RD.slice + 1;
+  let ns = 0; while (ns < RD.slice && sliceTime(ns + 1, RD) <= tau) ns++;
+  let nd = 0; while (nd < RD.dice && diceTime(nd + 1, RD) <= tau) nd++;
+  if (XSEC) { ns = 0; nd = 0; }
+  U.uCuts.value = ns;
+  elCuts.textContent = fmt(ns + nd);
+
+  // camera: on the object while slicing, glides to the heap while the cubes fall (a cut back at the next round)
+  const cw = XSEC ? 0 : ease.inOutSine(clamp((tau - RD.Ts) / (RD.Td + 0.8)));
+  LOOK.lerpVectors(LOOK0, LOOK1, cw);
+  camera.position.copy(LOOK).addScaledVector(CAMDIR, lerp(D0, D1, cw)).add(new THREE.Vector3(Math.sin(t * 0.21) * 0.04, Math.sin(t * 0.17) * 0.02, 0));
+  camera.lookAt(LOOK);
+  camera.updateMatrixWorld();
+
+  const zc = XSEC ? ZMAXf - XSEC * ZEXT : nd === 0 ? 100 : diceZ(nd, RD);
+  frame.updateMatrixWorld(true);
+  clipPlane.set(new THREE.Vector3(0, 0, -1), zc).applyMatrix4(frame.matrixWorld);
+  obj.visible = nd < RD.dice;
+  cap.visible = obj.visible && (nd > 0 || !!XSEC);
+  cap.position.set(0, YEXT / 2, zc);
+  obj.updateMatrixWorld(true);
+  U.uToLocal.value.copy(obj.matrixWorld).invert();
+
+  const st = strokeAt(tau, RD);
+  const active = !XSEC && tau < RD.Ts + RD.Td + 0.6;
+  const blur = clamp((0.16 - st.dt) / 0.12);
+  for (const mode of ['slice', 'dice']) {
+    const K = KN[mode], on = active && st.mode === mode;
+    K.knife.visible = on;
+    if (on) { applyStroke(K.knife, st); setOpacity(K.knife, 1 - 0.7 * blur, blur < 0.5); }
+    K.ghosts.forEach((g, i) => {
+      const gs = on && blur > 0 ? strokeAt(tau - (i + 1) * 0.0045 * (1 + 4 * blur), RD) : null;
+      g.visible = !!gs && gs.mode === mode;
+      if (g.visible) { applyStroke(g, gs); setOpacity(g, 0.22 * blur * (1 - i / (GHOSTS + 1)), false); }
+    });
+  }
+
+  if (cubesFor !== RD.i) {     // a new round: new cube size, new cells
+    D.cells.forEach((c, i) => aOrig.array.set(c.o, i * 3));
+    aOrig.needsUpdate = true; U.uCube.value = D.sVis; cubesFor = RD.i;
+  }
+  let released = 0;
+  for (let i = 0; i < D.n; i++) {
+    const c = D.cells[i];
+    if (XSEC || tau < c.tRel) { p3.set(c.x, c.y, c.z); q.identity(); s3.setScalar(0); }
+    else {
+      released++;
+      const k = clamp((tau - c.tRel) / c.dur), kh = ease.outSine(k), kv = ease.inQuad(k);
+      p3.set(lerp(c.x, c.t.x, kh), k >= 1 ? c.t.y : lerp(c.y, c.t.y, kv) + Math.sin(Math.PI * k) * c.arc, lerp(c.z, c.t.z, kh));
+      const kr = ease.outCubic(k);
+      e3.set(c.rx * kr, c.ry * kr + c.restY, c.rz * kr); q.setFromEuler(e3);
+      s3.setScalar(D.sVis * 0.97);
+    }
+    m4.compose(p3, q, s3); cubes.setMatrixAt(i, m4);
+  }
+  cubes.count = D.n;
+  cubes.instanceMatrix.needsUpdate = true;
+  const shown = D.exact ? released : D.trueCount * released / Math.max(1, D.n);
+  elCubes.textContent = shown > 100000 ? '≈ ' + fmt(Math.round(shown / 1000) * 1000) : fmt(shown);
+  renderer.render(scene, camera);
+}
+
+// sound cues for audio.py, from the same formulas as the picture
+function events() {
+  return { obj: OBJ_ID, name: OBJ.name, sound: OBJ.sound || 'crisp', seed: SEED, duration: DURATION, fps: FPS,
+    rounds: ROUNDS.map((RD) => {
+      const D = roundData(RD);
+      return { start: RD.start, end: RD.end, cube: D.sVis, exact: D.exact,
+        slices: Array.from({ length: RD.slice }, (_, i) => +(RD.start + sliceTime(i + 1, RD)).toFixed(4)),
+        dice: Array.from({ length: RD.dice }, (_, i) => +(RD.start + diceTime(i + 1, RD)).toFixed(4)),
+        lands: D.cells.map((c) => +(RD.start + c.tRel + c.dur).toFixed(4)).sort((a, b) => a - b) };
+    }) };
+}
+// numbers for the title and the QA report
+function info() {
+  const last = ROUNDS[ROUNDS.length - 1], D = roundData(last);
+  return { obj: OBJ_ID, name: OBJ.name, sound: OBJ.sound || 'crisp', seed: SEED, variation: VAR, duration: DURATION,
+    triangles: geo.attributes.position.count / 3, volume: VOL,
+    rounds: ROUNDS.map((RD) => ({ slices: RD.slice, dice: RD.dice, cuts: RD.slice + RD.dice, cubes: Math.round(roundData(RD).trueCount), drawn: roundData(RD).n, start: RD.start, end: RD.end })),
+    finalCubes: Math.round(D.trueCount), firstCutaway: ROUNDS[0].start + ROUNDS[0].Ts + 0.5 };
+}
+window.FILM = { duration: DURATION, fps: FPS, width: W, height: H, seek, events, info };
+window.FILM_READY = document.fonts.load('600 40px Kanit').then(() => document.fonts.ready).then(() => { seek(0); return true; });
+if (!navigator.webdriver) { const t0 = performance.now(); const loop = () => { seek(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); }; loop(); }
+</script>
+</body>
+</html>

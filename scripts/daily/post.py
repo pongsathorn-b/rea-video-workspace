@@ -3,6 +3,7 @@
 
   python3 scripts/daily/post.py            upload, first comments, stats
   python3 scripts/daily/post.py --dry      say what would happen, change nothing
+  python3 scripts/daily/post.py --now 2026-12-06    publish that day's rendered episode right now (public), not at its time
 
 1. Upload: each `approved` episode whose day is today or within `upload_days_ahead` days, at most `uploads_per_run`
    per run (YouTube gives 10,000 quota units a day; one upload + thumbnail costs about 1,650). The video goes up
@@ -21,6 +22,7 @@ from common import ledger, config, save, LEDGER, EPISODES_OUT, now_utc
 from youtube import Client, YouTubeError, token_data
 
 DRY = '--dry' in sys.argv
+NOW = sys.argv[sys.argv.index('--now') + 1] if '--now' in sys.argv else None
 
 
 def main():
@@ -39,6 +41,15 @@ def main():
     today = now.astimezone(ZoneInfo(cfg['timezone'])).date()
     failed = False
 
+    if NOW:      # by hand: this day goes up now, public
+        e = next((x for x in led['episodes'] if x['date'] == NOW), None)
+        if not e or e['status'] not in ('rendered', 'approved') or e.get('video_id'):
+            print(f"::error::{NOW} is not a rendered episode waiting for upload ({e and e['status']})")
+            return 1
+        e.update(status='approved', approved_at=now_utc(), publish_now=True)
+        if not DRY:
+            save(LEDGER, led)
+
     # 1. uploads
     todo = sorted((e for e in led['episodes'] if e['status'] == 'approved' and not e.get('video_id')), key=lambda e: e['date'])
     budget = cfg.get('uploads_per_run', 2)
@@ -49,7 +60,7 @@ def main():
             if not DRY:
                 e['status'] = 'missed'; save(LEDGER, led)
             continue
-        if (d - today).days > cfg.get('upload_days_ahead', 2) or budget <= 0:
+        if not e.get('publish_now') and ((d - today).days > cfg.get('upload_days_ahead', 2) or budget <= 0):
             print(f"later   {e['date']} {e['obj']}")
             continue
         budget -= 1
@@ -60,7 +71,7 @@ def main():
         subprocess.run(['gh', 'release', 'download', e.get('release', f"ep-{e['date']}"), '-D', folder, '--clobber',
                         '-p', 'episode.mp4', '-p', 'thumb.jpg', '-p', 'metadata.json'], check=True)
         md = json.load(open(os.path.join(folder, 'metadata.json')))
-        at = dt.datetime.fromisoformat(md['publish_at'])
+        at = now if e.pop('publish_now', False) else dt.datetime.fromisoformat(md['publish_at'])
         later = at > now + dt.timedelta(minutes=20)
         body = {'snippet': {'title': md['title'], 'description': md['description'], 'tags': md['tags'],
                             'categoryId': md.get('category_id', '24'), 'defaultLanguage': md.get('language', 'en'),

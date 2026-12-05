@@ -13,6 +13,9 @@ on:
       dry:
         description: "Dry run: say what would happen, upload nothing"
         default: "false"
+      now:
+        description: "Publish this day's rendered episode right now, public (YYYY-MM-DD). Empty = normal schedule"
+        default: ""
 
 permissions:
   contents: write
@@ -36,7 +39,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd scripts/daily
-          if [ "${{ inputs.dry }}" = "true" ]; then python3 post.py --dry; else python3 post.py; fi
+          args=(); [ "${{ inputs.dry }}" = "true" ] && args+=(--dry); [ -n "${{ inputs.now }}" ] && args+=(--now "${{ inputs.now }}")
+          python3 post.py "${args[@]}"
       - name: Feedback report, commit the ledger
         if: always()
         run: |

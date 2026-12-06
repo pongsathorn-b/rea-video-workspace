@@ -184,7 +184,7 @@ const LOOKP = { roughness: 0.5, ...OBJ.look };
 // look.glow: the object lights itself with its own colours (the Sun); added after the colour is set
 const GLOW = LOOKP.glow ? ` totalEmissiveRadiance += diffuseColor.rgb * ${LOOKP.glow.toFixed(3)};` : '';
 const U = { uCuts: { value: 0 }, uSlices: { value: 9 }, uXmin: { value: XMIN }, uXext: { value: XEXT }, uCube: { value: 0.1 },
-            uLCuts: { value: 0 }, uLayers: { value: 2 }, uYmin: { value: BB.min.y }, uYext: { value: YEXT },
+            uLCuts: { value: 0 }, uLayers: { value: 2 }, uYmin: { value: BB.min.y }, uYext: { value: YEXT }, uGap: { value: 0 },
             uToLocal: { value: new THREE.Matrix4() } };
 const clipPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 100);
 const GLSL_HEAD = `uniform float uCuts; uniform float uSlices; uniform float uXmin; uniform float uXext;
@@ -225,8 +225,22 @@ function withColor(m, vertexDecl, vertexBody, fragDecl, fragBody) {
   };
   return m;
 }
-const skinMat = withColor(physical({ clip: true }), 'varying vec3 vObj;', ['#include <begin_vertex>', 'vObj = position;'], 'varying vec3 vObj;',
+// the slices part a little as they are cut (uGap): each vertex moves with its slice, so the skin stretched across a
+// cut is the gap; there we show the flesh of the cut face (a coloured band per cut, like a sliced cake)
+const skinMat = withColor(physical({ clip: true }),
+  'varying vec3 vObj; varying float vX; uniform float uGap; uniform float uCuts; uniform float uSlices; uniform float uXmin; uniform float uXext;',
+  ['#include <begin_vertex>', `vObj = position;
+    float mv = min(uCuts, floor((1.0 - (position.x - uXmin) / uXext) * uSlices));
+    transformed.x += uGap * (uCuts * 0.5 - mv);
+    vX = transformed.x;`],
+  'varying vec3 vObj; varying float vX; uniform float uGap;',
   `diffuseColor.rgb = pow(skinColor(vObj), vec3(2.2));${GLOW}
+   float sb = (vObj.x - uXmin) / uXext, mf = min(uCuts, floor((1.0 - sb) * uSlices));
+   if (uGap > 0.0 && abs(vX - (vObj.x + uGap * (uCuts * 0.5 - mf))) > uGap * 0.12) {      // inside a gap: the cut face
+     float kk = clamp(floor((1.0 - sb) * uSlices + 0.5), 1.0, max(uCuts, 1.0));
+     vec3 pc = vec3(uXmin + (1.0 - kk / uSlices) * uXext, vObj.y * 0.96, vObj.z * 0.96);
+     diffuseColor.rgb = pow(fleshColor(pc), vec3(2.2)) * 0.72;
+   }
    diffuseColor.rgb *= (1.0 - 0.6 * sliceLine((vObj.x - uXmin) / uXext)) * (1.0 - 0.6 * layerLine((vObj.y - uYmin) / uYext));`);
 const capMat = withColor(physical({ roughness: Math.max(0.35, LOOKP.roughness), clearcoat: 0, iridescence: 0, flatShading: false, transmission: 0, ...(OBJ.capLook || {}),
     opacity: LOOKP.transparent ? Math.min(1, (LOOKP.opacity ?? 1) + 0.2) : 1 }),
@@ -621,6 +635,8 @@ function seek(t) {
   let nd = 0; while (nd < RD.dice && diceTime(nd + 1, RD) <= tau) nd++;
   if (XSEC) { ns = 0; nl = 0; nd = 0; }
   U.uCuts.value = ns; U.uLayers.value = RD.layers + 1; U.uLCuts.value = nl;
+  // the slices stand a little apart while slicing, and are pushed back together before the dice cuts
+  U.uGap.value = XSEC ? 0 : Math.min(0.045 * FIT, 0.3 * XEXT / (RD.slice + 1)) * (1 - ease.inOutSine(clamp((tau - DSTART(RD) + 0.05) / 0.35)));
   elCuts.textContent = fmt(ns + nl + nd);
 
   // camera: on the object while slicing, glides to the heap while the cubes fall (a cut back at the next round)

@@ -25,10 +25,10 @@
    "thumbnail": true,
    "comment_id": "Ugx2fBljlULngO8SDE94AaABAg",
    "stats": {
-    "views": 4132,
-    "likes": 43,
+    "views": 4287,
+    "likes": 45,
     "comments": 2,
-    "updated": "2026-12-06T13:39:01+00:00"
+    "updated": "2026-12-06T14:46:32+00:00"
    },
    "thumb_final": "2026-12-05T15:55:00+00:00"
   },
@@ -55,10 +55,10 @@
    "title": "Mars vs 2,967 Knife Cuts 🔴",
    "thumbnail": true,
    "stats": {
-    "views": 1254,
+    "views": 1255,
     "likes": 15,
     "comments": 1,
-    "updated": "2026-12-06T13:39:01+00:00"
+    "updated": "2026-12-06T14:46:32+00:00"
    },
    "comment_id": "UgwNhzUhyrBhX0OAEjp4AaABAg",
    "thumb_final": "2026-12-05T15:55:00+00:00"
@@ -68,7 +68,7 @@
    "obj": "soap",
    "category": "materials",
    "seed": 261147,
-   "status": "scheduled",
+   "status": "published",
    "planned_at": "2026-12-05T09:44:35+00:00",
    "why": [
     "category materials drawn from food 25%, gems 25%, materials 25%, space 25% (equal: no audience data yet)",
@@ -100,11 +100,12 @@
    "title": "What's Inside a Bar of Soap? 76 Million Cubes Later 🧼",
    "thumbnail": true,
    "stats": {
-    "views": 0,
+    "views": 1,
     "likes": 0,
     "comments": 0,
-    "updated": "2026-12-06T13:39:01+00:00"
-   }
+    "updated": "2026-12-06T14:46:32+00:00"
+   },
+   "thumb_final": "2026-12-06T14:46:38+00:00"
   },
   {
    "date": "2026-12-08",
@@ -150,11 +151,12 @@
    "title": "I Cut an Amethyst Crystal into 28 Million Pieces 💎",
    "thumbnail": true,
    "stats": {
-    "views": 0,
+    "views": 1,
     "likes": 0,
     "comments": 0,
-    "updated": "2026-12-06T13:39:01+00:00"
-   }
+    "updated": "2026-12-06T14:46:32+00:00"
+   },
+   "thumb_final": "2026-12-06T14:46:43+00:00"
   },
   {
    "date": "2026-12-09",

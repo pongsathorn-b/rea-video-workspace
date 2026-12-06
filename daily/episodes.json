@@ -66,7 +66,7 @@
    "obj": "soap",
    "category": "materials",
    "seed": 261147,
-   "status": "planned",
+   "status": "rendered",
    "planned_at": "2026-12-05T09:44:35+00:00",
    "why": [
     "category materials drawn from food 25%, gems 25%, materials 25%, space 25% (equal: no audience data yet)",
@@ -85,14 +85,17 @@
      "at": "2026-12-05T10:54:04+00:00",
      "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/47510061986"
     }
-   ]
+   ],
+   "release": "ep-2026-12-07",
+   "rendered_at": "2026-12-06T11:34:57+00:00",
+   "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/47639027621"
   },
   {
    "date": "2026-12-08",
    "obj": "crystal",
    "category": "gems",
    "seed": 261148,
-   "status": "planned",
+   "status": "failed",
    "planned_at": "2026-12-05T09:44:35+00:00",
    "why": [
     "category gems drawn from food 25%, gems 25%, materials 25%, space 25% (equal: no audience data yet)",
@@ -117,68 +120,84 @@
      "at": "2026-12-05T10:54:04+00:00",
      "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/47510061986"
     }
-   ]
+   ],
+   "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/47639027621",
+   "failed_at": "2026-12-06T11:34:57+00:00"
   },
   {
    "date": "2026-12-09",
    "obj": "kiwi",
    "category": "food",
    "seed": 261149,
-   "status": "planned",
+   "status": "rendered",
    "planned_at": "2026-12-05T09:44:35+00:00",
    "why": [
     "category food drawn from food 33%, materials 33%, space 33% (equal: no audience data yet)",
     "kiwi: never used"
-   ]
+   ],
+   "release": "ep-2026-12-09",
+   "rendered_at": "2026-12-06T11:34:57+00:00",
+   "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/47639027621"
   },
   {
    "date": "2026-12-10",
    "obj": "egg",
    "category": "food",
    "seed": 261150,
-   "status": "planned",
+   "status": "rendered",
    "planned_at": "2026-12-05T09:44:35+00:00",
    "why": [
     "category food drawn from food 33%, materials 33%, space 33% (equal: no audience data yet)",
     "egg: never used"
-   ]
+   ],
+   "release": "ep-2026-12-10",
+   "rendered_at": "2026-12-06T11:34:57+00:00",
+   "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/47639027621"
   },
   {
    "date": "2026-12-11",
    "obj": "stone",
    "category": "materials",
    "seed": 261151,
-   "status": "planned",
+   "status": "rendered",
    "planned_at": "2026-12-05T09:44:35+00:00",
    "why": [
     "\"food\" ran 2 days in a row: skipped today",
     "category materials drawn from materials 50%, space 50% (equal: no audience data yet)",
     "stone: never used"
-   ]
+   ],
+   "release": "ep-2026-12-11",
+   "rendered_at": "2026-12-06T11:34:57+00:00",
+   "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/47639027621"
   },
   {
    "date": "2026-12-12",
    "obj": "jelly",
    "category": "food",
    "seed": 261152,
-   "status": "planned",
+   "status": "failed",
    "planned_at": "2026-12-05T09:44:35+00:00",
    "why": [
     "category food drawn from food 33%, materials 33%, space 33% (equal: no audience data yet)",
     "jelly: never used"
-   ]
+   ],
+   "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/47639027621",
+   "failed_at": "2026-12-06T11:34:57+00:00"
   },
   {
    "date": "2026-12-13",
    "obj": "pluto",
    "category": "space",
    "seed": 261153,
-   "status": "planned",
+   "status": "rendered",
    "planned_at": "2026-12-06T10:33:10+00:00",
    "why": [
     "category space drawn from food 25%, gems 25%, materials 25%, space 25% (equal: no audience data yet)",
     "pluto: never used"
-   ]
+   ],
+   "release": "ep-2026-12-13",
+   "rendered_at": "2026-12-06T11:34:57+00:00",
+   "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/47639027621"
   }
  ]
 }

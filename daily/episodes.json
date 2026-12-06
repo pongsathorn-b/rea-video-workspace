@@ -163,7 +163,7 @@
    "obj": "kiwi",
    "category": "food",
    "seed": 261149,
-   "status": "failed",
+   "status": "rendered",
    "planned_at": "2026-12-05T09:44:35+00:00",
    "why": [
     "category food drawn from food 33%, materials 33%, space 33% (equal: no audience data yet)",
@@ -171,15 +171,16 @@
     "re-rendered with the new cut style (parted slices, layered grooves, steel knife)"
    ],
    "release": "ep-2026-12-09",
-   "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/47672609257",
-   "failed_at": "2026-12-06T16:28:58+00:00"
+   "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/47673343351",
+   "failed_at": "2026-12-06T16:28:58+00:00",
+   "rendered_at": "2026-12-06T17:31:43+00:00"
   },
   {
    "date": "2026-12-10",
    "obj": "egg",
    "category": "food",
    "seed": 261150,
-   "status": "failed",
+   "status": "rendered",
    "planned_at": "2026-12-05T09:44:35+00:00",
    "why": [
     "category food drawn from food 33%, materials 33%, space 33% (equal: no audience data yet)",
@@ -187,15 +188,16 @@
     "re-rendered with the new cut style (parted slices, layered grooves, steel knife)"
    ],
    "release": "ep-2026-12-10",
-   "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/47672609257",
-   "failed_at": "2026-12-06T16:28:58+00:00"
+   "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/47673343351",
+   "failed_at": "2026-12-06T16:28:58+00:00",
+   "rendered_at": "2026-12-06T17:31:43+00:00"
   },
   {
    "date": "2026-12-11",
    "obj": "stone",
    "category": "materials",
    "seed": 261151,
-   "status": "failed",
+   "status": "rendered",
    "planned_at": "2026-12-05T09:44:35+00:00",
    "why": [
     "\"food\" ran 2 days in a row: skipped today",
@@ -204,31 +206,33 @@
     "re-rendered with the new cut style (parted slices, layered grooves, steel knife)"
    ],
    "release": "ep-2026-12-11",
-   "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/47672609257",
-   "failed_at": "2026-12-06T16:28:58+00:00"
+   "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/47673343351",
+   "failed_at": "2026-12-06T16:28:58+00:00",
+   "rendered_at": "2026-12-06T17:31:43+00:00"
   },
   {
    "date": "2026-12-12",
    "obj": "jelly",
    "category": "food",
    "seed": 261152,
-   "status": "failed",
+   "status": "rendered",
    "planned_at": "2026-12-05T09:44:35+00:00",
    "why": [
     "category food drawn from food 33%, materials 33%, space 33% (equal: no audience data yet)",
     "jelly: never used",
     "re-rendered with the new cut style (parted slices, layered grooves, steel knife)"
    ],
-   "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/47672609257",
+   "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/47673343351",
    "release": "ep-2026-12-12",
-   "failed_at": "2026-12-06T16:28:58+00:00"
+   "failed_at": "2026-12-06T16:28:58+00:00",
+   "rendered_at": "2026-12-06T17:31:43+00:00"
   },
   {
    "date": "2026-12-13",
    "obj": "pluto",
    "category": "space",
    "seed": 261153,
-   "status": "failed",
+   "status": "rendered",
    "planned_at": "2026-12-06T10:33:10+00:00",
    "why": [
     "category space drawn from food 25%, gems 25%, materials 25%, space 25% (equal: no audience data yet)",
@@ -236,8 +240,9 @@
     "re-rendered with the new cut style (parted slices, layered grooves, steel knife)"
    ],
    "release": "ep-2026-12-13",
-   "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/47672609257",
-   "failed_at": "2026-12-06T16:28:58+00:00"
+   "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/47673343351",
+   "failed_at": "2026-12-06T16:28:58+00:00",
+   "rendered_at": "2026-12-06T17:31:43+00:00"
   }
  ]
 }

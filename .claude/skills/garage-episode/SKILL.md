@@ -85,3 +85,6 @@ python3 codefilm/films/<film>/analyse_song.py out/<film>/beat/stems/htdemucs/mix
 - A material array (`[mat(c)]`) on a geometry without groups, such as LatheGeometry, draws nothing. Use one material.
 - Keep signs above the hosts out of the subtitle band in close-ups (raise them, or hide them in that shot).
 - Episode 2 (`bowl-flip`, ชามเขียวคว่ำเช้าชามขาวคว่ำค่ำ): Suno added a 7 s intro and sang the line 3x in the hook, 6x after the stutter and 2x at half speed.
+- Episode 3 (`giant-chase`, ยักษ์ใหญ่ไล่ยักษ์เล็กยักษ์เล็กไล่ยักษ์ใหญ่): with the no-intro template the take opened on the hook (clip0 = 0).
+  Check what an upload really is (Whisper the vocal): this one was named after the soldier song. When onsets double on hard consonants,
+  time the karaoke from a 16th-step rhythm template snapped to onsets (`tpl_syl`/`fast_syl` in its `make_script.py`).

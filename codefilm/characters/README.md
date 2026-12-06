@@ -38,4 +38,4 @@ animateDecks(D, t, (t - origin) / beatLen);
 poses: `idle` `scratch` `point` `hype` `shrug` `fail` · faces: `happy` `smug` `shock` `fail` `laugh` · `shades` 0..1 · `mouth` 0..1
 
 **เสียงประจำตัว (ใส่ใน Suno style):** `rooster crow sample chopped into the drop` ให้เสียงไก่ขันเป็นเสียงประจำตอน drop ทุกเพลง
-และเนื้อเพลงเปิดด้วย `[Intro] Gor Gai on the decks!`
+และใส่ `(Gor Gai on the decks!)` ตรงท่อน `[Drop]` (เพลงต้องเปิดด้วย hook เสมอ ห้ามมีอะไรนำหน้า)

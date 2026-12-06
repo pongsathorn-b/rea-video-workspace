@@ -25,11 +25,9 @@ UK garage, 2-step, 135 BPM, B-flat minor, starts immediately with the vocal hook
 ```
 
 ## Lyrics template (Claude fills LINE, the word glosses, the verse, the fail)
+The song must open on the hook (the user's rule: first second = the line). The DJ tag "Gor Gai on the decks!" goes on the drop, never before the hook.
 The Thai line is ALWAYS written joined, no spaces (the user's rule), in lyrics, subtitles, cover and caption.
 ```
-[Intro]
-Gor Gai on the decks!
-
 [Hook, full beat from the first second]
 LINE
 LINE
@@ -52,6 +50,7 @@ LINE
 LINE
 
 [Drop]
+(Gor Gai on the decks!)
 [Verse, UK garage rap]
 4 English lines telling the line's story, the last one: my tongue lost the fight
 

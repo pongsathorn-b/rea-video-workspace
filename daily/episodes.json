@@ -25,10 +25,10 @@
    "thumbnail": true,
    "comment_id": "Ugx2fBljlULngO8SDE94AaABAg",
    "stats": {
-    "views": 4486,
+    "views": 4538,
     "likes": 46,
     "comments": 2,
-    "updated": "2026-12-06T16:29:11+00:00"
+    "updated": "2026-12-06T17:32:14+00:00"
    },
    "thumb_final": "2026-12-06T14:51:10+00:00"
   },
@@ -58,7 +58,7 @@
     "views": 1257,
     "likes": 15,
     "comments": 1,
-    "updated": "2026-12-06T16:29:11+00:00"
+    "updated": "2026-12-06T17:32:14+00:00"
    },
    "comment_id": "UgwNhzUhyrBhX0OAEjp4AaABAg",
    "thumb_final": "2026-12-06T14:51:15+00:00"
@@ -100,10 +100,10 @@
    "title": "What's Inside a Bar of Soap? 76 Million Cubes Later 🧼",
    "thumbnail": true,
    "stats": {
-    "views": 832,
+    "views": 874,
     "likes": 10,
     "comments": 1,
-    "updated": "2026-12-06T16:29:11+00:00"
+    "updated": "2026-12-06T17:32:14+00:00"
    },
    "thumb_final": "2026-12-06T14:51:19+00:00"
   },
@@ -154,7 +154,7 @@
     "views": 1,
     "likes": 0,
     "comments": 0,
-    "updated": "2026-12-06T16:29:11+00:00"
+    "updated": "2026-12-06T17:32:14+00:00"
    },
    "thumb_final": "2026-12-06T14:51:22+00:00"
   },
@@ -163,7 +163,7 @@
    "obj": "kiwi",
    "category": "food",
    "seed": 261149,
-   "status": "approved",
+   "status": "scheduled",
    "planned_at": "2026-12-05T09:44:35+00:00",
    "why": [
     "category food drawn from food 33%, materials 33%, space 33% (equal: no audience data yet)",
@@ -174,7 +174,20 @@
    "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/47673343351",
    "failed_at": "2026-12-06T16:28:58+00:00",
    "rendered_at": "2026-12-06T17:31:43+00:00",
-   "approved_at": "2026-12-06T17:31:58+00:00"
+   "approved_at": "2026-12-06T17:31:58+00:00",
+   "video_id": "GEEQG6YKtPQ",
+   "url": "https://youtube.com/shorts/GEEQG6YKtPQ",
+   "uploaded_at": "2026-12-06T17:32:11+00:00",
+   "published_at": "2026-12-09T11:00:00+00:00",
+   "first_comment": "Round 1 or round 6: which one was more satisfying? 👇",
+   "title": "A Kiwi vs 3,424 Knife Cuts 🥝",
+   "thumbnail": true,
+   "stats": {
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "updated": "2026-12-06T17:32:14+00:00"
+   }
   },
   {
    "date": "2026-12-10",

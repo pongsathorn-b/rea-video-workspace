@@ -213,7 +213,7 @@
    "seed": 261151,
    "mode": "unbreakable",
    "scale_fact": "Hardness -1: even TNT can't scratch Bedrock!",
-   "status": "rendered",
+   "status": "approved",
    "planned_at": "2026-12-06T18:40:00+00:00",
    "why": [
     "v2 viral launch lineup: Unbreakable Bedrock -> Steel Shatter -> Plasma Blade climax",
@@ -221,7 +221,8 @@
    ],
    "release": "ep-2026-12-11",
    "rendered_at": "2026-12-06T19:31:00+00:00",
-   "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/47688941027"
+   "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/47688941027",
+   "approved_at": "2026-12-06T19:31:16+00:00"
   },
   {
    "date": "2026-12-12",
@@ -230,7 +231,7 @@
    "seed": 261152,
    "mode": "cake",
    "scale_fact": "Mangoes are related to cashews and pistachios!",
-   "status": "rendered",
+   "status": "approved",
    "planned_at": "2026-12-06T18:40:00+00:00",
    "why": [
     "v2 viral launch lineup: Is This Mango Real or Cake? plot-twist reveal",
@@ -238,7 +239,8 @@
    ],
    "release": "ep-2026-12-12",
    "rendered_at": "2026-12-06T19:31:00+00:00",
-   "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/47688941027"
+   "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/47688941027",
+   "approved_at": "2026-12-06T19:31:16+00:00"
   },
   {
    "date": "2026-12-13",
@@ -247,7 +249,7 @@
    "seed": 261153,
    "mode": "standard",
    "scale_fact": "Pluto's white heart is a 1,000 km nitrogen glacier!",
-   "status": "rendered",
+   "status": "approved",
    "planned_at": "2026-12-06T18:40:00+00:00",
    "why": [
     "v2 viral launch lineup: matte realistic Pluto + nitrogen glacier scale fact",
@@ -255,7 +257,8 @@
    ],
    "release": "ep-2026-12-13",
    "rendered_at": "2026-12-06T19:31:00+00:00",
-   "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/47688941027"
+   "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/47688941027",
+   "approved_at": "2026-12-06T19:31:16+00:00"
   }
  ]
 }

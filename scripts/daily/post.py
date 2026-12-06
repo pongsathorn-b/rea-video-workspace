@@ -14,6 +14,8 @@
    video went public. (Pinning is not possible through the API: pin it in YouTube Studio if you want.)
 3. Stats: views, likes, comments for the feedback loop (scripts/daily/score.py); `views_48h` is kept once a video
    is `score_after_hours` old.
+4. Cover again: once YouTube has finished processing a video, its thumb.jpg is set a second time (`thumb_final`):
+   a cover set right after the upload is often dropped for Shorts.
 The channel is checked first: if `channel_id` in daily/config.json does not match the token's channel, nothing
 is uploaded. Needs YT_TOKEN_JSON (or YT_TOKEN_FILE) and the gh CLI (release download).
 """
@@ -71,7 +73,7 @@ def main():
         subprocess.run(['gh', 'release', 'download', e.get('release', f"ep-{date}"), '-D', folder, '--clobber', '-p', 'thumb.jpg'], check=True)
         try:
             yt.thumbnail(e['video_id'], os.path.join(folder, 'thumb.jpg'))
-            e['thumbnail'] = True; save(LEDGER, led)
+            e['thumbnail'] = True; e['thumb_final'] = now_utc(); save(LEDGER, led)
             print(f"THUMB   {date} {e['obj']}: new cover set")
         except YouTubeError as err:
             print(f"::error::thumbnail {date}: {err}"); failed = True
@@ -164,6 +166,22 @@ def main():
             s['updated'] = now_utc()
         save(LEDGER, led)
         print(f'stats: {len(items)} videos')
+
+        # 4. cover, again: a thumbnail set seconds after the upload, while YouTube is still processing the video,
+        #    is often dropped for Shorts (the grid shows a random frame). Set it once more after processing is done.
+        for e in live:
+            it = items.get(e['video_id'])
+            if e.get('thumb_final') or not it or it.get('status', {}).get('uploadStatus') != 'processed':
+                continue
+            folder = os.path.join(EPISODES_OUT, e['date'])
+            try:
+                subprocess.run(['gh', 'release', 'download', e.get('release', f"ep-{e['date']}"), '-D', folder, '--clobber',
+                                '-p', 'thumb.jpg'], check=True)
+                yt.thumbnail(e['video_id'], os.path.join(folder, 'thumb.jpg'))
+                e['thumb_final'] = now_utc(); save(LEDGER, led)
+                print(f"COVER   {e['date']} {e['obj']}: set again after processing")
+            except (YouTubeError, subprocess.CalledProcessError) as err:
+                print(f"::warning::cover {e['date']}: {err}")
     return 1 if failed else 0
 
 

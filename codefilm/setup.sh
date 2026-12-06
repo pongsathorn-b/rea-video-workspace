@@ -10,8 +10,10 @@ need python3 "install Python 3.10+"
 need ffmpeg "macOS: brew install ffmpeg · Ubuntu: sudo apt install ffmpeg · Windows: winget install Gyan.FFmpeg"
 
 # 1) Playwright + Chromium (the renderer drives a headless browser, one page per worker)
+# three.js (3D films) always comes from codefilm/node_modules, even when Playwright is installed globally
 if node -e "require('playwright')" 2>/dev/null; then
   echo "✓ playwright already available"
+  [ -f "$HERE/node_modules/three/build/three.module.js" ] || (cd "$HERE" && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-audit --no-fund)
 else
   (cd "$HERE" && npm install --no-audit --no-fund)
   (cd "$HERE" && npx playwright install chromium)

@@ -5,7 +5,7 @@
 
 whole.png: the object untouched (a clean still near t=0); cubes.png: the first round's chunky cubes on the board
 (a clean still just before round 1 ends). Both 1080x1920 from the film with &clean=1.
-Output 1080x1920 JPEG under 2 MB (YouTube's limit). Big, bright, three short lines: readable at feed size.
+Output 1080x1920 JPEG under 2 MB (YouTube's limit). Big, bright, three short lines: readable at feed size, all inside the 4:5 middle band.
 """
 import json, os, sys
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
@@ -13,6 +13,9 @@ from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 FONT = os.path.join(os.path.dirname(__file__), '..', '..', 'codefilm', 'fonts', 'Kanit-SemiBold.ttf')
 W, H = 1080, 1920
 YELLOW, WHITE, BLACK = (255, 214, 0), (255, 255, 255), (0, 0, 0)
+# every word stays inside the middle 4:5 band: the channel's Shorts grid (about 3:5) and other surfaces crop the
+# top and bottom of a 9:16 cover
+SAFE0, SAFE1 = (H - W * 5 // 4) // 2, (H + W * 5 // 4) // 2      # 285 .. 1635
 
 
 def font_fit(draw, text, max_w, size):
@@ -63,7 +66,7 @@ def main(whole, cubes, md_path, info_path, out):
     bot = pop(zoom(Image.open(cubes).convert('RGB'), 1.2, 0.5, 0.42))
 
     # diagonal slash: before above, after below
-    y1, y2 = 1190, 1010       # the line runs from (0, y1) to (W, y2)
+    y1, y2 = 1100, 920        # the line runs from (0, y1) to (W, y2)
     mask = Image.new('L', (W, H), 0)
     ImageDraw.Draw(mask).polygon([(0, y1), (W, y2), (W, H), (0, H)], fill=255)
     im = Image.composite(bot, top, mask).convert('RGBA')
@@ -71,7 +74,7 @@ def main(whole, cubes, md_path, info_path, out):
     shade = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     sd = ImageDraw.Draw(shade)
     for y in range(H):
-        a = max(0, 1 - y / 420) ** 1.6 * 175 + max(0, (y - 1560) / 360) ** 1.6 * 200
+        a = max(0, 1 - y / 640) ** 1.4 * 170 + max(0, (y - 1300) / 620) ** 1.4 * 200
         sd.line([(0, y), (W, y)], fill=(0, 0, 0, int(min(255, a))))
     im.alpha_composite(shade)
     # the slash itself: a white blade line with a glow
@@ -81,12 +84,12 @@ def main(whole, cubes, md_path, info_path, out):
     ImageDraw.Draw(im).line([(0, y1), (W, y2)], fill=WHITE, width=10)
 
     d = ImageDraw.Draw(im)
-    paste_center(im, text_layer(name, font_fit(d, name, W - 120, 250), WHITE, 12), W / 2, 175)
+    paste_center(im, text_layer(name, font_fit(d, name, W - 120, 250), WHITE, 12), W / 2, SAFE0 + 110)
     band = f'{cuts:,} CUTS'
     ang = 9.5      # matches the slash
     paste_center(im, text_layer(band, font_fit(d, band, W - 160, 190), YELLOW, 12, ang), W / 2, (y1 + y2) / 2)
     tag = md['thumbnail_text']['bottom']          # e.g. 244 MILLION CUBES
-    paste_center(im, text_layer(tag, font_fit(d, tag, W - 110, 120), WHITE, 9), W / 2, 1790)
+    paste_center(im, text_layer(tag, font_fit(d, tag, W - 110, 120), WHITE, 9), W / 2, SAFE1 - 95)
 
     im = im.convert('RGB')
     q = 92

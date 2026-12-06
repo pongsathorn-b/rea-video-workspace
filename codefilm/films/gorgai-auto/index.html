@@ -276,20 +276,112 @@ if (THEME === 'clam-bear') {
     box(0.1, 0.12, 0.05, '#1d1726', sx, 0.32, 0.82, topShell, false);
   }
 
-  animHooks.push((t, bt, g) => {
-    const th = COVER ? 0.65 : (bt * 0.45);
-    const thBear = COVER ? 0.58 : (th + 0.38);
-    const thClam = COVER ? 2.45 : (th - 0.38);
-    bear.root.position.set(Math.cos(thBear) * R, Math.abs(Math.sin(bt * Math.PI * 2)) * 0.26 * g, Math.sin(thBear) * R);
-    bear.root.rotation.y = COVER ? -0.35 : (-thBear);
-    const sw = Math.sin(bt * Math.PI * 2) * 0.85 * g;
-    bear.legL.rotation.x = sw; bear.legR.rotation.x = -sw;
-    bear.armL.rotation.x = -2.2 + sw * 0.35; bear.armR.rotation.x = -2.2 - sw * 0.35; // arms up running in panic!
+  // ---- story: two grannies + timeline (hook chase -> Q&A pause -> build-up chase -> BITE -> hobbling party)
+  function makeGranny(shirt, pants) {
+    const c = makeChar({ skin: '#e0b48c', shirt, pants, hair: '#f1f1f1', shoes: '#5a3a2a', headS: 0.64 });
+    box(0.3, 0.26, 0.3, '#f1f1f1', 0, 0.78, -0.12, c.head); // bun
+    return c;
+  }
+  const gMii = makeGranny('#ffd23f', '#8a5bb0'), gMoi = makeGranny('#20c4b4', '#d95f7a'); // Mii owns the clam, Moi owns the bear
+  gMii.root.position.set(1.75, 0, -0.35); gMii.root.rotation.y = -0.3;
+  gMoi.root.position.set(-1.75, 0, -0.35); gMoi.root.rotation.y = 0.3;
 
-    clam.position.set(Math.cos(thClam) * R, 0.08 + Math.abs(Math.sin(bt * Math.PI * 2)) * 0.32 * g, Math.sin(thClam) * R);
-    clam.rotation.y = COVER ? 0.42 : (-thClam);
-    // chomp / bite animation synced to every beat!
-    topShell.rotation.x = COVER ? -0.58 : (-0.12 - 0.68 * Math.abs(Math.sin(bt * Math.PI * 2)));
+  const TQ0 = 12.1, TQ1 = 32.3, TB = S.fail ? S.fail[0] : 44.05, TD = S.drop_t ?? 47.6;
+  const sm = (x) => x * x * (3 - 2 * x);
+  const wrap = (a) => ((a + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
+  const FRONT = Math.PI / 2, A1 = 1.01 * (TQ0 - 0.1), PAUSE_TH = FRONT + 0.38, OFF = PAUSE_TH - A1;
+  const KB = (2 * Math.PI * 3 - 0.23) / ((TB - TQ1) * 1.8); // build-up chase ends at the front of the ring (bite spot)
+  function cbTh(t) {
+    if (t < TQ0 - 0.5) return OFF + 1.01 * t;
+    if (t < TQ0 + 0.3) { const a = t - (TQ0 - 0.5); return OFF + 1.01 * (TQ0 - 0.5) + 1.01 * (a - a * a / 1.6); }
+    if (t < TQ1) return PAUSE_TH;
+    const stuck = PAUSE_TH + KB * (TB - TQ1) * 1.8;
+    if (t < TB) { const x = (t - TQ1) / (TB - TQ1); return PAUSE_TH + KB * (TB - TQ1) * (x + 0.8 * x * x); }
+    if (t < TD) return stuck;
+    return stuck + 0.45 * Math.sin((t - TD) * 0.7) * Math.min(1, (t - TD) / 1.5); // hobbles side to side across the front
+  }
+  const CBS = { bx: 0, bz: 0 };
+  const CB_DJ_CLOSE = new Set(['S2_dj_decks', 'S4_dj_cta', 'S8_fail_dj', 'S9_go_push', 'S11_dj_hype', 'S13_dj_solo', 'S14_your_turn']);
+  window.cbCam = (t) => {
+    if (t >= TB - 1.0 && t < TD + 0.9) { // bite close-up that follows the bear, pulled back so the clam on his toe is in frame
+      const u = clamp((t - (TB - 1.0)) / (TD + 0.9 - (TB - 1.0)));
+      return { p: [lerp(1.2, 0.3, u), lerp(2.0, 1.7, u), lerp(10.6, 9.4, u)], l: [CBS.bx, 1.0, CBS.bz], fov: 40 };
+    }
+    const sh = (S.shots || []).find((x) => t >= x.t0 && t < x.t1);
+    if (sh && t >= TD + 0.9 && sh.name !== 'S10_drop_orbit') { // party: the hobbling bear is big in front, so shoot from higher / the side
+      const u = clamp((t - sh.t0) / Math.max(0.01, sh.t1 - sh.t0)), k = (S.shots.indexOf(sh)) % 2;
+      return k ? { p: [lerp(4.8, 3.6, u), 2.2, lerp(7.4, 8.2, u)], l: [-0.3, 1.2, 0.6], fov: 42 }
+               : { p: [lerp(-0.8, 0.8, u), 3.5, lerp(8.9, 8.1, u)], l: [0, 0.95, 0.8], fov: 42 };
+    }
+    if (sh && CB_DJ_CLOSE.has(sh.name)) { // DJ close-ups sit behind the bear/clam pass: use a medium stage shot instead
+      const u = clamp((t - sh.t0) / Math.max(0.01, sh.t1 - sh.t0));
+      return { p: [lerp(-0.7, 0.7, u), 2.3, lerp(8.4, 7.4, u)], l: [0, 1.45, 0.6], fov: 40 };
+    }
+    return null;
+  };
+
+  animHooks.push((t, bt, g) => {
+    const bS = Math.sin(bt * Math.PI * 2), bA = Math.abs(bS);
+    if (COVER) {
+      const thBear = 0.58, thClam = 2.45;
+      bear.root.position.set(Math.cos(thBear) * R, bA * 0.26 * g, Math.sin(thBear) * R); bear.root.rotation.y = -0.35;
+      bear.armL.rotation.x = -2.2; bear.armR.rotation.x = -2.2;
+      clam.position.set(Math.cos(thClam) * R, 0.08, Math.sin(thClam) * R); clam.rotation.y = 0.42; topShell.rotation.x = -0.58;
+      for (const c of [gMii, gMoi]) { c.armL.rotation.x = -2.6; c.armR.rotation.x = -2.6; }
+      return;
+    }
+    const thB = cbTh(t);
+    const gap = t < TQ1 ? 0.76 : t < TB - 0.6 ? lerp(0.76, 0.22, (t - TQ1) / (TB - 0.6 - TQ1)) : lerp(0.22, 0.04, clamp((t - (TB - 0.6)) / 0.6));
+    const thC = thB - gap;
+    const pause = sm(clamp((t - (TQ0 - 0.5)) / 0.8)) * (1 - sm(clamp((t - (TQ1 - 0.2)) / 0.7)));
+    const cardU = (id) => { const c = S.cards.find((x) => x.id === id); return c && t >= c.t0 && t < c.t1 ? (t - c.t0) / (c.t1 - c.t0) : -1; };
+    const hop = (u, h = 0.5) => (u < 0 ? 0 : Math.abs(Math.sin(u * Math.PI * 2)) * h);
+    const bitten = t >= TB, biteU = t - TB;
+
+    // ---- bear
+    const bx = Math.cos(thB) * R, bz = Math.sin(thB) * R;
+    let yaw = lerp(wrap(-thB), 0, pause), by = bA * 0.26 * g * (1 - pause);
+    const sw = bS * 0.85 * g * (1 - pause);
+    let lL = sw, lR = -sw, aL = lerp(-2.2 + sw * 0.35, -0.15, pause), aR = lerp(-2.2 - sw * 0.35, -0.15, pause), aRz = 0;
+    const bu = cardU('G5');
+    if (bu >= 0) { by += hop(bu, 0.45); aR = -2.9; aRz = Math.sin(t * 16) * 0.35; yaw = 0; }
+    if (bitten) {
+      yaw = -Math.tanh(bx * 2.5) * 1.1 + Math.sin(t * 6) * 0.25;
+      by = (biteU < 0.7 ? Math.sin(biteU / 0.7 * Math.PI) * 1.0 : 0) + bA * 0.38;
+      lL = -1.35; lR = bS * 0.4;
+      aL = -2.6 + Math.sin(t * 17) * 0.6; aR = -2.6 - Math.sin(t * 17) * 0.6; aRz = 0;
+    }
+    bear.root.position.set(bx, by, bz); bear.root.rotation.y = yaw;
+    bear.legL.rotation.x = lL; bear.legR.rotation.x = lR; bear.armL.rotation.x = aL; bear.armR.rotation.x = aR; bear.armR.rotation.z = aRz;
+    CBS.bx = bx; CBS.bz = bz;
+
+    // ---- clam
+    let cx, cz, cy, cyaw, shell;
+    if (!bitten) {
+      cx = Math.cos(thC) * R; cz = Math.sin(thC) * R; cy = 0.08 + bA * 0.32 * g * (1 - pause); cyaw = lerp(wrap(-thC), 0, pause);
+      shell = -0.12 - 0.68 * bA;
+      const cu = cardU('G3');
+      if (cu >= 0) { cy += hop(cu, 0.45); shell = -1.0 + Math.sin(t * 20) * 0.15; cyaw = 0; }
+      if (t >= TB - 0.6) shell = -0.95 + Math.sin(t * 25) * 0.3; // lunging, jaws wide
+    } else {
+      cx = bx + Math.sin(yaw) * 1.8; cz = bz + Math.cos(yaw) * 1.8; cy = by + 0.45; cyaw = yaw + Math.PI;
+      shell = -0.04 + Math.sin(t * 14) * 0.03; // clamped on the toe
+    }
+    clam.position.set(cx, cy, cz); clam.rotation.y = cyaw; topShell.rotation.x = shell;
+
+    // ---- grannies cheer, react to their word, panic at the bite, dance at the drop
+    const granny = (c, isMii) => {
+      let y = 0, aL2 = -0.1 + bS * 0.08, aR2 = -0.1 - bS * 0.08;
+      if (t < TQ0 - 0.2 || (t >= TQ1 && t < TB)) { aL2 = -2.5 + bS * 0.4; aR2 = -2.5 - bS * 0.4; y = bA * 0.12 * g; }
+      const g0 = cardU('G0'), g1 = cardU(isMii ? 'G1' : 'G4'), g2 = cardU('G2');
+      if (g0 >= 0) { y = hop(g0, 0.4); aL2 = aR2 = -2.6; }
+      if (g1 >= 0) { y = hop(g1, 0.5); aL2 = aR2 = -2.8; }
+      if (g2 >= 0) { aL2 = aR2 = -1.55; }
+      if (t >= TB && t < TD) { y = Math.abs(Math.sin(biteU * 7)) * 0.3; aL2 = aR2 = -2.9; }
+      if (t >= TD) { y = bA * 0.18; aL2 = -2.6 + bS * 0.7; aR2 = -2.6 - bS * 0.7; }
+      c.root.position.y = y; c.armL.rotation.x = aL2; c.armR.rotation.x = aR2;
+    };
+    granny(gMii, true); granny(gMoi, false);
   });
 } else if (THEME === 'chase-ring') {
   const R = 2.65;
@@ -408,6 +500,7 @@ function poseDJ(t) {
 
 function cam(t) {
   if (COVER) return { p: [0.0, 2.35, THEME === 'clam-bear' ? 11.4 : 9.6], l: [0.0, 2.05, 0.2], fov: 44 };
+  if (THEME === 'clam-bear' && window.cbCam) { const o = window.cbCam(t); if (o) return o; }
   const sh = (S.shots || []).find((s) => t >= s.t0 && t < s.t1) || { name: 'S1_hook_wide', t0: 0, t1: S.duration };
   const u = clamp((t - sh.t0) / Math.max(0.01, sh.t1 - sh.t0));
   const isRing = THEME === 'chase-ring' || THEME === 'clam-bear';

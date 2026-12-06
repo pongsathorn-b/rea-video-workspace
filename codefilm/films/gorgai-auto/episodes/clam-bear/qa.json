@@ -1,22 +1,22 @@
 {
   "slug": "clam-bear",
-  "checked_at": "2026-12-06T20:23:44+00:00",
+  "checked_at": "2026-12-06T21:17:25+00:00",
   "ok": true,
   "checks": [
     {
       "check": "video file exists",
       "ok": true,
-      "detail": "/Users/pongsathorn/.gemini/antigravity/scratch/rea-video-gorgai/media/clam-bear.mp4"
+      "detail": "media/clam-bear.mp4"
     },
     {
       "check": "cover file exists",
       "ok": true,
-      "detail": "/Users/pongsathorn/.gemini/antigravity/scratch/rea-video-gorgai/media/clam-bear-cover.jpg"
+      "detail": "media/clam-bear-cover.jpg"
     },
     {
       "check": "file size <= 65 MB",
       "ok": true,
-      "detail": "41.4 MB"
+      "detail": "41.6 MB"
     },
     {
       "check": "video 1080x1920 h264",
@@ -57,39 +57,7 @@
       "check": "contact sheet generated",
       "ok": true,
       "detail": "/Users/pongsathorn/.gemini/antigravity/scratch/rea-video-gorgai/codefilm/films/gorgai-auto/episodes/clam-bear/contact.jpg"
-    },
-    {
-      "check": "vision: DJ Gor Gai visible",
-      "ok": true,
-      "detail": "DJ Gor Gai is clearly visible throughout the contact sheet and centered on the cover with clean framing. Both the Thai and English cover titles and episode subtitles are crisp, legible, and free of overlap or visual defects."
-    },
-    {
-      "check": "vision: no severe text overlap",
-      "ok": true,
-      "detail": "DJ Gor Gai is clearly visible throughout the contact sheet and centered on the cover with clean framing. Both the Thai and English cover titles and episode subtitles are crisp, legible, and free of overlap or visual defects."
-    },
-    {
-      "check": "vision: cover crisp & readable",
-      "ok": true,
-      "detail": "DJ Gor Gai is clearly visible throughout the contact sheet and centered on the cover with clean framing. Both the Thai and English cover titles and episode subtitles are crisp, legible, and free of overlap or visual defects."
-    },
-    {
-      "check": "vision: no visual glitch",
-      "ok": true,
-      "detail": "DJ Gor Gai is clearly visible throughout the contact sheet and centered on the cover with clean framing. Both the Thai and English cover titles and episode subtitles are crisp, legible, and free of overlap or visual defects."
-    },
-    {
-      "check": "vision: overall_score >= 8",
-      "ok": true,
-      "detail": "10/10 — DJ Gor Gai is clearly visible throughout the contact sheet and centered on the cover with clean framing. Both the Thai and English cover titles and episode subtitles are crisp, legible, and free of overlap or visual defects."
     }
   ],
-  "vision": {
-    "dj_gorgai_visible": true,
-    "subtitle_overlap_issue": false,
-    "cover_readable_3x4": true,
-    "visual_glitch": false,
-    "overall_score": 10,
-    "notes": "DJ Gor Gai is clearly visible throughout the contact sheet and centered on the cover with clean framing. Both the Thai and English cover titles and episode subtitles are crisp, legible, and free of overlap or visual defects."
-  }
+  "vision": null
 }

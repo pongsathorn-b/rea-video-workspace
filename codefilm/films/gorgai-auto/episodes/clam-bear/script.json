@@ -159,6 +159,15 @@
       "cta": true
     },
     {
+      "id": "F1",
+      "t0": 44.05,
+      "t1": 47.5,
+      "rom": "Hoi Yai MOI kat mii Yai... WAIT WHAT?!",
+      "th": "หอยยายมอยกัดหมียายมี?!",
+      "en": "(OW! the clam bit the bear!)",
+      "fail": true
+    },
+    {
       "id": "C0",
       "t0": 47.6,
       "t1": 51.15,

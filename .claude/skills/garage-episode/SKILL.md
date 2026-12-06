@@ -56,6 +56,7 @@ python3 codefilm/films/<film>/analyse_song.py out/<film>/beat/stems/htdemucs/mix
 - `audio.py` cuts `song.mp3` from `clip0` to the clip end with a 0.25 s fade (copy `bowl-flip/audio.py`). `build.sh` runs it.
   If Suno put an instrumental intro before the hook, start the clip on the hook's bar (`CLIP0`) and store clip times in `script.json`, as `bowl-flip/make_script.py` does.
 - Check stills across every shot (`render.mjs --stills ... --scale 0.5`, tiled on a contact sheet) before the full render.
+- **Rule (user, clam-bear): never one action for the whole clip.** A film that loops a single gag (a chase, a dance) for 70 s is boring and is rejected. Plan 4–5 beats from the song map before coding: the hook, the call-and-response (each named character reacts to its word), the build-up (rising tension), the payoff at the fail/stutter (a visible gag plus its caption), the drop/party. Every beat changes what the actors do and where the camera is. Check one still per beat.
   Full render: `codefilm/build.sh <film>` takes about 5 min for 60 s. Run it in the background with a long timeout; it resumes from finished chunks.
 
 ## 4. Cover, title, caption
@@ -85,6 +86,7 @@ python3 codefilm/films/<film>/analyse_song.py out/<film>/beat/stems/htdemucs/mix
 - A material array (`[mat(c)]`) on a geometry without groups, such as LatheGeometry, draws nothing. Use one material.
 - Keep signs above the hosts out of the subtitle band in close-ups (raise them, or hide them in that shot).
 - Episode 2 (`bowl-flip`, ชามเขียวคว่ำเช้าชามขาวคว่ำค่ำ): Suno added a 7 s intro and sang the line 3x in the hook, 6x after the stutter and 2x at half speed.
+- Episode `clam-bear`: v1 was only "clam chases bear" around the booth for 72 s and the user called it boring; v2 added two grannies, reactions on the Q&A cards, a speed-up build, a toe-bite payoff with a close-up and caption, and a hobbling party (pattern in `index.html`, see `gorgai-auto/SKILL.md`).
 - Episode 3 (`giant-chase`, ยักษ์ใหญ่ไล่ยักษ์เล็กยักษ์เล็กไล่ยักษ์ใหญ่): with the no-intro template the take opened on the hook (clip0 = 0).
   Check what an upload really is (Whisper the vocal): this one was named after the soldier song. When onsets double on hard consonants,
   time the karaoke from a 16th-step rhythm template snapped to onsets (`tpl_syl`/`fast_syl` in its `make_script.py`).

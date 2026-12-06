@@ -95,7 +95,7 @@
    "obj": "crystal",
    "category": "gems",
    "seed": 261148,
-   "status": "failed",
+   "status": "rendered",
    "planned_at": "2026-12-05T09:44:35+00:00",
    "why": [
     "category gems drawn from food 25%, gems 25%, materials 25%, space 25% (equal: no audience data yet)",
@@ -121,8 +121,10 @@
      "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/47510061986"
     }
    ],
-   "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/47639027621",
-   "failed_at": "2026-12-06T11:34:57+00:00"
+   "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/47652077060",
+   "failed_at": "2026-12-06T11:34:57+00:00",
+   "release": "ep-2026-12-08",
+   "rendered_at": "2026-12-06T13:38:20+00:00"
   },
   {
    "date": "2026-12-09",
@@ -175,14 +177,16 @@
    "obj": "jelly",
    "category": "food",
    "seed": 261152,
-   "status": "failed",
+   "status": "rendered",
    "planned_at": "2026-12-05T09:44:35+00:00",
    "why": [
     "category food drawn from food 33%, materials 33%, space 33% (equal: no audience data yet)",
     "jelly: never used"
    ],
-   "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/47639027621",
-   "failed_at": "2026-12-06T11:34:57+00:00"
+   "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/47652077060",
+   "failed_at": "2026-12-06T11:34:57+00:00",
+   "release": "ep-2026-12-12",
+   "rendered_at": "2026-12-06T13:38:20+00:00"
   },
   {
    "date": "2026-12-13",

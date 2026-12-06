@@ -17,9 +17,9 @@
   .count .n { font-size: 124px; letter-spacing: 1px; }
   .count .l { font-size: 44px; color: #f2a33a; letter-spacing: 2px; margin-top: 4px; }
   #cuts { top: 150px; }
-  #cubes { top: 1600px; }
-  #cubes .n { font-size: 84px; }
-  #cubes .l { font-size: 38px; }
+  #cubes { top: 345px; }
+  #cubes .n { font-size: 72px; }
+  #cubes .l { font-size: 32px; }
   #name { position: absolute; top: 62px; width: 1080px; text-align: center; font-family: 'Kanit'; font-weight: 600;
           font-size: 40px; color: rgba(255,255,255,.8); letter-spacing: 3px; text-transform: uppercase;
           text-shadow: 0 0 4px rgba(0,0,0,.8), 0 2px 10px rgba(0,0,0,.6); }
@@ -304,19 +304,103 @@ const diceTime = (j, RD) => RD.Ts + 0.2 + (RD.Td - 0.2) * Math.pow(j / RD.dice, 
 const sliceX = (k, RD) => XMAXf - (k / (RD.slice + 1)) * XEXT;
 const diceZ = (j, RD) => ZMAXf - (j / (RD.dice + 1)) * ZEXT;
 
-// heap: an elliptic cone in front of the object, its volume matched to the object (loosely packed); the same every round
+// heap: the object's own shape, fallen forward. Every cube keeps its place across (x) and its order front-to-back (z),
+// and tips forward (the front slab lands against the object, the back lands farthest), so the pile has its footprint
+// (a soap bar makes a long flat pile, a planet a round one). Heights are the object's column thickness, slumped
+// (blurred = loose grains roll down) and scaled to the loose volume. The pile grows outwards from the object.
 const HEAP = (() => {
-  const k3 = Math.cbrt(VOL * 1.45 / (Math.PI / 3 * 0.62 * 0.78 * 0.85));
-  const A = k3, B = 0.62 * k3, Hh = 0.78 * k3;
-  return { A, B, Hh, cx: 0.05, cz: ZMAXf * 0.8 + B * 0.7 };
+  const SPREAD = 1.05, GAP = 0.04 * Math.max(ZEXT, 0.6), LOOSE = 1.3;
+  const xc = XMAXf - XEXT / 2, Z0 = ZMAXf + GAP, ZMIN = ZMAXf - ZEXT;
+  const M = 0.55 * Math.max(XEXT, ZEXT);                                  // room for the slumped slopes
+  const x0 = xc - SPREAD * XEXT / 2 - M, x1 = xc + SPREAD * XEXT / 2 + M, z0 = Z0 - M, z1 = Z0 + SPREAD * ZEXT + M;
+  const N = 150, dx = (x1 - x0) / N, dz = (z1 - z0) / N;
+  // the object's columns on its own footprint: bottom and thickness (used to keep each cube's height order)
+  const CN = 72, cdx = XEXT / CN, cdz = ZEXT / CN, NY = 56, dy = YEXT / NY;
+  const cbot = new Float32Array(CN * CN), cth = new Float32Array(CN * CN);
+  for (let i = 0; i < CN; i++) for (let k = 0; k < CN; k++) {
+    const x = XMAXf - XEXT + (i + 0.5) * cdx, z = ZMIN + (k + 0.5) * cdz;
+    let bot = -1, th = 0;
+    for (let j = 0; j < NY; j++) {
+      const y = (j + 0.5) * dy;
+      if (OBJ.sdf(x - OFF.x, y - OFF.y, z - OFF.z) < 0) { if (bot < 0) bot = y - dy / 2; th += dy; }
+    }
+    cbot[i * CN + k] = Math.max(0, bot); cth[i * CN + k] = th;
+  }
+  const col = (x, z) => {      // object column at a point of its footprint
+    const i = Math.floor((x - (XMAXf - XEXT)) / cdx), k = Math.floor((z - ZMIN) / cdz);
+    if (i < 0 || k < 0 || i >= CN || k >= CN) return [0, 0];
+    return [cbot[i * CN + k], cth[i * CN + k]];
+  };
+  const map = (x, z) => [xc + (x - xc) * SPREAD, Z0 + (ZMAXf - z) * SPREAD];         // object -> heap footprint (tipped forward)
+  let h = new Float32Array((N + 1) * (N + 1));
+  for (let i = 0; i <= N; i++) for (let k = 0; k <= N; k++) {
+    const hx = x0 + i * dx, hz = z0 + k * dz;
+    h[i * (N + 1) + k] = col(xc + (hx - xc) / SPREAD, ZMAXf - (hz - Z0) / SPREAD)[1];
+  }
+  // loose volume first, then let it slump like sand: wherever the slope is steeper than the angle of repose,
+  // grains slide to the lower neighbour (volume kept). Steep sides become straight ~32° slopes, the flat parts stay.
+  let vol = 0, peak = 0;
+  for (let q = 0; q < h.length; q++) vol += h[q] * dx * dz;
+  const kv = vol > 0 ? LOOSE * VOL / vol : 1;
+  for (let q = 0; q < h.length; q++) h[q] *= kv;
+  const TAN = Math.tan(32 * Math.PI / 180), NB = [[1, 0, 1], [-1, 0, 1], [0, 1, 1], [0, -1, 1], [1, 1, Math.SQRT2], [1, -1, Math.SQRT2], [-1, 1, Math.SQRT2], [-1, -1, Math.SQRT2]];   // 8 neighbours: a round cone, not a pyramid
+  for (let it = 0; it < 4000; it++) {
+    const d = new Float32Array(h.length);
+    let moved = 0;
+    for (let i = 1; i < N; i++) for (let k = 1; k < N; k++) {
+      const q = i * (N + 1) + k;
+      for (const [a, b, l] of NB) {
+        const p = (i + a) * (N + 1) + k + b, ex = h[q] - h[p] - TAN * dx * l;
+        if (ex > 0) { const m = ex * 0.09; d[q] -= m; d[p] += m; moved += m; }
+      }
+    }
+    for (let q = 0; q < h.length; q++) h[q] += d[q];
+    if (moved < 2e-4 * dx * dx) break;
+  }
+  for (let pass = 0; pass < 3; pass++) { // a light smoothing so the grid of the slump does not show
+    const o = new Float32Array(h);
+    for (let i = 1; i < N; i++) for (let k = 1; k < N; k++) {
+      const q = i * (N + 1) + k;
+      o[q] = (4 * h[q] + h[q + 1] + h[q - 1] + h[q + N + 1] + h[q - N - 1]) / 8;
+    }
+    h = o;
+  }
+  for (let i = 0; i <= N; i++) for (let k = 0; k <= N; k++) {     // a few lumps
+    const q = i * (N + 1) + k, x = x0 + i * dx, z = z0 + k * dz;
+    h[q] *= 1 + 0.06 * (noise3(x * 2.3 + 7, z * 2.3, 1.7) - 0.5) + 0.03 * (noise3(x * 7, z * 7 + 3, 4.1) - 0.5);
+    peak = Math.max(peak, h[q]);
+  }
+  const at = (x, z) => {      // bilinear height of the full heap
+    const fi = (x - x0) / dx, fk = (z - z0) / dz;
+    if (fi < 0 || fk < 0 || fi >= N || fk >= N) return 0;
+    const i = Math.floor(fi), k = Math.floor(fk), u = fi - i, v = fk - k, H = (a, b) => h[(i + a) * (N + 1) + k + b];
+    return (H(0, 0) * (1 - u) + H(1, 0) * u) * (1 - v) + (H(0, 1) * (1 - u) + H(1, 1) * u) * v;
+  };
+  // the growing heap is a cone rising from its own peak (like grains poured on one spot) cut to the final shape:
+  // min(final height, cone). The cone's size follows the share of grains that have landed (by volume).
+  let pq = 0; for (let q = 0; q < h.length; q++) if (h[q] > h[pq]) pq = q;
+  const px = x0 + Math.floor(pq / (N + 1)) * dx, pz = z0 + (pq % (N + 1)) * dz;
+  const dist = (x, z) => Math.hypot(x - px, z - pz);
+  const shown = (full, x, z, lead) => Math.min(full, Math.max(0, (lead - dist(x, z)) * TAN));
+  const LEADS = 96, leadMax = Math.hypot(x1 - x0, z1 - z0) + peak / TAN, vlead = new Float32Array(LEADS + 1);
+  for (let m = 0; m <= LEADS; m++) {
+    const L = leadMax * m / LEADS; let v = 0;
+    for (let i = 0; i <= N; i += 2) for (let k = 0; k <= N; k += 2) v += shown(h[i * (N + 1) + k], x0 + i * dx, z0 + k * dz, L);
+    vlead[m] = v;
+  }
+  const leadFor = (f) => {      // cone size that shows this share of the final volume
+    const want = f * vlead[LEADS];
+    let m = 0; while (m < LEADS && vlead[m + 1] < want) m++;
+    const a = vlead[m], b = vlead[Math.min(LEADS, m + 1)];
+    return leadMax * (m + (b > a ? clamp((want - a) / (b - a)) : 0)) / LEADS;
+  };
+  return { N, x0, z0, dx, dz, h, at, col, map, shown, dist, leadFor, px, pz, peak, cx: xc, cz: (z0 + z1) / 2, zFar: z1, Z0, SPREAD, ZMIN };
 })();
 { // the board: the object sits in its middle, the heap fits on it
-  const half = Math.max(ZMAXf + 0.6, HEAP.cz + HEAP.B + 0.5);
+  const half = Math.max(ZMAXf + 0.6, HEAP.zFar + 0.4);
   const board = new THREE.Mesh(new THREE.BoxGeometry(12 * FIT, 0.14, 2 * half), new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.6 }));
   board.position.set(0, -0.07, 0); board.receiveShadow = true; board.castShadow = true; frame.add(board);
 }
-
-const heapH = (rr) => HEAP.Hh * Math.pow(Math.max(0, 1 - rr * rr), 1.35);   // heap profile (rounded top), rr = 0 centre .. 1 rim
 
 // the fine heap: a bumpy cone whose surface is drawn as cells of the round's true cube size, each coloured from a
 // random point inside the object (so a planet's heap mixes crust, mantle and core in the right proportions)
@@ -334,29 +418,37 @@ const PTS = (() => {
 })();
 U.uGrain = { value: 0.01 }; U.uPts = { value: PTS };
 const heapGeo = (() => {
-  const RINGS = 64, SEGS = 160, pos = [], idx = [];
-  for (let i = 0; i <= RINGS; i++) for (let j = 0; j <= SEGS; j++) {
-    const rr = i / RINGS, th = j / SEGS * 2 * Math.PI, cx = Math.cos(th), sz = Math.sin(th);
-    const bump = 1 + (0.05 * (noise3(cx * 2 + 7, sz * 2, rr * 3) - 0.5) + 0.025 * (noise3(cx * 6, sz * 6 + 3, rr * 8) - 0.5)) * Math.min(1, rr * 3);
-    pos.push(HEAP.A * rr * cx * bump, heapH(rr) * bump, HEAP.B * rr * sz * bump);
-  }
-  for (let i = 0; i < RINGS; i++) for (let j = 0; j < SEGS; j++) {
-    const a = i * (SEGS + 1) + j, b = a + SEGS + 1;
-    idx.push(a, a + 1, b, a + 1, b + 1, b);     // counter-clockwise seen from above
+  const { N, x0, z0, dx, dz } = HEAP, pos = new Float32Array((N + 1) * (N + 1) * 3), idx = [];
+  for (let i = 0; i <= N; i++) for (let k = 0; k <= N; k++) pos.set([x0 + i * dx, -0.01, z0 + k * dz], (i * (N + 1) + k) * 3);
+  for (let i = 0; i < N; i++) for (let k = 0; k < N; k++) {
+    const a = i * (N + 1) + k, b = a + N + 1;
+    idx.push(a, a + 1, b, a + 1, b + 1, b);
   }
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
   return g;
 })();
+const GRAIN_MIN = 0.0048 * (HEAP.N * HEAP.dx);     // about 4 px across at the heap's framing
+let heapLead = null;
+function setHeap(zLead) {     // heights of the heap whose outer edge has reached zLead
+  if (heapLead !== null && Math.abs(zLead - heapLead) < 1e-5) return;
+  heapLead = zLead;
+  const { N, z0, dz, h } = HEAP, P = heapGeo.attributes.position.array;
+  for (let i = 0; i <= N; i++) for (let k = 0; k <= N; k++) {
+    const q = i * (N + 1) + k, y = HEAP.shown(h[q], HEAP.x0 + i * HEAP.dx, z0 + k * dz, zLead);
+    P[q * 3 + 1] = y > 1e-3 ? y : -0.01;      // empty board: tucked under its surface
+  }
+  heapGeo.attributes.position.needsUpdate = true; heapGeo.computeVertexNormals();
+}
 const grainMat = withColor(physical({ flatShading: false, transmission: 0, iridescence: 0, roughness: Math.max(0.45, LOOKP.roughness) }),
   'varying vec3 vWorld;', ['#include <worldpos_vertex>', 'vWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;'],
   'varying vec3 vWorld; uniform float uGrain; uniform sampler2D uPts;',
-  `vec3 gq = vWorld / uGrain, gc = floor(gq), gf = fract(gq);
+  `vec3 gq = mat3(0.8, 0.36, -0.48, -0.6, 0.48, -0.64, 0.0, 0.8, 0.6) * vWorld / uGrain, gc = floor(gq), gf = fract(gq);   // grid turned off the board's axes: no regular rows
    float gh = hash13(gc);
    float gn = clamp((vnoise(vWorld * 5.0 + 3.1) * 0.6 + vnoise(vWorld * 13.0) * 0.4 - 0.22) / 0.56, 0.0, 1.0);   // faint streaks
-   int gi = int(clamp(mix(gh, gn + (gh - 0.5) * 0.5, 0.4), 0.0, 0.9999) * 4095.0);
+   int gi = int(clamp(mix(gh, gn + (gh - 0.5) * 0.5, 0.2), 0.0, 0.9999) * 4095.0);
    vec3 go = texelFetch(uPts, ivec2(gi % 64, gi / 64), 0).xyz;
-   vec3 gcol = fleshColor(go) * (0.74 + 0.36 * hash13(gc + 17.0));
+   vec3 gcol = fleshColor(go) * (0.62 + 0.5 * hash13(gc + 17.0));
    float px = max(fwidth(gq.x), max(fwidth(gq.y), fwidth(gq.z)));
    vec3 ge = min(gf, 1.0 - gf);
    float edge = 1.0 - smoothstep(0.0, px * 1.3, min(ge.x, min(ge.y, ge.z)));
@@ -364,7 +456,7 @@ const grainMat = withColor(physical({ flatShading: false, transmission: 0, iride
    diffuseColor.rgb = pow(gcol, vec3(2.2));${GLOW}`);
 Object.assign(grainMat, { clearcoat: 0, roughness: 0.88, specularIntensity: 0.35 });     // a heap of grains is matte
 const heapMesh = new THREE.Mesh(heapGeo, grainMat);
-heapMesh.castShadow = true; heapMesh.receiveShadow = true; heapMesh.visible = false;
+heapMesh.castShadow = true; heapMesh.receiveShadow = true; heapMesh.visible = false; heapMesh.frustumCulled = false;
 frame.add(heapMesh);
 
 const cache = new Map();
@@ -401,35 +493,29 @@ function roundData(RD) {     // the cubes of one round: which exist, when they d
     c.tRel = diceTime(j, RD) + 0.02 + r() * 0.12 + (1 - c.y / YEXT) * 0.05;
     c.dur = Math.min(0.42 + r() * 0.26, Math.max(0.2, RD.act + RD.hold * 0.7 - c.tRel));   // every cube lands before the round ends
   });
-  const { A, B, Hh, cx, cz } = HEAP;
-  if (!exact) {     // grain round: each cube lands on the heap surface as it is at that moment, then sinks into it
-    const order = cells.map((c, i) => i).sort((a, b) => (cells[a].tRel + cells[a].dur) - (cells[b].tRel + cells[b].dur));
-    order.forEach((ci, q) => {
-      const c = cells[ci], ks = Math.cbrt((q + 1) / n), rr = Math.sqrt(r()) * 0.97, th = r() * 2 * Math.PI;
-      c.t = { x: cx + ks * A * rr * Math.cos(th), y: ks * heapH(rr) + sVis * 0.3, z: cz + ks * B * rr * Math.sin(th) };
-    });
-    const landT = order.map((ci) => cells[ci].tRel + cells[ci].dur);
-    cells.forEach((c) => { c.rx = (r() - 0.5) * 5; c.ry = (r() - 0.5) * 3; c.rz = (r() - 0.5) * 5; c.restY = (r() - 0.5) * 1.2; c.arc = 0.06 + r() * 0.16; });
-    const D = { sVis, cells, n, exact, trueCount, landT, S };
-    cache.set(RD.i, D);
-    return D;
-  }
-  const targets = [];
-  while (targets.length < n) {
-    const x = (r() * 2 - 1) * A, z = (r() * 2 - 1) * B, y = r() * Hh;
-    const h = Hh * Math.pow(Math.max(0, 1 - Math.hypot(x / A, z / B)), 0.9);
-    if (y < h) targets.push({ x: x + cx, y: y + sVis * 0.45, z: z + cz });
-  }
-  targets.sort((a, b) => a.y - b.y);
-  const byRel = cells.map((c, i) => i).sort((a, b) => cells[a].tRel - cells[b].tRel);
-  const CH = Math.max(8, Math.ceil(n / 60));
-  for (let c0 = 0; c0 < n; c0 += CH) {     // keep x roughly continuous inside each layer of the heap
-    const ids = byRel.slice(c0, c0 + CH).sort((a, b) => cells[a].x - cells[b].x);
-    const tg = targets.slice(c0, c0 + CH).sort((a, b) => a.x - b.x);
-    ids.forEach((ci, q) => { cells[ci].t = tg[q]; });
-  }
-  cells.forEach((c) => { c.rx = (r() - 0.5) * 5; c.ry = (r() - 0.5) * 3; c.rz = (r() - 0.5) * 5; c.restY = (r() - 0.5) * 1.2; c.arc = 0.06 + r() * 0.16; });
-  const D = { sVis, cells, n, exact, trueCount, S };
+  cells.forEach((c) => {     // where it lands: same place across, same order front-to-back, at its height in the pile
+    const [mx, mz] = HEAP.map(c.x, c.z), [bot, th] = HEAP.col(c.x, c.z);
+    const jit = exact ? 1.6 : 4;       // tumbling: a cube rarely lands exactly where its column would put it
+    c.mx = mx + (r() - 0.5) * sVis * jit; c.mz = mz + (r() - 0.5) * sVis * jit;
+    c.fy = clamp((th > 0 ? (c.y - bot) / th : 0.5) * 0.75 + r() * 0.25);
+  });
+  const order = cells.map((c, i) => i).sort((a, b) => (cells[a].tRel + cells[a].dur) - (cells[b].tRel + cells[b].dur));
+  const landT = order.map((ci) => cells[ci].tRel + cells[ci].dur);
+  const leadZ = new Float32Array(n);      // size of the growing heap once the q-th cube has landed
+  for (let q = 0; q < n; q++) leadZ[q] = HEAP.leadFor((q + 1) / n);
+  cells.forEach((c) => {
+    const full = HEAP.at(c.mx, c.mz);
+    c.t = exact
+      ? { x: c.mx, y: Math.max(sVis * 0.5, c.fy * full * 0.92 + sVis * 0.5), z: c.mz }      // the cubes build the pile themselves
+      : { x: c.mx, y: sVis * 0.3, z: c.mz };      // y is set when it lands: on the heap as it is then (seek)
+    c.rx = (r() - 0.5) * 5; c.ry = (r() - 0.5) * 3; c.rz = (r() - 0.5) * 5; c.restY = (r() - 0.5) * 1.2; c.arc = 0.04 + r() * 0.1;
+  });
+  if (!exact) order.forEach((ci, q) => {     // a grain lands on the heap as it is at that moment
+    const c = cells[ci], dd = HEAP.dist(c.mx, c.mz), k = dd > 0 ? Math.min(1, 0.85 * leadZ[q] / dd) : 1;
+    c.t.x = HEAP.px + (c.mx - HEAP.px) * k; c.t.z = HEAP.pz + (c.mz - HEAP.pz) * k;     // onto the heap that exists by then
+    c.t.y = HEAP.shown(HEAP.at(c.t.x, c.t.z), c.t.x, c.t.z, leadZ[q]) + sVis * 0.3;
+  });
+  const D = { sVis, cells, n, exact, trueCount, landT, leadZ, S };
   cache.set(RD.i, D);
   return D;
 }
@@ -461,12 +547,15 @@ function fitView(look, pts, fx, fy) {     // moves `look` to the centre of what 
 }
 frame.updateMatrixWorld(true); obj.updateMatrixWorld(true);
 const LOOK0 = new THREE.Vector3(0, YEXT * 0.5, 0).applyMatrix4(frame.matrixWorld);
-const LOOK1 = new THREE.Vector3(HEAP.cx, HEAP.Hh * 0.35, HEAP.cz).applyMatrix4(frame.matrixWorld);
+const LOOK1 = new THREE.Vector3(HEAP.cx, HEAP.peak * 0.35, HEAP.cz).applyMatrix4(frame.matrixWorld);
 const surfPts = [];
 { const P = geo.attributes.position, step = Math.max(1, Math.floor(P.count / 4000));
   for (let i = 0; i < P.count; i += step) surfPts.push(new THREE.Vector3().fromBufferAttribute(P, i).applyMatrix4(obj.matrixWorld)); }
-const heapPts = [new THREE.Vector3(HEAP.cx, HEAP.Hh, HEAP.cz)];
-for (let a = 0; a < 64; a++) heapPts.push(new THREE.Vector3(HEAP.cx + HEAP.A * Math.cos(a / 64 * 2 * Math.PI), 0.02, HEAP.cz + HEAP.B * Math.sin(a / 64 * 2 * Math.PI)));
+const heapPts = [];
+for (let i = 0; i <= HEAP.N; i += 4) for (let k = 0; k <= HEAP.N; k += 4) {
+  const y = HEAP.h[i * (HEAP.N + 1) + k];
+  if (y > 0.02 * HEAP.peak) heapPts.push(new THREE.Vector3(HEAP.x0 + i * HEAP.dx, y, HEAP.z0 + k * HEAP.dz), new THREE.Vector3(HEAP.x0 + i * HEAP.dx, 0, HEAP.z0 + k * HEAP.dz));
+}
 heapPts.forEach((p) => p.applyMatrix4(frame.matrixWorld));
 const D0 = fitView(LOOK0, surfPts, FILL, 0.6);
 const D1 = fitView(LOOK1, heapPts, Math.min(0.9, FILL + 0.08), 0.6);
@@ -571,9 +660,8 @@ function seek(t) {
   if (heapMesh.visible) {      // the heap grows with what has landed (volume ~ scale^3)
     let lo = 0, hi = D.landT.length;
     while (lo < hi) { const m = (lo + hi) >> 1; if (D.landT[m] <= tau) lo = m + 1; else hi = m; }
-    const ks = Math.cbrt(Math.max(lo, 0.5) / D.n);
-    heapMesh.scale.setScalar(ks); heapMesh.position.set(HEAP.cx, 0, HEAP.cz);
-    U.uGrain.value = D.S;
+    setHeap(lo > 0 ? D.leadZ[lo - 1] : 0);
+    U.uGrain.value = Math.max(D.sVis, GRAIN_MIN);      // grains stay visible (the true size is below a pixel late on)
   }
   cubes.instanceMatrix.needsUpdate = true;
   const shown = D.exact ? released : D.trueCount * released / Math.max(1, D.n);

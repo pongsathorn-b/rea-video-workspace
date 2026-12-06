@@ -18,7 +18,7 @@ last=$(ls -d "$ROOT"/cases/[0-9][0-9][0-9]-* 2>/dev/null | sed 's|.*/cases/\([0-
 id=$(printf "%03d-%s" $((10#${last:-0} + 1)) "$slug")
 case_dir="$ROOT/cases/$id"; ref_dir="$ROOT/refs/$id"; out_dir="$ROOT/out/$id"
 mkdir -p "$ref_dir" "$out_dir"
-cp -r "$ROOT/cases/_template" "$case_dir"
+cp -r "$ROOT/cases/_template" "$case_dir"; mkdir -p "$case_dir/rea-video"
 echo "case: $id"
 
 if [ -f "$src" ]; then

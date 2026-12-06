@@ -1,0 +1,29 @@
+ref.mp4 | 46.4s 720x1280 30.0fps
+Verdict: Mixed production: 3D render 100%; overlays: styled text, text labels, static graphics, subtitles, title (composited in code / an editor); audio: voice + music 89.1BPM (to confirm, leaning stock library music) + 11 sound effects; packaging: 34 subtitle lines, styled text ×2, text labels ×38, 3 sound effects land on text / sticker pops
+Confidence: 0.851
+VLM: claude reviewed 7/7 shots by eye; merged into the verdict
+Narrative: #1 grab attention → #2 set the scene → #3-4 add information → #5 turn → #6 deliver the conclusion → #7 call to action
+
+# 1    0.00-  14.00 cg_3d          0.85 (runner-up ai_video 0.08) | material:rendered by the creator | overlays:huazi,subtitle | handheld_like
+# 2   14.00-  21.87 cg_3d          0.85 (runner-up ai_video 0.08) | material:rendered by the creator | overlays:subtitle,title | static_with_subject_motion
+# 3   21.87-  30.67 cg_3d          0.86 (runner-up ai_video 0.08) | material:rendered by the creator | overlays:subtitle,title | smooth_move
+# 4   30.67-  35.07 cg_3d          0.85 (runner-up ai_video 0.08) | material:rendered by the creator | overlays:subtitle,title | static_with_subject_motion
+# 5   35.07-  38.67 cg_3d          0.85 (runner-up code_render 0.08) | material:rendered by the creator | overlays:static_graphic | static_with_subject_motion
+# 6   38.67-  42.40 cg_3d          0.85 (runner-up ai_video 0.08) | material:rendered by the creator | overlays:label,subtitle,title | static_with_subject_motion
+# 7   42.40-  46.40 cg_3d          0.85 (runner-up code_render 0.08) | material:rendered by the creator | overlays:title | static_with_subject_motion
+
+Character A Dex | brown skin, pink beret, yellow rectangular shades, red/yellow/purple plaid shirt with gold chain, black/white striped trousers | shots 1,2,3,4,5,7
+Character B friend | pale skin, brown hair, pink shades, purple shirt with gold crosses, orange/yellow striped trousers, holds a phone/mic | shots 1,2,3,4,6,7
+Character C grandma (yai) | tiny, white hair bun, pink top, purple skirt, walking cane | shots 1,2,3,4
+Scene S1 Thai night street market (ก๋วยเตี๋ยว stalls, shophouses, towers) night | purple gradient sky, pixel clouds, lit windows, grey paved plaza | shots 1,2,3,4,5,6,7
+
+Voice: True (0.355) | Music: True 89.1BPM Fmajor | SFX: 11 | beat-synced: False
+Sound sources: Video type: voice-over / talking head + music → voice: TTS voice-over; music: stock library music (leaning, to confirm); SFX: added in post from an SFX library / editor (leaning, to confirm)
+Stems: stems/original.wav (original) stems/vocals.wav (voice) stems/music.wav (music)
+
+Packaging: 34 subtitle lines (middle/top, up to 3 rows): white text, black outline, line height 3.9%; entrance: hard in×15, fade in×1, type-on×1; keywords change colour as they are spoken
+Packaging: styled text ×2 (tilted, orange fill, thick outline, pop-in entrance): "unn", "tinls"
+Packaging: text label ×38 (2 of them follow an object): "nam-lai yai la", "unan", "inlne", "rinls", "II", "II" …
+Packaging: SFX hits on: subtitle in ×3
+Packaging: Placed by spoken line ×3 (with new wording they follow the line, not the old second): text label "tinla" → 0.5s before "Yai kin lam-yai, n", on "inla", styled text "unn" → 2.0s into "Yai kin lam-yai,", styled text "tinls" → 1.4s into "Yai kin lam-yai, n"
+Packaging files: packaging/subtitles.srt packaging/overlays.ass packaging/timeline.json

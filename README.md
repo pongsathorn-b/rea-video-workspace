@@ -9,7 +9,8 @@
 |---|---|---|---|---|
 | [001](cases/001-kreycin-claude-animation/README.md) | **Kreycin: a rainy cozy animated short made 100% with Claude**<br>[YouTube](https://youtu.be/_g7sFMynQ3E) · Kreycin · 16:9<br>[rea-video reverse check of the remake](cases/001-kreycin-claude-animation/remake-check/README.md) | Code-only 2D flat-vector animation (Claude writing SVG/HTML, rendered to video) | [ร้านริมซอย (52 s, 1920×1080)](media/rain-noodle.mp4) · [code](codefilm/films/rain-noodle) | done |
 | [002](cases/002-infinite-slice-coconut/README.md) | **Infinite slice: a coconut cut 10 → 1,000 times, CUTS/CUBES counters**<br>[TikTok](https://vt.tiktok.com/ZSsnRJFVR/) · @infiniteslice2 · 9:16 | 3D render (100 %), counters composited, stock-style music bed 148 BPM A minor | [Carrot: infinite slice (62 s, 1080×1920, three.js)](media/carrot-slice.mp4) · [code](codefilm/films/carrot-slice) | done |
-| [003](cases/003-infinite-slice-side-cut/README.md) | **The Earth in 19.8 Million Pieces**<br>[YouTube Shorts](https://youtube.com/shorts/9uZX8Shj3pk) · Created Randomly (@createdrandomly) · 1080x1920, 70 s |  | — | waiting for video (download blocked: YouTube 403) |
+| [003](cases/003-sayitbruv-thai-garage/README.md) | **Say it bruv: Thai tongue-twister 'ยายกินลำไย น้ำลายยายไหลย้อย' over UK garage, blocky 3D characters**<br>[Instagram](https://www.instagram.com/reel/DgFFrKfiKd7/) · Say it bruv (@sayitbruv) · 9:16 | 3D engine render (100 %), made with AI help (AI 3D assets / AI-written scene code); pixel-font bilingual subtitles; UK 2-step garage song 134 BPM B♭ minor, drums held back to 22.4 s | [ทหารถือปืนแบกปูนไปโบกตึก v2 (62.9 s, 1080×1920, voxel three.js timed to the user's Suno song)](media/soldier-cement-suno.mp4) · [code](codefilm/films/soldier-cement-suno) | done |
+| [004](cases/004-infinite-slice-side-cut/README.md) | **The Earth in 19.8 Million Pieces**<br>[YouTube Shorts](https://youtube.com/shorts/9uZX8Shj3pk) · Created Randomly (@createdrandomly) · 1080x1920, 70 s |  | — | waiting for video (download blocked: YouTube 403) |
 <!-- cases:end -->
 
 ## โครงสร้างรีโป
@@ -32,6 +33,7 @@ media/<film>.mp4           หนังที่เรนเดอร์เส�
 scripts/
   new-case.sh              เปิดเคสใหม่: ดาวน์โหลดคลิป + rea-video decompose
   build-index.py           สร้างตาราง "เคสทั้งหมด" ใหม่จาก cases/*/case.json
+  beat/analyse.py          แกะบีตและเสียง: แยกกลอง/เบส/ร้อง/อื่นๆ (Demucs), หาจังหวะและห้อง (beat_this), แพตเทิร์นกลอง, สวิง, เบส, คีย์, ร้องตรงจังหวะไหม (ติดตั้ง: beat/setup.sh)
   daily/                   pick / score / build-episode / qa / metadata / thumb (ดูหัวข้อ "คลิปรายวัน")
 .github/workflows/daily.yml  ทุกวันอาทิตย์: วางแผน 7 วัน -> เรนเดอร์ -> Release -> รอคนกดอนุมัติ
 .claude/skills/codefilm/   skill ให้ Claude ทำหนังจากโค้ด

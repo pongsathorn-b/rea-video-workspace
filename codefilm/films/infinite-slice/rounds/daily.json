@@ -2,13 +2,41 @@
   "note": "Production format (as carrot-slice): 6 rounds, each slices finer; the cube count climbs toward millions. Lengthwise cuts per round are derived from the object so the pieces are cubes.",
   "fps": 30,
   "max_visible_cubes": 42000,
-  "phases": { "slice": 0.48, "dice": 0.42 },
+  "phases": {
+    "slice": 0.34,
+    "layer": 0.2,
+    "dice": 0.36
+  },
   "rounds": [
-    { "slice": 8,   "dur": 4.8,  "hold": 0.4 },
-    { "slice": 39,  "dur": 9.0,  "hold": 0.6 },
-    { "slice": 78,  "dur": 9.9,  "hold": 0.6 },
-    { "slice": 195, "dur": 11.1, "hold": 0.6 },
-    { "slice": 389, "dur": 12.0, "hold": 0.6 },
-    { "slice": 777, "dur": 15.5, "hold": 3.5 }
+    {
+      "slice": 8,
+      "dur": 4.8,
+      "hold": 0.4
+    },
+    {
+      "slice": 39,
+      "dur": 9.0,
+      "hold": 0.6
+    },
+    {
+      "slice": 78,
+      "dur": 9.9,
+      "hold": 0.6
+    },
+    {
+      "slice": 195,
+      "dur": 11.1,
+      "hold": 0.6
+    },
+    {
+      "slice": 389,
+      "dur": 12.0,
+      "hold": 0.6
+    },
+    {
+      "slice": 777,
+      "dur": 15.5,
+      "hold": 3.5
+    }
   ]
 }

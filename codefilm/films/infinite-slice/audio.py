@@ -41,6 +41,7 @@ def strokes(times, kern, g0, gap0):   # faster strokes -> each one quieter, so a
 last_land = DUR - 3
 for ri, R in enumerate(EV['rounds']):
     strokes(R['slices'], CUT, 0.55, 0.05)
+    strokes(R.get('layers', []), CUT, 0.45, 0.05)     # flat side cuts: the same blade sound, a little softer
     strokes(R['dice'], CHOP, 0.7, 0.06)
     lands = np.array(R['lands'])
     if len(lands):

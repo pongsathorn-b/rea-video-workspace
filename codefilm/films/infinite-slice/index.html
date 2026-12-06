@@ -184,19 +184,23 @@ const LOOKP = { roughness: 0.5, ...OBJ.look };
 // look.glow: the object lights itself with its own colours (the Sun); added after the colour is set
 const GLOW = LOOKP.glow ? ` totalEmissiveRadiance += diffuseColor.rgb * ${LOOKP.glow.toFixed(3)};` : '';
 const U = { uCuts: { value: 0 }, uSlices: { value: 9 }, uXmin: { value: XMIN }, uXext: { value: XEXT }, uCube: { value: 0.1 },
+            uLCuts: { value: 0 }, uLayers: { value: 2 }, uYmin: { value: BB.min.y }, uYext: { value: YEXT },
             uToLocal: { value: new THREE.Matrix4() } };
 const clipPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 100);
 const GLSL_HEAD = `uniform float uCuts; uniform float uSlices; uniform float uXmin; uniform float uXext;
+  uniform float uLCuts; uniform float uLayers; uniform float uYmin; uniform float uYext;
   ${GLSL_LIB}
   ${OBJ.glsl}
-  float sliceLine(float vb) {
-    float sp = 1.0 / uSlices;
+  float cutLine(float vb, float n, float cuts) {     // the first cuts of n-1 evenly spaced cuts, counted from vb = 1
+    float sp = 1.0 / n;
     float pxw = max(fwidth(vb), 1e-6), spacingPx = sp / pxw;
-    float dl = abs(fract(vb * uSlices + 0.5) - 0.5) * sp;
+    float dl = abs(fract(vb * n + 0.5) - 0.5) * sp;
     float crisp = 1.0 - smoothstep(0.0, pxw * 1.25, dl);
     float line = mix(clamp(1.6 / spacingPx, 0.0, 1.0), crisp, smoothstep(1.6, 4.0, spacingPx));
-    return line * step(1.0 - (uCuts + 0.5) * sp, vb) * step(vb, 1.0 - 0.5 * sp);
-  }`;
+    return line * step(1.0 - (cuts + 0.5) * sp, vb) * step(vb, 1.0 - 0.5 * sp);
+  }
+  float sliceLine(float vb) { return cutLine(vb, uSlices, uCuts); }
+  float layerLine(float vy) { return cutLine(vy, uLayers, uLCuts); }`;
 function physical(extra = {}) {
   const p = { ...LOOKP, ...extra };
   const m = new THREE.MeshPhysicalMaterial({ roughness: p.roughness, clearcoat: p.clearcoat || 0, clearcoatRoughness: 0.15,
@@ -219,13 +223,13 @@ function withColor(m, vertexDecl, vertexBody, fragDecl, fragBody) {
 }
 const skinMat = withColor(physical({ clip: true }), 'varying vec3 vObj;', ['#include <begin_vertex>', 'vObj = position;'], 'varying vec3 vObj;',
   `diffuseColor.rgb = pow(skinColor(vObj), vec3(2.2));${GLOW}
-   diffuseColor.rgb *= 1.0 - 0.6 * sliceLine((vObj.x - uXmin) / uXext);`);
+   diffuseColor.rgb *= (1.0 - 0.6 * sliceLine((vObj.x - uXmin) / uXext)) * (1.0 - 0.6 * layerLine((vObj.y - uYmin) / uYext));`);
 const capMat = withColor(physical({ roughness: Math.max(0.35, LOOKP.roughness), clearcoat: 0, iridescence: 0, flatShading: false, transmission: 0, ...(OBJ.capLook || {}),
     opacity: LOOKP.transparent ? Math.min(1, (LOOKP.opacity ?? 1) + 0.2) : 1 }),
   'varying vec3 vWorld;', ['#include <worldpos_vertex>', 'vWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;'], 'varying vec3 vWorld; uniform mat4 uToLocal;',
   `vec3 lp = (uToLocal * vec4(vWorld, 1.0)).xyz;
    diffuseColor.rgb = pow(fleshColor(lp), vec3(2.2));${GLOW}
-   diffuseColor.rgb *= 1.0 - 0.45 * sliceLine((lp.x - uXmin) / uXext);`);
+   diffuseColor.rgb *= (1.0 - 0.45 * sliceLine((lp.x - uXmin) / uXext)) * (1.0 - 0.45 * layerLine((lp.y - uYmin) / uYext));`);
 Object.assign(capMat, { stencilWrite: true, stencilRef: 0, stencilFunc: THREE.NotEqualStencilFunc,
   stencilFail: THREE.ReplaceStencilOp, stencilZFail: THREE.ReplaceStencilOp, stencilZPass: THREE.ReplaceStencilOp });
 const cubeMat = withColor(physical({ flatShading: false, iridescence: (LOOKP.iridescence || 0) * 0.6 }),
@@ -276,12 +280,14 @@ function makeKnife(opacity, blade) {
 const GHOSTS = 7;
 const KN = {
   slice: { knife: makeKnife(1, BLADE_S), ghosts: Array.from({ length: GHOSTS }, () => makeKnife(0.16, BLADE_S)) },
+  layer: { knife: makeKnife(1, BLADE_D), ghosts: Array.from({ length: GHOSTS }, () => makeKnife(0.16, BLADE_D)) },
   dice: { knife: makeKnife(1, BLADE_D), ghosts: Array.from({ length: GHOSTS }, () => makeKnife(0.16, BLADE_D)) },
 };
 function poseKnife(h, mode, x, y, z = 0) {
   const k = h.children[0];
   h.position.set(x, y, z);
   if (mode === 'slice') { k.rotation.set(0, -Math.PI / 2, 0); k.position.set(0, 0, -BLADE_S * 0.6); }
+  else if (mode === 'layer') { k.rotation.set(Math.PI / 2, 0, 0); k.position.set(-BLADE_D / 2, 0, 0); }   // flat, edge towards the back
   else { k.rotation.set(0, Math.PI, 0); k.position.set(0, 0, 0); }
 }
 
@@ -294,13 +300,17 @@ const ROUNDS = CFG.rounds.map((r, i) => {
   const act = r.dur - r.hold;
   const S = XEXT / (r.slice + 1);                             // true cube edge
   const M = Math.max(1, Math.round(ZEXT / S) - 1);            // lengthwise cuts: the pieces come out as cubes
-  const o = { ...r, i, act, S, dice: M, Ts: PH.slice * act, Td: PH.dice * act, start: acc };
+  const L = Math.max(1, Math.round(YEXT / S) - 1);             // flat (side) cuts: slices -> sticks
+  const o = { ...r, i, act, S, dice: M, layers: L, Ts: PH.slice * act, Tl: (PH.layer || 0) * act, Td: PH.dice * act, start: acc };
   acc += r.dur; o.end = acc;
   return o;
 });
 const DURATION = acc;
 const sliceTime = (k, RD) => 0.25 + (RD.Ts - 0.25) * Math.pow(k / RD.slice, 0.75);
-const diceTime = (j, RD) => RD.Ts + 0.2 + (RD.Td - 0.2) * Math.pow(j / RD.dice, 0.8);
+const layerTime = (l, RD) => RD.Ts + 0.25 + (RD.Tl - 0.25) * Math.pow(l / RD.layers, 0.8);
+const layerY = (l, RD) => YEXT * (1 - l / (RD.layers + 1));      // from the top down
+const DSTART = (RD) => RD.Ts + RD.Tl;
+const diceTime = (j, RD) => DSTART(RD) + 0.2 + (RD.Td - 0.2) * Math.pow(j / RD.dice, 0.8);
 const sliceX = (k, RD) => XMAXf - (k / (RD.slice + 1)) * XEXT;
 const diceZ = (j, RD) => ZMAXf - (j / (RD.dice + 1)) * ZEXT;
 
@@ -575,9 +585,23 @@ function strokeAt(tt, RD) {
     const x = k === 1 ? lerp(XMAXf + 0.3, sliceX(1, RD), ease.inOutSine(clamp(ph * 1.5))) : lerp(sliceX(k - 1, RD), sliceX(k, RD), ease.inOutSine(clamp(ph * 1.6)));
     return { mode: 'slice', x, y: top * Math.pow(Math.sin(Math.PI * ph), 0.6), dt };
   }
+  if (RD.Tl > 0 && tt < DSTART(RD) + 0.1) {     // flat cuts: the knife lies flat and passes front to back, then back to front
+    const L = RD.layers, zF = ZMAXf + 0.35, zB = ZMAXf - ZEXT - 0.2;
+    let l = 1; while (l <= L && layerTime(l, RD) <= tt) l++;
+    if (l > L) {
+      const ph = clamp((tt - layerTime(L, RD)) / Math.max(0.05, DSTART(RD) + 0.1 - layerTime(L, RD)));
+      const zEnd = L % 2 ? zB : zF;
+      return { mode: 'layer', y: lerp(layerY(L, RD), YTOP + 0.8, ease.inOutCubic(ph)), z: zEnd + (L % 2 ? -0.3 : 0.4) * ph, dt: 1 };
+    }
+    const t0 = l === 1 ? RD.Ts + 0.1 : layerTime(l - 1, RD), t1 = layerTime(l, RD), dt = l === 1 ? 1 : t1 - t0;
+    const ph = clamp((tt - t0) / (t1 - t0)), fwd = l % 2 === 1;
+    const z = lerp(fwd ? zF : zB, fwd ? zB : zF, ease.inOutSine(clamp(ph * 1.25)));
+    const y = l === 1 ? lerp(YTOP + 0.4, layerY(1, RD), ease.outCubic(clamp(ph * 4))) : lerp(layerY(l - 1, RD), layerY(l, RD), ease.inOutSine(clamp(ph * 5)));
+    return { mode: 'layer', y, z, dt };
+  }
   let j = 1; while (j <= M && diceTime(j, RD) <= tt) j++;
   if (j > M) { const ph = clamp((tt - diceTime(M, RD)) / 0.5); return { mode: 'dice', z: diceZ(M, RD) - 0.1 * ph, y: lerp(0, YTOP + 1.0, ease.inOutCubic(ph)), slide: 0, dt: 1 }; }
-  const t0 = j === 1 ? RD.Ts + 0.1 : diceTime(j - 1, RD), t1 = diceTime(j, RD), dt = j === 1 ? 1 : t1 - t0;
+  const t0 = j === 1 ? DSTART(RD) + 0.1 : diceTime(j - 1, RD), t1 = diceTime(j, RD), dt = j === 1 ? 1 : t1 - t0;
   const ph = clamp((tt - t0) / (t1 - t0));
   const top = YTOP + Math.min(0.45, 0.05 + 1.2 * dt);
   const z = j === 1 ? lerp(ZMAXf + 0.4, diceZ(1, RD), ease.inOutSine(ph)) : lerp(diceZ(j - 1, RD), diceZ(j, RD), ease.inOutSine(clamp(ph * 1.6)));
@@ -585,6 +609,7 @@ function strokeAt(tt, RD) {
 }
 function applyStroke(h, st) {
   if (st.mode === 'slice') poseKnife(h, 'slice', st.x, st.y);
+  else if (st.mode === 'layer') poseKnife(h, 'layer', 0, st.y, st.z);
   else poseKnife(h, 'dice', BLADE_D / 2 + st.slide, st.y, st.z);
 }
 const setOpacity = (h, a, solid) => h.children[0].traverse((o) => { if (o.material) { o.material.opacity = a; o.material.transparent = !solid; o.material.depthWrite = solid; } });
@@ -602,13 +627,14 @@ function seek(t) {
   const D = roundData(RD);
   U.uSlices.value = RD.slice + 1;
   let ns = 0; while (ns < RD.slice && sliceTime(ns + 1, RD) <= tau) ns++;
+  let nl = 0; while (RD.Tl > 0 && nl < RD.layers && layerTime(nl + 1, RD) <= tau) nl++;
   let nd = 0; while (nd < RD.dice && diceTime(nd + 1, RD) <= tau) nd++;
-  if (XSEC) { ns = 0; nd = 0; }
-  U.uCuts.value = ns;
-  elCuts.textContent = fmt(ns + nd);
+  if (XSEC) { ns = 0; nl = 0; nd = 0; }
+  U.uCuts.value = ns; U.uLayers.value = RD.layers + 1; U.uLCuts.value = nl;
+  elCuts.textContent = fmt(ns + nl + nd);
 
   // camera: on the object while slicing, glides to the heap while the cubes fall (a cut back at the next round)
-  const cw = XSEC ? 0 : ease.inOutSine(clamp((tau - RD.Ts) / (RD.Td + 0.8)));
+  const cw = XSEC ? 0 : ease.inOutSine(clamp((tau - DSTART(RD)) / (RD.Td + 0.8)));
   LOOK.lerpVectors(LOOK0, LOOK1, cw);
   camera.position.copy(LOOK).addScaledVector(CAMDIR, lerp(D0, D1, cw)).add(new THREE.Vector3(Math.sin(t * 0.21) * 0.04, Math.sin(t * 0.17) * 0.02, 0));
   camera.lookAt(LOOK);
@@ -624,9 +650,9 @@ function seek(t) {
   U.uToLocal.value.copy(obj.matrixWorld).invert();
 
   const st = strokeAt(tau, RD);
-  const active = !XSEC && tau < RD.Ts + RD.Td + 0.6;
+  const active = !XSEC && tau < DSTART(RD) + RD.Td + 0.6;
   const blur = clamp((0.16 - st.dt) / 0.12);
-  for (const mode of ['slice', 'dice']) {
+  for (const mode of ['slice', 'layer', 'dice']) {
     const K = KN[mode], on = active && st.mode === mode;
     K.knife.visible = on;
     if (on) { applyStroke(K.knife, st); setOpacity(K.knife, 1 - 0.7 * blur, blur < 0.5); }
@@ -676,6 +702,7 @@ function events() {
       const D = roundData(RD);
       return { start: RD.start, end: RD.end, cube: D.sVis, exact: D.exact,
         slices: Array.from({ length: RD.slice }, (_, i) => +(RD.start + sliceTime(i + 1, RD)).toFixed(4)),
+        layers: RD.Tl > 0 ? Array.from({ length: RD.layers }, (_, i) => +(RD.start + layerTime(i + 1, RD)).toFixed(4)) : [],
         dice: Array.from({ length: RD.dice }, (_, i) => +(RD.start + diceTime(i + 1, RD)).toFixed(4)),
         lands: D.cells.map((c) => +(RD.start + c.tRel + c.dur).toFixed(4)).sort((a, b) => a - b) };
     }) };
@@ -685,7 +712,7 @@ function info() {
   const last = ROUNDS[ROUNDS.length - 1], D = roundData(last);
   return { obj: OBJ_ID, name: OBJ.name, sound: OBJ.sound || 'crisp', seed: SEED, variation: VAR, duration: DURATION,
     triangles: geo.attributes.position.count / 3, volume: VOL,
-    rounds: ROUNDS.map((RD) => ({ slices: RD.slice, dice: RD.dice, cuts: RD.slice + RD.dice, cubes: Math.round(roundData(RD).trueCount), drawn: roundData(RD).n, start: RD.start, end: RD.end })),
+    rounds: ROUNDS.map((RD) => ({ slices: RD.slice, layers: RD.Tl > 0 ? RD.layers : 0, dice: RD.dice, cuts: RD.slice + (RD.Tl > 0 ? RD.layers : 0) + RD.dice, cubes: Math.round(roundData(RD).trueCount), drawn: roundData(RD).n, start: RD.start, end: RD.end })),
     finalCubes: Math.round(D.trueCount), firstCutaway: ROUNDS[0].start + ROUNDS[0].Ts + 0.5 };
 }
 window.FILM = { duration: DURATION, fps: FPS, width: W, height: H, seek, events, info };

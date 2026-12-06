@@ -200,7 +200,27 @@ const GLSL_HEAD = `uniform float uCuts; uniform float uSlices; uniform float uXm
     return line * step(1.0 - (cuts + 0.5) * sp, vb) * step(vb, 1.0 - 0.5 * sp);
   }
   float sliceLine(float vb) { return cutLine(vb, uSlices, uCuts); }
-  float layerLine(float vy) { return cutLine(vy, uLayers, uLCuts); }`;
+  float layerLine(float vy) { return cutLine(vy, uLayers, uLCuts); }
+  // the pieces stand apart (uGap sideways, uLGap upward): piece m is moved by g * (c0 - m). For a coordinate p of the
+  // parted object: t = where it is across the gap after cut k (0..1, else outside every gap), and p moved back home
+  uniform float uGap; uniform float uLGap;
+  vec3 unpart(float p, float mn, float ext, float n, float cuts, float g, float c0) {     // (home p, t, k)
+    if (g <= 0.0 || cuts < 0.5) return vec3(p, -1.0, 0.0);
+    float w = ext / n + g, a = mn + ext + g * (c0 + 0.5);
+    float k = clamp(floor((a - p) / w + 0.5), 1.0, cuts), t = (p - (a - k * w)) / g + 0.5;
+    float m = p > a - k * w ? k - 1.0 : k;
+    return vec3(p - g * (c0 - m), t > 0.0 && t < 1.0 ? t : -1.0, k);
+  }
+  vec3 unpartX(float p) { return unpart(p, uXmin, uXext, uSlices, uCuts, uGap, uCuts * 0.5); }
+  vec3 unpartY(float p) { return unpart(p, uYmin, uYext, uLayers, uLCuts, uLGap, uLCuts); }
+  // the colour inside a groove: the cut face, deeper towards the middle of the groove
+  vec3 grooveColor(vec3 home, vec3 ux, vec3 uy) {
+    bool gx = ux.y >= 0.0;
+    float t = gx ? ux.y : uy.y, e = 1.0 - abs(2.0 * t - 1.0), sc = 1.0 - 0.42 * smoothstep(0.3, 1.0, e);
+    vec3 pc = gx ? vec3(uXmin + (1.0 - ux.z / uSlices) * uXext, home.y * sc, home.z * sc)
+                 : vec3(home.x * sc, uYmin + (1.0 - uy.z / uLayers) * uYext, home.z * sc);
+    return pow(fleshColor(pc), vec3(2.2)) * (0.85 - 0.3 * e);
+  }`;
 function physical(extra = {}) {
   const p = { ...LOOKP, ...extra };
   const m = new THREE.MeshPhysicalMaterial({ roughness: p.roughness, clearcoat: p.clearcoat || 0, clearcoatRoughness: 0.15,
@@ -228,38 +248,32 @@ function withColor(m, vertexDecl, vertexBody, fragDecl, fragBody) {
 // the pieces part a little as they are cut: slices sideways (uGap), layers upward (uLGap). Each vertex moves with its
 // piece, so the skin stretched across a cut is the gap; there we show the cut face, deeper towards the middle of the
 // gap (crust at the rims, then mantle, core ...: like looking into the groove between two slices of cake)
-const skinMat = withColor(physical({ clip: true }),
-  `varying vec3 vObj; varying vec3 vOff; varying vec3 vPos; uniform float uGap; uniform float uLGap; uniform float uCuts; uniform float uSlices;
-   uniform float uXmin; uniform float uXext; uniform float uLCuts; uniform float uLayers; uniform float uYmin; uniform float uYext;`,
-  ['#include <begin_vertex>', `vObj = position;
+const PART_DECL = `varying vec3 vObj; varying vec3 vOff; varying vec3 vPos; uniform float uGap; uniform float uLGap; uniform float uCuts; uniform float uSlices;
+   uniform float uXmin; uniform float uXext; uniform float uLCuts; uniform float uLayers; uniform float uYmin; uniform float uYext;`;
+const PART_VERT = ['#include <begin_vertex>', `vObj = position;
     float mv = min(uCuts, floor((1.0 - (position.x - uXmin) / uXext) * uSlices));
     float ml = min(uLCuts, floor((1.0 - (position.y - uYmin) / uYext) * uLayers));
     vOff = vec3(uGap * (uCuts * 0.5 - mv), uLGap * (uLCuts - ml), 0.0);
     transformed += vOff;
-    vPos = transformed;`],
-  'varying vec3 vObj; varying vec3 vOff; varying vec3 vPos; uniform float uGap; uniform float uLGap;',
+    vPos = transformed;`];
+const skinMat = withColor(physical({ clip: true }), PART_DECL, PART_VERT,
+  'varying vec3 vObj; varying vec3 vOff; varying vec3 vPos;',
   `diffuseColor.rgb = pow(skinColor(vObj), vec3(2.2));${GLOW}
-   // the gaps are found from the moved position (vPos), so their edges are straight planes whatever the mesh:
-   // the gap after cut k is centred on A - k * (ext/n + gap), with A = min + ext + gap * (offset of the first piece + 1/2)
-   float sw = uXext / uSlices + uGap, kx = clamp(floor((uXmin + uXext + uGap * (uCuts * 0.5 + 0.5) - vPos.x) / sw + 0.5), 1.0, max(uCuts, 1.0));
-   float tx = (vPos.x - (uXmin + uXext + uGap * (uCuts * 0.5 + 0.5) - kx * sw)) / max(uGap, 1e-6) + 0.5;
-   float lw = uYext / uLayers + uLGap, ky = clamp(floor((uYmin + uYext + uLGap * (uLCuts + 0.5) - vPos.y) / lw + 0.5), 1.0, max(uLCuts, 1.0));
-   float ty = (vPos.y - (uYmin + uYext + uLGap * (uLCuts + 0.5) - ky * lw)) / max(uLGap, 1e-6) + 0.5;
-   bool gx = uGap > 0.0 && uCuts > 0.5 && tx > 0.0 && tx < 1.0, gy = uLGap > 0.0 && uLCuts > 0.5 && ty > 0.0 && ty < 1.0;
-   if (gx || gy) {                                     // inside a gap: the cut face, deeper towards the middle of the groove
-     float t = gx ? tx : ty, e = 1.0 - abs(2.0 * t - 1.0), sc = 1.0 - 0.42 * smoothstep(0.3, 1.0, e);
-     vec3 pc = gx ? vec3(uXmin + (1.0 - kx / uSlices) * uXext, vObj.y * sc, vObj.z * sc)
-                  : vec3(vObj.x * sc, uYmin + (1.0 - ky / uLayers) * uYext, vObj.z * sc);
-     diffuseColor.rgb = pow(fleshColor(pc), vec3(2.2)) * (0.85 - 0.3 * e);
-   } else {
-     diffuseColor.rgb *= (1.0 - 0.6 * sliceLine((vObj.x - uXmin) / uXext)) * (1.0 - 0.6 * layerLine((vObj.y - uYmin) / uYext));
-   }`);
+   // the gaps are found from the moved position (vPos), so their edges are straight planes whatever the mesh
+   vec3 ux = unpartX(vPos.x), uy = unpartY(vPos.y);
+   if (ux.y >= 0.0 || uy.y >= 0.0) {
+     float gpx = (ux.y >= 0.0 ? uGap / max(fwidth(vPos.x), 1e-6) : uLGap / max(fwidth(vPos.y), 1e-6));     // groove width in pixels
+     diffuseColor.rgb = grooveColor(vObj, ux, uy) * mix(0.3, 1.0, smoothstep(2.0, 9.0, gpx));
+   }
+   else diffuseColor.rgb *= (1.0 - 0.6 * sliceLine((vObj.x - uXmin) / uXext)) * (1.0 - 0.6 * layerLine((vObj.y - uYmin) / uYext));`);
 const capMat = withColor(physical({ roughness: Math.max(0.35, LOOKP.roughness), clearcoat: 0, iridescence: 0, flatShading: false, transmission: 0, ...(OBJ.capLook || {}),
     opacity: LOOKP.transparent ? Math.min(1, (LOOKP.opacity ?? 1) + 0.2) : 1 }),
   'varying vec3 vWorld;', ['#include <worldpos_vertex>', 'vWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;'], 'varying vec3 vWorld; uniform mat4 uToLocal;',
-  `vec3 lp = (uToLocal * vec4(vWorld, 1.0)).xyz;
+  `vec3 lq = (uToLocal * vec4(vWorld, 1.0)).xyz;
+   vec3 ux = unpartX(lq.x), uy = unpartY(lq.y), lp = vec3(ux.x, uy.x, lq.z);     // the cut face of the parted pieces
    diffuseColor.rgb = pow(fleshColor(lp), vec3(2.2));${GLOW}
-   diffuseColor.rgb *= (1.0 - 0.45 * sliceLine((lp.x - uXmin) / uXext)) * (1.0 - 0.45 * layerLine((lp.y - uYmin) / uYext));`);
+   if (ux.y >= 0.0 || uy.y >= 0.0) diffuseColor.rgb = grooveColor(lp, ux, uy) * 0.55;     // the groove between two pieces
+   else diffuseColor.rgb *= (1.0 - 0.45 * sliceLine((lp.x - uXmin) / uXext)) * (1.0 - 0.45 * layerLine((lp.y - uYmin) / uYext));`);
 Object.assign(capMat, { stencilWrite: true, stencilRef: 0, stencilFunc: THREE.NotEqualStencilFunc,
   stencilFail: THREE.ReplaceStencilOp, stencilZFail: THREE.ReplaceStencilOp, stencilZPass: THREE.ReplaceStencilOp });
 const cubeMat = withColor(physical({ flatShading: false, iridescence: (LOOKP.iridescence || 0) * 0.6 }),
@@ -280,7 +294,10 @@ frame.add(obj);
     stencilFail: THREE.IncrementWrapStencilOp, stencilZFail: THREE.IncrementWrapStencilOp, stencilZPass: THREE.IncrementWrapStencilOp });
   const front = new THREE.MeshBasicMaterial({ ...base, side: THREE.FrontSide,
     stencilFail: THREE.DecrementWrapStencilOp, stencilZFail: THREE.DecrementWrapStencilOp, stencilZPass: THREE.DecrementWrapStencilOp });
-  for (const m of [back, front]) { const sm = new THREE.Mesh(geo, m); sm.renderOrder = 1; obj.add(sm); }
+  for (const m of [back, front]) {     // the same parting as the skin, so the cap fills the parted pieces' cut faces
+    withColor(m, PART_DECL, PART_VERT, 'varying vec3 vObj; varying vec3 vOff; varying vec3 vPos;', '');
+    const sm = new THREE.Mesh(geo, m); sm.renderOrder = 1; obj.add(sm);
+  }
 }
 const cap = new THREE.Mesh(new THREE.PlaneGeometry(XEXT * 1.3, YEXT * 1.3 + 0.2), capMat);
 cap.renderOrder = 2; cap.receiveShadow = true;
@@ -384,15 +401,22 @@ const DSTART = (RD) => RD.Ts + RD.Tl;
 const diceTime = (j, RD) => DSTART(RD) + 0.2 + (RD.Td - 0.2) * Math.pow(j / RD.dice, 0.8);
 const sliceX = (k, RD) => XMAXf - (k / (RD.slice + 1)) * XEXT;
 const diceZ = (j, RD) => ZMAXf - (j / (RD.dice + 1)) * ZEXT;
+const gapX = (RD) => Math.min(0.042 * FIT, 0.16 * XEXT / (RD.slice + 1));
+const gapY = (RD) => RD.Tl > 0 ? Math.min(0.042 * FIT, 0.16 * YEXT / (RD.layers + 1)) : 0;
+function partOffset(o, RD) {      // where a point of the object (object frame) stands once every piece is parted
+  const m = Math.min(RD.slice, Math.floor((1 - (o[0] - XMIN) / XEXT) * (RD.slice + 1)));
+  const l = Math.min(RD.layers, Math.floor((1 - (o[1] - BB.min.y) / YEXT) * (RD.layers + 1)));
+  return [gapX(RD) * (RD.slice * 0.5 - m), gapY(RD) * (RD.layers - l)];
+}
 
 // heap: the object's own shape, fallen forward. Every cube keeps its place across (x) and its order front-to-back (z),
 // and tips forward (the front slab lands against the object, the back lands farthest), so the pile has its footprint
 // (a soap bar makes a long flat pile, a planet a round one). Heights are the object's column thickness, slumped
 // (blurred = loose grains roll down) and scaled to the loose volume. The pile grows outwards from the object.
 const HEAP = (() => {
-  const SPREAD = 1.05, SHIFT = 0.08 * ZEXT, LOOSE = 1.3;
+  const SPREAD = 1.02, SHIFT = 0, LOOSE = 1.1;
   const xc = XMAXf - XEXT / 2, zc0 = ZMAXf - ZEXT / 2, ZMIN = ZMAXf - ZEXT;
-  const M = 0.55 * Math.max(XEXT, ZEXT);                                  // room for the slumped slopes
+  const M = 0.3 * Math.max(XEXT, ZEXT);                                  // room for the slumped slopes
   const x0 = xc - SPREAD * XEXT / 2 - M, x1 = xc + SPREAD * XEXT / 2 + M, z0 = zc0 + SHIFT - SPREAD * ZEXT / 2 - M, z1 = zc0 + SHIFT + SPREAD * ZEXT / 2 + M;
   const N = 150, dx = (x1 - x0) / N, dz = (z1 - z0) / N;
   // the object's columns on its own footprint: bottom and thickness (used to keep each cube's height order)
@@ -424,7 +448,7 @@ const HEAP = (() => {
   for (let q = 0; q < h.length; q++) vol += h[q] * dx * dz;
   const kv = vol > 0 ? LOOSE * VOL / vol : 1;
   for (let q = 0; q < h.length; q++) h[q] *= kv;
-  const TAN = Math.tan(32 * Math.PI / 180), NB = [[1, 0, 1], [-1, 0, 1], [0, 1, 1], [0, -1, 1], [1, 1, Math.SQRT2], [1, -1, Math.SQRT2], [-1, 1, Math.SQRT2], [-1, -1, Math.SQRT2]];   // 8 neighbours: a round cone, not a pyramid
+  const TAN = Math.tan(45 * Math.PI / 180), NB = [[1, 0, 1], [-1, 0, 1], [0, 1, 1], [0, -1, 1], [1, 1, Math.SQRT2], [1, -1, Math.SQRT2], [-1, 1, Math.SQRT2], [-1, -1, Math.SQRT2]];   // 8 neighbours: a round cone, not a pyramid
   for (let it = 0; it < 4000; it++) {
     const d = new Float32Array(h.length);
     let moved = 0;
@@ -551,6 +575,7 @@ function roundData(RD) {     // the cubes of one round: which exist, when they d
       if (OBJ.sdf(ox, oy, oz) < PAD * Math.max(S, MIN_CUBE)) cells.push({ x, y, z, o: [ox, oy, oz] });
     }
   }
+  cells.forEach((c) => { const [ox, oy] = partOffset(c.o, RD); c.px = c.x + ox; c.py = c.y + oy; });     // its start, in its parted piece
   const n = cells.length;
   const trueCount = exact ? n : VOL / (S * S * S);
   cells.forEach((c) => {     // a cell drops with the first lengthwise cut that passes behind its centre (front slabs go first)
@@ -578,9 +603,9 @@ function roundData(RD) {     // the cubes of one round: which exist, when they d
       : { x: c.mx, y: sVis * 0.3, z: c.mz };      // y is set when it lands: on the heap as it is then (seek)
     c.rx = (r() - 0.5) * 5; c.ry = (r() - 0.5) * 3; c.rz = (r() - 0.5) * 5; c.restY = (r() - 0.5) * 1.2; c.arc = 0.04 + r() * 0.1;
   });
-  if (!exact) order.forEach((ci, q) => {     // a grain lands on the heap as it is at that moment
+  if (!exact) order.forEach((ci, q) => {     // a grain lands on the heap as it is at that moment (the foot of its growing edge)
     const c = cells[ci];
-    c.t.y = HEAP.at(c.mx, c.mz) * 0.75 + sVis * 0.3;     // onto the heap where it falls (its back edge), then sinks in
+    c.t.y = HEAP.shown(HEAP.at(c.mx, c.mz), c.mx, c.mz, leadZ[q]) + sVis * 0.3;
   });
   const D = { sVis, cells, n, exact, trueCount, landT, leadZ, S };
   cache.set(RD.i, D);
@@ -688,10 +713,8 @@ function seek(t) {
   let nd = 0; while (nd < RD.dice && diceTime(nd + 1, RD) <= tau) nd++;
   if (XSEC) { ns = 0; nl = 0; nd = 0; }
   U.uCuts.value = ns; U.uLayers.value = RD.layers + 1; U.uLCuts.value = nl;
-  // the slices stand a little apart while slicing, and are pushed back together before the dice cuts
-  const close = 1 - ease.inOutSine(clamp((tau - DSTART(RD) + 0.05) / 0.35));
-  U.uGap.value = XSEC ? 0 : Math.min(0.042 * FIT, 0.3 * XEXT / (RD.slice + 1)) * close;
-  U.uLGap.value = XSEC ? 0 : Math.min(0.042 * FIT, 0.3 * YEXT / (RD.layers + 1)) * close;
+  // the pieces stand a little apart once cut, and stay apart while they are diced (the cubes start from there)
+  U.uGap.value = XSEC ? 0 : gapX(RD); U.uLGap.value = XSEC ? 0 : gapY(RD);
   elCuts.textContent = fmt(ns + nl + nd);
 
   // camera: on the object while slicing, glides to the heap while the cubes fall (a cut back at the next round)
@@ -731,11 +754,11 @@ function seek(t) {
   let released = 0;
   for (let i = 0; i < D.n; i++) {
     const c = D.cells[i];
-    if (XSEC || tau < c.tRel) { p3.set(c.x, c.y, c.z); q.identity(); s3.setScalar(0); }
+    if (XSEC || tau < c.tRel) { p3.set(c.px, c.py, c.z); q.identity(); s3.setScalar(0); }
     else {
       released++;
       const k = clamp((tau - c.tRel) / c.dur), kh = ease.outSine(k), kv = ease.inQuad(k);
-      p3.set(lerp(c.x, c.t.x, kh), k >= 1 ? c.t.y : lerp(c.y, c.t.y, kv) + Math.sin(Math.PI * k) * c.arc, lerp(c.z, c.t.z, kh));
+      p3.set(lerp(c.px, c.t.x, kh), k >= 1 ? c.t.y : lerp(c.py, c.t.y, kv) + Math.sin(Math.PI * k) * c.arc, lerp(c.z, c.t.z, kh));
       const kr = ease.outCubic(k);
       e3.set(c.rx * kr, c.ry * kr + c.restY, c.rz * kr); q.setFromEuler(e3);
       s3.setScalar(D.sVis * 0.97 * (D.exact ? 1 : clamp(1 - (tau - c.tRel - c.dur) / 0.35)));   // grain rounds: sinks into the heap

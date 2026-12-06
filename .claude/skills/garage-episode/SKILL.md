@@ -50,6 +50,8 @@ python3 codefilm/films/<film>/analyse_song.py out/<film>/beat/stems/htdemucs/mix
   - the fail: `pose: 'fail', face: 'fail'`;
   - the end: `pose: 'point'` with "Your turn!".
 
+  No neon "ก.ไก่" sign above the booth (the user's call after bowl-flip): the deck front already carries his name. `bowl-flip` still
+  has one; don't copy it.
   Import from `../../characters/gorgai.js` and drive it with `beat = (t - ORIGIN) / BEAT` and `mouth` from `venv` while he sings.
 - `audio.py` cuts `song.mp3` from `clip0` to the clip end with a 0.25 s fade (copy `bowl-flip/audio.py`). `build.sh` runs it.
   If Suno put an instrumental intro before the hook, start the clip on the hook's bar (`CLIP0`) and store clip times in `script.json`, as `bowl-flip/make_script.py` does.

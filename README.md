@@ -9,6 +9,7 @@
 |---|---|---|---|---|
 | [001](cases/001-kreycin-claude-animation/README.md) | **Kreycin: a rainy cozy animated short made 100% with Claude**<br>[YouTube](https://youtu.be/_g7sFMynQ3E) · Kreycin · 16:9<br>[rea-video reverse check of the remake](cases/001-kreycin-claude-animation/remake-check/README.md) | Code-only 2D flat-vector animation (Claude writing SVG/HTML, rendered to video) | [ร้านริมซอย (52 s, 1920×1080)](media/rain-noodle.mp4) · [code](codefilm/films/rain-noodle) | done |
 | [002](cases/002-infinite-slice-coconut/README.md) | **Infinite slice: a coconut cut 10 → 1,000 times, CUTS/CUBES counters**<br>[TikTok](https://vt.tiktok.com/ZSsnRJFVR/) · @infiniteslice2 · 9:16 | 3D render (100 %), counters composited, stock-style music bed 148 BPM A minor | [Carrot: infinite slice (62 s, 1080×1920, three.js)](media/carrot-slice.mp4) · [code](codefilm/films/carrot-slice) | done |
+| [003](cases/003-infinite-slice-side-cut/README.md) | **The Earth in 19.8 Million Pieces**<br>[YouTube Shorts](https://youtube.com/shorts/9uZX8Shj3pk) · Created Randomly (@createdrandomly) · 1080x1920, 70 s |  | — | waiting for video (download blocked: YouTube 403) |
 <!-- cases:end -->
 
 ## โครงสร้างรีโป

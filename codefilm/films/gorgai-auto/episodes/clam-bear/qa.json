@@ -1,0 +1,63 @@
+{
+  "slug": "clam-bear",
+  "checked_at": "2026-12-06T21:17:25+00:00",
+  "ok": true,
+  "checks": [
+    {
+      "check": "video file exists",
+      "ok": true,
+      "detail": "media/clam-bear.mp4"
+    },
+    {
+      "check": "cover file exists",
+      "ok": true,
+      "detail": "media/clam-bear-cover.jpg"
+    },
+    {
+      "check": "file size <= 65 MB",
+      "ok": true,
+      "detail": "41.6 MB"
+    },
+    {
+      "check": "video 1080x1920 h264",
+      "ok": true,
+      "detail": "h264 1080x1920"
+    },
+    {
+      "check": "duration 30-85s",
+      "ok": true,
+      "detail": "71.83s"
+    },
+    {
+      "check": "audio aac stereo 48k",
+      "ok": true,
+      "detail": "aac 2ch 48000"
+    },
+    {
+      "check": "loudness -14 LUFS +-2.0",
+      "ok": true,
+      "detail": "-13.99 LUFS"
+    },
+    {
+      "check": "true peak <= -0.9 dBTP",
+      "ok": true,
+      "detail": "-1.21 dBTP"
+    },
+    {
+      "check": "no black frames",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "no frozen picture",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "contact sheet generated",
+      "ok": true,
+      "detail": "/Users/pongsathorn/.gemini/antigravity/scratch/rea-video-gorgai/codefilm/films/gorgai-auto/episodes/clam-bear/contact.jpg"
+    }
+  ],
+  "vision": null
+}

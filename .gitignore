@@ -4,3 +4,6 @@ codefilm/node_modules/
 out/
 refs/
 __pycache__/
+codefilm/films/gorgai-auto/episodes/*/takes/
+codefilm/films/gorgai-auto/episodes/*/audio.wav
+codefilm/films/gorgai-auto/episodes/*/contact.jpg

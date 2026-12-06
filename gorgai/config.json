@@ -1,0 +1,39 @@
+{
+  "channel": {
+    "ig_username": "claudw.island",
+    "ig_user_id": "29146100821689288",
+    "composio_account": "instagram_deer-burgle",
+    "github_repo": "pongsathorn-b/rea-video-workspace"
+  },
+  "suno": {
+    "workspace": "Gor Gai Garage",
+    "mode": "Advanced",
+    "vocal_gender": "Male",
+    "weirdness": 35,
+    "style_influence": 75,
+    "style": "UK garage, 2-step, 135 BPM, B-flat minor, no intro, vocals start immediately on the first beat with the hook, swung shuffled hi-hats, skippy kick, deep sub bass, Thai phin lute riff, ranat xylophone fills, rooster crow sample chopped into the drop, playful London male rap, Thai-English bilingual, tongue-twister chant, catchy, call and response",
+    "exclude_styles": "instrumental intro, long intro, ballad, slow, acoustic, rock, EDM big room, four-on-the-floor house"
+  },
+  "qa": {
+    "min_audio_clarity": 5,
+    "require_distinct_trap": false,
+    "min_vision_score": 8,
+    "min_duration_sec": 30,
+    "max_duration_sec": 85,
+    "max_file_mb": 65,
+    "crf": 20
+  },
+  "hashtags": [
+    "#learnthai",
+    "#thailanguage",
+    "#thaitonguetwister",
+    "#tonguetwister",
+    "#ภาษาไทย",
+    "#ukgarage",
+    "#2step",
+    "#voxel",
+    "#3danimation",
+    "#languagelearning",
+    "#thailand"
+  ]
+}

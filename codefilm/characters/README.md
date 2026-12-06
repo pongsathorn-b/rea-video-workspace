@@ -16,6 +16,7 @@
 - แว่นทองเกยหน้าผาก (ลงมาใส่เวลาเท่)
 - ผงกหัวแบบไก่ทุกจังหวะ (หัวพุ่งไปข้างหน้าตอนลงบีต)
 - เด็ค DJ มีป้ายไฟ "ก GOR GAI ON THE DECKS" และพวงมาลัยห้อย
+- **ไม่มีป้ายนีออน "ก.ไก่" ลอยเหนือหัว** ในคลิปตอนใหม่ (เริ่มหลัง bowl-flip): ชื่อ DJ อยู่ที่หน้าเด็คพอแล้ว
 - ตอนพลาด: ขนพองฟู ปีกห้อย หงอนพับ
 
 **สี:** ขน `#fdfaf3`, หงอน `#e8423a`, ปาก/ขา `#ffb52e`, เสื้อ `#ff4fa3`, หูฟัง `#20c4b4`, ทอง `#ffd23f`, หาง `#1fb5a3` `#2c3c94` `#1b1726`
@@ -38,4 +39,4 @@ animateDecks(D, t, (t - origin) / beatLen);
 poses: `idle` `scratch` `point` `hype` `shrug` `fail` · faces: `happy` `smug` `shock` `fail` `laugh` · `shades` 0..1 · `mouth` 0..1
 
 **เสียงประจำตัว (ใส่ใน Suno style):** `rooster crow sample chopped into the drop` ให้เสียงไก่ขันเป็นเสียงประจำตอน drop ทุกเพลง
-และเนื้อเพลงเปิดด้วย `[Intro] Gor Gai on the decks!`
+และใส่ `(Gor Gai on the decks!)` ตรงท่อน `[Drop]` (เพลงต้องเปิดด้วย hook เสมอ ห้ามมีอะไรนำหน้า)

@@ -1,0 +1,494 @@
+{
+  "note": "Curated Thai tongue-twister catalogue for DJ Gor Gai. Thai lines are ALWAYS joined with no spaces.",
+  "episodes": [
+    {
+      "slug": "soldier-cement-suno",
+      "line_th": "ทหารถือปืนแบกปูนไปโบกตึก",
+      "line_rom": "Tha-haan thue puen, baek puun pai bok tuek!",
+      "line_en": "(a soldier holds a gun, carries cement to plaster a building)",
+      "emoji": "🪖🔫🧱",
+      "words": [
+        {"rom": "Tha-haan", "th": "ทหาร", "en": "Soldier", "syl": [0, 1], "sep": " "},
+        {"rom": "thue", "th": "ถือ", "en": "Hold", "syl": [2], "sep": " "},
+        {"rom": "puen", "th": "ปืน", "en": "Gun", "syl": [3], "sep": ", "},
+        {"rom": "baek", "th": "แบก", "en": "Carry", "syl": [4], "sep": " "},
+        {"rom": "puun", "th": "ปูน", "en": "Cement", "syl": [5], "sep": " "},
+        {"rom": "pai", "th": "ไป", "en": "Go", "syl": [6], "sep": " "},
+        {"rom": "bok", "th": "โบก", "en": "Plaster", "syl": [7], "sep": " "},
+        {"rom": "tuek", "th": "ตึก", "en": "Building", "syl": [8], "sep": "!"}
+      ],
+      "trap": {"q": "Gun? Cement?", "rom": "Puen ≠ Puun", "th": "ปืน ≠ ปูน", "explain": "ปืน (puen) = gun, ปูน (puun) = cement. One vowel apart.", "comment": "Which word got you: ปืน or ปูน? 🔫🧱"},
+      "fail_line": {"rom": "Tha-haan thue PUUN... baek PUEN...?", "th": "ทหารถือปูนแบกปืน?!"},
+      "verse": [
+        "Soldier on the site with a rifle in his hand",
+        "Fifty-kilo cement sack heavy as he stands",
+        "One wrong vowel and he plasters with a gun",
+        "Tried it three times fast and my tongue lost the fight"
+      ],
+      "theme": "market-stage",
+      "scene": {"sign": "วัสดุก่อสร้าง", "accent": "#ffd23f", "actor_color": "#5d7238", "prop_a": "#3a3a44", "prop_b": "#c8bfb2"}
+    },
+    {
+      "slug": "bowl-flip",
+      "line_th": "ชามเขียวคว่ำเช้าชามขาวคว่ำค่ำ",
+      "line_rom": "Chaam khiao khwam chao, chaam khao khwam kham!",
+      "line_en": "(the green bowl gets flipped over in the morning, the white bowl at night)",
+      "emoji": "🥣🌞🌙",
+      "words": [
+        {"rom": "Chaam", "th": "ชาม", "en": "Bowl", "syl": [0], "sep": " "},
+        {"rom": "khiao", "th": "เขียว", "en": "Green", "syl": [1], "sep": " "},
+        {"rom": "khwam", "th": "คว่ำ", "en": "Flip", "syl": [2], "sep": " "},
+        {"rom": "chao", "th": "เช้า", "en": "Morning", "syl": [3], "sep": ", "},
+        {"rom": "chaam", "th": "ชาม", "en": "Bowl", "syl": [4], "sep": " "},
+        {"rom": "khao", "th": "ขาว", "en": "White", "syl": [5], "sep": " "},
+        {"rom": "khwam", "th": "คว่ำ", "en": "Flip", "syl": [6], "sep": " "},
+        {"rom": "kham", "th": "ค่ำ", "en": "Night", "syl": [7], "sep": "!"}
+      ],
+      "trap": {"q": "Flip? Night?", "rom": "Khwam ≠ Kham", "th": "คว่ำ ≠ ค่ำ", "explain": "คว่ำ (khwam) = flip over, ค่ำ (kham) = night. One letter and one tone apart.", "comment": "Which one got you: คว่ำ or ค่ำ? 🥣🌙"},
+      "fail_line": {"rom": "Chaam khao KHAM chao... khwam kham...?", "th": "ชามขาวค่ำเช้า?!"},
+      "verse": [
+        "Auntie at the noodle cart flipping every bowl",
+        "Green one in the sunrise, white one when it's cold",
+        "Khwam and kham collide when the garage beat hits",
+        "Tried it three times fast and my tongue lost the fight"
+      ],
+      "theme": "market-stage",
+      "scene": {"sign": "ก๋วยเตี๋ยวป้าเขียว", "accent": "#2dc46c", "actor_color": "#e85d8a", "prop_a": "#2dc46c", "prop_b": "#f5f1e6"}
+    },
+    {
+      "slug": "giant-chase",
+      "line_th": "ยักษ์ใหญ่ไล่ยักษ์เล็กยักษ์เล็กไล่ยักษ์ใหญ่",
+      "line_rom": "Yak yai lai yak lek, yak lek lai yak yai!",
+      "line_en": "(the big giant chases the small giant, the small giant chases the big giant)",
+      "emoji": "👹🏃‍♂️",
+      "words": [
+        {"rom": "Yak", "th": "ยักษ์", "en": "Giant", "syl": [0], "sep": " "},
+        {"rom": "yai", "th": "ใหญ่", "en": "Big", "syl": [1], "sep": " "},
+        {"rom": "lai", "th": "ไล่", "en": "Chase", "syl": [2], "sep": " "},
+        {"rom": "yak", "th": "ยักษ์", "en": "Giant", "syl": [3], "sep": " "},
+        {"rom": "lek", "th": "เล็ก", "en": "Small", "syl": [4], "sep": ", "},
+        {"rom": "yak", "th": "ยักษ์", "en": "Giant", "syl": [5], "sep": " "},
+        {"rom": "lek", "th": "เล็ก", "en": "Small", "syl": [6], "sep": " "},
+        {"rom": "lai", "th": "ไล่", "en": "Chase", "syl": [7], "sep": " "},
+        {"rom": "yak", "th": "ยักษ์", "en": "Giant", "syl": [8], "sep": " "},
+        {"rom": "yai", "th": "ใหญ่", "en": "Big", "syl": [9], "sep": "!"}
+      ],
+      "trap": {"q": "Big? Chase?", "rom": "Yai ≠ Lai", "th": "ใหญ่ ≠ ไล่", "explain": "ใหญ่ (yai) = big, ไล่ (lai) = chase. Y or L, and then the whole line flips round.", "comment": "Who's chasing who by the 3rd time? ใหญ่ or ไล่? 👹"},
+      "fail_line": {"rom": "Yak LAI yai yak lek... yak yai...?", "th": "ยักษ์ไล่ใหญ่ยักษ์เล็ก?!"},
+      "verse": [
+        "Big green giant running round the Bangkok soi",
+        "Little red giant spinning back with his toy",
+        "Yai and lai keep flipping till you lose your breath",
+        "Tried it three times fast and my tongue lost the fight"
+      ],
+      "theme": "chase-ring",
+      "scene": {"sign": "วัดยักษ์", "accent": "#4cae5b", "actor_a": "#4cae5b", "robe_a": "#b8323a", "actor_b": "#e0563f", "robe_b": "#2f5fb0"}
+    },
+    {
+      "slug": "clam-bear",
+      "line_th": "ยายมีเลี้ยงหอยยายมอยเลี้ยงหมี",
+      "line2_th": "วันดีคืนดีหอยยายมีกัดหมียายมอย",
+      "line_rom": "Yai Mii liang hoi, Yai Moi liang mii!",
+      "line2_rom": "Wan dii khuen dii, hoi Yai Mii kat mii Yai Moi!",
+      "line_en": "One fine day, Yai Mii's clam bites Yai Moi's bear!",
+      "emoji": "🐚🐻😂",
+      "words": [
+        {"rom": "Yai", "th": "ยาย", "en": "Grandma", "syl": [0], "sep": " "},
+        {"rom": "Mii", "th": "มี", "en": "Mii", "syl": [1], "sep": " "},
+        {"rom": "liang", "th": "เลี้ยง", "en": "Raise", "syl": [2], "sep": " "},
+        {"rom": "hoi", "th": "หอย", "en": "Clam", "syl": [3], "sep": ", "},
+        {"rom": "Yai", "th": "ยาย", "en": "Grandma", "syl": [4], "sep": " "},
+        {"rom": "Moi", "th": "มอย", "en": "Moi", "syl": [5], "sep": " "},
+        {"rom": "liang", "th": "เลี้ยง", "en": "Raise", "syl": [6], "sep": " "},
+        {"rom": "mii", "th": "หมี", "en": "Bear", "syl": [7], "sep": "!"}
+      ],
+      "trap": {"q": "Mii? Bear? Moi? Clam?", "rom": "Mii (มี) ≠ Mii (หมี) · Hoi ≠ Moi", "th": "มี ≠ หมี · หอย ≠ มอย", "explain": "มี (mid tone) = Mii, หมี (rising tone) = bear, หอย (clam) vs มอย (Moi). One fine day Yai Mii's clam bites Yai Moi's bear!", "comment": "Say it 3x fast without mixing up หอยยายมี and หมียายมอย! 🐚🐻😂"},
+      "fail_line": {"rom": "Hoi Yai MOI kat mii Yai... WAIT WHAT?!", "th": "หอยยายมอยกัดหมียายมี?!"},
+      "verse": [
+        "Grandma Mii got a giant snapping clam in the soi",
+        "Grandma Moi got a fluffy brown bear as her boy",
+        "One fine day the clam bit the bear on the toe",
+        "Tried it three times fast and my tongue lost the fight"
+      ],
+      "theme": "clam-bear",
+      "scene": {"sign": "หอยยายมี-หมียายมอย", "accent": "#ff6fae", "actor_a": "#8b5a3c", "robe_a": "#ffd23f", "actor_b": "#ff9ac8", "robe_b": "#20c4b4"}
+    },
+    {
+      "slug": "who-sells-eggs",
+      "line_th": "ใครขายไข่ไก่",
+      "line_rom": "Khrai khai khai kai!",
+      "line_en": "(who sells chicken eggs?)",
+      "emoji": "🥚🐓",
+      "words": [
+        {"rom": "Khrai", "th": "ใคร", "en": "Who", "syl": [0], "sep": " "},
+        {"rom": "khai", "th": "ขาย", "en": "Sell", "syl": [1], "sep": " "},
+        {"rom": "khai", "th": "ไข่", "en": "Egg", "syl": [2], "sep": " "},
+        {"rom": "kai", "th": "ไก่", "en": "Chicken", "syl": [3], "sep": "!"}
+      ],
+      "trap": {"q": "Sell? Egg? Chicken?", "rom": "Khai ≠ Khai ≠ Kai", "th": "ขาย ≠ ไข่ ≠ ไก่", "explain": "ขาย (rising) = sell, ไข่ (low, aspirated) = egg, ไก่ (low, unaspirated) = chicken. Three tones, one mouthful!", "comment": "Did you accidentally sell the chicken instead of the egg? ขาย ไข่ ไก่ 🥚🐓"},
+      "fail_line": {"rom": "Khrai KAI khai... khai KAI...?!", "th": "ใครไก่ไข่ขาย?!"},
+      "verse": [
+        "Wait a second bruv why they looking at my nest",
+        "Selling chicken eggs right beside my DJ desk",
+        "Khai rising, khai low, kai without the air",
+        "Tried it three times fast and my tongue lost the fight"
+      ],
+      "theme": "egg-stall",
+      "scene": {"sign": "ไข่ไก่สด", "accent": "#ffd23f", "actor_color": "#ff9e44", "prop_a": "#f7e5c6", "prop_b": "#ffe066"}
+    },
+    {
+      "slug": "chao-fat-phat-fak",
+      "line_th": "เช้าฟาดผัดฟักเย็นฟาดฟักผัด",
+      "line_rom": "Chao faat phat fak, yen faat fak phat!",
+      "line_en": "(morning devour stir-fried gourd, evening devour gourd stir-fry)",
+      "emoji": "🍳🥬🔥",
+      "words": [
+        {"rom": "Chao", "th": "เช้า", "en": "Morning", "syl": [0], "sep": " "},
+        {"rom": "faat", "th": "ฟาด", "en": "Devour", "syl": [1], "sep": " "},
+        {"rom": "phat", "th": "ผัด", "en": "Stir-fry", "syl": [2], "sep": " "},
+        {"rom": "fak", "th": "ฟัก", "en": "Gourd", "syl": [3], "sep": ", "},
+        {"rom": "yen", "th": "เย็น", "en": "Evening", "syl": [4], "sep": " "},
+        {"rom": "faat", "th": "ฟาด", "en": "Devour", "syl": [5], "sep": " "},
+        {"rom": "fak", "th": "ฟัก", "en": "Gourd", "syl": [6], "sep": " "},
+        {"rom": "phat", "th": "ผัด", "en": "Stir-fry", "syl": [7], "sep": "!"}
+      ],
+      "trap": {"q": "Stir-fry? Gourd?", "rom": "Phat ≠ Fak", "th": "ผัด ≠ ฟัก", "explain": "ผัด (phat) = stir-fry, ฟัก (fak) = winter gourd. Say it fast and everyone hears a swear word!", "comment": "Be honest... what word accidentally came out when you said ฟัก? 😂🍳"},
+      "fail_line": {"rom": "Chao fak phat... WAIT WHAT?!", "th": "เช้าฟักผัดฟาด?!"},
+      "verse": [
+        "Wok is smoking hot in the Bangkok street at noon",
+        "Tossing winter gourd to a heavy garage tune",
+        "Phat and fak switch places every time you eat",
+        "Tried it three times fast and my tongue lost the fight"
+      ],
+      "theme": "wok-stall",
+      "scene": {"sign": "ผัดฟักไฟลุก", "accent": "#ff6b3d", "actor_color": "#38a375", "prop_a": "#8de06a", "prop_b": "#ff7a2f"}
+    },
+    {
+      "slug": "silk-burn",
+      "line_th": "ไหมใหม่ไม่ไหม้ไม้ไหม้ไหมใหม่",
+      "line_rom": "Mai mai mai mai, mai mai mai mai!",
+      "line_en": "(new silk does not burn; burning wood burns new silk)",
+      "emoji": "🧵🔥🤯",
+      "words": [
+        {"rom": "Mai", "th": "ไหม", "en": "Silk", "syl": [0], "sep": " "},
+        {"rom": "mai", "th": "ใหม่", "en": "New", "syl": [1], "sep": " "},
+        {"rom": "mai", "th": "ไม่", "en": "Not", "syl": [2], "sep": " "},
+        {"rom": "mai", "th": "ไหม้", "en": "Burn", "syl": [3], "sep": ", "},
+        {"rom": "mai", "th": "ไม้", "en": "Wood", "syl": [4], "sep": " "},
+        {"rom": "mai", "th": "ไหม้", "en": "Burn", "syl": [5], "sep": " "},
+        {"rom": "mai", "th": "ไหม", "en": "Silk", "syl": [6], "sep": " "},
+        {"rom": "mai", "th": "ใหม่", "en": "New", "syl": [7], "sep": "!"}
+      ],
+      "trap": {"q": "All 8 words = MAI?!", "rom": "ไหม ใหม่ ไม่ ไหม้ ไม้", "th": "4 Tones · 1 Word", "explain": "ไหม (rising=silk), ใหม่ (low=new), ไม่/ไหม้ (falling=not/burn), ไม้ (high=wood). Every word sounds like 'mai'!", "comment": "How many different 'mai' tones could your ears catch? 🧵🔥"},
+      "fail_line": {"rom": "Mai mai mai... my brain just broke!", "th": "ไหมไม้ไม่ไหม้?!"},
+      "verse": [
+        "Eight straight syllables and every one is mai",
+        "Thai tones going up and down like lightning in the sky",
+        "Silk and wood and fire on a single vocal sound",
+        "Tried it three times fast and my tongue lost the fight"
+      ],
+      "theme": "market-stage",
+      "scene": {"sign": "ผ้าไหมไทย", "accent": "#ff4fa3", "actor_color": "#9b59d0", "prop_a": "#ff6fae", "prop_b": "#ff7a2f"}
+    },
+    {
+      "slug": "taro-yam",
+      "line_th": "กินมันติดเหงือกกินเผือกติดฟัน",
+      "line_rom": "Kin man tit ngueak, kin phueak tit fan!",
+      "line_en": "(eat yam it sticks to your gums, eat taro it sticks to your teeth)",
+      "emoji": "🍠🦷😂",
+      "words": [
+        {"rom": "Kin", "th": "กิน", "en": "Eat", "syl": [0], "sep": " "},
+        {"rom": "man", "th": "มัน", "en": "Yam", "syl": [1], "sep": " "},
+        {"rom": "tit", "th": "ติด", "en": "Stick", "syl": [2], "sep": " "},
+        {"rom": "ngueak", "th": "เหงือก", "en": "Gums", "syl": [3], "sep": ", "},
+        {"rom": "kin", "th": "กิน", "en": "Eat", "syl": [4], "sep": " "},
+        {"rom": "phueak", "th": "เผือก", "en": "Taro", "syl": [5], "sep": " "},
+        {"rom": "tit", "th": "ติด", "en": "Stick", "syl": [6], "sep": " "},
+        {"rom": "fan", "th": "ฟัน", "en": "Teeth", "syl": [7], "sep": "!"}
+      ],
+      "trap": {"q": "Gums? Taro?", "rom": "Ngueak ≠ Phueak", "th": "เหงือก ≠ เผือก", "explain": "เหงือก (ngueak) = gums (starts with 'ng'!), เผือก (phueak) = taro. Plus เผือก also means 'nosy' in Thai slang!", "comment": "Can you pronounce the 'ng' at the start of เหงือก? 🍠🦷"},
+      "fail_line": {"rom": "Kin man tit PHUEAK... kin ngueak...?", "th": "กินมันติดเผือกกินเหงือก?!"},
+      "verse": [
+        "Roasted yam and taro from the street cart late at night",
+        "Sticky on your teeth while you try to say it right",
+        "Ngueak starts with ng, bruv that sound is wild",
+        "Tried it three times fast and my tongue lost the fight"
+      ],
+      "theme": "fruit-stall",
+      "scene": {"sign": "มันเผา-เผือกปิ้ง", "accent": "#b57cff", "actor_color": "#d97b38", "prop_a": "#e08c3b", "prop_b": "#a478d6"}
+    },
+    {
+      "slug": "ranong-rayong",
+      "line_th": "ระนองระยองยะลา",
+      "line_rom": "Ra-nong, Ra-yong, Ya-la!",
+      "line_en": "(three Thai provinces: Ranong, Rayong, Yala)",
+      "emoji": "🚐🗺️🇹🇭",
+      "words": [
+        {"rom": "Ra-nong", "th": "ระนอง", "en": "Ranong", "syl": [0, 1], "sep": " "},
+        {"rom": "Ra-yong", "th": "ระยอง", "en": "Rayong", "syl": [2, 3], "sep": " "},
+        {"rom": "Ya-la", "th": "ยะลา", "en": "Yala", "syl": [4, 5], "sep": "!"}
+      ],
+      "trap": {"q": "Nong? Yong? Ya?", "rom": "Ra-nong · Ra-yong · Ya-la", "th": "ร · ย · ล", "explain": "Only 6 syllables, three real Thai provinces — but R, N, Y and L tangle up instantly at 3x speed!", "comment": "Did you end up in 'Ra-la' or 'Ya-nong'? 🚐🗺️"},
+      "fail_line": {"rom": "Ra-yong, Ra-la, Ya-nong... where are we?!", "th": "ระยองระลายะนอง?!"},
+      "verse": [
+        "Six tiny syllables across the Thai map",
+        "Ranong to Rayong then Yala in a snap",
+        "Looks so innocent until the bassline hits",
+        "Tried it three times fast and my tongue lost the fight"
+      ],
+      "theme": "market-stage",
+      "scene": {"sign": "ระนอง-ระยอง-ยะลา", "accent": "#20c4b4", "actor_color": "#2f6fd0", "prop_a": "#ffd23f", "prop_b": "#20c4b4"}
+    },
+    {
+      "slug": "moo-muek-kung",
+      "line_th": "หมูหมึกกุ้งหุงอุ่นตุ๋นต้มนึ่ง",
+      "line_rom": "Muu muek kung, hung un tun tom nueng!",
+      "line_en": "(pork, squid, shrimp — cook, reheat, stew, boil, steam)",
+      "emoji": "🐷🦑🦐🔥",
+      "words": [
+        {"rom": "Muu", "th": "หมู", "en": "Pork", "syl": [0], "sep": " "},
+        {"rom": "muek", "th": "หมึก", "en": "Squid", "syl": [1], "sep": " "},
+        {"rom": "kung", "th": "กุ้ง", "en": "Shrimp", "syl": [2], "sep": ", "},
+        {"rom": "hung", "th": "หุง", "en": "Cook", "syl": [3], "sep": " "},
+        {"rom": "un", "th": "อุ่น", "en": "Warm", "syl": [4], "sep": " "},
+        {"rom": "tun", "th": "ตุ๋น", "en": "Stew", "syl": [5], "sep": " "},
+        {"rom": "tom", "th": "ต้ม", "en": "Boil", "syl": [6], "sep": " "},
+        {"rom": "nueng", "th": "นึ่ง", "en": "Steam", "syl": [7], "sep": "!"}
+      ],
+      "trap": {"q": "Pork? Squid? Cook?", "rom": "Muu · Muek · Kung · Hung", "th": "อู · อึ · อุ", "explain": "8 rapid-fire vowels: uu, ue, u, u, u, u, o, ue — every Thai street food cooking method in 2 seconds!", "comment": "Which cooking word broke your tongue: ตุ๋น or นึ่ง? 🦑🦐"},
+      "fail_line": {"rom": "Muu kung MUEK... tun tom...?!", "th": "หมูกุ้งหมึกหุงตุ่น?!"},
+      "verse": [
+        "Pork squid shrimp sizzling on the street grill",
+        "Boil it, stew it, steam it — chef got the skill",
+        "Eight short syllables faster than a drum roll",
+        "Tried it three times fast and my tongue lost the fight"
+      ],
+      "theme": "wok-stall",
+      "scene": {"sign": "หมูหมึกกุ้ง", "accent": "#ff5f7a", "actor_color": "#ff8f6b", "prop_a": "#ff7a99", "prop_b": "#ffaa44"}
+    },
+    {
+      "slug": "ghost-chili",
+      "line_th": "ผีผลักผักผัดพริก",
+      "line_rom": "Phii phlak phak phat phrik!",
+      "line_en": "(a ghost pushes stir-fried chili veggies)",
+      "emoji": "👻🌶️🥬",
+      "words": [
+        {"rom": "Phii", "th": "ผี", "en": "Ghost", "syl": [0], "sep": " "},
+        {"rom": "phlak", "th": "ผลัก", "en": "Push", "syl": [1], "sep": " "},
+        {"rom": "phak", "th": "ผัก", "en": "Veggies", "syl": [2], "sep": " "},
+        {"rom": "phat", "th": "ผัด", "en": "Stir-fry", "syl": [3], "sep": " "},
+        {"rom": "phrik", "th": "พริก", "en": "Chili", "syl": [4], "sep": "!"}
+      ],
+      "trap": {"q": "Push? Veggies? Chili?", "rom": "Phlak · Phak · Phat · Phrik", "th": "ผลัก ≠ ผัก ≠ ผัด ≠ พริก", "explain": "5 explosive 'Ph' sounds in a row — your mic is getting wind-blasted!", "comment": "Did the ghost push your veggies or your tongue? 👻🌶️"},
+      "fail_line": {"rom": "Phii phak PHLAT phrik...?!", "th": "ผีผักผลัดพริก?!"},
+      "verse": [
+        "Midnight ghost haunting the spicy noodle wok",
+        "Five explosive P's hitting hard on every drop",
+        "Phlak, phak, phat, phrik — spicy as it gets",
+        "Tried it three times fast and my tongue lost the fight"
+      ],
+      "theme": "wok-stall",
+      "scene": {"sign": "ผัดพริกผี", "accent": "#e8423a", "actor_color": "#e8f0ff", "prop_a": "#3ac464", "prop_b": "#e8423a"}
+    },
+    {
+      "slug": "elephant-yam",
+      "line_th": "ช้างซับมันช้างสับมัน",
+      "line_rom": "Chaang sap man, chaang sap man!",
+      "line_en": "(the elephant blots oil, the elephant chops yam)",
+      "emoji": "🐘🍠🔪",
+      "words": [
+        {"rom": "Chaang", "th": "ช้าง", "en": "Elephant", "syl": [0], "sep": " "},
+        {"rom": "sap", "th": "ซับ", "en": "Blot", "syl": [1], "sep": " "},
+        {"rom": "man", "th": "มัน", "en": "Oil", "syl": [2], "sep": ", "},
+        {"rom": "chaang", "th": "ช้าง", "en": "Elephant", "syl": [3], "sep": " "},
+        {"rom": "sap", "th": "สับ", "en": "Chop", "syl": [4], "sep": " "},
+        {"rom": "man", "th": "มัน", "en": "Yam", "syl": [5], "sep": "!"}
+      ],
+      "trap": {"q": "Blot oil? Chop yam?", "rom": "Sap (high) ≠ Sap (low)", "th": "ซับ ≠ สับ", "explain": "ซับ (high tone) = blot, สับ (low tone) = chop — and มัน means both oil AND yam!", "comment": "Could you hear the difference between ซับ and สับ? 🐘🔪"},
+      "fail_line": {"rom": "Chaang sap... wait both sound the same?!", "th": "ช้างสับซับมัน?!"},
+      "verse": [
+        "Big grey elephant cooking in the Bangkok heat",
+        "Blotting up the oil then chopping to the beat",
+        "High tone sap, low tone sap — two totally different deeds",
+        "Tried it three times fast and my tongue lost the fight"
+      ],
+      "theme": "chase-ring",
+      "scene": {"sign": "ช้างทำกับข้าว", "accent": "#7fe0ff", "actor_a": "#8b98a8", "robe_a": "#20c4b4", "actor_b": "#d98c4a", "robe_b": "#ff4fa3"}
+    },
+    {
+      "slug": "longan-granny",
+      "line_th": "ยายกินลำไยน้ำลายยายไหลย้อย",
+      "line_rom": "Yai kin lam-yai, nam-lai yai lai yoi!",
+      "line_en": "(grandma eats longan, grandma's saliva drips down)",
+      "emoji": "👵🍈💧",
+      "words": [
+        {"rom": "Yai", "th": "ยาย", "en": "Grandma", "syl": [0], "sep": " "},
+        {"rom": "kin", "th": "กิน", "en": "Eat", "syl": [1], "sep": " "},
+        {"rom": "lam-yai", "th": "ลำไย", "en": "Longan", "syl": [2, 3], "sep": ", "},
+        {"rom": "nam-lai", "th": "น้ำลาย", "en": "Saliva", "syl": [4, 5], "sep": " "},
+        {"rom": "yai", "th": "ยาย", "en": "Grandma", "syl": [6], "sep": " "},
+        {"rom": "lai", "th": "ไหล", "en": "Flow", "syl": [7], "sep": " "},
+        {"rom": "yoi", "th": "ย้อย", "en": "Drip", "syl": [8], "sep": "!"}
+      ],
+      "trap": {"q": "Grandma? Flow? Drip?", "rom": "Yai · Lai · Yoi", "th": "ยาย ≠ ลาย ≠ ไหล", "explain": "The #1 most famous Thai tongue-twister! Yai, lam-yai, nam-lai, lai, yoi all collide!", "comment": "The OG Thai tongue-twister! Did you survive nam-lai yai lai yoi? 👵🍈"},
+      "fail_line": {"rom": "Yai kin nam-yai... lai yai yai...?!", "th": "ยายกินน้ำยายไหล?!"},
+      "verse": [
+        "Grandma at the fruit stall with a bag of sweet longan",
+        "Every kid in Thailand learns this banger when they're young",
+        "Yai and lai keep slipping like a juicy summer drip",
+        "Tried it three times fast and my tongue lost the fight"
+      ],
+      "theme": "fruit-stall",
+      "scene": {"sign": "ลำไยสด", "accent": "#ffb52e", "actor_color": "#a870c8", "prop_a": "#d9a252", "prop_b": "#7fe0ff"}
+    },
+    {
+      "slug": "monkey-comb",
+      "line_th": "ลิงหิ้วหวีไปหิ้วหวีมา",
+      "line_rom": "Ling hiu wii pai, hiu wii maa!",
+      "line_en": "(a monkey carries a comb back and forth)",
+      "emoji": "🐒🪮💨",
+      "words": [
+        {"rom": "Ling", "th": "ลิง", "en": "Monkey", "syl": [0], "sep": " "},
+        {"rom": "hiu", "th": "หิ้ว", "en": "Carry", "syl": [1], "sep": " "},
+        {"rom": "wii", "th": "หวี", "en": "Comb", "syl": [2], "sep": " "},
+        {"rom": "pai", "th": "ไป", "en": "Go", "syl": [3], "sep": ", "},
+        {"rom": "hiu", "th": "หิ้ว", "en": "Carry", "syl": [4], "sep": " "},
+        {"rom": "wii", "th": "หวี", "en": "Comb", "syl": [5], "sep": " "},
+        {"rom": "maa", "th": "มา", "en": "Come", "syl": [6], "sep": "!"}
+      ],
+      "trap": {"q": "Carry? Comb?", "rom": "Hiu ≠ Wii", "th": "หิ้ว ≠ หวี", "explain": "หิ้ว (hiu) = carry by handle, หวี (wii) = comb. Flip them at 3x speed and it becomes chaos!", "comment": "Did your monkey carry a 'wiu hii' instead? 🐒🪮"},
+      "fail_line": {"rom": "Ling wiu HII pai... wiu hii maa...?!", "th": "ลิงหวีหิ้วไปหวีหิ้วมา?!"},
+      "verse": [
+        "Cheeky little monkey running through the Bangkok lane",
+        "Swinging combs left and right like he owns the game",
+        "Hiu and wii start blending when the 2-step kicks",
+        "Tried it three times fast and my tongue lost the fight"
+      ],
+      "theme": "chase-ring",
+      "scene": {"sign": "ร้านตัดผม", "accent": "#ffb52e", "actor_a": "#9c6b42", "robe_a": "#ff4fa3", "actor_b": "#c48a54", "robe_b": "#20c4b4"}
+    },
+    {
+      "slug": "ya-nat",
+      "line_th": "ยานัตถุ์หมอมีแก้ฝีแก้หิด",
+      "line_rom": "Yaa-nat Mo Mii, kae fii kae hit!",
+      "line_en": "(Dr. Mee's herbal snuff cures boils and itch)",
+      "emoji": "🧪👨‍⚕️✨",
+      "words": [
+        {"rom": "Yaa-nat", "th": "ยานัตถุ์", "en": "Snuff", "syl": [0, 1], "sep": " "},
+        {"rom": "Mo", "th": "หมอ", "en": "Doctor", "syl": [2], "sep": " "},
+        {"rom": "Mii", "th": "มี", "en": "Mee", "syl": [3], "sep": ", "},
+        {"rom": "kae", "th": "แก้", "en": "Cure", "syl": [4], "sep": " "},
+        {"rom": "fii", "th": "ฝี", "en": "Boil", "syl": [5], "sep": " "},
+        {"rom": "kae", "th": "แก้", "en": "Cure", "syl": [6], "sep": " "},
+        {"rom": "hit", "th": "หิด", "en": "Itch", "syl": [7], "sep": "!"}
+      ],
+      "trap": {"q": "Classic Thai jingle!", "rom": "Mo Mii · Kae Fii · Kae Hit", "th": "มี · ฝี · หิด", "explain": "A legendary retro Bangkok pharmacy rhyme — repeat it 3x fast without sneezing!", "comment": "Only legends know the second line of ยานัตถุ์หมอมี — drop it below! 👇🧪"},
+      "fail_line": {"rom": "Yaa-nat Mo FII kae MII...?!", "th": "ยานัตถุ์หมอฝีแก้มี?!"},
+      "verse": [
+        "Old-school Bangkok herbal shop glowing on the strip",
+        "Dr. Mee's magic bottle on a garage flip",
+        "Mii, fii, hit — every vowel tight and quick",
+        "Tried it three times fast and my tongue lost the fight"
+      ],
+      "theme": "market-stage",
+      "scene": {"sign": "ร้านยาหมอมี", "accent": "#7fe0ff", "actor_color": "#ffffff", "prop_a": "#20c4b4", "prop_b": "#ffd23f"}
+    },
+    {
+      "slug": "dog-bite-tail",
+      "line_th": "หมากัดกันกัดหางกัน",
+      "line_rom": "Maa kat kan, kat haang kan!",
+      "line_en": "(dogs bite each other, biting each other's tails)",
+      "emoji": "🐕🌀😂",
+      "words": [
+        {"rom": "Maa", "th": "หมา", "en": "Dog", "syl": [0], "sep": " "},
+        {"rom": "kat", "th": "กัด", "en": "Bite", "syl": [1], "sep": " "},
+        {"rom": "kan", "th": "กัน", "en": "Each other", "syl": [2], "sep": ", "},
+        {"rom": "kat", "th": "กัด", "en": "Bite", "syl": [3], "sep": " "},
+        {"rom": "haang", "th": "หาง", "en": "Tail", "syl": [4], "sep": " "},
+        {"rom": "kan", "th": "กัน", "en": "Each other", "syl": [5], "sep": "!"}
+      ],
+      "trap": {"q": "Dog? Bite? Tail?", "rom": "Kat kan · Kat haang kan", "th": "กัดกัน ≠ กัดหางกัน", "explain": "Short K and H consonants spinning in a loop like two soi dogs chasing tails!", "comment": "Who won the soi dog chase? Drop your 3x attempt 👇🐕"},
+      "fail_line": {"rom": "Maa haang kat... kan kat...?!", "th": "หมาหางกัดกันหมา?!"},
+      "verse": [
+        "Two soi dogs spinning round the noodle cart at night",
+        "Chasing down each other's tails under neon light",
+        "Kat kan, kat haang kan — snapping on the kick",
+        "Tried it three times fast and my tongue lost the fight"
+      ],
+      "theme": "chase-ring",
+      "scene": {"sign": "ระวังหมาดุ", "accent": "#ffb52e", "actor_a": "#d99b52", "robe_a": "#e8423a", "actor_b": "#f0ece2", "robe_b": "#3d5aa8"}
+    },
+    {
+      "slug": "short-pants",
+      "line_th": "กางเกงขาสั้นสีสันสดใส",
+      "line_rom": "Kaang-keng khaa san, sii-san sot-sai!",
+      "line_en": "(short pants in bright vibrant colors)",
+      "emoji": "🩳🌈✨",
+      "words": [
+        {"rom": "Kaang-keng", "th": "กางเกง", "en": "Pants", "syl": [0, 1], "sep": " "},
+        {"rom": "khaa", "th": "ขา", "en": "Leg", "syl": [2], "sep": " "},
+        {"rom": "san", "th": "สั้น", "en": "Short", "syl": [3], "sep": ", "},
+        {"rom": "sii-san", "th": "สีสัน", "en": "Colors", "syl": [4, 5], "sep": " "},
+        {"rom": "sot-sai", "th": "สดใส", "en": "Bright", "syl": [6, 7], "sep": "!"}
+      ],
+      "trap": {"q": "Short? Colors? Bright?", "rom": "San · Sii-san · Sot-sai", "th": "สั้น · สีสัน · สดใส", "explain": "Four S-sounds stacked back-to-back with shifting tones (สั้น falling vs สัน rising)!", "comment": "Did your S-sounds survive สั้น สีสัน สดใส? 🩳🌈"},
+      "fail_line": {"rom": "Kaang-keng san sot... sii-san-san...?!", "th": "กางเกงสั้นสีสั้นสด?!"},
+      "verse": [
+        "Neon shorts hanging in the Bangkok night bazaar",
+        "Brighter than the laser lights shining on the bar",
+        "San, sii-san, sot-sai — hissing like a hi-hat",
+        "Tried it three times fast and my tongue lost the fight"
+      ],
+      "theme": "market-stage",
+      "scene": {"sign": "เสื้อผ้าแฟชั่น", "accent": "#ff4fa3", "actor_color": "#ff6fae", "prop_a": "#ffd23f", "prop_b": "#20c4b4"}
+    },
+    {
+      "slug": "climb-palm",
+      "line_th": "ปีนต้นตาลตกต้นตาล",
+      "line_rom": "Piin ton taan, tok ton taan!",
+      "line_en": "(climb the sugar palm tree, fall from the sugar palm tree)",
+      "emoji": "🌴🧗‍♂️💥",
+      "words": [
+        {"rom": "Piin", "th": "ปีน", "en": "Climb", "syl": [0], "sep": " "},
+        {"rom": "ton", "th": "ต้น", "en": "Tree", "syl": [1], "sep": " "},
+        {"rom": "taan", "th": "ตาล", "en": "Palm", "syl": [2], "sep": ", "},
+        {"rom": "tok", "th": "ตก", "en": "Fall", "syl": [3], "sep": " "},
+        {"rom": "ton", "th": "ต้น", "en": "Tree", "syl": [4], "sep": " "},
+        {"rom": "taan", "th": "ตาล", "en": "Palm", "syl": [5], "sep": "!"}
+      ],
+      "trap": {"q": "Climb? Fall?", "rom": "Ton taan · Tok ton taan", "th": "ต้นตาล · ตกต้นตาล", "explain": "Hard T-stops (ต้น ตาล ตก) bounce like percussion — try it 3x without tripping!", "comment": "Did you make it up the palm tree or fall right off? 🌴💥"},
+      "fail_line": {"rom": "Piin tok taan... ton tok...?!", "th": "ปีนตกตาลต้นตก?!"},
+      "verse": [
+        "Climbing up the tall sugar palm for a sweet drink",
+        "One slip of the foot faster than you blink",
+        "Ton taan, tok ton taan — bouncing off the kick",
+        "Tried it three times fast and my tongue lost the fight"
+      ],
+      "theme": "fruit-stall",
+      "scene": {"sign": "น้ำตาลสด", "accent": "#58c962", "actor_color": "#4cae5b", "prop_a": "#58c962", "prop_b": "#e6b85c"}
+    },
+    {
+      "slug": "sun-wind",
+      "line_th": "ตากลมตากแดด",
+      "line_rom": "Taak lom, taak daet!",
+      "line_en": "(catch the breeze, catch the sun — OR 'round eyes'!)",
+      "emoji": "☀️💨👀",
+      "words": [
+        {"rom": "Taak", "th": "ตาก", "en": "Expose", "syl": [0], "sep": " "},
+        {"rom": "lom", "th": "ลม", "en": "Wind", "syl": [1], "sep": ", "},
+        {"rom": "taak", "th": "ตาก", "en": "Expose", "syl": [2], "sep": " "},
+        {"rom": "daet", "th": "แดด", "en": "Sun", "syl": [3], "sep": "!"}
+      ],
+      "trap": {"q": "Catch breeze OR round eyes?!", "rom": "Taak lom vs Taa klom", "th": "ตาก-ลม ≠ ตา-กลม", "explain": "Thai has NO spaces! ตากลม can be read 'taak lom' (catch wind) OR 'taa klom' (round eyes)!", "comment": "Which way did you read ตากลม first: ตาก-ลม or ตา-กลม? 👀💨"},
+      "fail_line": {"rom": "Taa klom... wait, round eyes in the sun?!", "th": "ตากลม... ตา-กลม?!"},
+      "verse": [
+        "Thai has no spaces so your brain has to guess",
+        "Taak lom means breeze, taa klom means round eyes — what a mess",
+        "Same four letters sitting right before your face",
+        "Tried it three times fast and my tongue lost the fight"
+      ],
+      "theme": "market-stage",
+      "scene": {"sign": "ตากลม", "accent": "#ffe066", "actor_color": "#ff9e44", "prop_a": "#ffe066", "prop_b": "#7fe0ff"}
+    }
+  ]
+}

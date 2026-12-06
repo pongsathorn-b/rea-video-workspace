@@ -107,6 +107,34 @@ WORKERS=4 ./build.sh soldier-cement                                 # audio + fr
 
 **Checked with the same tools as the reference.** `scripts/beat/analyse.py` on the soundtrack gives 133.9 BPM, B♭ minor (0.84), bass G♭1–A♭1–B♭1, drums entering at 21.48 s. The voice's pitch track follows the planned tone contours (high *Tha*, rising *haan*/*thue*, flat *puen*/*puun* on F4, low *baek*/*bok*, *tuek* down to B♭3).
 
+### 3b. Version 2 with an AI song: `codefilm/films/soldier-cement-suno/` → `media/soldier-cement-suno.mp4`
+
+The synthesised voice in v1 did not sound like singing, so the user made the song on **Suno** from lyrics and a style prompt we wrote together. The hook comes first, and the line is always written joined, ทหารถือปืนแบกปูนไปโบกตึก. The picture is still 100 % code; only the soundtrack is AI. The clip is the first 62.94 s of the song, cut at bar 36 where its beat stops.
+
+**Measuring the song** (`scripts/beat/analyse.py song.mp3`): 135.2 BPM, bar 1.775 s, first downbeat 0.82 s, B♭ minor. Suno did not follow the arrangement it was asked for: no drums under the hook, light drums from 11.5 s, a stop at bar 17, a single bar of drums and bass at bar 21, and the full drop (drums + sub bass) at **50.52 s, bar 29**. Word times come from Whisper (`large-v3-turbo`) word stamps on the Demucs vocal stem. English words come out clean. Thai comes out unusable, with or without a lyrics prompt. A prompt made English worse, so run without one. The Thai syllables come instead from vocal-envelope onsets. Every sung line has exactly 9 onsets, one per syllable, which also shows that the drop sings the line twice (51.0–53.7 s and 58.1–60.8 s).
+
+| song bars | time | picture | song |
+|---|---|---|---|
+| 0–3 | 0–6.2 s | the soldier walks in with his gun and the ปูน sack (tracking), then a crane down onto the hosts | hook ×2, karaoke on the measured syllables |
+| 4–6 | 6.2–11.5 s | Bam close-up, pointing at the viewer | "Can you say it three times fast?" |
+| 7–15 | 11.5–27.4 s | two-shot, then a low angle; 8 gloss cards + *Puen ≠ Puun* → "Easy?" | light drums in on the cut; Soldier? ทหาร … Building? ตึก |
+| 16–17 | 27.4–31.0 s | Nok close-up scratching his head, the skull pops on bar 17, the soldier behind swaps gun and sack | Suno's own stutter "E-e-e… B-b-b…", drums stop |
+| 18–20 | 31.0–36.3 s | Bam close-up, snap push-in on "Go!" | "Say it three times fast… Go!" |
+| 21–26 | 36.3–47.0 s | 1x march, 2x hosts, 3x the soldier starts plastering (one cut per chant) | the line ×3 |
+| 27–28 | 47.0–50.5 s | crane up the scaffold, accelerating | "Three times fast!" build |
+| 29–35 | 50.5–62.9 s | **DROP**: fast orbit, one plaster patch per beat, hosts dancing hands-up, wall done → salute, pull back; CTA "Your turn! Say it 3x fast" | the line, "Three times fast!", the line |
+
+- `analyse_song.py vocals.wav` → `song_timing.json` (committed): vocal loudness per video frame + syllable onsets, so a rebuild needs no ML.
+- `make_script.py` → `script.json`: the song's bar grid, subtitles with 9 measured syllable times each, cards from the word stamps, who sings when, 32 plaster strokes (beats 2/4 in bars 25–28, every beat in the drop), shots cut on bar lines.
+- `index.html`: v1's scene; the mouths now follow the song's vocal loudness (3 snapped shapes) while that character's part is on, and the hosts' groove follows the song's drum bars.
+- `audio.py`: cuts `song.mp3` (the user's Suno file) at 62.94 s with a 0.25 s fade.
+
+```bash
+python3 scripts/beat/analyse.py codefilm/films/soldier-cement-suno/song.mp3 -o out/suno/beat     # BPM, bars, stems
+python3 codefilm/films/soldier-cement-suno/analyse_song.py out/suno/beat/stems/htdemucs/mix/vocals.wav
+python3 codefilm/films/soldier-cement-suno/make_script.py && codefilm/build.sh soldier-cement-suno
+```
+
 ## 4. Lessons
 
 - **Check BPM by genre.** rea-video read 89 BPM; the drum stem gives 134.0 (89 × 1.5). Swung 2-step garage fools onset-based trackers into 2/3 tempo. `scripts/beat/analyse.py` now does this check with Demucs + beat_this.
@@ -118,4 +146,5 @@ WORKERS=4 ./build.sh soldier-cement                                 # audio + fr
 - `codefilm/setup.sh` skips `npm install` when Playwright is installed globally, so `node_modules/three` was missing and the page hung without an error. Run `npm install` in `codefilm/` (with `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1`).
 - Frame-by-frame zoom (`rea-video tiles … --every 0.1`) is how to settle "AI or 3D": here textures stayed glued to rigid boxes. "Made with AI" can still be true for the assets or the code; record both.
 - "Listening" = `stems/vocals.wav` + Whisper (`faster-whisper`, model `small`, fed a 16 kHz float array from ffmpeg because the bundled PyAV rejects file paths) + spectral-flux tempo. Good enough for words, tempo and SFX timing, not for naming a song.
+- **AI song first, picture to the song.** Suno ignores arrangement tags (it added no drums under a hook marked "full beat from the first second"), so measure the song and re-plan the shots to it rather than the other way round. Whisper cannot read sung Thai, but envelope onsets count syllables reliably: 9 onsets per line marks where the line is sung.
 - `cases/_template/` has no `rea-video/` folder, so `new-case.sh` could not write `summary.txt`; the script now creates it.

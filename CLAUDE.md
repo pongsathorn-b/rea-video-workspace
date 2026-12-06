@@ -28,7 +28,7 @@ then to make a new video in the same style. There will be many cases, of many ki
    (Demucs stems, beat_this bars, drum grid, swing, bass, key, vocal timing; setup: `scripts/beat/setup.sh`) and copy `beat.md` to `cases/<id>/beat/`.
    Trust it over rea-video's BPM (rea-video halves/thirds swung tempos).
 3. Copy `review_answers.json` and `rea-video summary` into `cases/<id>/rea-video/`, then write `cases/<id>/README.md` from the template.
-4. Make the remake in `codefilm/films/<film>/` with the codefilm skill: new content, same visual language. No AI image/video generation, no stock assets.
+4. Make the remake in `codefilm/films/<film>/` with the codefilm skill: new content, same visual language. No AI image/video generation, no stock assets. A song the user made with AI music (e.g. Suno) may be the soundtrack: measure it and time the picture to it (see `codefilm/films/soldier-cement-suno/`).
    Check stills before the full render. Render to `media/<film>.mp4`, fill `remake` in `case.json`, set `"status": "done"`.
 5. `python3 scripts/build-index.py`, then commit, push, and send the MP4 to the user.
 

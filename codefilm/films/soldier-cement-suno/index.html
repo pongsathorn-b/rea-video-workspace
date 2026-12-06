@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>ทหารถือปืนแบกปูนไปโบกตึก (Suno song, code-only voxel 3D)</title>
+<style>
+  @font-face { font-family: 'Kanit'; font-weight: 600; src: url('../../fonts/Kanit-SemiBold.ttf'); }
+  @font-face { font-family: 'Kanit'; font-weight: 500; src: url('../../fonts/Kanit-Medium.ttf'); }
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #wrap { position: relative; width: 1080px; height: 1920px; }
+  canvas { display: block; position: absolute; left: 0; top: 0; }
+  #ui { image-rendering: pixelated; }
+</style>
+<script type="importmap">{ "imports": { "three": "../../node_modules/three/build/three.module.js" } }</script>
+</head>
+<body>
+<div id="wrap"><canvas id="ui" width="1080" height="1920"></canvas></div>
+<script src="../../engine/lib.js"></script>
+<script type="module">
+// Everything here is drawn by code: box-built voxel characters, canvas-drawn textures and Thai signs, a pixel-font overlay.
+// script.json (written by make_script.py from the Suno song) is the timeline: the song's vocal loudness drives the mouths,
+// lines (with measured syllable times) drive the subtitles, the song's bar grid drives the bounce, shots drive the camera.
+// seek(t) is a pure function of t.
+import * as THREE from 'three';
+
+const S = await (await fetch('script.json')).json();
+await document.fonts.load('600 40px Kanit'); await document.fonts.load('500 40px Kanit');
+const { clamp, lerp, ease, key, rng } = CF;
+const W = S.width, H = S.height, BAR = S.bar, BEAT = S.bar / 4, STEP = S.step;
+const ORG = S.origin, TB = (bar, st = 0) => ORG + (bar - 1) * BAR + st * STEP;   // song bar -> seconds
+
+// ------------------------------------------------------------------ renderer
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.getElementById('wrap').prepend(renderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(40, W / H, 0.1, 200);
+
+// sunset sky (screen-space gradient) + pixel stars
+function canvasTex(w, h, draw, rep = [1, 1], pixel = false) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...rep);
+  if (pixel) { t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; }
+  return t;
+}
+scene.background = canvasTex(64, 512, (g, w, h) => {
+  const gr = g.createLinearGradient(0, 0, 0, h);
+  gr.addColorStop(0, '#24184a'); gr.addColorStop(0.28, '#4b2b6e'); gr.addColorStop(0.5, '#a1467a'); gr.addColorStop(0.66, '#ef7a5c'); gr.addColorStop(0.8, '#ffc07a'); gr.addColorStop(1, '#ffd9a0');
+  g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  const r = rng(5); g.fillStyle = '#fff3d6';
+  for (let i = 0; i < 40; i++) g.fillRect(Math.floor(r() * w), Math.floor(r() * h * 0.3), 1, 1);
+}, [1, 1], true);
+scene.fog = new THREE.Fog('#c86f86', 30, 85);
+
+const hemi = new THREE.HemisphereLight('#ffd8c0', '#4b3a66', 1.35); scene.add(hemi);
+const sun = new THREE.DirectionalLight('#ffc590', 2.1);
+sun.position.set(-7, 10, 9); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -10, right: 10, top: 10, bottom: -6, near: 1, far: 40 });
+sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.02; scene.add(sun);
+
+const MATS = new Map();
+const mat = (c) => { if (!MATS.has(c)) MATS.set(c, new THREE.MeshLambertMaterial({ color: c })); return MATS.get(c); };
+const tmat = (tex) => new THREE.MeshLambertMaterial({ map: tex });
+function box(w, h, d, m, x = 0, y = 0, z = 0, parent = scene, shadow = true) {
+  const me = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), typeof m === 'string' ? mat(m) : m);
+  me.position.set(x, y, z); me.castShadow = shadow; me.receiveShadow = true; parent.add(me); return me;
+}
+const grp = (parent = scene, x = 0, y = 0, z = 0) => { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g); return g; };
+
+// ------------------------------------------------------------------ textures drawn by code
+const R0 = rng(11);
+function textTex(text, { w = 256, h = 96, bg = '#ffd23f', fg = '#2a1c3a', size = 52, weight = 600, border = null, sub = null } = {}) {
+  return canvasTex(w, h, (g) => {
+    g.fillStyle = bg; g.fillRect(0, 0, w, h);
+    if (border) { g.strokeStyle = border; g.lineWidth = 8; g.strokeRect(4, 4, w - 8, h - 8); }
+    g.fillStyle = fg; g.font = `${weight} ${size}px Kanit`; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(text, w / 2, sub ? h * 0.4 : h / 2 + 2);
+    if (sub) { g.font = `500 ${size * 0.45}px Kanit`; g.fillText(sub, w / 2, h * 0.78); }
+  });
+}
+const groundTex = canvasTex(256, 256, (g, w, h) => {
+  g.fillStyle = '#8d7f96'; g.fillRect(0, 0, w, h);
+  g.strokeStyle = '#7a6d84'; g.lineWidth = 3;
+  for (let i = 0; i <= 4; i++) { g.beginPath(); g.moveTo(i * 64, 0); g.lineTo(i * 64, h); g.stroke(); g.beginPath(); g.moveTo(0, i * 64); g.lineTo(w, i * 64); g.stroke(); }
+}, [30, 30]);
+const roadTex = canvasTex(256, 64, (g, w, h) => {
+  g.fillStyle = '#4e4660'; g.fillRect(0, 0, w, h); g.fillStyle = '#f2e6c8';
+  for (let x = 0; x < w; x += 64) g.fillRect(x + 8, h / 2 - 3, 36, 6);
+}, [12, 1]);
+const brickTex = canvasTex(128, 128, (g, w, h) => {
+  g.fillStyle = '#c9b6a8'; g.fillRect(0, 0, w, h);
+  const r = rng(3);
+  for (let row = 0; row < 8; row++) for (let col = -1; col < 5; col++) {
+    const x = col * 32 + (row % 2) * 16, y = row * 16;
+    g.fillStyle = ['#c4573e', '#b84d37', '#cf6446', '#b2493a'][Math.floor(r() * 4)]; g.fillRect(x + 1, y + 1, 30, 14);
+  }
+}, [4, 2]);
+const plasterTex = canvasTex(64, 64, (g, w, h) => {
+  g.fillStyle = '#e6ddd0'; g.fillRect(0, 0, w, h); const r = rng(9);
+  for (let i = 0; i < 90; i++) { g.fillStyle = r() < 0.5 ? '#d9cfc1' : '#efe8dc'; g.fillRect(r() * w, r() * h, 3, 2); }
+});
+const camoTex = canvasTex(128, 128, (g, w, h) => {
+  g.fillStyle = '#6b7a3f'; g.fillRect(0, 0, w, h); const r = rng(21);
+  for (let i = 0; i < 26; i++) { g.fillStyle = ['#4f5c2c', '#8a8f52', '#3e3a24'][i % 3]; const s = 10 + r() * 22; g.fillRect(Math.floor(r() * w / 8) * 8, Math.floor(r() * h / 8) * 8, s, s * 0.7); }
+}, [1, 1], true);
+const tropicalTex = canvasTex(64, 64, (g, w, h) => {           // Nok: mint shirt with pink/white flowers
+  g.fillStyle = '#7fd9c0'; g.fillRect(0, 0, w, h);
+  for (const [x, y, c] of [[8, 10, '#ff7aa8'], [40, 6, '#ffffff'], [26, 34, '#ff7aa8'], [54, 40, '#ffe066'], [10, 50, '#ffffff'], [44, 56, '#ff7aa8']]) {
+    g.fillStyle = c; g.fillRect(x - 4, y - 2, 8, 4); g.fillRect(x - 2, y - 4, 4, 8); g.fillStyle = '#ffcf3d'; g.fillRect(x - 1, y - 1, 2, 2);
+  }
+  g.fillStyle = '#4fae8c'; g.fillRect(30, 16, 6, 3); g.fillRect(16, 26, 3, 6);
+}, [1, 1], true);
+const hoodieTex = canvasTex(64, 64, (g, w, h) => {             // Bam: yellow hoodie with a navy stripe
+  g.fillStyle = '#ffcb32'; g.fillRect(0, 0, w, h); g.fillStyle = '#2f3f8c'; g.fillRect(0, 36, w, 8); g.fillStyle = '#ffe48a'; g.fillRect(0, 44, w, 3);
+}, [1, 1], true);
+const jeansTex = canvasTex(32, 64, (g, w, h) => { g.fillStyle = '#3d5aa8'; g.fillRect(0, 0, w, h); g.fillStyle = '#5574c4'; for (let y = 0; y < h; y += 6) g.fillRect(0, y, w, 1); }, [1, 1], true);
+const shortsTex = canvasTex(32, 64, (g, w, h) => { g.fillStyle = '#f4f1ea'; g.fillRect(0, 0, w, 30); g.fillStyle = '#c98e62'; g.fillRect(0, 30, w, h - 30); }, [1, 1], true);
+const sackTex = textTex('ปูน', { w: 128, h: 128, bg: '#b9b6b0', fg: '#c0392b', size: 54, sub: '50 กก.' });
+
+// ------------------------------------------------------------------ the set: Bangkok soi at sunset, a building going up
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(120, 120), tmat(groundTex));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+const road = new THREE.Mesh(new THREE.PlaneGeometry(120, 3.2), tmat(roadTex));
+road.rotation.x = -Math.PI / 2; road.position.set(0, 0.01, -7.2); road.receiveShadow = true; scene.add(road);
+
+const SIGNS = [['วัสดุก่อสร้าง', '#ffd23f'], ['ข้าวมันไก่', '#ff8f6b'], ['ก๋วยเตี๋ยว', '#7fe0ff'], ['ร้านกาแฟ', '#ffb3d1'], ['ซ่อมรถ', '#b6ff8a'], ['ร้านตัดผม', '#ffd23f'], ['ขายส่ง', '#ff8f6b'], ['ชาเย็น', '#ffb3d1']];
+function facadeTex(seed, col, lit) {
+  return canvasTex(64, 128, (g, w, h) => {
+    const r = rng(seed); g.fillStyle = col; g.fillRect(0, 0, w, h);
+    for (let y = 8; y < h - 40; y += 22) for (let x = 6; x < w - 8; x += 20) {
+      g.fillStyle = r() < lit ? '#ffd98a' : '#3d2f55'; g.fillRect(x, y, 12, 14); g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(x, y + 14, 12, 2);
+    }
+    g.fillStyle = '#6a6177'; g.fillRect(0, h - 34, w, 34);                      // roller shutter
+    g.fillStyle = '#7d748a'; for (let y = h - 34; y < h; y += 4) g.fillRect(0, y, w, 1);
+  }, [1, 1], true);
+}
+const shophouses = [];
+for (let i = 0; i < 11; i++) {
+  const x = -15 + i * 3.1, hh = 4.2 + (i * 37 % 5) * 0.55;
+  const col = ['#d77a8f', '#7e6fb8', '#e1a35d', '#5f9fa6', '#c56b5a', '#8c7aa8'][i % 6];
+  const b = box(3.0, hh, 2.6, tmat(facadeTex(40 + i, col, 0.55)), x, hh / 2, -10.6);
+  const [txt, sc] = SIGNS[i % SIGNS.length];
+  const sg = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 0.55), tmat(textTex(txt, { w: 256, h: 64, bg: sc, size: 40 })));
+  sg.position.set(x, 1.65, -9.28); scene.add(sg);
+  box(2.9, 0.08, 0.9, '#efe2c8', x, 1.25, -8.9);                                // awning
+  shophouses.push(b);
+}
+for (let i = 0; i < 7; i++) {                                                    // towers far behind
+  const x = -24 + i * 8 + (i % 2) * 2, hh = 14 + (i * 53 % 7) * 2.2;
+  box(4.5, hh, 4, tmat(facadeTex(90 + i, ['#3f3363', '#4a3b70', '#35305a'][i % 3], 0.35)), x, hh / 2, -26, scene, false);
+}
+// power poles + tangled cables (a Bangkok signature)
+const POLES = [-12, -5, 2, 9];
+for (const x of POLES) { box(0.22, 7.5, 0.22, '#7c7488', x, 3.75, -8.3); box(1.4, 0.12, 0.12, '#7c7488', x, 6.9, -8.3); box(0.5, 0.35, 0.3, '#3a3346', x, 6.2, -8.2); }
+const cableMat = new THREE.MeshBasicMaterial({ color: '#241c30' });
+for (let k = 0; k < 9; k++) for (let i = 0; i < POLES.length - 1; i++) {
+  const a = new THREE.Vector3(POLES[i], 6.9 - k * 0.09 - (k % 3) * 0.05, -8.3 + (k % 3 - 1) * 0.12), b = new THREE.Vector3(POLES[i + 1], 6.85 - k * 0.1, -8.3 + (k % 2) * 0.1);
+  const m = a.clone().lerp(b, 0.5); m.y -= 0.5 + (k % 4) * 0.14;
+  const curve = new THREE.QuadraticBezierCurve3(a, m, b);
+  scene.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 16, 0.018 + (k % 3) * 0.006, 4), cableMat));
+}
+// clouds: flat pixel blocks
+const clouds = [];
+const cr = rng(77);
+for (let i = 0; i < 9; i++) {
+  const g = grp(scene, -30 + i * 8 + cr() * 3, 15 + cr() * 9, -45 - cr() * 6);
+  const c = ['#f6a3a8', '#c98bc4', '#ffd0a8'][i % 3];
+  for (let j = 0; j < 4; j++) box(2.2 + cr() * 2.5, 0.9, 0.5, c, (j - 1.5) * 1.5, (j % 2) * 0.6, 0, g, false);
+  clouds.push(g);
+}
+
+// the building under construction: concrete frame, brick wall (gets plastered), bamboo scaffold, mixer, sacks
+const SITE = { x: -3.4, z: -4.6 };
+const site = grp(scene, SITE.x, 0, SITE.z);
+for (const [cx, cz] of [[-2.4, -1.2], [2.4, -1.2], [-2.4, 1.0], [2.4, 1.0]]) box(0.32, 7.0, 0.32, '#a8a2a0', cx, 3.5, cz, site);
+for (const y of [2.45, 4.75, 7.0]) box(5.2, 0.24, 2.6, '#b8b1ad', 0, y, -0.1, site);
+for (let i = 0; i < 5; i++) box(0.05, 0.6, 0.05, '#7a6a5a', -2.2 + i * 1.1, 7.4, 1.0, site);   // rebar sticking out on top
+const wall = box(4.5, 2.3, 0.3, tmat(brickTex), 0, 1.15, 1.0, site);              // front wall of floor 1
+const PATCH = { cols: 8, rows: 4, w: 4.5 / 8, h: 2.3 / 4 };
+const patches = [];
+const pm = tmat(plasterTex);
+for (let r = 0; r < PATCH.rows; r++) for (let c = 0; c < PATCH.cols; c++) {
+  const p = new THREE.Mesh(new THREE.BoxGeometry(PATCH.w + 0.01, PATCH.h + 0.01, 0.04), pm);
+  p.position.set(-2.25 + PATCH.w * (c + 0.5), PATCH.h * (r + 0.5), 1.17); p.receiveShadow = true; site.add(p);
+  patches.push(p);
+}
+// order: bottom row left->right, then up (snake), so the plaster grows where the soldier works
+const ROWORDER = [2, 1, 3, 0];
+const rowRank = (p) => ROWORDER.indexOf(Math.floor(p.position.y / PATCH.h));
+patches.sort((a, b) => (rowRank(a) - rowRank(b)) || ((rowRank(a) % 2 ? -1 : 1) * (a.position.x - b.position.x)));   // snake: no walking back
+const bamboo = '#d9b66a';
+for (let i = 0; i < 7; i++) {
+  const full = i === 0 || i === 6, h = full ? 7.6 : 5.1;
+  const m = box(0.08, h, 0.08, bamboo, -2.7 + i * 0.9, full ? 3.8 : 2.55 + h / 2, 1.6, site); m.rotation.z = (i % 2 ? 1 : -1) * 0.02;
+}
+for (let j = 0; j < 5; j++) box(5.6, 0.07, 0.07, bamboo, 0, 2.6 + j * 1.2, 1.62, site);
+for (let j = 0; j < 2; j++) { const m = box(0.06, 3.2, 0.06, bamboo, -1.0 + j * 1.8, 4.2 + j * 1.4, 1.68, site); m.rotation.z = 1.0; }
+const banner = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 0.62), tmat(textTex('ระวัง! เขตก่อสร้าง', { w: 320, h: 76, bg: '#ffd23f', fg: '#1c1c1c', size: 40, border: '#1c1c1c' })));
+banner.position.set(0.3, 3.4, 1.72); site.add(banner);
+// cement mixer
+const mixer = grp(scene, -7.4, 0, -4.2);
+box(1.2, 0.5, 0.8, '#5a5466', 0, 0.35, 0, mixer); box(0.22, 0.22, 0.22, '#2b2733', -0.5, 0.11, 0.35, mixer); box(0.22, 0.22, 0.22, '#2b2733', 0.5, 0.11, 0.35, mixer);
+const drum = grp(mixer, 0, 1.05, 0); drum.rotation.z = 0.45;
+const drumMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.55, 1.0, 8), mat('#f08a24')); drumMesh.castShadow = true; drum.add(drumMesh);
+box(0.9, 0.12, 0.9, '#d06a14', 0, 0.25, 0, drum);
+// sack pile
+const sackMat = [mat('#a9a6a0'), mat('#a9a6a0'), mat('#bdbab4'), mat('#a9a6a0'), tmat(sackTex), tmat(sackTex)];
+for (let i = 0; i < 6; i++) { const s = box(0.62, 0.26, 0.42, sackMat, -7.0 + (i % 3) * 0.66, 0.13 + Math.floor(i / 3) * 0.26, -2.9 + (i % 2) * 0.05); s.rotation.y = (i % 2 ? 0.08 : -0.06); }
+// a street-food cart on the right
+const cart = grp(scene, 3.8, 0, -3.4);
+box(1.6, 0.9, 0.8, '#e94f64', 0, 0.75, 0, cart); box(1.7, 0.08, 0.9, '#f4f1ea', 0, 1.22, 0, cart);
+box(0.06, 1.6, 0.06, '#7c7488', 0.0, 2.0, 0, cart);
+const umb = new THREE.Mesh(new THREE.ConeGeometry(1.2, 0.5, 8), mat('#ffd23f')); umb.position.set(0, 2.9, 0); umb.castShadow = true; cart.add(umb);
+for (let i = 0; i < 3; i++) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.12, 8), mat('#2b2733')); w.rotation.z = Math.PI / 2; w.position.set(-0.6 + i * 0.6, 0.18, 0.42); cart.add(w); }
+const cartSign = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 0.36), tmat(textTex('หมูปิ้ง', { w: 192, h: 54, bg: '#fff3d6', fg: '#c0392b', size: 38 })));
+cartSign.position.set(0, 0.85, 0.41); cart.add(cartSign);
+
+// ------------------------------------------------------------------ voxel characters
+function makeChar(o) {
+  const root = grp(scene);
+  const P = {};
+  const legH = o.legH ?? 0.82, torsoH = 0.78, torsoW = 0.74, headS = o.headS ?? 0.64;
+  P.legL = grp(root, -0.19, legH, 0); P.legR = grp(root, 0.19, legH, 0);
+  for (const L of [P.legL, P.legR]) {
+    box(0.3, legH, 0.32, o.pants, 0, -legH / 2, 0, L);
+    box(0.32, 0.14, 0.42, o.shoes, 0, -legH + 0.07, 0.05, L);
+  }
+  P.hips = grp(root, 0, legH, 0);
+  P.torso = box(torsoW, torsoH, 0.42, o.shirt, 0, torsoH / 2, 0, P.hips);
+  if (o.belt) box(torsoW + 0.02, 0.08, 0.44, o.belt, 0, 0.06, 0, P.hips);
+  P.armL = grp(P.hips, -(torsoW / 2 + 0.12), torsoH - 0.1, 0); P.armR = grp(P.hips, torsoW / 2 + 0.12, torsoH - 0.1, 0);
+  for (const A of [P.armL, P.armR]) {
+    box(0.23, 0.6, 0.25, o.sleeve ?? o.shirt, 0, -0.3, 0, A);
+    box(0.2, 0.16, 0.22, o.skin, 0, -0.68, 0, A);
+  }
+  P.handL = grp(P.armL, 0, -0.72, 0); P.handR = grp(P.armR, 0, -0.72, 0);
+  P.neck = grp(P.hips, 0, torsoH, 0);
+  P.head = grp(P.neck, 0, 0, 0);
+  box(headS, headS * 0.94, headS * 0.88, o.skin, 0, headS * 0.47, 0, P.head);
+  const fz = headS * 0.44 + 0.012;
+  P.mouth = box(0.17, 0.07, 0.03, '#6b1f2e', 0, headS * 0.2, fz, P.head, false);
+  P.tongue = box(0.1, 0.03, 0.02, '#ff7a8a', 0, headS * 0.18, fz + 0.012, P.head, false);
+  box(0.07, 0.09, 0.05, o.nose ?? o.skin, 0, headS * 0.36, fz + 0.01, P.head, false);
+  if (o.shades) {
+    box(0.56, 0.17, 0.04, o.shades, 0, headS * 0.55, fz + 0.01, P.head, false);
+    for (const sx of [-0.14, 0.14]) box(0.21, 0.12, 0.03, '#2a2433', sx, headS * 0.55, fz + 0.03, P.head, false);
+    box(0.06, 0.03, 0.02, '#ffffff', -0.19, headS * 0.58, fz + 0.045, P.head, false);
+  } else {
+    P.eyes = [];
+    for (const sx of [-0.14, 0.14]) {
+      const e = grp(P.head, sx, headS * 0.55, fz);
+      box(0.14, 0.12, 0.02, '#ffffff', 0, 0, 0.005, e, false); box(0.07, 0.08, 0.02, '#1d1726', 0.01, -0.005, 0.015, e, false);
+      box(0.17, 0.035, 0.02, o.brow ?? '#2b1f1a', 0, 0.1, 0.01, e, false);
+      P.eyes.push(e);
+    }
+  }
+  if (o.hair) { box(headS + 0.04, 0.14, headS * 0.9, o.hair, 0, headS * 0.94, -0.01, P.head); box(headS + 0.04, headS * 0.55, 0.12, o.hair, 0, headS * 0.62, -headS * 0.44, P.head); }
+  if (o.build) o.build(P, headS, fz);
+  P.root = root;
+  return P;
+}
+const NOK = makeChar({
+  skin: '#c98e62', shirt: tmat(tropicalTex), pants: tmat(shortsTex), shoes: '#e0413a', shades: '#ff9a2e', hair: '#2b1d16',
+  build(P, hs) {   // green bucket hat
+    box(hs + 0.06, 0.22, hs * 0.92, '#3fae6a', 0, hs * 1.02, 0, P.head);
+    const b = box(hs + 0.32, 0.05, hs * 1.2, '#36985c', 0, hs * 0.92, 0.02, P.head); b.rotation.x = 0.06;
+  },
+});
+const BAM = makeChar({
+  skin: '#8a5a3c', shirt: tmat(hoodieTex), pants: tmat(jeansTex), shoes: '#f4f1ea', hair: '#1d1512', brow: '#140e0c',
+  build(P, hs) {   // backwards black cap, headphones on the neck, a mic in the right hand
+    box(hs + 0.05, 0.2, hs * 0.92, '#1f1d24', 0, hs * 1.0, 0, P.head);
+    box(hs * 0.62, 0.05, 0.34, '#1f1d24', 0, hs * 0.92, -hs * 0.6, P.head);
+    for (const sx of [-0.27, 0.27]) box(0.13, 0.16, 0.16, '#f4f1ea', sx, 0.02, 0.06, P.neck, false);
+    box(0.62, 0.05, 0.08, '#f4f1ea', 0, 0.06, -0.18, P.neck, false);
+    const mic = grp(P.handR, 0, -0.04, 0.1);
+    box(0.07, 0.07, 0.28, '#2b2733', 0, 0, 0.06, mic); box(0.12, 0.12, 0.12, '#9b97a3', 0, 0, 0.24, mic);
+  },
+});
+const SOL = makeChar({
+  skin: '#b07a52', shirt: tmat(camoTex), pants: tmat(camoTex), shoes: '#1d1a20', belt: '#2b2733', brow: '#1c1410',
+  build(P, hs) {   // helmet
+    box(hs + 0.1, 0.26, hs * 0.98, tmat(camoTex), 0, hs * 1.02, 0, P.head);
+    box(hs + 0.18, 0.06, hs * 1.08, '#55602f', 0, hs * 0.9, 0, P.head);
+  },
+});
+// soldier's things
+function makeRifle() {
+  const g = new THREE.Group();
+  box(0.08, 0.14, 0.32, '#7a4a2a', 0, -0.02, -0.28, g); box(0.08, 0.11, 0.46, '#2b2733', 0, 0.02, 0.08, g);
+  box(0.045, 0.045, 0.5, '#2b2733', 0, 0.04, 0.55, g); box(0.06, 0.18, 0.08, '#2b2733', 0, -0.1, 0.12, g);
+  box(0.06, 0.05, 0.05, '#2b2733', 0, 0.1, 0.2, g);
+  return g;
+}
+const rifle = makeRifle(); scene.add(rifle);
+const sack = new THREE.Group(); scene.add(sack); box(0.62, 0.28, 0.42, sackMat, 0, 0, 0, sack);
+const trowel = new THREE.Group(); scene.add(trowel);
+box(0.2, 0.015, 0.3, '#cfd3d8', 0, 0, 0.18, trowel); box(0.05, 0.05, 0.16, '#8a4b2a', 0, 0.06, -0.02, trowel);
+NOK.root.position.set(-0.72, 0, 0); BAM.root.position.set(0.72, 0, 0);
+
+// ------------------------------------------------------------------ timing helpers from the script
+const VENV = S.venv, VFPS = S.venv_fps;
+const venv = (t) => VENV[clamp(Math.round(t * VFPS), 0, VENV.length - 1)] ?? 0;
+const singer = (t) => (S.sing.find(([a, b]) => t >= a && t < b) ?? [0, 0, ''])[2];
+const sings = (t, who) => { const w = singer(t); return w === who || w === 'both'; };
+function mouthOpen(t, who) {                                  // the song's vocal loudness, snapped to 3 shapes like a lip-flap rig
+  if (!sings(t, who)) return 0.12;
+  const m = venv(t);
+  return m < 0.35 ? 0.12 : m < 0.62 ? 0.55 : 1;
+}
+function talking(t, who) {                                    // gesturing while their part is sung (loudness held over 0.3 s)
+  if (!sings(t, who)) return 0;
+  for (let d = -0.3; d <= 0.3; d += 1 / VFPS) if (venv(t + d) > 0.45) return 1;
+  return 0;
+}
+const inBars = (t, spans) => spans.some(([a, b]) => t >= TB(a) && t < TB(b + 1));
+const drumsOn = (t) => inBars(t, S.music.drums) ? (inBars(t, S.music.light) ? 0.6 : 1) : 0;
+const inDrop = (t) => inBars(t, [S.music.drop]);
+const ctaOn = (t) => S.lines.some((l) => l.cta && t >= l.t0 && t < l.t1);
+
+function poseHost(P, t, who, base) {
+  const bt = (t - ORG) / BEAT, ph = bt - Math.floor(bt);
+  const dr = drumsOn(t), drop = inDrop(t);
+  const groove = drop ? 1.5 : dr ? dr : (inBars(t, [S.music.stop]) ? 0.25 : 0.45);
+  const bounce = Math.pow(Math.sin(Math.PI * ph), 2);
+  const tk = talking(t, who);
+  P.root.position.copy(base);
+  P.root.rotation.y = (base.ry ?? 0) + (drop ? 0.12 * Math.sin(Math.PI * bt / 2) : 0);
+  P.hips.position.y = (P.legH ?? 0.82) - 0.05 * groove * bounce;
+  P.hips.rotation.z = 0.05 * groove * Math.sin(Math.PI * bt);
+  P.head.rotation.x = 0.13 * groove * bounce - 0.04;
+  P.head.rotation.z = 0.06 * Math.sin(Math.PI * bt / 2) * groove;
+  const bar = Math.floor((t - ORG) / BAR), g = (bar + (who === 'bam' ? 1 : 0)) % 3;
+  // talking gestures: one arm pumps on the beat, swapping every bar; idle arms swing a little
+  const pump = 0.5 + 0.5 * Math.sin(2 * Math.PI * bt);
+  const aL = tk * (g === 0 ? 1 : g === 2 ? 0.5 : 0), aR = tk * (g === 1 ? 1 : g === 2 ? 0.5 : 0);
+  P.armL.rotation.set(-0.15 - aL * (1.1 + 0.35 * pump) - 0.1 * groove * bounce, 0, -0.12 - aL * 0.25);
+  P.armR.rotation.set(-0.15 - aR * (1.1 + 0.35 * pump) - 0.1 * groove * bounce, 0, 0.12 + aR * 0.25);
+  if (drop) {                                                 // the drop: hands up, swapping on every beat
+    const up = Math.floor(bt) % 2 === (who === 'bam' ? 0 : 1);
+    (up ? P.armL : P.armR).rotation.set(-2.7 - 0.25 * bounce, 0, up ? -0.35 : 0.35);
+  }
+  if (who === 'bam') {
+    P.armR.rotation.x = Math.min(P.armR.rotation.x, -1.05 - 0.15 * pump * tk);   // mic up near the mouth
+    if (ctaOn(t)) P.armL.rotation.set(-1.5 - 0.12 * bounce, 0.35, -0.1);         // points at the viewer: "your turn"
+  }
+  if (who === 'nok' && t >= 28.0 && t < TB(18)) {             // the stutter: no pumping, scratches his head, leans in unsure
+    P.armR.rotation.set(-0.1, 0, 0.1); P.armL.rotation.set(-0.4, 0, -2.55 + 0.12 * Math.sin(t * 14));
+    P.head.rotation.z = 0.14; P.head.rotation.x = 0.05;
+  }
+  P.legL.rotation.x = 0.06 * groove * bounce; P.legR.rotation.x = -0.06 * groove * bounce;
+  const mo = mouthOpen(t, who);
+  P.mouth.scale.y = 0.6 + mo * 2.0; P.tongue.visible = mo > 0.5;
+  if (P.eyes) { const bl = ((t * 0.73 + (who === 'bam' ? 0.4 : 0)) % 3.1) < 0.1; P.eyes.forEach((e) => (e.scale.y = bl ? 0.15 : 1)); }
+}
+
+// ------------------------------------------------------------------ soldier: walk -> plaster -> (fail gag: swapped) -> fixed -> salute
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const WALLZ = SITE.z + 1.0 + 0.95;          // where he stands to plaster
+const STROKES = S.strokes;                  // beats 2 and 4 in bars 25-28, then every beat of the drop: 32 patches
+// where along the wall he works: at the patch of the last stroke, stepping to the next one after each stroke
+function workX(t) {
+  let i = -1; for (const s of STROKES) if (t >= s - 0.12) i++;
+  const X = (j) => SITE.x + patches[clamp(j, 0, patches.length - 1)].position.x + 0.25;
+  if (i < 0) return X(0);
+  const s0 = STROKES[i], s1 = STROKES[i + 1] ?? s0 + 1;
+  const f = ease.inOutSine(clamp(((t - s0) / (s1 - s0) - 0.45) / 0.45));
+  return lerp(X(i), X(i + 1), f);
+}
+const soldierWalkX = (t) => lerp(6.5, 2.0, clamp(t / TB(4)));   // walks in during the hook, stops when Bam asks
+const s0 = (name) => S.shots.find((s) => s.name === name).t0;
+function attach(obj, parent, pos, rot) {
+  parent.add(obj); obj.position.copy(pos); obj.rotation.set(...rot); obj.visible = true;
+}
+function soldierAt(t, shot) {
+  const P = SOL; const bt = (t - ORG) / BEAT;
+  P.mouth.scale.y = 0.6; P.tongue.visible = false;
+  P.head.rotation.set(0, 0, 0); P.hips.rotation.set(0, 0, 0); P.hips.position.y = 0.82;
+  P.legL.rotation.set(0, 0, 0); P.legR.rotation.set(0, 0, 0);
+  P.armL.rotation.set(0, 0, 0); P.armR.rotation.set(0, 0, 0);
+  P.eyes.forEach((e) => (e.scale.y = 1));
+  trowel.visible = false;
+  const name = shot.name;
+  const wx = workX(t);
+  let mode = 'plaster', pos = V(wx, 0, WALLZ), ry = Math.PI;
+  const STAND = V(2.0, 0, WALLZ + 0.1), DOOR = SITE.x + 0.6;
+  if (/^S[12]_/.test(name)) { mode = 'walk'; pos = V(soldierWalkX(t), 0, WALLZ + 0.1); ry = -Math.PI / 2; }
+  else if (/^S[345]_/.test(name)) { mode = 'stand'; pos = STAND; ry = -0.15; }
+  else if (name.startsWith('S6_')) { mode = t > TB(17) ? 'swapped' : 'stand'; pos = V(0.5, 0, -2.4); ry = -0.2; }
+  else if (name.startsWith('S7_')) { mode = 'fixed'; pos = STAND; ry = -0.15; }
+  else if (name.startsWith('S8_')) { mode = 'walk'; pos = V(lerp(STAND.x, DOOR, clamp((t - s0(name)) / (TB(23) - 0.3 - s0(name)))), 0, WALLZ + 0.1); ry = -Math.PI / 2; if (pos.x <= DOOR + 0.01) mode = 'stand'; }
+  else if (name.startsWith('S9_')) { mode = 'stand'; pos = V(DOOR, 0, WALLZ + 0.1); ry = key(t, [[TB(23), -Math.PI / 2], [TB(24), -Math.PI / 2], [TB(24, 8), Math.PI]], 'inOutSine'); }
+  else if (name.startsWith('S14_') && t > STROKES[STROKES.length - 1] + 0.3) {
+    mode = t > TB(35) ? 'salute' : 'fixed'; pos = V(wx, 0, WALLZ + 0.15); ry = key(t, [[STROKES[STROKES.length - 1] + 0.3, Math.PI], [TB(35) - 0.05, 0.25]], 'inOutSine');
+  }
+  P.root.position.copy(pos); P.root.rotation.y = ry;
+  if (mode === 'walk' || mode === 'stand') {
+    const wp = mode === 'walk' ? Math.sin(Math.PI * (t - ORG) / BEAT) : 0;                  // one step per beat
+    P.legL.rotation.x = 0.5 * wp; P.legR.rotation.x = -0.5 * wp;
+    P.hips.position.y = 0.82 + (mode === 'walk' ? 0.04 * Math.abs(wp) : 0);
+    P.armL.rotation.set(0, 0, -2.75);                                                 // left arm up, holding the sack on the shoulder
+    P.armR.rotation.set(-0.35 - 0.3 * wp, 0, 0.08);
+    attach(sack, P.hips, V(-0.42, 0.98, 0), [0, 0, 0.25]);
+    attach(rifle, P.handR, V(0, -0.02, 0.05), [0.45, 0, 0]);
+  } else if (mode === 'plaster') {
+    // trowel strokes on beats 2 and 4: the plaster patch for that stroke appears as the arm sweeps
+    let k = 1;
+    for (const s of STROKES) { if (t >= s - 0.12 && t < s + 0.5) { k = clamp((t - (s - 0.12)) / 0.36); break; } }
+    const sw = Math.sin(Math.PI * k);
+    P.armR.rotation.set(-1.45 - 0.55 * sw, 0, 0.15 - 0.35 * Math.sin(2 * Math.PI * k));
+    P.armL.rotation.set(-0.3, 0, -0.15);
+    P.head.rotation.x = -0.15; P.hips.rotation.z = 0.04 * sw;
+    trowel.visible = true; attach(trowel, P.handR, V(0, -0.05, 0.08), [-0.2, 0, 0]);
+    attach(rifle, P.hips, V(0.05, 0.45, -0.3), [0, Math.PI / 2, 0.8]);              // slung on the back
+    sack.parent !== scene && scene.add(sack); sack.position.set(SITE.x + 0.75, 0.14, WALLZ - 0.1); sack.rotation.set(0, 0.3, 0);
+  } else if (mode === 'swapped') {
+    // the fail gag: cement sack held like a rifle, the rifle carried on the shoulder like a sack
+    const w = Math.sin(t * 9) * 0.03;
+    P.armL.rotation.set(-1.35, 0, 0.25); P.armR.rotation.set(-1.25, 0, -0.2);
+    attach(sack, P.hips, V(0.05, 0.4, 0.62), [0, Math.PI / 2, 0]);
+    attach(rifle, P.hips, V(-0.42, 0.98, -0.05), [0.2, 0, 1.2]);
+    P.head.rotation.set(0.1, 0, 0.18 + w); P.eyes.forEach((e) => (e.scale.y = 1.25));
+  } else if (mode === 'fixed' || mode === 'salute') {
+    P.armL.rotation.set(0, 0, -2.75);
+    attach(sack, P.hips, V(-0.42, 0.98, 0), [0, 0, 0.25]);
+    if (mode === 'salute') { P.armR.rotation.set(-2.6, 0, 0.75); attach(rifle, P.hips, V(0.05, 0.45, -0.3), [0, Math.PI / 2, 0.8]); }
+    else { P.armR.rotation.set(-0.35, 0, 0.08); attach(rifle, P.handR, V(0, -0.02, 0.05), [0.45, 0, 0]); }
+    P.head.rotation.x = 0.1 * Math.pow(Math.sin(Math.PI * (bt % 1)), 2);
+  }
+  // plaster progress: one patch per stroke so far
+  let n = 0; for (const s of STROKES) if (t >= s) n++;
+  patches.forEach((p, i) => {
+    const s = i < n - 1 ? 1 : i === n - 1 ? ease.outBack(clamp((t - STROKES[n - 1]) / 0.25)) : 0;
+    p.visible = s > 0.01; p.scale.set(s, s, 1);
+  });
+}
+
+// ------------------------------------------------------------------ cameras, one per shot
+const shotAt = (t) => S.shots.find((s) => t >= s.t0 && t < s.t1) ?? S.shots[S.shots.length - 1];
+const NOKH = V(-0.72, 1.92, 0), BAMH = V(0.72, 1.92, 0);
+function cam(t) {
+  const s = shotAt(t), u = t - s.t0, k = clamp((t - s.t0) / (s.t1 - s.t0));
+  const bt = (t - ORG) / BEAT, kick = Math.exp(-8 * (bt - Math.floor(bt)) * BEAT);   // decays after every beat
+  switch (s.name) {
+    case 'S1_soldier_track': {                                      // the hook: track the soldier with his gun and cement
+      const x = soldierWalkX(t), z = WALLZ + 0.1;
+      return { p: [x + lerp(2.3, 1.7, k), 1.9, z + lerp(5.8, 5.1, k)], l: [x - 0.3, 1.5, z], fov: 40 };
+    }
+    case 'S2_reveal': {                                             // crane down from the sky to the two hosts
+      const p = key(t, [[s.t0, [2.6, 6.8, 17]], [s.t1, [0.35, 1.9, 6.6]]], 'inOutCubic');
+      const l = key(t, [[s.t0, [-0.6, 2.6, -3.5]], [s.t1, [0.2, 1.45, 0]]], 'inOutCubic');
+      return { p, l, fov: 40 };
+    }
+    case 'S3_bam_cta': return { p: [BAMH.x - 0.1, 1.82, lerp(2.9, 2.35, ease.inOutSine(k))], l: [BAMH.x - 0.05, 1.72, 0], fov: 44 };
+    case 'S4_two_shot': return { p: [lerp(-0.6, 0.3, k), 1.6, lerp(5.4, 4.7, k)], l: [0, 1.75, 0], fov: 38 };
+    case 'S5_gloss_low': return { p: [lerp(2.7, 2.2, k), lerp(0.85, 1.0, k), lerp(3.8, 3.3, k)], l: [-0.2, 1.75, 0], fov: 42 };
+    case 'S6_fail_closeup': return { p: [NOKH.x + 0.15, 1.85, lerp(3.0, 2.5, ease.inOutSine(k))], l: [NOKH.x + 0.4, 1.7, 0], fov: 46 };
+    case 'S7_bam_challenge': {                                      // "...Go!": a snap push-in
+      const go = ease.outCubic(clamp((t - 33.55) / 0.25));
+      return { p: [BAMH.x - 0.1, 1.82, lerp(lerp(3.0, 2.7, k), 1.9, go)], l: [BAMH.x - 0.05, 1.74, 0], fov: 44 };
+    }
+    case 'S8_chant_march': {                                        // low, ahead of the marching soldier
+      const x = SOL.root.position.x, z = WALLZ + 0.1;
+      return { p: [x - 2.6, 1.6, z + 5.4], l: [x - 0.2, 1.5, z], fov: 42 + 2 * kick };
+    }
+    case 'S9_chant_hosts': return { p: [lerp(0.4, -0.2, k), 1.6, lerp(4.9, 4.3, k)], l: [0, 1.75, 0], fov: 38 + 1.5 * kick };
+    case 'S10_chant_wall': case 'S12_drop_orbit': {                 // orbit the plastering soldier; the drop orbits faster
+      const drop = s.name.startsWith('S12');
+      const a = drop ? lerp(-1.35, 1.1, ease.inOutSine(k)) : lerp(-1.25, -0.7, ease.inOutSine(k));
+      const c = V(workX(t) - 0.15, 1.45, WALLZ - 0.35);
+      return { p: [c.x + Math.sin(a) * 5.0, lerp(1.6, 2.2, k), c.z + Math.cos(a) * 5.0], l: [c.x, c.y, c.z], fov: 46 - (drop ? 4 * kick : 0) };
+    }
+    case 'S11_build': {                                             // build-up: crane up the scaffold, accelerating into the drop
+      const e = ease.inCubic(k), c = V(SITE.x, 1.6, WALLZ - 0.6);
+      return { p: [c.x + lerp(3.4, 1.4, e), lerp(1.4, 3.0, e), c.z + lerp(5.4, 3.8, e)], l: [c.x, lerp(1.6, 1.5, e), c.z - 0.4], fov: lerp(46, 56, e) };
+    }
+    case 'S13_drop_dance': return { p: [lerp(0.8, 0.3, k), 1.6, lerp(5.8, 5.2, k)], l: [-0.7, 1.7, -1], fov: 42 - 3 * kick };
+    case 'S14_outro': {                                             // pull back from the finished wall to the whole soi
+      const w = V(SOL.root.position.x, 1.2, WALLZ);
+      const p = key(t, [[s.t0, [w.x + 1.0, 1.9, w.z + 5.0]], [TB(35), [w.x + 1.5, 2.1, w.z + 5.8]], [s.t1, [1.4, 4.4, 12.0]]], 'inOutCubic');
+      const l = key(t, [[s.t0, [w.x, 1.5, w.z]], [TB(35), [w.x + 0.3, 1.55, w.z]], [s.t1, [-1.2, 2.0, -2.5]]], 'inOutCubic');
+      return { p, l, fov: 44 };
+    }
+  }
+}
+
+// ------------------------------------------------------------------ pixel-font overlay (drawn at 1/2.5 scale, binarised, scaled up with nearest)
+const PX = 2.5, LW = Math.round(W / PX), LH = Math.round(H / PX);
+const low = document.createElement('canvas'); low.width = LW; low.height = LH;
+const lc = low.getContext('2d');
+const scratch = document.createElement('canvas'); scratch.width = LW; scratch.height = 160;
+const sc = scratch.getContext('2d', { willReadFrequently: true });
+const ui = document.getElementById('ui').getContext('2d');
+const COL = { gold: '#ffd23f', light: '#ffe7a3', white: '#ffffff', pink: '#ff6fae', cyan: '#7ff2ff', dim: '#bfb3d6' };
+function measure(text, size, weight = 600) { sc.font = `${weight} ${size}px Kanit`; return sc.measureText(text).width; }
+// draw one run of text at (x, baseline y) in low-res space, alpha thresholded so every pixel is solid
+function pixRun(text, x, y, size, color, weight = 600) {
+  sc.clearRect(0, 0, LW, 160); sc.font = `${weight} ${size}px Kanit`; sc.textBaseline = 'alphabetic'; sc.fillStyle = '#fff';
+  const w = Math.ceil(sc.measureText(text).width) + 4, base = Math.round(size * 1.25);
+  sc.fillText(text, 2, base);
+  const id = sc.getImageData(0, 0, Math.min(LW, w), Math.round(size * 1.9));
+  const [r, g, b] = CF.hex2rgb(color), d = id.data;
+  const thr = /[\u0E00-\u0E7F]/.test(text) ? 85 : 120;
+  for (let i = 0; i < d.length; i += 4) { const on = d[i + 3] > thr; d[i] = r; d[i + 1] = g; d[i + 2] = b; d[i + 3] = on ? 255 : 0; }
+  sc.clearRect(0, 0, LW, 160); sc.putImageData(id, 0, 0);
+  lc.globalAlpha = 1; lc.filter = 'none';
+  lc.globalCompositeOperation = 'source-over';
+  // 1-px dark drop shadow, then the text
+  lc.drawImage(scratch, 0, 0, w, id.height, Math.round(x) - 2 + 1, Math.round(y - base) + 1, w, id.height);
+  lc.globalCompositeOperation = 'source-atop';
+  lc.globalCompositeOperation = 'source-over';
+  lc.drawImage(scratch, 0, 0, w, id.height, Math.round(x) - 2, Math.round(y - base), w, id.height);
+}
+// tokens [{text, color}] wrapped into lines no wider than maxW, centred at cx; returns height used
+function layoutTokens(tokens, size, maxW) {
+  const lines = [[]]; let lw = 0;
+  for (const tk of tokens) {
+    const parts = tk.text.split(/(?<= )/);
+    for (const p of parts) {
+      const w = measure(p, size);
+      if (lw + w > maxW && lines[lines.length - 1].length) { lines.push([]); lw = 0; }
+      lines[lines.length - 1].push({ text: p, color: tk.color, w }); lw += w;
+    }
+  }
+  return lines.map((l) => ({ items: l, w: l.reduce((a, b) => a + b.w, 0) }));
+}
+function drawLines(lines, cx, y, size, lineH) {
+  for (const l of lines) {
+    let x = cx - l.w / 2;
+    for (const it of l.items) { pixRun(it.text, x, y + size, size, it.color); x += it.w; }
+    y += lineH;
+  }
+  return y;
+}
+const SEP_ROM = [' ', ' ', ', ', ' ', ' ', ' ', ' ', '!'], SEP_TH = ['', '', '', '', '', '', '', ''];
+function activeWord(t, ln) {                 // karaoke: the word whose first syllable (measured in the song) was last sung
+  let w = -1;
+  S.words.forEach((wd, i) => { if (t >= ln.syl[wd.syl[0]] - 0.03) w = i; });
+  return t > ln.syl[8] + 0.6 ? -1 : w;
+}
+function box2(x, y, w, h, fill = 'rgba(24,14,48,0.72)') { lc.fillStyle = fill; lc.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); }
+
+function drawLine(t, ln) {
+  const maxW = 416, cx = LW / 2;
+  let blocks = [];
+  const k = clamp((t - ln.t0) / 0.1), endK = clamp((ln.t1 - t) / 0.12);
+  if (k <= 0 || endK <= 0) return;
+  const hl = ln.syl ? activeWord(t, ln) : -1;
+  // romanised (gold), meaning (light), Thai (white)
+  let rom;
+  if (ln.words) {
+    rom = [];
+    S.words.forEach((w, i) => rom.push({ text: (i === 0 ? w.rom : w.rom) + SEP_ROM[i], color: i === hl ? COL.pink : COL.gold }));
+  } else rom = [{ text: ln.rom, color: ln.fail ? COL.pink : COL.gold }];
+  const bt = (t - ORG) / BEAT, pulse = ln.cta ? Math.round(2 * Math.exp(-6 * (bt - Math.floor(bt)) * BEAT)) : 0;
+  const romSize = (ln.size ?? 19) + pulse;                      // call-to-action lines are bigger and kick on every beat
+  blocks.push({ lines: layoutTokens(rom, romSize, maxW), size: romSize, lh: Math.round(romSize * 1.25) });
+  if (ln.en) blocks.push({ lines: layoutTokens([{ text: ln.en, color: COL.light }], 14, maxW), size: 14, lh: 17 });
+  let thBlock = null;
+  if (ln.th) {
+    let th;
+    if (ln.words) {
+      th = [];
+      S.words.forEach((w, i) => th.push({ text: w.th + SEP_TH[i], color: i === hl ? COL.gold : COL.white }));
+    } else th = [{ text: ln.th, color: COL.white }];
+    thBlock = { lines: layoutTokens(th, 21, maxW), size: 21, lh: 30 };
+  }
+  // pop-in: the box drops in 6 px and settles
+  const y0 = 104 - 6 * (1 - ease.outBack(k));
+  let h = 8; for (const b of blocks) h += b.lines.length * b.lh; h += 4;
+  const bw = Math.max(...blocks.flatMap((b) => b.lines.map((l) => l.w))) + 18;
+  box2(cx - bw / 2, y0, bw, h);
+  let y = y0 + 4;
+  for (const b of blocks) y = drawLines(b.lines, cx, y, b.size, b.lh);
+  if (thBlock) {
+    const tw = Math.max(...thBlock.lines.map((l) => l.w)) + 18, th_h = thBlock.lines.length * thBlock.lh + 8;
+    box2(cx - tw / 2, y + 10, tw, th_h);
+    drawLines(thBlock.lines, cx, y + 11, thBlock.size, thBlock.lh);
+  }
+  if (ln.count) {          // 1x 2x 3x badge
+    const s = ease.outBack(clamp((t - ln.t0) / 0.15));
+    const cw = measure(ln.count, 13) + 10;
+    box2(cx + bw / 2 - cw + 4, y0 - 14, cw * s, 18, '#ff6fae');
+    if (s > 0.9) pixRun(ln.count, cx + bw / 2 - cw + 9, y0 - 14 + 14, 13, '#2a1440');
+  }
+}
+function drawCard(t, c) {
+  const k = clamp((t - c.t0) / 0.12); if (t < c.t0 || t >= c.t1) return;
+  const cx = LW / 2, y0 = 86;
+  box2(cx - 130, y0, 260, 128 - 8 * (1 - ease.outBack(k)));
+  const q = c.easy && t >= c.easy ? 'Easy?' : c.q, qc = c.easy && t >= c.easy ? COL.pink : COL.white;
+  pixRun(q, cx - measure(q, 17) / 2, y0 + 24, 17, qc);
+  const kp = clamp((t - c.pop) / 0.14);
+  if (t >= c.pop) {
+    const sz = Math.round(lerp(24, 32, ease.outBack(kp)));
+    pixRun(c.rom, cx - measure(c.rom, sz) / 2, y0 + 66, sz, COL.gold);
+    pixRun(c.th, cx - measure(c.th, sz) / 2, y0 + 112, sz, COL.white);
+  }
+}
+// pixel skull (our own 9x9 sprite) that pops over Nok's head when he fails
+const SKULL = ['..XXXXX..', '.XXXXXXX.', 'XXXXXXXXX', 'XX..X..XX', 'XX..X..XX', 'XXXXXXXXX', '.XXX.XXX.', '..X.X.X..', '..XXXXX..'];
+function drawSkull(x, y, s) {
+  SKULL.forEach((row, j) => [...row].forEach((ch, i) => { if (ch === 'X') { lc.fillStyle = '#fff6e0'; lc.fillRect(Math.round(x + (i - 4.5) * s), Math.round(y + (j - 4.5) * s), Math.ceil(s), Math.ceil(s)); } }));
+  SKULL.forEach((row, j) => [...row].forEach((ch, i) => { if (ch === '.' && j > 2 && j < 6 && i > 1 && i < 8) { /* eyes are the holes */ } }));
+}
+function screenOf(v) { const p = v.clone().project(camera); return [(p.x * 0.5 + 0.5) * LW, (-p.y * 0.5 + 0.5) * LH]; }
+
+function drawUI(t) {
+  lc.clearRect(0, 0, LW, LH);
+  for (const ln of S.lines) if (t >= ln.t0 && t < ln.t1) drawLine(t, ln);
+  for (const c of S.cards) drawCard(t, c);
+  const tf = TB(17);                          // the stutter: the drums drop out, a skull pops over Nok
+  if (t >= tf && t < TB(18)) {
+    const k = clamp((t - tf) / 0.18), wob = Math.sin((t - tf) * 18) * 0.8 * (1 - clamp((t - tf) / 1.2));
+    const [x, y] = screenOf(V(NOK.root.position.x, 2.5, 0));
+    drawSkull(x + wob, Math.max(y, 232), 5.2 * ease.outBack(k));
+  }
+  ui.clearRect(0, 0, W, H); ui.imageSmoothingEnabled = false; ui.drawImage(low, 0, 0, W, H);
+}
+
+// ------------------------------------------------------------------ seek
+function seek(t) {
+  const s = shotAt(t);
+  NOK.root.visible = BAM.root.visible = !/^S(1|8|10|11|12)_/.test(s.name);
+  poseHost(NOK, t, 'nok', Object.assign(V(-0.72, 0, 0), { ry: 0.12 }));
+  poseHost(BAM, t, 'bam', Object.assign(V(0.72, 0, 0), { ry: -0.12 }));
+  soldierAt(t, s);
+  drum.rotation.y = t * 2.4;
+  clouds.forEach((c, i) => (c.position.x += 0));
+  clouds.forEach((c, i) => { c.position.x = (-30 + i * 8 + ((i * 7) % 3)) + t * 0.25 * (1 + (i % 3) * 0.3); });
+  const c = cam(t);
+  camera.position.set(...c.p); camera.fov = c.fov; camera.updateProjectionMatrix(); camera.lookAt(...c.l);
+  renderer.render(scene, camera);
+  drawUI(t);
+}
+window.FILM = { duration: S.duration, fps: S.fps, width: W, height: H, seek };
+window.FILM_READY = Promise.resolve(true).then(() => { seek(0); return true; });
+if (!navigator.webdriver) { const t0 = performance.now(); const loop = () => { seek(((performance.now() - t0) / 1000) % S.duration); requestAnimationFrame(loop); }; loop(); }
+</script>
+</body>
+</html>

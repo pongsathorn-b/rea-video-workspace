@@ -10,9 +10,14 @@
   "analysed": "2026-12-05",
   "made_with": "3D engine render (100 %), made with AI help (AI 3D assets / AI-written scene code); pixel-font bilingual subtitles; UK 2-step garage song 134 BPM B♭ minor, drums held back to 22.4 s",
   "remake": {
-    "film": "codefilm/films/soldier-cement",
-    "video": "media/soldier-cement.mp4",
-    "title": "ทหารถือปืนแบกปูนไปโบกตึก (46.7 s, 1080×1920, voxel three.js + synthesised garage & voice)"
+    "film": "codefilm/films/soldier-cement-suno",
+    "video": "media/soldier-cement-suno.mp4",
+    "title": "ทหารถือปืนแบกปูนไปโบกตึก v2 (62.9 s, 1080×1920, voxel three.js timed to the user's Suno song)",
+    "earlier": {
+      "film": "codefilm/films/soldier-cement",
+      "video": "media/soldier-cement.mp4",
+      "note": "v1: synthesised garage and formant voice"
+    }
   },
   "status": "done"
 }

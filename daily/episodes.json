@@ -163,7 +163,7 @@
    "obj": "kiwi",
    "category": "food",
    "seed": 261149,
-   "status": "rendered",
+   "status": "approved",
    "planned_at": "2026-12-05T09:44:35+00:00",
    "why": [
     "category food drawn from food 33%, materials 33%, space 33% (equal: no audience data yet)",
@@ -172,14 +172,15 @@
    ],
    "release": "ep-2026-12-09",
    "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/47668266633",
-   "rendered_at": "2026-12-06T16:21:30+00:00"
+   "rendered_at": "2026-12-06T16:21:30+00:00",
+   "approved_at": "2026-12-06T16:21:44+00:00"
   },
   {
    "date": "2026-12-10",
    "obj": "egg",
    "category": "food",
    "seed": 261150,
-   "status": "rendered",
+   "status": "approved",
    "planned_at": "2026-12-05T09:44:35+00:00",
    "why": [
     "category food drawn from food 33%, materials 33%, space 33% (equal: no audience data yet)",
@@ -188,14 +189,15 @@
    ],
    "release": "ep-2026-12-10",
    "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/47668266633",
-   "rendered_at": "2026-12-06T16:21:30+00:00"
+   "rendered_at": "2026-12-06T16:21:30+00:00",
+   "approved_at": "2026-12-06T16:21:44+00:00"
   },
   {
    "date": "2026-12-11",
    "obj": "stone",
    "category": "materials",
    "seed": 261151,
-   "status": "rendered",
+   "status": "approved",
    "planned_at": "2026-12-05T09:44:35+00:00",
    "why": [
     "\"food\" ran 2 days in a row: skipped today",
@@ -205,7 +207,8 @@
    ],
    "release": "ep-2026-12-11",
    "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/47668266633",
-   "rendered_at": "2026-12-06T16:21:30+00:00"
+   "rendered_at": "2026-12-06T16:21:30+00:00",
+   "approved_at": "2026-12-06T16:21:44+00:00"
   },
   {
    "date": "2026-12-12",

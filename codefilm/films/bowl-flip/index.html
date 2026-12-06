@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>ชามเขียวคว่ำเช้าชามขาวคว่ำค่ำ (Suno song, code-only voxel 3D, DJ Gor Gai)</title>
+<style>
+  @font-face { font-family: 'Kanit'; font-weight: 600; src: url('../../fonts/Kanit-SemiBold.ttf'); }
+  @font-face { font-family: 'Kanit'; font-weight: 500; src: url('../../fonts/Kanit-Medium.ttf'); }
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #wrap { position: relative; width: 1080px; height: 1920px; }
+  canvas { display: block; position: absolute; left: 0; top: 0; }
+  #ui { image-rendering: pixelated; }
+</style>
+<script type="importmap">{ "imports": { "three": "../../node_modules/three/build/three.module.js" } }</script>
+</head>
+<body>
+<div id="wrap"><canvas id="ui" width="1080" height="1920"></canvas></div>
+<script src="../../engine/lib.js"></script>
+<script type="module">
+// A soi noodle stall from morning to night. Auntie flips the green bowl (คว่ำเช้า) and the white rooster bowl (คว่ำค่ำ) on the
+// measured syllables of the Suno song; DJ Gor Gai sings at his decks next to the stall. Everything is drawn by code.
+// script.json (make_script.py) is the timeline: song grid, lines with syllable times, cards, flips, night curve, shots.
+import * as THREE from 'three';
+import { makeGorGai, poseGorGai, makeDecks, animateDecks } from '../../characters/gorgai.js';
+
+const S = await (await fetch('script.json')).json();
+await document.fonts.load('600 40px Kanit'); await document.fonts.load('500 40px Kanit');
+const { clamp, lerp, ease, key, rng } = CF;
+const W = S.width, H = S.height, BAR = S.bar, BEAT = S.bar / 4, STEP = S.step;
+const ORG = S.origin, TB = (bar, st = 0) => ORG + (bar - 1) * BAR + st * STEP;   // song bar -> seconds
+const COVER = new URLSearchParams(location.search).has('cover');
+
+// ------------------------------------------------------------------ renderer
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.getElementById('wrap').prepend(renderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(40, W / H, 0.1, 200);
+function canvasTex(w, h, draw, rep = [1, 1], pixel = false) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...rep);
+  if (pixel) { t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; }
+  return t;
+}
+const MATS = new Map();
+const mat = (c) => { if (!MATS.has(c)) MATS.set(c, new THREE.MeshLambertMaterial({ color: c })); return MATS.get(c); };
+const tmat = (tex) => new THREE.MeshLambertMaterial({ map: tex });
+function box(w, h, d, m, x = 0, y = 0, z = 0, parent = scene, shadow = true) {
+  const me = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), typeof m === 'string' ? mat(m) : m);
+  me.position.set(x, y, z); me.castShadow = shadow; me.receiveShadow = true; parent.add(me); return me;
+}
+const grp = (parent = scene, x = 0, y = 0, z = 0) => { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g); return g; };
+function textTex(text, { w = 256, h = 96, bg = '#ffd23f', fg = '#2a1c3a', size = 52, weight = 600, border = null, sub = null } = {}) {
+  return canvasTex(w, h, (g) => {
+    g.fillStyle = bg; g.fillRect(0, 0, w, h);
+    if (border) { g.strokeStyle = border; g.lineWidth = 8; g.strokeRect(4, 4, w - 8, h - 8); }
+    g.fillStyle = fg; g.font = `${weight} ${size}px Kanit`; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(text, w / 2, sub ? h * 0.4 : h / 2 + 2);
+    if (sub) { g.font = `500 ${size * 0.45}px Kanit`; g.fillText(sub, w / 2, h * 0.78); }
+  });
+}
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+
+// ------------------------------------------------------------------ sky: morning -> night (night(t) from the script), sun and moon
+const skyC = document.createElement('canvas'); skyC.width = 64; skyC.height = 512;
+const skyTex = new THREE.CanvasTexture(skyC); skyTex.colorSpace = THREE.SRGBColorSpace; skyTex.magFilter = THREE.NearestFilter;
+scene.background = skyTex;
+const SKY_DAY = ['#5fb4e8', '#8fd0ef', '#ffd6b0', '#ffb98a', '#ffe7c4'], SKY_NIGHT = ['#120c2e', '#24184a', '#4b2b6e', '#7a3f78', '#a1567a'];
+const mix = (a, b, k) => '#' + new THREE.Color(a).lerp(new THREE.Color(b), k).getHexString();
+let lastSky = -1;
+function drawSky(n) {
+  const q = Math.round(n * 60) / 60; if (q === lastSky) return; lastSky = q;
+  const g = skyC.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 512);
+  [0, 0.3, 0.6, 0.8, 1].forEach((s, i) => gr.addColorStop(s, mix(SKY_DAY[i], SKY_NIGHT[i], q)));
+  g.fillStyle = gr; g.fillRect(0, 0, 64, 512);
+  const r = rng(5); g.fillStyle = `rgba(255,243,214,${clamp((q - 0.5) * 2)})`;
+  for (let i = 0; i < 50; i++) g.fillRect(Math.floor(r() * 64), Math.floor(r() * 512 * 0.35), 1, 1);
+  skyTex.needsUpdate = true;
+}
+const hemi = new THREE.HemisphereLight('#ffffff', '#6a5a80', 1.4); scene.add(hemi);
+const sun = new THREE.DirectionalLight('#ffe0b8', 2.0);
+sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -8, right: 8, top: 8, bottom: -4, near: 1, far: 40 });
+sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.02; scene.add(sun); scene.add(sun.target);
+scene.fog = new THREE.Fog('#c8a0b0', 30, 85);
+const sunBall = grp(scene); box(2.2, 2.2, 0.4, new THREE.MeshBasicMaterial({ color: '#ffe066' }), 0, 0, 0, sunBall, false);
+const moon = grp(scene); box(1.6, 1.6, 0.3, new THREE.MeshBasicMaterial({ color: '#f4f0ff' }), 0, 0, 0, moon, false); box(0.5, 0.4, 0.32, new THREE.MeshBasicMaterial({ color: '#d6d0ea' }), 0.3, 0.2, 0, moon, false);
+function lightAt(n) {
+  drawSky(n);
+  hemi.color.set(mix('#fff6ea', '#9fa0e0', n)); hemi.groundColor.set(mix('#8a7a90', '#3a2c55', n)); hemi.intensity = lerp(1.45, 0.95, n);
+  sun.color.set(mix('#ffe0b8', '#b8c4ff', n)); sun.intensity = lerp(2.0, 0.9, n);
+  sun.position.set(lerp(-7, 6, n), lerp(8, 9, n), 9);
+  sunBall.position.set(lerp(-9, -14, n), lerp(9.5, 2, n), -40); sunBall.visible = n < 0.75;
+  moon.position.set(lerp(14, 8, n), lerp(2, 14, n), -40); moon.visible = n > 0.35;
+  scene.fog.color.set(mix('#ffd0b0', '#2e1f52', n));
+  lampMats.forEach((m, i) => m.color.set(mix('#7a6a50', i % 3 ? '#ffd98a' : '#ff9ac8', clamp(n * 1.6 - 0.3))));
+}
+const lampMats = [];
+
+// ------------------------------------------------------------------ the soi
+const groundTex = canvasTex(256, 256, (g, w, h) => {
+  g.fillStyle = '#8d7f96'; g.fillRect(0, 0, w, h);
+  g.strokeStyle = '#7a6d84'; g.lineWidth = 3;
+  for (let i = 0; i <= 4; i++) { g.beginPath(); g.moveTo(i * 64, 0); g.lineTo(i * 64, h); g.stroke(); g.beginPath(); g.moveTo(0, i * 64); g.lineTo(w, i * 64); g.stroke(); }
+}, [30, 30]);
+const roadTex = canvasTex(256, 64, (g, w, h) => {
+  g.fillStyle = '#4e4660'; g.fillRect(0, 0, w, h); g.fillStyle = '#f2e6c8';
+  for (let x = 0; x < w; x += 64) g.fillRect(x + 8, h / 2 - 3, 36, 6);
+}, [12, 1]);
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(120, 120), tmat(groundTex));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+const road = new THREE.Mesh(new THREE.PlaneGeometry(120, 3.2), tmat(roadTex));
+road.rotation.x = -Math.PI / 2; road.position.set(0, 0.01, -7.2); road.receiveShadow = true; scene.add(road);
+const SIGNS = [['วัสดุก่อสร้าง', '#ffd23f'], ['ข้าวมันไก่', '#ff8f6b'], ['ก๋วยเตี๋ยว', '#7fe0ff'], ['ร้านกาแฟ', '#ffb3d1'], ['ซ่อมรถ', '#b6ff8a'], ['ร้านตัดผม', '#ffd23f'], ['ขายส่ง', '#ff8f6b'], ['ชาเย็น', '#ffb3d1']];
+function facadeTex(seed, col, lit) {
+  return canvasTex(64, 128, (g, w, h) => {
+    const r = rng(seed); g.fillStyle = col; g.fillRect(0, 0, w, h);
+    for (let y = 8; y < h - 40; y += 22) for (let x = 6; x < w - 8; x += 20) {
+      g.fillStyle = r() < lit ? '#ffd98a' : '#3d2f55'; g.fillRect(x, y, 12, 14); g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(x, y + 14, 12, 2);
+    }
+    g.fillStyle = '#6a6177'; g.fillRect(0, h - 34, w, 34);                      // roller shutter
+    g.fillStyle = '#7d748a'; for (let y = h - 34; y < h; y += 4) g.fillRect(0, y, w, 1);
+  }, [1, 1], true);
+}
+const shophouses = [];
+for (let i = 0; i < 11; i++) {
+  const x = -15 + i * 3.1, hh = 4.2 + (i * 37 % 5) * 0.55;
+  const col = ['#d77a8f', '#7e6fb8', '#e1a35d', '#5f9fa6', '#c56b5a', '#8c7aa8'][i % 6];
+  const b = box(3.0, hh, 2.6, tmat(facadeTex(40 + i, col, 0.55)), x, hh / 2, -10.6);
+  const [txt, sc] = SIGNS[i % SIGNS.length];
+  const sg = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 0.55), tmat(textTex(txt, { w: 256, h: 64, bg: sc, size: 40 })));
+  sg.position.set(x, 1.65, -9.28); scene.add(sg);
+  box(2.9, 0.08, 0.9, '#efe2c8', x, 1.25, -8.9);                                // awning
+  shophouses.push(b);
+}
+for (let i = 0; i < 7; i++) {                                                    // towers far behind
+  const x = -24 + i * 8 + (i % 2) * 2, hh = 14 + (i * 53 % 7) * 2.2;
+  box(4.5, hh, 4, tmat(facadeTex(90 + i, ['#3f3363', '#4a3b70', '#35305a'][i % 3], 0.35)), x, hh / 2, -26, scene, false);
+}
+// power poles + tangled cables (a Bangkok signature)
+const POLES = [-12, -5, 2, 9];
+for (const x of POLES) { box(0.22, 7.5, 0.22, '#7c7488', x, 3.75, -8.3); box(1.4, 0.12, 0.12, '#7c7488', x, 6.9, -8.3); box(0.5, 0.35, 0.3, '#3a3346', x, 6.2, -8.2); }
+const cableMat = new THREE.MeshBasicMaterial({ color: '#241c30' });
+for (let k = 0; k < 9; k++) for (let i = 0; i < POLES.length - 1; i++) {
+  const a = new THREE.Vector3(POLES[i], 6.9 - k * 0.09 - (k % 3) * 0.05, -8.3 + (k % 3 - 1) * 0.12), b = new THREE.Vector3(POLES[i + 1], 6.85 - k * 0.1, -8.3 + (k % 2) * 0.1);
+  const m = a.clone().lerp(b, 0.5); m.y -= 0.5 + (k % 4) * 0.14;
+  const curve = new THREE.QuadraticBezierCurve3(a, m, b);
+  scene.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 16, 0.018 + (k % 3) * 0.006, 4), cableMat));
+}
+// clouds: flat pixel blocks
+const clouds = [];
+const cr = rng(77);
+for (let i = 0; i < 9; i++) {
+  const g = grp(scene, -30 + i * 8 + cr() * 3, 15 + cr() * 9, -45 - cr() * 6);
+  const c = ['#f6a3a8', '#c98bc4', '#ffd0a8'][i % 3];
+  for (let j = 0; j < 4; j++) box(2.2 + cr() * 2.5, 0.9, 0.5, c, (j - 1.5) * 1.5, (j % 2) * 0.6, 0, g, false);
+  clouds.push(g);
+}
+
+// ------------------------------------------------------------------ the noodle stall, its bowls, the DJ booth next to it
+const STALL = { x: -1.25, z: 0 };
+const stall = grp(scene, STALL.x, 0, STALL.z);
+const woodTex = canvasTex(64, 32, (g, w, h) => { g.fillStyle = '#b9774a'; g.fillRect(0, 0, w, h); g.fillStyle = '#a8673e'; for (let y = 0; y < h; y += 6) g.fillRect(0, y, w, 2); }, [2, 1], true);
+box(2.1, 0.92, 0.8, tmat(woodTex), 0, 0.46, 0, stall);
+box(2.2, 0.06, 0.9, '#d9d4cc', 0, 0.95, 0, stall);                           // steel top
+const stallSign = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 0.42), tmat(textTex('ก๋วยเตี๋ยวป้าเขียว', { w: 384, h: 96, bg: '#fff3d6', fg: '#c0392b', size: 52, border: '#c0392b' })));
+stallSign.position.set(0, 0.55, 0.405); stall.add(stallSign);
+// noodle pot + ladle, umbrella, fairy lights (glow at night)
+const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.42, 12), mat('#c9ccd2')); pot.position.set(0.72, 1.19, -0.15); pot.castShadow = true; stall.add(pot);
+box(0.62, 0.04, 0.62, '#a9adb5', 0.72, 1.41, -0.15, stall);
+box(0.06, 2.6, 0.06, '#7c7488', -1.0, 1.3, -0.35, stall);
+const umb = new THREE.Mesh(new THREE.ConeGeometry(1.9, 0.6, 8), [mat('#ff6f8a')]); umb.position.set(-1.0, 2.75, -0.35); umb.castShadow = true; stall.add(umb);
+for (let i = 0; i < 16; i++) {
+  const a = (i / 16) * Math.PI * 2, m = new THREE.MeshBasicMaterial({ color: '#7a6a50' }); lampMats.push(m);
+  const b = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.07, 0.07), m); b.position.set(-1.0 + Math.cos(a) * 1.75, 2.38 - (i % 2) * 0.06, -0.35 + Math.sin(a) * 1.75); stall.add(b);
+}
+// dish rack behind the counter: stacks of small green and white bowls
+function bowlGeo(r) {
+  const pts = [V(0, 0, 0), V(r * 0.45, 0, 0), V(r * 0.5, r * 0.08, 0), V(r * 0.85, r * 0.35, 0), V(r, r * 0.62, 0), V(r * 0.93, r * 0.62, 0), V(r * 0.78, r * 0.4, 0), V(r * 0.4, r * 0.15, 0), V(0, r * 0.12, 0)];
+  return new THREE.LatheGeometry(pts.map((p) => new THREE.Vector2(p.x, p.y)), 10);
+}
+const GREEN = '#35a86a';
+const roosterTex = canvasTex(128, 32, (g, w, h) => {                       // the white "rooster bowl" (ชามตราไก่), our own pixel rooster
+  g.fillStyle = '#f7f3ea'; g.fillRect(0, 0, w, h); g.fillStyle = '#2f5fb0'; g.fillRect(0, 0, w, 3); g.fillRect(0, h - 3, w, 3);
+  for (const x0 of [10, 74]) {
+    g.fillStyle = '#e8423a'; g.fillRect(x0 + 6, 7, 6, 4);                    // comb
+    g.fillStyle = '#d86a2a'; g.fillRect(x0 + 2, 11, 12, 10); g.fillStyle = '#2b6e3a'; g.fillRect(x0 - 4, 9, 6, 10);   // body + tail
+    g.fillStyle = '#ffb52e'; g.fillRect(x0 + 14, 13, 4, 2); g.fillRect(x0 + 5, 21, 2, 5); g.fillRect(x0 + 10, 21, 2, 5);
+    g.fillStyle = '#4f9a4a'; g.fillRect(x0 + 26, 18, 3, 10); g.fillRect(x0 + 22, 20, 10, 3);   // banana leaf sprig
+  }
+}, [1, 1], true);
+const bowlMat = { green: new THREE.MeshLambertMaterial({ color: GREEN, side: THREE.DoubleSide }), white: new THREE.MeshLambertMaterial({ map: roosterTex, side: THREE.DoubleSide }) };
+box(2.0, 0.05, 0.4, '#8a8f99', -0.25, 1.75, -1.55, stall); box(2.0, 0.05, 0.4, '#8a8f99', -0.25, 2.25, -1.55, stall);
+for (const x of [-1.22, 0.72]) box(0.04, 1.3, 0.04, '#8a8f99', x, 1.6, -1.55, stall);
+for (let s = 0; s < 6; s++) for (let k = 0; k < 3; k++) {
+  const b = new THREE.Mesh(bowlGeo(0.11), s % 2 ? bowlMat.white : bowlMat.green); b.castShadow = true;
+  b.position.set(-1.05 + (s % 3) * 0.8, (s < 3 ? 1.78 : 2.28) + 0.1 + k * 0.05, -1.55); b.rotation.x = Math.PI; stall.add(b);
+}
+// the two hero bowls on the counter: they flip on the sung syllables
+const HERO = {};
+for (const [name, x] of [['green', -0.55], ['white', 0.05]]) {
+  const g = grp(stall, x, 0.98, 0.15);
+  const inner = grp(g, 0, 0.14, 0);                                        // pivot at the bowl's middle
+  const m = new THREE.Mesh(bowlGeo(0.26), bowlMat[name]); m.position.y = -0.1; m.castShadow = true; inner.add(m);
+  HERO[name] = { g, inner };
+}
+function flipState(t, name) {                                              // flips so far, and the progress of the one in the air
+  let n = 0, k = 1, wild = 0;
+  for (const f of S.flips) {
+    if (f.bowl !== name && f.bowl !== 'both') continue;
+    if (t >= f.t + 0.28) n += f.turns ?? 1;
+    else if (t >= f.t - 0.02) { k = (t - f.t + 0.02) / 0.3; wild = f.turns ?? 1; }
+  }
+  return { n, k, wild };
+}
+function animateBowls(t) {
+  for (const name of ['green', 'white']) {
+    const { n, k, wild } = flipState(t, name), B = HERO[name];
+    const hop = wild ? Math.sin(Math.PI * clamp(k)) * (0.32 + 0.2 * (wild - 1)) : 0;
+    B.g.position.y = 0.98 + hop;
+    B.inner.rotation.x = Math.PI * (n + (wild ? wild * ease.inOutSine(clamp(k)) : 0));
+    B.inner.rotation.z = wild > 1 ? 0.6 * Math.sin(Math.PI * clamp(k)) : 0;
+  }
+}
+// DJ Gor Gai and his decks, right of the stall
+const DJX = 1.35;
+const decks = makeDecks(scene); decks.root.position.set(DJX, 0, 0.32);
+const DJ = makeGorGai(scene); DJ.root.position.set(DJX, 0, -0.32);
+// the neon sign over the booth: ก.ไก่ (glows at night)
+const neonC = document.createElement('canvas'); neonC.width = 256; neonC.height = 128;
+{ const g = neonC.getContext('2d'); g.fillStyle = '#1e1538'; g.fillRect(0, 0, 256, 128); g.font = '600 100px Kanit'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = '#ff4fa3'; g.shadowBlur = 18; g.fillStyle = '#ffd6ec'; g.fillText('ก.ไก่', 128, 60); }
+const neonTex = new THREE.CanvasTexture(neonC); neonTex.colorSpace = THREE.SRGBColorSpace;
+const neon = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.75), new THREE.MeshBasicMaterial({ map: neonTex }));
+neon.position.set(DJX, 3.8, -0.9); scene.add(neon); box(0.05, 2.9, 0.05, '#7c7488', DJX - 0.6, 2.0, -0.92); box(0.05, 2.9, 0.05, '#7c7488', DJX + 0.6, 2.0, -0.92);
+
+// ------------------------------------------------------------------ Auntie (ป้าเขียว), voxel like the hosts of the soldier film
+function makeChar(o) {
+  const root = grp(scene);
+  const P = {};
+  const legH = o.legH ?? 0.82, torsoH = 0.78, torsoW = 0.74, headS = o.headS ?? 0.64;
+  P.legL = grp(root, -0.19, legH, 0); P.legR = grp(root, 0.19, legH, 0);
+  for (const L of [P.legL, P.legR]) {
+    box(0.3, legH, 0.32, o.pants, 0, -legH / 2, 0, L);
+    box(0.32, 0.14, 0.42, o.shoes, 0, -legH + 0.07, 0.05, L);
+  }
+  P.hips = grp(root, 0, legH, 0);
+  P.torso = box(torsoW, torsoH, 0.42, o.shirt, 0, torsoH / 2, 0, P.hips);
+  if (o.belt) box(torsoW + 0.02, 0.08, 0.44, o.belt, 0, 0.06, 0, P.hips);
+  P.armL = grp(P.hips, -(torsoW / 2 + 0.12), torsoH - 0.1, 0); P.armR = grp(P.hips, torsoW / 2 + 0.12, torsoH - 0.1, 0);
+  for (const A of [P.armL, P.armR]) {
+    box(0.23, 0.6, 0.25, o.sleeve ?? o.shirt, 0, -0.3, 0, A);
+    box(0.2, 0.16, 0.22, o.skin, 0, -0.68, 0, A);
+  }
+  P.handL = grp(P.armL, 0, -0.72, 0); P.handR = grp(P.armR, 0, -0.72, 0);
+  P.neck = grp(P.hips, 0, torsoH, 0);
+  P.head = grp(P.neck, 0, 0, 0);
+  box(headS, headS * 0.94, headS * 0.88, o.skin, 0, headS * 0.47, 0, P.head);
+  const fz = headS * 0.44 + 0.012;
+  P.mouth = box(0.17, 0.07, 0.03, '#6b1f2e', 0, headS * 0.2, fz, P.head, false);
+  P.tongue = box(0.1, 0.03, 0.02, '#ff7a8a', 0, headS * 0.18, fz + 0.012, P.head, false);
+  box(0.07, 0.09, 0.05, o.nose ?? o.skin, 0, headS * 0.36, fz + 0.01, P.head, false);
+  if (o.shades) {
+    box(0.56, 0.17, 0.04, o.shades, 0, headS * 0.55, fz + 0.01, P.head, false);
+    for (const sx of [-0.14, 0.14]) box(0.21, 0.12, 0.03, '#2a2433', sx, headS * 0.55, fz + 0.03, P.head, false);
+    box(0.06, 0.03, 0.02, '#ffffff', -0.19, headS * 0.58, fz + 0.045, P.head, false);
+  } else {
+    P.eyes = [];
+    for (const sx of [-0.14, 0.14]) {
+      const e = grp(P.head, sx, headS * 0.55, fz);
+      box(0.14, 0.12, 0.02, '#ffffff', 0, 0, 0.005, e, false); box(0.07, 0.08, 0.02, '#1d1726', 0.01, -0.005, 0.015, e, false);
+      box(0.17, 0.035, 0.02, o.brow ?? '#2b1f1a', 0, 0.1, 0.01, e, false);
+      P.eyes.push(e);
+    }
+  }
+  if (o.hair) { box(headS + 0.04, 0.14, headS * 0.9, o.hair, 0, headS * 0.94, -0.01, P.head); box(headS + 0.04, headS * 0.55, 0.12, o.hair, 0, headS * 0.62, -headS * 0.44, P.head); }
+  if (o.build) o.build(P, headS, fz);
+  P.root = root;
+  return P;
+}
+const apronTex = canvasTex(64, 64, (g, w, h) => {
+  g.fillStyle = '#e86a8a'; g.fillRect(0, 0, w, h);                         // pink flower blouse
+  for (const [x, y] of [[8, 10], [40, 6], [26, 34], [54, 40], [10, 50], [44, 56]]) { g.fillStyle = '#fff3d6'; g.fillRect(x - 3, y - 1, 6, 2); g.fillRect(x - 1, y - 3, 2, 6); }
+  g.fillStyle = '#f4f1ea'; g.fillRect(14, 22, 36, 42); g.fillStyle = '#35a86a'; g.fillRect(14, 22, 36, 3); g.fillRect(24, 40, 16, 10);   // apron with a green pocket
+}, [1, 1], true);
+const AUNT = makeChar({
+  skin: '#c48a5e', shirt: tmat(apronTex), pants: '#3c3352', shoes: '#35a86a', hair: '#2a2024', brow: '#2a2024', legH: 0.74, headS: 0.6,
+  build(P, hs) {   // hair bun + a hair clip
+    box(0.3, 0.26, 0.26, '#2a2024', 0, hs * 1.05, -hs * 0.25, P.head); box(0.1, 0.06, 0.04, '#ffd23f', 0.1, hs * 1.12, -hs * 0.1, P.head);
+  },
+});
+AUNT.root.position.set(STALL.x - 0.25, 0, STALL.z - 0.95);
+if (COVER) { DJ.root.position.x = decks.root.position.x = 0.55; neon.visible = false; }   // the cover: DJ next to Auntie, both in the 3:4 crop
+
+// ------------------------------------------------------------------ timing helpers from the script
+const VENV = S.venv, VFPS = S.venv_fps;
+const venv = (t) => VENV[clamp(Math.round(t * VFPS), 0, VENV.length - 1)] ?? 0;
+const inBars = (t, spans) => spans.some(([a, b]) => t >= TB(a) && t < TB(b + 1));
+const groove = (t) => inBars(t, S.music.drums) ? (inBars(t, S.music.light) ? 0.6 : 1) : (inBars(t, [S.music.stop]) ? 0.25 : 0.45);
+const poseAt = (t) => S.poses.find(([a, b]) => t >= a && t < b) ?? S.poses[S.poses.length - 1];
+function nightAt(t) {                                         // the sky jumps morning <-> night on the sung เช้า / ค่ำ (0.25 s time-lapse)
+  let prev = 0, cur = S.night[0][1], t0 = -9;
+  for (const [tt, v] of S.night) { if (tt > t) break; prev = cur; cur = v; t0 = tt; }
+  return lerp(prev, cur, ease.inOutSine(clamp((t - t0) / 0.25)));
+}
+const mouthOf = (t) => { const m = venv(t); return m < 0.35 ? 0 : m < 0.62 ? 0.5 : 1; };   // 3 snapped shapes, like a lip-flap rig
+
+function poseDJ(t) {
+  const [a, b, pose, face] = poseAt(t);
+  const failK = pose === 'fail' ? ease.outBack(clamp((t - a) / 0.25)) : 0;
+  poseGorGai(DJ, { beat: (t - ORG) / BEAT, groove: groove(t), pose, face, failK, mouth: mouthOf(t), shades: (pose === 'scratch' || pose === 'hype') ? 1 : 0 });
+}
+// Auntie: bobs to the groove, flips the bowls (right arm on the green one, left on the white one), facepalms at the fail
+function poseAunt(t) {
+  const P = AUNT, bt = (t - ORG) / BEAT, ph = bt - Math.floor(bt), g = groove(t) * 0.6, bounce = Math.pow(Math.sin(Math.PI * ph), 2);
+  P.root.rotation.y = 0.15;
+  P.hips.position.y = 0.74 - 0.04 * g * bounce; P.hips.rotation.z = 0.03 * g * Math.sin(Math.PI * bt);
+  P.head.rotation.set(0.1 * g * bounce, 0, 0.05 * Math.sin(Math.PI * bt / 2) * g);
+  P.armL.rotation.set(-0.5, 0, -0.1); P.armR.rotation.set(-0.5, 0, 0.1);
+  for (const f of S.flips) {                                  // reach + flick for every flip
+    const k = (t - f.t + 0.18) / 0.5; if (k < 0 || k > 1) continue;
+    const sw = Math.sin(Math.PI * k), arms = f.bowl === 'both' ? [P.armL, P.armR] : [f.bowl === 'green' ? P.armL : P.armR];
+    arms.forEach((A) => (A.rotation.x = -0.5 - 0.9 * sw));
+  }
+  if (t >= S.fail[0] && t < S.fail[1]) { P.armR.rotation.set(-2.5, 0, 0.55); P.head.rotation.set(0.25, 0, -0.1); }   // facepalm
+  P.mouth.scale.y = 0.6; P.tongue.visible = false;
+  if (P.eyes) { const bl = ((t * 0.61) % 2.9) < 0.1; P.eyes.forEach((e) => (e.scale.y = bl ? 0.15 : 1)); }
+}
+// feathers that fly off DJ Gor Gai when he fails
+const FEATHERS = [];
+for (let i = 0; i < 8; i++) { const f = box(0.12, 0.02, 0.2, '#fdfaf3', 0, -5, 0, scene, false); FEATHERS.push(f); }
+function animateFeathers(t) {
+  const [f0, f1] = S.fail, r = rng(31);
+  FEATHERS.forEach((f, i) => {
+    const vx = (r() - 0.5) * 1.6, vy = 1.2 + r() * 0.8, sp = r() * 6, k = t - f0 - i * 0.04;
+    if (k < 0 || t > f1 + 1.2) { f.position.y = -5; return; }
+    const up = Math.min(k, 0.35);
+    f.position.set(DJX + vx * Math.min(k, 1.4), 2.2 + vy * up - 0.35 * Math.max(0, k - 0.35), -0.1 + (r() - 0.3) * 0.6);
+    f.rotation.set(Math.sin(k * 5 + sp) * 0.8, k * 2 + sp, Math.cos(k * 4 + sp) * 0.6);
+  });
+}
+
+// ------------------------------------------------------------------ cameras, one per shot
+const shotAt = (t) => S.shots.find((s) => t >= s.t0 && t < s.t1) ?? S.shots[S.shots.length - 1];
+const BOWLS = V(STALL.x - 0.25, 1.15, 0.15), DJH = V(DJX, 2.0, -0.32);
+function cam(t) {
+  const s = shotAt(t), k = clamp((t - s.t0) / (s.t1 - s.t0)), e = ease.inOutSine(k);
+  const bt = (t - ORG) / BEAT, kick = Math.exp(-8 * (bt - Math.floor(bt)) * BEAT) * (groove(t) >= 1 ? 1 : 0);
+  switch (s.name) {
+    case 'S1_bowls': case 'S7_bowls_night': case 'S8_trap_bowls':
+      return { p: [BOWLS.x + lerp(0.45, 0.15, e), 1.85, lerp(4.4, 3.9, e)], l: [BOWLS.x, 1.5, -0.3], fov: 40 };
+    case 'S2_dj': return { p: [DJX - 0.4, 2.05, lerp(4.4, 3.9, e)], l: [DJX, 1.85, -0.3], fov: 40 };
+    case 'S3_wide': return { p: [lerp(-0.6, 0.2, e), 2.3, 11.5], l: [0, 2.6, -2], fov: 40 };
+    case 'S4_dj_cta': case 'S14_dj_cta': return { p: [DJX, 2.15, lerp(4.5, 4.0, e)], l: [DJX, 1.85, -0.3], fov: 40 };
+    case 'S5_two_shot': case 'S16_two_shot_slow': return { p: [lerp(-0.4, 0.1, e), 2.0, 9.2], l: [0, 1.85, -0.5], fov: 40 + 1.5 * kick };
+    case 'S6_gloss_low': return { p: [lerp(-0.2, 0.4, e), 0.95, 6.2], l: [0, 2.0, 0], fov: 44 - 2 * kick };
+    case 'S9_fail_dj': return { p: [DJX + 0.15, 2.2, lerp(4.2, 3.7, e)], l: [DJX, 1.9, -0.3], fov: 42 };
+    case 'S10_go': { const go = ease.outCubic(clamp((t - (s.t1 - 0.55)) / 0.25)); return { p: [DJX, 2.15, lerp(lerp(4.6, 4.2, e), 3.0, go)], l: [DJX, 1.9, -0.3], fov: 40 }; }
+    case 'S11_orbit_stall': { const a = lerp(-0.9, 0.7, e); return { p: [STALL.x + Math.sin(a) * 5.4, 2.2, Math.cos(a) * 5.4], l: [STALL.x, 1.55, -0.2], fov: 42 - 2.5 * kick }; }
+    case 'S12_dj_hype': return { p: [DJX + lerp(1.4, 0.6, e), 1.5, 4.8], l: [DJX, 1.8, -0.3], fov: 42 - 2.5 * kick };
+    case 'S13_crane': return { p: [lerp(2.5, 0, e), lerp(1.3, 4.4, e), lerp(6.5, 11, e)], l: [-0.1, lerp(1.6, 2.0, e), -0.5], fov: 42 - 2 * kick };
+    case 'S15_auntie_slow': return { p: [STALL.x - 0.1, 2.05, lerp(4.0, 3.4, e)], l: [STALL.x - 0.2, 1.65, -0.5], fov: 40 };
+    case 'S17_dj_solo': { const a = lerp(-0.85, 0.6, e); return { p: [DJX + Math.sin(a) * 4.4, 1.7, -0.3 + Math.cos(a) * 4.4], l: [DJX, 1.75, -0.3], fov: 42 - 2.5 * kick }; }
+    case 'S18_your_turn': return { p: [lerp(0.6, -0.1, e), 2.1, lerp(5.2, 9.6, ease.inOutCubic(k))], l: [lerp(DJX * 0.6, 0, e), 1.9, -0.5], fov: 40 };
+  }
+}
+
+// ------------------------------------------------------------------ pixel-font overlay (drawn at 1/2.5 scale, binarised, scaled up with nearest)
+const PX = 2.5, LW = Math.round(W / PX), LH = Math.round(H / PX);
+const low = document.createElement('canvas'); low.width = LW; low.height = LH;
+const lc = low.getContext('2d');
+const scratch = document.createElement('canvas'); scratch.width = LW; scratch.height = 160;
+const sc = scratch.getContext('2d', { willReadFrequently: true });
+const ui = document.getElementById('ui').getContext('2d');
+const COL = { gold: '#ffd23f', light: '#ffe7a3', white: '#ffffff', pink: '#ff6fae', cyan: '#7ff2ff', dim: '#bfb3d6' };
+function measure(text, size, weight = 600) { sc.font = `${weight} ${size}px Kanit`; return sc.measureText(text).width; }
+// draw one run of text at (x, baseline y) in low-res space, alpha thresholded so every pixel is solid
+function pixRun(text, x, y, size, color, weight = 600) {
+  sc.clearRect(0, 0, LW, 160); sc.font = `${weight} ${size}px Kanit`; sc.textBaseline = 'alphabetic'; sc.fillStyle = '#fff';
+  const w = Math.ceil(sc.measureText(text).width) + 4, base = Math.round(size * 1.25);
+  sc.fillText(text, 2, base);
+  const id = sc.getImageData(0, 0, Math.min(LW, w), Math.round(size * 1.9));
+  const [r, g, b] = CF.hex2rgb(color), d = id.data;
+  const thr = /[\u0E00-\u0E7F]/.test(text) ? 85 : 120;
+  for (let i = 0; i < d.length; i += 4) { const on = d[i + 3] > thr; d[i] = r; d[i + 1] = g; d[i + 2] = b; d[i + 3] = on ? 255 : 0; }
+  sc.clearRect(0, 0, LW, 160); sc.putImageData(id, 0, 0);
+  lc.globalAlpha = 1; lc.filter = 'none';
+  lc.globalCompositeOperation = 'source-over';
+  // 1-px dark drop shadow, then the text
+  lc.drawImage(scratch, 0, 0, w, id.height, Math.round(x) - 2 + 1, Math.round(y - base) + 1, w, id.height);
+  lc.globalCompositeOperation = 'source-atop';
+  lc.globalCompositeOperation = 'source-over';
+  lc.drawImage(scratch, 0, 0, w, id.height, Math.round(x) - 2, Math.round(y - base), w, id.height);
+}
+// tokens [{text, color}] wrapped into lines no wider than maxW, centred at cx; returns height used
+function layoutTokens(tokens, size, maxW) {
+  const lines = [[]]; let lw = 0;
+  for (const tk of tokens) {
+    const parts = tk.text.split(/(?<= )/);
+    for (const p of parts) {
+      const w = measure(p, size);
+      if (lw + w > maxW && lines[lines.length - 1].length) { lines.push([]); lw = 0; }
+      lines[lines.length - 1].push({ text: p, color: tk.color, w }); lw += w;
+    }
+  }
+  return lines.map((l) => ({ items: l, w: l.reduce((a, b) => a + b.w, 0) }));
+}
+function drawLines(lines, cx, y, size, lineH) {
+  for (const l of lines) {
+    let x = cx - l.w / 2;
+    for (const it of l.items) { pixRun(it.text, x, y + size, size, it.color); x += it.w; }
+    y += lineH;
+  }
+  return y;
+}
+const SEP_ROM = S.words.map((w) => w.sep), SEP_TH = S.words.map(() => '');   // Thai is always joined
+function activeWord(t, ln) {                 // karaoke: the word whose first syllable (measured in the song) was last sung
+  let w = -1;
+  S.words.forEach((wd, i) => { if (t >= ln.syl[wd.syl[0]] - 0.03) w = i; });
+  return t > ln.syl[ln.syl.length - 1] + 0.6 ? -1 : w;
+}
+function box2(x, y, w, h, fill = 'rgba(24,14,48,0.72)') { lc.fillStyle = fill; lc.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); }
+
+function drawLine(t, ln) {
+  const maxW = 416, cx = LW / 2;
+  let blocks = [];
+  const k = clamp((t - ln.t0) / 0.1), endK = clamp((ln.t1 - t) / 0.12);
+  if (k <= 0 || endK <= 0) return;
+  const hl = ln.syl ? activeWord(t, ln) : -1;
+  // romanised (gold), meaning (light), Thai (white)
+  let rom;
+  if (ln.words) {
+    rom = [];
+    S.words.forEach((w, i) => rom.push({ text: (i === 0 ? w.rom : w.rom) + SEP_ROM[i], color: i === hl ? COL.pink : COL.gold }));
+  } else rom = [{ text: ln.rom, color: ln.fail ? COL.pink : COL.gold }];
+  const bt = (t - ORG) / BEAT, pulse = ln.cta ? Math.round(2 * Math.exp(-6 * (bt - Math.floor(bt)) * BEAT)) : 0;
+  const romSize = (ln.size ?? 19) + pulse;                      // call-to-action lines are bigger and kick on every beat
+  blocks.push({ lines: layoutTokens(rom, romSize, maxW), size: romSize, lh: Math.round(romSize * 1.25) });
+  if (ln.en) blocks.push({ lines: layoutTokens([{ text: ln.en, color: COL.light }], 14, maxW), size: 14, lh: 17 });
+  let thBlock = null;
+  if (ln.th) {
+    let th;
+    if (ln.words) {
+      th = [];
+      S.words.forEach((w, i) => th.push({ text: w.th + SEP_TH[i], color: i === hl ? COL.gold : COL.white }));
+    } else th = [{ text: ln.th, color: COL.white }];
+    thBlock = { lines: layoutTokens(th, 21, maxW), size: 21, lh: 30 };
+  }
+  // pop-in: the box drops in 6 px and settles
+  const y0 = 104 - 6 * (1 - ease.outBack(k));
+  let h = 8; for (const b of blocks) h += b.lines.length * b.lh; h += 4;
+  const bw = Math.max(...blocks.flatMap((b) => b.lines.map((l) => l.w))) + 18;
+  box2(cx - bw / 2, y0, bw, h);
+  let y = y0 + 4;
+  for (const b of blocks) y = drawLines(b.lines, cx, y, b.size, b.lh);
+  if (thBlock) {
+    const tw = Math.max(...thBlock.lines.map((l) => l.w)) + 18, th_h = thBlock.lines.length * thBlock.lh + 8;
+    box2(cx - tw / 2, y + 10, tw, th_h);
+    drawLines(thBlock.lines, cx, y + 11, thBlock.size, thBlock.lh);
+  }
+  if (ln.count) {          // 1x 2x 3x badge
+    const s = ease.outBack(clamp((t - ln.t0) / 0.15));
+    const cw = measure(ln.count, 13) + 10;
+    box2(cx + bw / 2 - cw + 4, y0 - 14, cw * s, 18, '#ff6fae');
+    if (s > 0.9) pixRun(ln.count, cx + bw / 2 - cw + 9, y0 - 14 + 14, 13, '#2a1440');
+  }
+}
+function drawCard(t, c) {
+  const k = clamp((t - c.t0) / 0.12); if (t < c.t0 || t >= c.t1) return;
+  const cx = LW / 2, y0 = 86;
+  box2(cx - 130, y0, 260, 128 - 8 * (1 - ease.outBack(k)));
+  const q = c.easy && t >= c.easy ? 'Easy?' : c.q, qc = c.easy && t >= c.easy ? COL.pink : COL.white;
+  pixRun(q, cx - measure(q, 17) / 2, y0 + 24, 17, qc);
+  const kp = clamp((t - c.pop) / 0.14);
+  if (t >= c.pop) {
+    const sz = Math.round(lerp(24, 32, ease.outBack(kp)));
+    pixRun(c.rom, cx - measure(c.rom, sz) / 2, y0 + 66, sz, COL.gold);
+    pixRun(c.th, cx - measure(c.th, sz) / 2, y0 + 112, sz, COL.white);
+  }
+}
+
+function drawUI(t) {
+  lc.clearRect(0, 0, LW, LH);
+  for (const ln of S.lines) if (t >= ln.t0 && t < ln.t1) drawLine(t, ln);
+  for (const c of S.cards) drawCard(t, c);
+  ui.clearRect(0, 0, W, H); ui.imageSmoothingEnabled = false; ui.drawImage(low, 0, 0, W, H);
+}
+// ?cover=1: the Instagram cover (DJ + Auntie + the two bowls, the title in the pixel font)
+function drawCover() {
+  lc.clearRect(0, 0, LW, LH);
+  const cx = LW / 2, LINE = 'ชามเขียวคว่ำเช้าชามขาวคว่ำค่ำ';
+  const rows = [['Say it 3x fast?', 34, COL.gold], [LINE, 27, COL.white], ['Thai is easy, innit?', 18, COL.pink]];
+  let y = 112;
+  for (const [text, size, color] of rows) {
+    const w = measure(text, size), h = Math.round(size * 1.55);
+    box2(cx - w / 2 - 10, y, w + 20, h); pixRun(text, cx - w / 2, y + Math.round(size * 1.12), size, color); y += h + 8;
+  }
+  ui.clearRect(0, 0, W, H); ui.imageSmoothingEnabled = false; ui.drawImage(low, 0, 0, W, H);
+}
+
+// ------------------------------------------------------------------ seek
+function seek(t) {
+  lightAt(COVER ? 0.15 : nightAt(t));
+  poseDJ(t); poseAunt(t); animateBowls(t); animateFeathers(t);
+  animateDecks(decks, t, (t - ORG) / BEAT, groove(t));
+  neon.material.color.setScalar(lerp(0.55, 1, nightAt(t)));
+  clouds.forEach((c, i) => { c.position.x = (-30 + i * 8 + ((i * 7) % 3)) + t * 0.25 * (1 + (i % 3) * 0.3); });
+  const c = COVER ? { p: [-0.5, 1.7, 7.9], l: [-0.5, 2.3, -0.5], fov: 44 } : cam(t);
+  camera.position.set(...c.p); camera.fov = c.fov; camera.updateProjectionMatrix(); camera.lookAt(...c.l);
+  renderer.render(scene, camera);
+  if (COVER) drawCover(); else drawUI(t);
+}
+window.FILM = { duration: S.duration, fps: S.fps, width: W, height: H, seek };
+window.FILM_READY = Promise.resolve(true).then(() => { seek(0); return true; });
+if (!navigator.webdriver) { const t0 = performance.now(); const loop = () => { seek(((performance.now() - t0) / 1000) % S.duration); requestAnimationFrame(loop); }; loop(); }
+</script>
+</body>
+</html>

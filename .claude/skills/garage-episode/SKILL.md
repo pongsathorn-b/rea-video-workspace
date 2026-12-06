@@ -51,7 +51,8 @@ python3 codefilm/films/<film>/analyse_song.py out/<film>/beat/stems/htdemucs/mix
   - the end: `pose: 'point'` with "Your turn!".
 
   Import from `../../characters/gorgai.js` and drive it with `beat = (t - ORIGIN) / BEAT` and `mouth` from `venv` while he sings.
-- `audio.py` cuts `song.mp3` at the clip end with a 0.25 s fade. `build.sh` runs it.
+- `audio.py` cuts `song.mp3` from `clip0` to the clip end with a 0.25 s fade (copy `bowl-flip/audio.py`). `build.sh` runs it.
+  If Suno put an instrumental intro before the hook, start the clip on the hook's bar (`CLIP0`) and store clip times in `script.json`, as `bowl-flip/make_script.py` does.
 - Check stills across every shot (`render.mjs --stills ... --scale 0.5`, tiled on a contact sheet) before the full render.
   Full render: `codefilm/build.sh <film>` takes about 5 min for 60 s. Run it in the background with a long timeout; it resumes from finished chunks.
 
@@ -79,3 +80,6 @@ python3 codefilm/films/<film>/analyse_song.py out/<film>/beat/stems/htdemucs/mix
 - Use rea-video's BPM never for swung garage. `analyse.py` gives the true tempo and the first downbeat.
 - Every timing helper must use the song's grid origin (`t - ORIGIN`), not `t`, or the bounce drifts off the beat.
 - `name.startsWith('S1')` also matches S10–S14. Match shot names with `/^S1_/`.
+- A material array (`[mat(c)]`) on a geometry without groups, such as LatheGeometry, draws nothing. Use one material.
+- Keep signs above the hosts out of the subtitle band in close-ups (raise them, or hide them in that shot).
+- Episode 2 (`bowl-flip`, ชามเขียวคว่ำเช้าชามขาวคว่ำค่ำ): Suno added a 7 s intro and sang the line 3x in the hook, 6x after the stutter and 2x at half speed.

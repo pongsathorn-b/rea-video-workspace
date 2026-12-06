@@ -620,20 +620,45 @@ function drawUI(t) {
   ui.clearRect(0, 0, W, H); ui.imageSmoothingEnabled = false; ui.drawImage(low, 0, 0, W, H);
 }
 
+// the cover's title, inside the 3:4 crop of the profile grid (low-res y 96..672)
+function drawCover() {
+  lc.clearRect(0, 0, LW, LH);
+  const cx = LW / 2;
+  const rows = [['Say it 3x fast?', 34, COL.gold], [LINE_TH, 31, COL.white], ['Thai is easy, innit?', 18, COL.pink]];
+  let y = 112;
+  for (const [text, size, color] of rows) {
+    const w = measure(text, size), h = Math.round(size * 1.55);
+    box2(cx - w / 2 - 10, y, w + 20, h);
+    pixRun(text, cx - w / 2, y + Math.round(size * 1.12), size, color);
+    y += h + 8;
+  }
+  ui.clearRect(0, 0, W, H); ui.imageSmoothingEnabled = false; ui.drawImage(low, 0, 0, W, H);
+}
+const LINE_TH = 'ทหารถือปืนแบกปูนไปโบกตึก';
+
 // ------------------------------------------------------------------ seek
+// ?cover=1: the Instagram cover. All three characters, no overlay (the title is added by make_cover.py).
+const COVER = new URLSearchParams(location.search).has('cover');
 function seek(t) {
   const s = shotAt(t);
   NOK.root.visible = BAM.root.visible = !/^S(1|8|10|11|12)_/.test(s.name);
-  poseHost(NOK, t, 'nok', Object.assign(V(-0.72, 0, 0), { ry: 0.12 }));
-  poseHost(BAM, t, 'bam', Object.assign(V(0.72, 0, 0), { ry: -0.12 }));
+  poseHost(NOK, t, 'nok', COVER ? Object.assign(V(-0.95, 0, 0.5), { ry: 0.25 }) : Object.assign(V(-0.72, 0, 0), { ry: 0.12 }));
+  poseHost(BAM, t, 'bam', COVER ? Object.assign(V(0.95, 0, 0.5), { ry: -0.25 }) : Object.assign(V(0.72, 0, 0), { ry: -0.12 }));
   soldierAt(t, s);
+  if (COVER) {
+    SOL.root.position.set(0, 0, -0.6); SOL.root.rotation.y = 0.1;
+    SOL.hips.add(rifle); rifle.position.set(0.02, 0.42, 0.34); rifle.rotation.order = 'ZYX'; rifle.rotation.set(0, Math.PI / 2, 0.75);   // gun across the chest
+    SOL.armR.rotation.set(-0.9, 0, 0.5);
+    BAM.armL.rotation.set(-0.2, 0, -0.15);                                  // keep Bam's free arm off the soldier
+  }   // the soldier in the middle, gun in hand, ปูน on the shoulder
   drum.rotation.y = t * 2.4;
   clouds.forEach((c, i) => (c.position.x += 0));
   clouds.forEach((c, i) => { c.position.x = (-30 + i * 8 + ((i * 7) % 3)) + t * 0.25 * (1 + (i % 3) * 0.3); });
-  const c = cam(t);
+  const c = COVER ? { p: [0, 1.15, 8.6], l: [0, 1.85, -0.5], fov: 40 } : cam(t);
+  if (COVER) NOK.root.visible = BAM.root.visible = true;
   camera.position.set(...c.p); camera.fov = c.fov; camera.updateProjectionMatrix(); camera.lookAt(...c.l);
   renderer.render(scene, camera);
-  drawUI(t);
+  if (COVER) drawCover(); else drawUI(t);
 }
 window.FILM = { duration: S.duration, fps: S.fps, width: W, height: H, seek };
 window.FILM_READY = Promise.resolve(true).then(() => { seek(0); return true; });

@@ -276,6 +276,41 @@ const capMat = withColor(physical({ roughness: Math.max(0.35, LOOKP.roughness), 
    else diffuseColor.rgb *= (1.0 - 0.45 * sliceLine((lp.x - uXmin) / uXext)) * (1.0 - 0.45 * layerLine((lp.y - uYmin) / uYext));`);
 Object.assign(capMat, { stencilWrite: true, stencilRef: 0, stencilFunc: THREE.NotEqualStencilFunc,
   stencilFail: THREE.ReplaceStencilOp, stencilZFail: THREE.ReplaceStencilOp, stencilZPass: THREE.ReplaceStencilOp });
+// the object's distance field as a 3D texture, so the big cubes of the first rounds can be real chunks: the parts of
+// a cube outside the object are pulled onto its surface (rounded, with the skin on), like a diced potato
+const SDF_N = 56;
+const SDF_TEX = (() => {
+  const pad = 0.06 * Math.max(XEXT, YEXT, ZEXT), b0 = BB.min.clone().subScalar(pad), b1 = BB.max.clone().addScalar(pad);
+  const data = new Uint16Array(SDF_N ** 3);
+  for (let k = 0; k < SDF_N; k++) for (let j = 0; j < SDF_N; j++) for (let i = 0; i < SDF_N; i++) {
+    const x = b0.x + (i + 0.5) / SDF_N * (b1.x - b0.x), y = b0.y + (j + 0.5) / SDF_N * (b1.y - b0.y), z = b0.z + (k + 0.5) / SDF_N * (b1.z - b0.z);
+    data[i + SDF_N * (j + SDF_N * k)] = THREE.DataUtils.toHalfFloat(OBJ.sdf(x, y, z));
+  }
+  const t = new THREE.Data3DTexture(data, SDF_N, SDF_N, SDF_N);
+  t.format = THREE.RedFormat; t.type = THREE.HalfFloatType; t.minFilter = t.magFilter = THREE.LinearFilter;
+  t.wrapS = t.wrapT = t.wrapR = THREE.ClampToEdgeWrapping; t.unpackAlignment = 1; t.needsUpdate = true;
+  U.uSdf = { value: t }; U.uSdf0 = { value: b0 }; U.uSdfS = { value: new THREE.Vector3(1 / (b1.x - b0.x), 1 / (b1.y - b0.y), 1 / (b1.z - b0.z)) };
+  U.uSdfE = { value: Math.max(b1.x - b0.x, b1.y - b0.y, b1.z - b0.z) / SDF_N };
+  return t;
+})();
+const SDF_GLSL = 'uniform highp sampler3D uSdf; uniform vec3 uSdf0; uniform vec3 uSdfS; uniform float uSdfE; float sdfAt(vec3 p) { return texture(uSdf, (p - uSdf0) * uSdfS).r; }';
+const cubeFineMat = withColor(physical({ flatShading: false, iridescence: (LOOKP.iridescence || 0) * 0.6 }),
+  'attribute vec3 aOrig; uniform float uCube; varying vec3 vObj; varying float vShade; ' + SDF_GLSL,
+  ['#include <beginnormal_vertex>', `vec3 cp = aOrig + position * uCube;
+    float cd = sdfAt(cp);
+    if (cd > 0.0) {      // outside the object: onto its surface, the normal from the field
+      vec3 e = vec3(uSdfE, 0.0, 0.0), cg;
+      for (int it = 0; it < 3; it++) {
+        cg = normalize(vec3(sdfAt(cp + e.xyy) - sdfAt(cp - e.xyy), sdfAt(cp + e.yxy) - sdfAt(cp - e.yxy), sdfAt(cp + e.yyx) - sdfAt(cp - e.yyx)) + 1e-7);
+        cp -= cg * max(sdfAt(cp), 0.0);
+      }
+      objectNormal = cg;
+    }
+    vObj = cp; vShade = 0.9 + 0.2 * fract(sin(dot(aOrig, vec3(12.9898, 78.233, 37.719))) * 43758.5453);`],
+  'varying vec3 vObj; varying float vShade; ' + SDF_GLSL,
+  `diffuseColor.rgb = pow((sdfAt(vObj) > -0.35 * uSdfE ? skinColor(vObj) : fleshColor(vObj)) * vShade, vec3(2.2));${GLOW}`);
+{ const ob = cubeFineMat.onBeforeCompile;
+  cubeFineMat.onBeforeCompile = (sh) => { ob(sh); sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n transformed = (cp - aOrig) / uCube;'); }; }
 const cubeMat = withColor(physical({ flatShading: false, iridescence: (LOOKP.iridescence || 0) * 0.6 }),
   'attribute vec3 aOrig; uniform float uCube; varying vec3 vObj; varying float vShade;',
   ['#include <begin_vertex>', 'vObj = aOrig + position * uCube; vShade = 0.9 + 0.2 * fract(sin(dot(aOrig, vec3(12.9898, 78.233, 37.719))) * 43758.5453);'],
@@ -619,6 +654,15 @@ const cubes = new THREE.InstancedMesh(boxGeo, cubeMat, MAXI);
 cubes.castShadow = true; cubes.receiveShadow = true; cubes.frustumCulled = false;
 cubes.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
 frame.add(cubes);
+// the first rounds' big cubes: a finer box whose outside parts follow the object's surface (cubeFineMat)
+const MAXFINE = 6000;
+const fineGeo = new THREE.BoxGeometry(1, 1, 1, 5, 5, 5);
+const aOrigF = new THREE.InstancedBufferAttribute(new Float32Array(MAXFINE * 3), 3);
+fineGeo.setAttribute('aOrig', aOrigF);
+const cubesFine = new THREE.InstancedMesh(fineGeo, cubeFineMat, MAXFINE);
+cubesFine.castShadow = true; cubesFine.receiveShadow = true; cubesFine.frustumCulled = false;
+cubesFine.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+frame.add(cubesFine);
 let cubesFor = -1;
 
 // ------------------------------------------------------------------ camera fit: the object (then the heap) fills the frame
@@ -747,9 +791,11 @@ function seek(t) {
     });
   }
 
+  const fine = D.exact && D.n <= MAXFINE, CM = fine ? cubesFine : cubes, AO = fine ? aOrigF : aOrig;
+  cubes.visible = !fine; cubesFine.visible = fine;
   if (cubesFor !== RD.i) {     // a new round: new cube size, new cells
-    D.cells.forEach((c, i) => aOrig.array.set(c.o, i * 3));
-    aOrig.needsUpdate = true; U.uCube.value = D.sVis; cubesFor = RD.i;
+    D.cells.forEach((c, i) => AO.array.set(c.o, i * 3));
+    AO.needsUpdate = true; U.uCube.value = D.sVis; cubesFor = RD.i;
   }
   let released = 0;
   for (let i = 0; i < D.n; i++) {
@@ -763,9 +809,9 @@ function seek(t) {
       e3.set(c.rx * kr, c.ry * kr + c.restY, c.rz * kr); q.setFromEuler(e3);
       s3.setScalar(D.sVis * 0.97 * (D.exact ? 1 : clamp(1 - (tau - c.tRel - c.dur) / 0.35)));   // grain rounds: sinks into the heap
     }
-    m4.compose(p3, q, s3); cubes.setMatrixAt(i, m4);
+    m4.compose(p3, q, s3); CM.setMatrixAt(i, m4);
   }
-  cubes.count = D.n;
+  CM.count = D.n;
   heapMesh.visible = !D.exact && !XSEC && released > 0;
   if (heapMesh.visible) {      // the heap grows with what has landed (volume ~ scale^3)
     let lo = 0, hi = D.landT.length;
@@ -773,7 +819,7 @@ function seek(t) {
     setHeap(lo > 0 ? D.leadZ[lo - 1] : HEAP.zFar + 1);
     U.uGrain.value = Math.max(D.sVis, GRAIN_MIN);      // grains stay visible (the true size is below a pixel late on)
   }
-  cubes.instanceMatrix.needsUpdate = true;
+  CM.instanceMatrix.needsUpdate = true;
   const shown = D.exact ? released : D.trueCount * released / Math.max(1, D.n);
   elCubes.textContent = shown > 100000 ? '≈ ' + fmt(Math.round(shown / 1000) * 1000) : fmt(shown);
   renderer.render(scene, camera);

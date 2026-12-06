@@ -362,10 +362,14 @@ def build_script(slug, song_path):
             return
         lines.append(dict(id=lid, t0=max(0.0, c(t0)), t1=min(duration, c(t1)), **kw))
 
-    # Hook lines
+    # Hook lines (alternate line1 & line2 if episode has a 2-part tongue-twister)
     hooks = smap.get("hook_lines") or [{"t0": clip0, "t1": clip0 + bar * 2}, {"t0": clip0 + bar * 2, "t1": clip0 + bar * 4}]
     for i, h in enumerate(hooks[:3]):
-        add_thai(h["t0"], h["t1"], f"H{i+1}", en=ep["line_en"] if i == len(hooks[:3]) - 1 else None)
+        if ep.get("line2_th") and i % 2 == 1:
+            add_sub(h["t0"], h["t1"], f"H{i+1}", rom=ep["line2_rom"], th=ep["line2_th"],
+                    en=ep["line_en"] if i == len(hooks[:3]) - 1 else None)
+        else:
+            add_thai(h["t0"], h["t1"], f"H{i+1}", en=ep["line_en"] if i == len(hooks[:3]) - 1 else None)
 
     if smap.get("can_you_say"):
         add_sub(smap["can_you_say"]["t0"], smap["can_you_say"]["t1"], "Q1", rom="Can you say it 3x fast?", size=24, cta=True)
@@ -409,12 +413,18 @@ def build_script(slug, song_path):
         add_sub(go_t, sg["t1"], "Q3", rom="GO!", size=40, cta=True)
 
     for i, ch in enumerate(smap.get("chant_lines") or []):
-        add_thai(ch["t0"], ch["t1"], f"C{i}", count=ch.get("label") or f"{i+1}x")
+        if ep.get("line2_th") and i % 2 == 1:
+            add_sub(ch["t0"], ch["t1"], f"C{i}", rom=ep["line2_rom"], th=ep["line2_th"], count=ch.get("label") or f"{i+1}x")
+        else:
+            add_thai(ch["t0"], ch["t1"], f"C{i}", count=ch.get("label") or f"{i+1}x")
 
     drop_t = float(smap.get("drop_sec") or (clip0 + duration * 0.62))
     drop_clip = max(4.0, min(duration - 6.0, c(drop_t)))
     for i, dl in enumerate(smap.get("drop_lines") or []):
-        add_thai(dl["t0"], dl["t1"], f"D{i}", count="DROP" if i == 0 else None)
+        if ep.get("line2_th") and i % 2 == 1:
+            add_sub(dl["t0"], dl["t1"], f"D{i}", rom=ep["line2_rom"], th=ep["line2_th"])
+        else:
+            add_thai(dl["t0"], dl["t1"], f"D{i}", count="DROP" if i == 0 else None)
 
     outro_t = max(duration - 3.6, min(duration - 1.8, c(float(smap.get("outro_sec") or (clip1 - 3.0)))))
     # Trim any line colliding with END
@@ -494,6 +504,7 @@ def build_script(slug, song_path):
     script = {
         "slug": slug,
         "line_th": ep["line_th"],
+        "line2_th": ep.get("line2_th"),
         "line_rom": ep["line_rom"],
         "line_en": ep["line_en"],
         "emoji": ep["emoji"],

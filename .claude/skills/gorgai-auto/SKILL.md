@@ -18,13 +18,14 @@ Reads `gorgai/catalogue.json` + `gorgai/episodes.json`, harvests viewer comments
 ### 2. Generate Suno Takes Automatically (Browser Subagent)
 Open `https://suno.com/create` (signed-in session), read `suno_prompt.json`, and execute:
 1. Switch `Create form mode` to **`Advanced`** (under `Songs` tab).
-2. Fill **`Lyrics`** (`Lyrics editor` textbox) with `suno_prompt.json -> lyrics`.
-3. Fill **`Styles`** textbox with `suno_prompt.json -> style`.
+2. Fill **`Lyrics`** with `suno_prompt.json -> lyrics`. It is a Lexical rich-text editor: `form_input` and `.value` do NOT register (the song then generates with empty lyrics, ~3 min instrumental, and burns credits). Click `Clear lyrics`, then `el.focus()` and dispatch a `paste` `ClipboardEvent` with a `DataTransfer` carrying the text. Check `innerText.length` before Create.
+3. Fill **`Styles`** and **`Song Title`** with the native value setter plus an `input` event (`form_input` also works for these). The form resets on every reload or navigation: fill everything in one go, with no `resize_window` in between.
 4. Open **`More Options`**: select **`Vocal Gender: Male`**, set **`Weirdness`** to `35%`, **`Style Influence`** to `75%`, **`Duration: Auto`**.
 5. Fill **`Song Title (Optional)`** with `suno_prompt.json -> title` (joined Thai line).
 6. Click **`Select Workspace`** (use `{ force: true }` on Radix buttons) -> choose **`Gor Gai Garage`**.
 7. Click **`Create song`** 1–2 times (2 takes per click = 2–4 takes). If `Create song` shows a cooldown timer, stop and schedule/retry after cooldown.
-8. Wait until generation completes, then download the MP3s into `codefilm/films/gorgai-auto/episodes/<slug>/takes/`.
+8. Wait until generation completes (poll `studio-api.prod.suno.com/api/clip/<id>` from the page: `status`, `metadata.duration`, `metadata.prompt` length must equal the lyrics). Then get the MP3 into `codefilm/films/gorgai-auto/episodes/<slug>/takes/`: see "Getting the MP3 to disk" in `.claude/skills/garage-episode/suno.md`. The browser pane cannot save downloads itself.
+9. Cloudflare Turnstile may appear on Create: never solve it, the user ticks it. It did not appear on a signed-in session in Dec 2026. Free accounts have no `Gor Gai Garage` workspace/persona and no Exclude-styles field: say so, do not fake it.
 
 ### 3. Automated Audio Judge -> Auto-Script -> Render -> Dual QA -> Auto-Publish IG
 ```bash
@@ -38,3 +39,14 @@ This single command automatically runs:
 5. **`publish_ig.py`**: Uploads assets to GitHub Release `gorgai-<slug>` for clean HTTPS URLs -> creates IG Reel container on `@claudw.island` (`media_type: REELS`, `cover_url`, `audio_name`, `share_to_feed: true`) -> polls until `FINISHED` -> publishes -> posts pinned-style trap question as first comment -> updates `gorgai/episodes.json`.
 
 Pass `--dry-publish` to run everything through Dual QA and verify IG connection without posting publicly.
+The user wants to watch every clip before it goes out: always run with `--skip-publish`, send the MP4, and publish only after their yes. `--force-audio` lets a take through a low Gemini clarity score (the user's ear decides, e.g. clam-bear scored 6/10 and was approved). `gemini-api` shares a 5-hour quota: `ask-gemini --usage` before a run.
+
+## What is reused and what is new per episode
+- Reused for every clip: the engine, DJ Gor Gai (`codefilm/characters/gorgai.js`), the shot library (`S1_…S14_…` camera moves), text overlay, word cards, and five theme scenes picked by `catalogue.json -> theme` (`market-stage`, `chase-ring`, `egg-stall`, `wok-stall`, `fruit-stall`, each with its `scene` colors and sign).
+- Fitted to the song automatically: `auto_script.py` writes `script.json` (shot cuts on the bars, syllable highlight times, card pop times, clip start at the hook, duration) from the MP3, so the picture matches each song without new art.
+- New art only when the story needs props no theme has (clam-bear added the `clam-bear` theme: giant clam + bear, about 50 lines in `index.html`). Add the theme block in `index.html`, set `theme` in the catalogue entry, check stills before the full render.
+- Caption, cover and `ig.md` are generated per episode.
+
+## Fixing text or art after the first render (no Gemini needed)
+Do NOT re-run `run_episode.py`: it re-judges the audio and rewrites `script.json` (Gemini calls, timings can shift). Edit `index.html` / `script.json` / catalogue, render stills at the problem times first (`node engine/render.mjs films/gorgai-auto --query ep=<slug> --prefix chk --stills T1,T2`, run from `codefilm/`), look at them full size, then run only: cover still → `ffmpeg` to `media/<slug>-cover.jpg`, the video render with `--audio episodes/<slug>/audio.wav --out media/<slug>.mp4`, and `scripts/gorgai/qa.py <slug> --video … --cover …` (about 19 min for a 72 s clip).
+Text legibility: overlay text lives on a small layer (432×768 units). It is supersampled by `K = 2.5` in `index.html` so Thai vowels and tone marks stay sharp; do not set `K` back to 1. Keep on-screen English to one short line (≥ 18 px); a long translation at 14 px is unreadable. A translation line must translate the line it sits under.

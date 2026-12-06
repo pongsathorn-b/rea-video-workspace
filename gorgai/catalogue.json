@@ -85,6 +85,35 @@
       "scene": {"sign": "วัดยักษ์", "accent": "#4cae5b", "actor_a": "#4cae5b", "robe_a": "#b8323a", "actor_b": "#e0563f", "robe_b": "#2f5fb0"}
     },
     {
+      "slug": "clam-bear",
+      "line_th": "ยายมีเลี้ยงหอยยายมอยเลี้ยงหมี",
+      "line2_th": "วันดีคืนดีหอยยายมีกัดหมียายมอย",
+      "line_rom": "Yai Mii liang hoi, Yai Moi liang mii!",
+      "line2_rom": "Wan dii khuen dii, hoi Yai Mii kat mii Yai Moi!",
+      "line_en": "One fine day, Yai Mii's clam bites Yai Moi's bear!",
+      "emoji": "🐚🐻😂",
+      "words": [
+        {"rom": "Yai", "th": "ยาย", "en": "Grandma", "syl": [0], "sep": " "},
+        {"rom": "Mii", "th": "มี", "en": "Mii", "syl": [1], "sep": " "},
+        {"rom": "liang", "th": "เลี้ยง", "en": "Raise", "syl": [2], "sep": " "},
+        {"rom": "hoi", "th": "หอย", "en": "Clam", "syl": [3], "sep": ", "},
+        {"rom": "Yai", "th": "ยาย", "en": "Grandma", "syl": [4], "sep": " "},
+        {"rom": "Moi", "th": "มอย", "en": "Moi", "syl": [5], "sep": " "},
+        {"rom": "liang", "th": "เลี้ยง", "en": "Raise", "syl": [6], "sep": " "},
+        {"rom": "mii", "th": "หมี", "en": "Bear", "syl": [7], "sep": "!"}
+      ],
+      "trap": {"q": "Mii? Bear? Moi? Clam?", "rom": "Mii (มี) ≠ Mii (หมี) · Hoi ≠ Moi", "th": "มี ≠ หมี · หอย ≠ มอย", "explain": "มี (mid tone) = Mii, หมี (rising tone) = bear, หอย (clam) vs มอย (Moi). One fine day Yai Mii's clam bites Yai Moi's bear!", "comment": "Say it 3x fast without mixing up หอยยายมี and หมียายมอย! 🐚🐻😂"},
+      "fail_line": {"rom": "Hoi Yai MOI kat mii Yai... WAIT WHAT?!", "th": "หอยยายมอยกัดหมียายมี?!"},
+      "verse": [
+        "Grandma Mii got a giant snapping clam in the soi",
+        "Grandma Moi got a fluffy brown bear as her boy",
+        "One fine day the clam bit the bear on the toe",
+        "Tried it three times fast and my tongue lost the fight"
+      ],
+      "theme": "clam-bear",
+      "scene": {"sign": "หอยยายมี-หมียายมอย", "accent": "#ff6fae", "actor_a": "#8b5a3c", "robe_a": "#ffd23f", "actor_b": "#ff9ac8", "robe_b": "#20c4b4"}
+    },
+    {
       "slug": "who-sells-eggs",
       "line_th": "ใครขายไข่ไก่",
       "line_rom": "Khrai khai khai kai!",

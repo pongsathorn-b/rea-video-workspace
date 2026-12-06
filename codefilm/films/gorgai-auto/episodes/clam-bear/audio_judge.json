@@ -1,0 +1,24 @@
+{
+  "slug": "clam-bear",
+  "judged_at": "2026-12-06T20:03:26+00:00",
+  "passed": true,
+  "winner": "/Users/pongsathorn/.gemini/antigravity/scratch/rea-video-gorgai/codefilm/films/gorgai-auto/episodes/clam-bear/takes/take2.mp3",
+  "takes": [
+    {
+      "thai_clarity_score": 6,
+      "trap_words_distinct": true,
+      "energy_groove_score": 7,
+      "intro_instrumental_sec": 0.8,
+      "hook_start_sec": 0.8,
+      "recommended_end_sec": 59.0,
+      "estimated_bpm": 134.0,
+      "issues": [
+        "Second half of Thai line ('หอยยายมีกัดหมี') sounds garbled as 'อยากจะมี' or 'หอยไหนกัดหมี'",
+        "Anglicized tones on 'มี' vs 'หมี' in spoken glosses"
+      ],
+      "verdict_note": "Catchy UK Garage bounce with a recognizable core hook, though the second half of the Thai phrase gets slightly garbled.",
+      "file": "/Users/pongsathorn/.gemini/antigravity/scratch/rea-video-gorgai/codefilm/films/gorgai-auto/episodes/clam-bear/takes/take2.mp3",
+      "composite_score": 8.35
+    }
+  ]
+}

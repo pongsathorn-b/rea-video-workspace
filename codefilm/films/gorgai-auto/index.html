@@ -170,7 +170,7 @@ for (let i = 0; i <= 28; i++) {
 }
 
 // ------------------------------------------------------------------ DJ Gor Gai (resident host — in every clip, no neon sign above!)
-const DJX = THEME === 'chase-ring' ? 0 : 1.15;
+const DJX = (THEME === 'chase-ring' || THEME === 'clam-bear') ? 0 : 1.15;
 const decks = makeDecks(scene); decks.root.position.set(DJX, 0, 0.48);
 const DJ = makeGorGai(scene); DJ.root.position.set(DJX, 0, -0.15);
 
@@ -236,7 +236,62 @@ function buildStallBase(signText, accentCol) {
   return stall;
 }
 
-if (THEME === 'chase-ring') {
+if (THEME === 'clam-bear') {
+  // Giant snapping voxel Clam (หอยยายมี) chasing a panicked voxel Bear (หมียายมอย) around DJ Gor Gai's booth!
+  const R = 2.65;
+  const ringTex = canvasTex(256, 256, (g) => {
+    g.clearRect(0, 0, 256, 256); g.strokeStyle = '#f2e6c8'; g.lineWidth = 5; g.setLineDash([16, 12]);
+    g.beginPath(); g.arc(128, 128, 120, 0, Math.PI * 2); g.stroke();
+  }, [1, 1], true);
+  const ring = new THREE.Mesh(new THREE.PlaneGeometry(R * 2.12, R * 2.12), new THREE.MeshLambertMaterial({ map: ringTex, transparent: true }));
+  ring.rotation.x = -Math.PI / 2; ring.position.y = 0.012; scene.add(ring);
+
+  // Voxel Bear (หมี)
+  const bear = makeChar({ skin: '#7c4d30', shirt: '#7c4d30', pants: '#693f26', shoes: '#4a2b19', hair: '#7c4d30', headS: 0.72 });
+  bear.root.scale.setScalar(1.18);
+  // bear ears + snout + belly patch
+  box(0.2, 0.2, 0.14, '#7c4d30', -0.28, 0.72, 0, bear.head);
+  box(0.2, 0.2, 0.14, '#7c4d30', 0.28, 0.72, 0, bear.head);
+  box(0.11, 0.11, 0.04, '#d9a074', -0.28, 0.72, 0.07, bear.head, false);
+  box(0.11, 0.11, 0.04, '#d9a074', 0.28, 0.72, 0.07, bear.head, false);
+  box(0.32, 0.22, 0.18, '#d9a074', 0, 0.22, 0.36, bear.head);
+  box(0.12, 0.08, 0.06, '#1d1726', 0, 0.28, 0.46, bear.head, false);
+  box(0.46, 0.5, 0.04, '#d9a074', 0, 0.38, 0.22, bear.hips, false);
+
+  // Giant Voxel Snapping Clam (หอย) with hinged upper shell, pearl & googly eyes!
+  const clam = grp(scene);
+  const clamBase = grp(clam, 0, 0.36, 0);
+  box(1.15, 0.24, 1.05, '#ff8cb8', 0, -0.05, 0, clamBase);
+  box(0.95, 0.16, 0.85, '#ffbfd8', 0, 0.08, 0, clamBase);
+  // glowing pearl inside
+  box(0.28, 0.28, 0.28, '#fffaf0', 0, 0.22, 0.08, clamBase);
+  // hinged top shell
+  const topShell = grp(clamBase, 0, 0.12, -0.48);
+  box(1.18, 0.26, 1.08, '#ff6fae', 0, 0.12, 0.48, topShell);
+  for (let i = -2; i <= 2; i++) box(0.14, 0.1, 1.0, '#e04f8e', i * 0.22, 0.26, 0.48, topShell);
+  // angry snapping teeth + eyes on top shell
+  for (let i = -2; i <= 2; i++) box(0.1, 0.12, 0.08, '#ffffff', i * 0.2, -0.02, 0.96, topShell, false);
+  for (const sx of [-0.26, 0.26]) {
+    box(0.22, 0.22, 0.18, '#ffffff', sx, 0.32, 0.72, topShell);
+    box(0.1, 0.12, 0.05, '#1d1726', sx, 0.32, 0.82, topShell, false);
+  }
+
+  animHooks.push((t, bt, g) => {
+    const th = COVER ? 0.65 : (bt * 0.45);
+    const thBear = COVER ? 0.58 : (th + 0.38);
+    const thClam = COVER ? 2.45 : (th - 0.38);
+    bear.root.position.set(Math.cos(thBear) * R, Math.abs(Math.sin(bt * Math.PI * 2)) * 0.26 * g, Math.sin(thBear) * R);
+    bear.root.rotation.y = COVER ? -0.35 : (-thBear);
+    const sw = Math.sin(bt * Math.PI * 2) * 0.85 * g;
+    bear.legL.rotation.x = sw; bear.legR.rotation.x = -sw;
+    bear.armL.rotation.x = -2.2 + sw * 0.35; bear.armR.rotation.x = -2.2 - sw * 0.35; // arms up running in panic!
+
+    clam.position.set(Math.cos(thClam) * R, 0.08 + Math.abs(Math.sin(bt * Math.PI * 2)) * 0.32 * g, Math.sin(thClam) * R);
+    clam.rotation.y = COVER ? 0.42 : (-thClam);
+    // chomp / bite animation synced to every beat!
+    topShell.rotation.x = COVER ? -0.58 : (-0.12 - 0.68 * Math.abs(Math.sin(bt * Math.PI * 2)));
+  });
+} else if (THEME === 'chase-ring') {
   const R = 2.65;
   const ringTex = canvasTex(256, 256, (g) => {
     g.clearRect(0, 0, 256, 256); g.strokeStyle = '#f2e6c8'; g.lineWidth = 5; g.setLineDash([16, 12]);
@@ -352,17 +407,18 @@ function poseDJ(t) {
 }
 
 function cam(t) {
-  if (COVER) return { p: [0.0, 2.35, 9.6], l: [0.0, 2.05, 0.2], fov: 44 };
+  if (COVER) return { p: [0.0, 2.35, THEME === 'clam-bear' ? 11.4 : 9.6], l: [0.0, 2.05, 0.2], fov: 44 };
   const sh = (S.shots || []).find((s) => t >= s.t0 && t < s.t1) || { name: 'S1_hook_wide', t0: 0, t1: S.duration };
   const u = clamp((t - sh.t0) / Math.max(0.01, sh.t1 - sh.t0));
+  const isRing = THEME === 'chase-ring' || THEME === 'clam-bear';
   switch (sh.name) {
-    case 'S1_hook_wide': return { p: [lerp(-0.6, 0.4, u), 2.5, lerp(11.2, 9.2, u)], l: [0, 1.75, 0], fov: 42 };
+    case 'S1_hook_wide': return { p: [lerp(-0.6, 0.4, u), 2.5, lerp(11.6, 9.6, u)], l: [0, 1.75, 0], fov: 42 };
     case 'S2_dj_decks': return { p: [DJX + 0.5, 2.25, lerp(5.4, 4.6, u)], l: [DJX, 1.65, 0], fov: 38 };
-    case 'S3_actor_action': return { p: [lerp(STALL_X - 1.2, STALL_X + 0.8, u), 2.15, 6.2], l: [THEME === 'chase-ring' ? 0 : STALL_X, 1.5, 0.2], fov: 40 };
+    case 'S3_actor_action': return { p: [lerp(isRing ? -1.4 : STALL_X - 1.2, isRing ? 1.4 : STALL_X + 0.8, u), 2.35, isRing ? 9.2 : 6.2], l: [isRing ? 0 : STALL_X, 1.5, 0.2], fov: 42 };
     case 'S4_dj_cta': return { p: [DJX - 0.3, 2.05, lerp(4.8, 4.1, u)], l: [DJX, 1.72, 0], fov: 36 };
-    case 'S5_two_shot': return { p: [lerp(-0.4, 0.5, u), 2.15, 8.6], l: [0, 1.68, 0.2], fov: 41 };
-    case 'S6_gloss_low': return { p: [0.2, 1.45, lerp(8.8, 7.6, u)], l: [0, 1.85, 0], fov: 43 };
-    case 'S7_actor_close': return { p: [THEME === 'chase-ring' ? 0 : STALL_X + 0.4, 2.0, lerp(5.8, 4.8, u)], l: [THEME === 'chase-ring' ? 0 : STALL_X, 1.55, 0.2], fov: 39 };
+    case 'S5_two_shot': return { p: [lerp(-0.4, 0.5, u), 2.15, isRing ? 10.2 : 8.6], l: [0, 1.68, 0.2], fov: 41 };
+    case 'S6_gloss_low': return { p: [0.2, 1.45, lerp(9.4, 8.0, u)], l: [0, 1.85, 0], fov: 43 };
+    case 'S7_actor_close': return { p: [isRing ? 0.6 : STALL_X + 0.4, 2.1, lerp(isRing ? 8.8 : 5.8, isRing ? 7.2 : 4.8, u)], l: [isRing ? 0 : STALL_X, 1.55, 0.2], fov: 40 };
     case 'S8_fail_dj': return { p: [DJX + Math.sin(u * 26) * 0.14, 1.95, lerp(4.4, 3.6, u)], l: [DJX, 1.75, 0], fov: 35 };
     case 'S9_go_push': return { p: [DJX, 2.0, lerp(5.4, 3.7, ease.outCubic(u))], l: [DJX, 1.7, 0], fov: 37 };
     case 'S10_drop_orbit': { const a = lerp(-0.8, 0.9, u); return { p: [Math.sin(a) * 8.4, 2.4, Math.cos(a) * 8.4], l: [0, 1.6, 0], fov: 42 }; }
@@ -376,23 +432,26 @@ function cam(t) {
 
 // ------------------------------------------------------------------ crisp pixel-font Kanit overlay
 const PX = 2.5, LW = Math.round(W / PX), LH = Math.round(H / PX);
-const low = document.createElement('canvas'); low.width = LW; low.height = LH; const lc = low.getContext('2d');
-const scratch = document.createElement('canvas'); scratch.width = LW; scratch.height = 160; const sc = scratch.getContext('2d', { willReadFrequently: true });
+const K = 2.5; // overlay supersample: layout stays in LW x LH units, glyphs get K x more pixels (was 1: blurry Thai/English)
+const low = document.createElement('canvas'); low.width = Math.round(LW * K); low.height = Math.round(LH * K); const lc = low.getContext('2d'); lc.setTransform(K, 0, 0, K, 0, 0);
+const scratch = document.createElement('canvas'); scratch.width = Math.round(LW * K); scratch.height = Math.round(160 * K); const sc = scratch.getContext('2d', { willReadFrequently: true });
 const ui = document.getElementById('ui').getContext('2d');
 const COL = { gold: '#ffd23f', light: '#ffe7a3', white: '#ffffff', pink: '#ff6fae', cyan: '#7ff2ff' };
 
 function measure(text, size, weight = 600) { sc.font = `${weight} ${size}px Kanit`; return sc.measureText(text).width; }
 function pixRun(text, x, y, size, color, weight = 600) {
-  sc.clearRect(0, 0, LW, 160); sc.font = `${weight} ${size}px Kanit`; sc.textBaseline = 'alphabetic'; sc.fillStyle = '#fff';
-  const w = Math.min(LW, Math.ceil(sc.measureText(text).width) + 4), base = Math.round(size * 1.25);
-  sc.fillText(text, 2, base);
-  const id = sc.getImageData(0, 0, Math.max(1, w), Math.min(160, Math.round(size * 1.9)));
+  const SW = scratch.width, SH = scratch.height;
+  sc.clearRect(0, 0, SW, SH); sc.font = `${weight} ${size * K}px Kanit`; sc.textBaseline = 'alphabetic'; sc.fillStyle = '#fff';
+  const w = Math.min(SW, Math.ceil(sc.measureText(text).width) + Math.ceil(4 * K)), base = Math.round(size * 1.25 * K);
+  sc.fillText(text, Math.round(2 * K), base);
+  const id = sc.getImageData(0, 0, Math.max(1, w), Math.min(SH, Math.round(size * 1.9 * K)));
   const [r, g, b] = CF.hex2rgb(color), d = id.data;
   const thr = /[\u0E00-\u0E7F]/.test(text) ? 85 : 120;
   for (let i = 0; i < d.length; i += 4) { const on = d[i + 3] > thr; d[i] = r; d[i + 1] = g; d[i + 2] = b; d[i + 3] = on ? 255 : 0; }
-  sc.clearRect(0, 0, LW, 160); sc.putImageData(id, 0, 0);
-  lc.drawImage(scratch, 0, 0, w, id.height, Math.round(x) - 2 + 1, Math.round(y - base) + 1, w, id.height);
-  lc.drawImage(scratch, 0, 0, w, id.height, Math.round(x) - 2, Math.round(y - base), w, id.height);
+  sc.clearRect(0, 0, SW, SH); sc.putImageData(id, 0, 0);
+  const dx = Math.round(x * K) / K - 2, dy = Math.round(y * K) / K - base / K;
+  lc.drawImage(scratch, 0, 0, w, id.height, dx + 1 / K, dy + 1 / K, w / K, id.height / K);
+  lc.drawImage(scratch, 0, 0, w, id.height, dx, dy, w / K, id.height / K);
 }
 function layoutTokens(tokens, size, maxW) {
   const lines = [[]]; let lw = 0;
@@ -433,7 +492,7 @@ function drawLine(t, ln) {
   const bt = (t - ORG) / BEAT, pulse = ln.cta ? Math.round(2 * Math.exp(-6 * (bt - Math.floor(bt)) * BEAT)) : 0;
   const romSize = (ln.size ?? 19) + pulse;
   const blocks = [{ lines: layoutTokens(rom, romSize, maxW), size: romSize, lh: Math.round(romSize * 1.25) }];
-  if (ln.en) blocks.push({ lines: layoutTokens([{ text: ln.en, color: COL.light }], 14, maxW), size: 14, lh: 17 });
+  if (ln.en) blocks.push({ lines: layoutTokens([{ text: ln.en, color: COL.light }], 18, maxW), size: 18, lh: 22 });
   let thBlock = null;
   if (ln.th) {
     const thSize = fitSize(ln.th, 22, maxW - 12);
@@ -473,14 +532,16 @@ function drawCard(t, c) {
 }
 function drawCover() {
   lc.clearRect(0, 0, LW, LH);
-  const cx = LW / 2, thSize = fitSize(S.line_th, 28, LW - 32);
-  const rows = [['Say it 3x fast?', 34, COL.gold], [S.line_th, thSize, COL.white], ['Thai is easy, innit?', 18, COL.pink]];
-  let y = 112;
+  const cx = LW / 2, thSize = fitSize(S.line_th, 26, LW - 32);
+  const rows = [['Say it 3x fast?', 32, COL.gold], [S.line_th, thSize, COL.white]];
+  if (S.line2_th) rows.push([S.line2_th, fitSize(S.line2_th, 22, LW - 32), COL.light]);
+  rows.push(['Thai is easy, innit?', 18, COL.pink]);
+  let y = S.line2_th ? 96 : 112;
   for (const [text, size, color] of rows) {
-    const w = measure(text, size), h = Math.round(size * 1.55);
+    const w = measure(text, size), h = Math.round(size * 1.5);
     box2(cx - w / 2 - 10, y, w + 20, h);
-    pixRun(text, cx - w / 2, y + Math.round(size * 1.12), size, color);
-    y += h + 8;
+    pixRun(text, cx - w / 2, y + Math.round(size * 1.1), size, color);
+    y += h + 7;
   }
   ui.clearRect(0, 0, W, H); ui.imageSmoothingEnabled = false; ui.drawImage(low, 0, 0, W, H);
 }

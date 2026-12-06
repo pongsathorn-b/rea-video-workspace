@@ -71,3 +71,18 @@ intro in Suno's song editor (check the menu: it moves) before downloading. Eithe
 sets `CLIP0` to the hook's first bar and `audio.py` cuts from there, so a video never opens on an intro.
 Ask the user to press Create 4–6 times, keep the take where the Thai line is clearest (the trap words must sound different),
 and send WAV + stems. Expect Suno to ignore some tags (case 003: no drums under the hook despite "full beat"): measure, don't assume.
+
+## Hotter version (user asked for more energy, clam-bear)
+Swap in the Style: `hard UK garage, 2-step, 137 BPM, …, high energy, hard-hitting punchy skippy kick, heavy wobbling sub bass, big festival drop, hype male MC rap with ad-libs and crowd shouts` (rest unchanged). Weirdness/Style Influence sliders were available on the free account (default 50 %).
+
+## Cover of the soldier song (same sound, new line) — clam-bear
+Remix across accounts is only possible for public songs, so upload the file instead: `+ Audio → Upload` (the native file dialog cannot be driven from the pane; serve the mp3 from a local CORS server on a free port, `fetch` it in the page, put it into the hidden `input[type=file]` with a `DataTransfer`, dispatch `change`). The user must accept Suno's upload terms (they state the file is theirs). Next time use `+ Audio → Browse` to pick the existing upload.
+- Mode is **Cover**; Suno pre-fills the old lyrics, transcribed. `Clear lyrics` first, then paste the new ones (pasting without clearing prepends and keeps the old song after it).
+- Cover follows the old melody, so the new line is sung to a tune built for a shorter one and the intro gets garbled (user: "ไม่รู้เรื่อง"). What worked: intro tag `[Intro: slow clear Thai chant, every syllable distinct, dry loud vocal, no effects, no rap yet]`, the hook twice before any English, "Can you say it three times fast?" moved after the break, and in Style `clear articulate Thai pronunciation, loud dry lead vocal upfront in the mix`.
+- If still unclear, drop Cover and use the Persona `Gor Gai Garage` on the original (paid) account.
+
+## Getting the MP3 to disk (the browser pane saves no downloads)
+1. Song page → ⋯ → Download → click **MP3** (check the tick) → `Unlock & Download` (costs one of the plan's downloads; free plan had 7). If MP3 is not ticked first it downloads M4A and wastes one.
+2. The page calls `GET /a/api/download/clip/<id>?format=mp3`: first `{status:"processing"}`, then `{download_url: <signed S3 link>}`. Hook `window.fetch` before clicking, read `download_url`, `fetch` it in the page and `POST` the blob to a throwaway local receiver (CORS, free port) that writes `takes/<name>.mp3`, or just `curl` the link. Stop the receiver after. `ffprobe` the file.
+3. `cdn1.suno.ai/<id>.mp3` and `audio_url` return 403, and the API with cookies alone returns 401: do not bother.
+4. Verify takes by metadata, not by title (all takes share the title): `metadata.prompt` length 0 means it was generated without lyrics.

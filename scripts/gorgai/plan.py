@@ -17,21 +17,21 @@ from common import EPISODES_DIR, catalogue, config, find_cat, ledger, now_utc, s
 
 def build_lyrics(ep):
     line = ep["line_th"]
-    gloss_lines = [f'{w["en"]}? {w["th"]}' for w in ep["words"]]
-    # deduplicate consecutive identical gloss words (e.g. repeated words in giant-chase)
+    line2 = ep.get("line2_th")
+    full_hook = f"{line}\n{line2}" if line2 else f"{line}\n{line}"
     seen, unique_gloss = set(), []
     for w in ep["words"]:
         key = (w["en"], w["th"])
         if key not in seen:
             seen.add(key)
             unique_gloss.append(f'{w["en"]}? {w["th"]}')
-    trap_parts = [p.strip() for p in ep["trap"]["th"].replace("≠", " ").split() if p.strip()][:2]
+    trap_parts = [p.strip() for p in ep["trap"]["th"].replace("≠", " ").replace("·", " ").split() if p.strip()][:2]
     trap_line = f"{'... '.join(trap_parts)}... Easy?" if len(trap_parts) >= 2 else f'{ep["trap"]["th"]}... Easy?'
     verse = "\n".join(ep["verse"])
     fail_th = ep["fail_line"]["th"]
+    chant_block = f"{line}\n{line2}\n{line}\n{line2}" if line2 else f"{line}\n{line}\n{line}"
     return f"""[Intro: vocals start immediately, hook, no instrumental]
-{line}
-{line}
+{full_hook}
 Can you say it three times fast?
 
 [Break, beat stops]
@@ -44,9 +44,7 @@ Thai is easy, innit?
 
 [Build-Up, no drums]
 Say it three times fast. Go!
-{line}
-{line}
-{line}
+{chant_block}
 
 [Drop]
 (Gor Gai on the decks!)
@@ -57,11 +55,10 @@ Say it three times fast. Go!
 {fail_th}
 
 [Second Voice, laughing]
-ไม่ใช่! {line}!
+ไม่ใช่! {line}! {line2 or ''}
 
 [Hook]
-{line}
-{line}
+{full_hook}
 Your turn! Say it three times fast!
 [End]"""
 

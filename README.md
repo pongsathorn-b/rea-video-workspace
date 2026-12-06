@@ -50,30 +50,29 @@ scripts/new-case.sh <ชื่อสั้น> <ลิงก์คลิป>    
 จากนั้นใน Claude Code สั่งได้เลย เช่น *"rea เคส 003 แล้วทำแบบนี้แต่เป็น …"* Claude จะทำตาม [`CLAUDE.md`](CLAUDE.md):
 รีวิวทีละช็อต → เขียน `cases/NNN/README.md` → ทำหนังใน `codefilm/films/` → เรนเดอร์ไปที่ `media/` → อัปเดตตาราง
 
-## คลิปรายวัน (daily)
+## คลิปรายวัน (Autonomous Daily Factory v2)
 
-ทุกวันอาทิตย์ 09:23 น. (เวลาไทย) GitHub Actions จะ
+ทุกวันอาทิตย์ 09:23 น. (เวลาไทย) GitHub Actions (`daily.yml`) + รอบรายวัน (`daily-post.yml`) + รอบขยายคลังอัตโนมัติ (`expand-catalogue.yml`) ทำงานครบวงจรโดยไม่ต้องนั่งเฝ้า:
 
-1. **ให้คะแนนคลิปเก่า** (`scripts/daily/score.py`): คลิปละ `log(วิว/มัธยฐาน) + โบนัส %ที่คนดูจบ` แล้วเฉลี่ยต่อหมวดและต่อแท็ก
-   (ดึงเข้าหาศูนย์จนกว่าจะมีข้อมูลพอ) -> `daily/weights.json` และรายงานภาษาไทย `daily/REPORT.md`
-2. **เลือกวัตถุ 7 วัน** (`scripts/daily/pick.py`): สุ่มหมวดตามน้ำหนักจากข้อ 1 (กัน 20% ไว้สำรวจทุกหมวด, หมวดเดียวกันติดกันไม่เกิน 2 วัน)
-   -> ในหมวดเลือกตัวที่ยังไม่เคยลงก่อน แล้วตัวที่แท็กคล้ายคลิปที่คนชอบ; ตัวที่ลงแล้วพัก 21 วัน.
-   ผลลัพธ์ซ้ำได้เสมอ (seed มาจากวันที่) และเหตุผลบันทึกในช่อง `why`
-3. **เรนเดอร์ 7 ตอนพร้อมกัน** (`scripts/daily/build-episode.sh <วันที่>`): เครื่อง GitHub ไม่มีการ์ดจอ วาดได้ ~0.15 เฟรม/วิ
-   จึงแบ่งเฟรมแต่ละตอนให้ 8 เครื่องวาดพร้อมกัน (`part K/8`) แล้วต่อกัน (`assemble`) + เสียงตามวัสดุ + ปรับความดัง -14 LUFS +
-   ชื่อ/คำอธิบาย/คอมเมนต์แรก/แท็ก ภาษาอังกฤษ (`metadata.py`) + ปก (`thumb.py`) + ตรวจคุณภาพ 15 ข้อ (`qa.py`)
-4. เก็บแต่ละตอนเป็น **GitHub Release** `ep-YYYY-MM-DD` (วิดีโอ, ปก, contact sheet, metadata) ถ้าพังเปิด issue ให้
-5. **อนุมัติอัตโนมัติ** ทุกตอนที่ผ่านการตรวจคุณภาพ (ไม่ต้องกด) -> อัปโหลด 2 วันแรกขึ้นช่อง clickclip (King-ling) ตั้งเวลา 18:00 น.
-6. **ทุกวัน** (`.github/workflows/daily-post.yml`, 10:41 และ 18:37 น.): อัปโหลดตอนถัดไปวันละ 1–2 ตอน (โควตา YouTube),
-   โพสต์คอมเมนต์แรกเมื่อคลิปขึ้นแล้ว, ดึงยอดวิว/ไลก์/คอมเมนต์เข้า feedback loop (`scripts/daily/post.py`).
-   ใช้ secret `YT_TOKEN_JSON` (ไฟล์ token ของ youtube-publish) และอัปโหลดเฉพาะช่องที่ตรงกับ `channel_id` ใน `daily/config.json`
+1. **Brain & Feedback Loop (`scripts/daily/score.py` + `comments.py` + `pick.py`)**:
+   - ดึงยอดวิว 48 ชม., engagement, % ดูจนจบ (YouTube Analytics) และ **เก็บคอมเมนต์คนดูที่ขอวัตถุถัดไป** (`daily/requests.json`)
+   - จัดคิว 7 วันล่วงหน้าจากคลัง **45 วัตถุ** (อวกาศ 16, อาหาร 18, วัสดุ 7, อัญมณี 4) พร้อมเลือก **Story Mode** อัตโนมัติ (`standard` + Real-World Scale Fact, `cake` พลิกเป็นเค้ก, `unbreakable` มีดหัก → Plasma Blade, `request` โชว์ชื่อคนดูบนจอ)
+2. **Viral Render Engine (`codefilm/films/infinite-slice/` + `characters/chef-chop.js`)**:
+   - คลิป 5 รอบกระชับ (~44 วิ) + **มาสคอต Chef Chop** (8 สีหน้าตอบสนองตามวัตถุ เช่น ร้องไห้ตอนสับหอม, ช็อกตอนเจอเค้ก, โกรธตอนมีดหักบน Bedrock) + คนดูโรงละครชูป้ายอีโมจิ + Micro-bump shading + บีบอัด MP4 ~20–35 MB
+3. **Dual Quality Gate (`scripts/daily/qa.py` + `vision_qa.py`)**:
+   - **Gate 1 (Tech + Pixel Visual QA):** ตรวจความละเอียด, เฟรมครบ, เสียง -14 LUFS, ขนาดไฟล์ ≤ 75 MB, ตรวจจับเงาดำ/glitch และความคมชัดปกอัตโนมัติ (ไม่ต้องใช้ API key)
+   - **Gate 2 (Gemini Vision QA):** เมื่อตั้ง secret `GEMINI_API_KEY` ระบบจะส่ง `contact.jpg` + `thumb.jpg` ให้ Gemini Vision ให้คะแนนความสมจริง/ตรวจ glitch/HUD overlap (ต่ำกว่าเกณฑ์ → Auto-Reject ไม่ปล่อยลงช่อง)
+4. **Self-Healing Publish (`scripts/daily/post.py`)**:
+   - มี **Auto-Fallback Buffer** หากตอนไหนไม่ผ่าน QA ระบบจะเลื่อนตอนสำรองที่ผ่าน QA แล้วขึ้นมาลงแทน ช่องไม่เคยขาดตอน + ปิด issue เก่าอัตโนมัติเมื่อรันผ่าน
+5. **Autonomous Catalogue Expansion (`.github/workflows/expand-catalogue.yml`)**:
+   - ทุกวันเสาร์ อ่านคำขอคนดูที่ยังไม่มีในคลัง (`daily/requests.json`) → ให้ Gemini สร้างโค้ด SDF+GLSL วัตถุใหม่ → เรนเดอร์ 3 มุม → ผ่าน Gemini Vision QA ≥ 8.5/10 ก่อนเปิด PR เข้าคลัง
 
 ```bash
-python3 scripts/daily/pick.py --start 2026-12-07 --days 7 --dry   # ดูว่าจะเลือกอะไร (ไม่บันทึก)
-PRESET=test scripts/daily/build-episode.sh 2026-12-08              # สร้าง 1 ตอนแบบสั้น 8 วิ เพื่อทดสอบ -> out/episodes/2026-12-08/
-python3 scripts/daily/stats.py set 2026-12-08 views_48h=12000 avg_view_pct=71   # ใส่ยอดเองจาก YouTube Studio ถ้ายังไม่ต่อ API
+python3 scripts/daily/pick.py --start 2026-12-14 --days 7 --dry   # ดูคิวล่วงหน้า (ไม่บันทึก)
+PRESET=test scripts/daily/build-episode.sh 2026-12-10              # ทดสอบสร้าง 1 ตอนสั้น 8 วิ -> out/episodes/
+python3 scripts/daily/vision_qa.py out/episodes/2026-12-10         # รัน Gemini Vision QA (ต้องมี GEMINI_API_KEY)
 ```
 
-เพิ่มวัตถุใหม่: เขียนรูปทรงใน `codefilm/objects/objects.js` (ลองใน slice-lab ก่อน) แล้วเพิ่มใน `daily/catalogue.json`
-พร้อมหมวด แท็ก และ fact (ข้อเท็จจริงจริง ภาษาอังกฤษ). ตอนนี้มี 32 ชิ้น (อวกาศ 15, อาหาร 10, วัสดุ 4, อัญมณี 3). ควรมีมากกว่ารอบพัก (21 วัน) เยอะๆ
-ไม่งั้นลำดับจะวนซ้ำเป๊ะทุกเดือนและ feedback ไม่มีผล
+Secrets ที่ใช้ใน GitHub Actions:
+- `YT_TOKEN_JSON` (จำเป็น): OAuth token ช่อง YouTube (`clickclip`)
+- `GEMINI_API_KEY` (แนะนำ): เปิดใช้ **Gemini Vision QA Gate** ใน `daily.yml` และ **Auto Object Builder** ใน `expand-catalogue.yml`

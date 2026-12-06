@@ -59,8 +59,9 @@ jobs:
           cd scripts/daily
           args=(); [ "${{ inputs.dry }}" = "true" ] && args+=(--dry); [ -n "${{ inputs.now }}" ] && args+=(--now "${{ inputs.now }}"); [ -n "${{ inputs.thumb }}" ] && args+=(--thumb "${{ inputs.thumb }}")
           python3 post.py "${args[@]}"
-      - name: Feedback report, commit the ledger
+      - name: Feedback report, commit the ledger and viewer requests
         if: always()
         run: |
           python3 scripts/daily/score.py > /dev/null
+          git add daily/requests.json 2>/dev/null || true
           scripts/daily/commit-ledger.sh "daily: posted $(date -u +%F)"

@@ -1,7 +1,7 @@
 {
-  "note": "Production format (as carrot-slice): 6 rounds, each slices finer; the cube count climbs toward millions. Lengthwise cuts per round are derived from the object so the pieces are cubes.",
+  "note": "Viral Shorts format: 5 escalating rounds (~44 s) for high AVD & replay rate, still climbing past 100M+ cubes.",
   "fps": 30,
-  "max_visible_cubes": 42000,
+  "max_visible_cubes": 40000,
   "phases": {
     "slice": 0.34,
     "layer": 0.2,
@@ -10,33 +10,28 @@
   "rounds": [
     {
       "slice": 8,
-      "dur": 4.8,
+      "dur": 4.6,
       "hold": 0.4
     },
     {
-      "slice": 39,
-      "dur": 9.0,
-      "hold": 0.6
+      "slice": 36,
+      "dur": 7.4,
+      "hold": 0.5
     },
     {
-      "slice": 78,
-      "dur": 9.9,
-      "hold": 0.6
+      "slice": 96,
+      "dur": 8.4,
+      "hold": 0.5
     },
     {
-      "slice": 195,
-      "dur": 11.1,
-      "hold": 0.6
-    },
-    {
-      "slice": 389,
-      "dur": 12.0,
-      "hold": 0.6
+      "slice": 280,
+      "dur": 9.8,
+      "hold": 0.5
     },
     {
       "slice": 777,
-      "dur": 15.5,
-      "hold": 3.5
+      "dur": 13.3,
+      "hold": 2.8
     }
   ]
 }

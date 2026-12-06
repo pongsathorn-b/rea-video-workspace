@@ -15,7 +15,8 @@ from scipy.signal import fftconvolve
 from scipy.io import wavfile
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'objects'))
-from sounds import PROFILES, SR, bp, lp, hp, T, env, sine, modes, add   # noqa: E402
+from sounds import (PROFILES, SR, bp, lp, hp, T, env, sine, modes, add,
+                    sfx_metal_clang, sfx_blade_shatter, sfx_plasma_ignite, sfx_reveal_gasp, sfx_crowd_cheer)   # noqa: E402
 
 EV = json.load(open(sys.argv[1]))
 OUTWAV = sys.argv[2]
@@ -72,6 +73,19 @@ if P.get('wind'):
     bed += bp(rng.standard_normal(N), 200, 1500) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.23 * tt) * np.sin(2 * np.pi * 0.07 * tt + 1)) * 0.05
 t = T(3.0)                           # a soft bell when the last heap settles
 add(sfx, modes(t, [880, 1760, 2640, 3700], [1.4, 0.7, 0.45, 0.3], [1, 0.5, 0.25, 0.12]) * env(t, 0.002, 10) * 0.12, last_land + 0.15)
+
+# story SFX (unbreakable clangs, blade shatter, plasma ignite, reveal gasp, crowd cheer)
+story = EV.get('story') or {}
+for ct in story.get('clangs', []):
+    add(sfx, sfx_metal_clang(rng), float(ct), 0.75)
+if story.get('shatter') is not None:
+    add(sfx, sfx_blade_shatter(rng), float(story['shatter']), 0.85)
+if story.get('plasma') is not None:
+    add(sfx, sfx_plasma_ignite(rng), float(story['plasma']), 0.8)
+if story.get('gasp') is not None:
+    add(sfx, sfx_reveal_gasp(rng), float(story['gasp']), 0.7)
+if story.get('cheer') is not None:
+    add(bed, sfx_crowd_cheer(rng), float(story['cheer']), 0.45)
 
 # ---------------------------------------------------------------- music (transposed by the seed: A, C, D or E minor)
 mus = np.zeros(N)

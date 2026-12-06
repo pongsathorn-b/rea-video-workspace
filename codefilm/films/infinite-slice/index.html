@@ -9,43 +9,65 @@
   #wrap { position: relative; width: 1080px; height: 1920px; }
   canvas { display: block; }
   .shade { position: absolute; inset: 0; pointer-events: none;
-           background: linear-gradient(rgba(0,0,0,.38) 0%, rgba(0,0,0,0) 20%),
-                       radial-gradient(ellipse 85% 70% at 50% 46%, rgba(0,0,0,0) 60%, rgba(0,0,0,.42) 100%),
-                       linear-gradient(rgba(0,0,0,0) 74%, rgba(0,0,0,.5) 100%); }
-  .count { position: absolute; left: 0; width: 1080px; text-align: center; font-family: 'Kanit'; font-weight: 600; color: #fff;
-           text-shadow: 0 0 4px rgba(0,0,0,.85), 0 2px 3px rgba(0,0,0,.7), 0 4px 18px rgba(0,0,0,.6); line-height: 1; }
-  .count .n { font-size: 124px; letter-spacing: 1px; }
-  .count .l { font-size: 44px; color: #f2a33a; letter-spacing: 2px; margin-top: 4px; }
-  #cuts { top: 150px; }
-  #cubes { top: 345px; }
-  #cubes .n { font-size: 72px; }
-  #cubes .l { font-size: 32px; }
-  #name { position: absolute; top: 62px; width: 1080px; text-align: center; font-family: 'Kanit'; font-weight: 600;
-          font-size: 40px; color: rgba(255,255,255,.8); letter-spacing: 3px; text-transform: uppercase;
-          text-shadow: 0 0 4px rgba(0,0,0,.8), 0 2px 10px rgba(0,0,0,.6); }
+           background: linear-gradient(rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 18%),
+                       radial-gradient(ellipse 88% 72% at 50% 52%, rgba(0,0,0,0) 58%, rgba(0,0,0,.44) 100%),
+                       linear-gradient(rgba(0,0,0,0) 76%, rgba(0,0,0,.62) 100%); }
+  #name { position: absolute; top: 44px; left: 50%; transform: translateX(-50%); padding: 8px 34px;
+          background: rgba(16,18,22,0.72); border: 2px solid rgba(255,214,92,0.55); border-radius: 999px;
+          font-family: 'Kanit'; font-weight: 600; font-size: 34px; color: #fff; letter-spacing: 2.5px;
+          text-transform: uppercase; white-space: nowrap; box-shadow: 0 6px 20px rgba(0,0,0,0.45); z-index: 6; }
+  #hud { position: absolute; top: 122px; left: 44px; right: 44px; display: flex; justify-content: center; gap: 28px; z-index: 6; }
+  .pill { flex: 1; max-width: 460px; background: rgba(14,16,20,0.74); border: 2px solid rgba(255,255,255,0.16);
+          border-radius: 24px; padding: 12px 22px 14px; text-align: center; box-shadow: 0 8px 24px rgba(0,0,0,0.42); }
+  .pill .n { font-family: 'Kanit'; font-weight: 600; font-size: 74px; color: #fff; line-height: 1.02;
+             text-shadow: 0 3px 12px rgba(0,0,0,0.75); letter-spacing: 0.5px; white-space: nowrap; }
+  .pill .l { font-family: 'Kanit'; font-weight: 600; font-size: 28px; color: #f6b33d; letter-spacing: 2.5px;
+             margin-top: 2px; text-transform: uppercase; }
+  .pill.alert { border-color: rgba(255,96,64,0.8); background: rgba(48,14,12,0.82); }
+  .pill.alert .l { color: #ff6b4a; }
+  #audience { position: absolute; top: 274px; left: 0; width: 1080px; height: 155px; pointer-events: none; z-index: 3; opacity: 0.94; }
+  #chef { position: absolute; left: 22px; bottom: 132px; width: 256px; height: 312px; pointer-events: none; z-index: 7; }
+  #bubble { position: absolute; left: 284px; bottom: 204px; max-width: 608px; padding: 18px 26px;
+            background: rgba(255,252,242,0.96); color: #1d1717; border: 5px solid #241b1a; border-radius: 28px;
+            font-family: 'Kanit'; font-weight: 600; font-size: 38px; line-height: 1.15; letter-spacing: 0.3px;
+            box-shadow: 0 10px 26px rgba(0,0,0,0.48); z-index: 7; opacity: 0; transition: none; }
+  #bubble .tag { display: inline-block; font-size: 22px; letter-spacing: 1.8px; text-transform: uppercase;
+                 background: #e63946; color: #fff; padding: 2px 12px; border-radius: 999px; margin-bottom: 6px; }
+  #bubble.twist { background: #fff0c2; border-color: #d9480f; }
+  #bubble.plasma { background: #0f2533; color: #aef9ff; border-color: #3cf6ff; }
+  #bubble.plasma .tag { background: #00b4d8; color: #051620; }
 </style>
 <script type="importmap">{ "imports": { "three": "../../node_modules/three/build/three.module.js", "three/addons/": "../../node_modules/three/examples/jsm/" } }</script>
 </head>
 <body>
 <div id="wrap">
   <div class="shade"></div>
+  <div id="audience"></div>
   <div id="name"></div>
-  <div class="count" id="cuts"><div class="n">0</div><div class="l">CUTS</div></div>
-  <div class="count" id="cubes"><div class="n">0</div><div class="l">CUBES</div></div>
+  <div id="hud">
+    <div class="pill" id="cuts"><div class="n">0</div><div class="l">CUTS</div></div>
+    <div class="pill" id="cubes"><div class="n">0</div><div class="l">CUBES</div></div>
+  </div>
+  <div id="chef"></div>
+  <div id="bubble"><div class="tag" id="btag"></div><div id="btxt"></div></div>
 </div>
 <script src="../../engine/lib.js"></script>
 <script type="module">
-// The production template. One engine, any solid object, several rounds that slice finer and finer.
-//   ?obj=<id>        object from codefilm/objects/objects.js (an SDF + two colour functions + a material + a sound profile)
-//   &preset=daily    rounds/<preset>.json (daily = 6 rounds, ~62 s; test = 1 round, 8 s)
-//   &seed=<n>        the day's variation: board angle, wall colour, wood tone (small, safe ranges)
-//   &xsec=0.5        cutaway still (object cut open, no knife, no cubes): thumbnails and checks
-//   &clean=1         no counters, no name (thumbnail background)
-// FILM.seek(t) is a pure function of t; FILM.events() gives every knife hit and cube landing to audio.py.
+// The production template. One engine, any solid object, escalating rounds + Chef Chop mascot + viral story modes.
+//   ?obj=<id>          object from codefilm/objects/objects.js
+//   &preset=daily      rounds/<preset>.json (daily = 5 punchy rounds ~44s; test = 1 round 8s)
+//   &seed=<n>          deterministic variation
+//   &mode=standard|cake|unbreakable|request
+//   &hook=<text>       custom 3-second opening hook
+//   &fact=<text>       real-world scale fact shown at cutaway/climax
+//   &requester=<user>  viewer handle for request mode
+//   &xsec=0.5          cutaway still (thumbnails/checks)
+//   &clean=1           no HUD/mascot/audience (clean 3D thumbnail shots)
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { MarchingCubes } from 'three/addons/objects/MarchingCubes.js';
 import { OBJECTS, GLSL_LIB, noise3 } from '../../objects/objects.js';
+import { renderChefSVG, renderAudienceSVG } from '../../characters/chef-chop.js';
 
 const params = new URLSearchParams(location.search);
 const OBJ_ID = params.get('obj') || 'watermelon';
@@ -55,10 +77,16 @@ const CFG = await (await fetch(`rounds/${params.get('preset') || 'daily'}.json`)
 const W = 1080, H = 1920, FPS = CFG.fps;
 const SEED = +(params.get('seed') || 1);
 const XSEC = params.has('xsec') ? +params.get('xsec') || 0.5 : 0;
-const FILL = +(params.get('fill') || 0.8);
+const CLEAN = params.has('clean');
+const MODE = params.get('mode') || (OBJ.unbreakable ? 'unbreakable' : 'standard');
+const HOOK_TEXT = params.get('hook') || '';
+const FACT_TEXT = params.get('fact') || '';
+const REQUESTER = params.get('requester') || '';
+const FILL = +(params.get('fill') || 0.72);
 const { clamp, lerp, ease, rng } = CF;
-document.getElementById('name').textContent = OBJ.name;
-if (params.has('clean')) for (const id of ['name', 'cuts', 'cubes']) document.getElementById(id).style.display = 'none';   // thumbnails: picture only
+const MODE_TAG = MODE === 'cake' ? 'REAL OR CAKE?!' : (MODE === 'unbreakable' ? 'UNBREAKABLE?!' : (MODE === 'request' && REQUESTER ? `FOR ${REQUESTER}` : ''));
+document.getElementById('name').textContent = MODE_TAG ? `${OBJ.name} · ${MODE_TAG}` : OBJ.name;
+if (CLEAN) for (const id of ['name', 'hud', 'audience', 'chef', 'bubble']) document.getElementById(id).style.display = 'none';
 
 // ------------------------------------------------------------------ the day's variation (deterministic from the seed)
 const VR = rng(1000 + SEED);
@@ -179,33 +207,47 @@ const frame = new THREE.Group();
 frame.rotation.y = VAR.yaw;
 scene.add(frame);
 
-// ------------------------------------------------------------------ materials (colours come from the object's GLSL)
+// ------------------------------------------------------------------ materials (colours come from the object's GLSL + optional cake twist & micro-bump)
 const LOOKP = { roughness: 0.5, ...OBJ.look };
+const BUMP_AMP = LOOKP.transmission ? 0.0 : (OBJ.bump ?? (LOOKP.roughness * 0.28));
 // look.glow: the object lights itself with its own colours (the Sun); added after the colour is set
 const GLOW = LOOKP.glow ? ` totalEmissiveRadiance += diffuseColor.rgb * ${LOOKP.glow.toFixed(3)};` : '';
+const OBJ_GLSL = MODE === 'cake'
+  ? `${OBJ.glsl.replace(/\bfleshColor\b/g, '_origFleshColor')}
+     vec3 fleshColor(vec3 p) {
+       float yn = clamp((p.y - uYmin) / max(uYext, 1e-4), 0.0, 1.0);
+       vec3 sponge = vec3(0.95, 0.80, 0.50), choco = vec3(0.36, 0.19, 0.10), jam = vec3(0.84, 0.11, 0.22), cream = vec3(0.99, 0.96, 0.90);
+       vec3 c = choco; float porous = 1.0;
+       if (yn < 0.24) { c = choco; }
+       else if (yn < 0.32) { c = jam; porous = 0.0; }
+       else if (yn < 0.54) { c = sponge; }
+       else if (yn < 0.62) { c = cream; porous = 0.0; }
+       else if (yn < 0.86) { c = choco; }
+       else { c = cream; porous = 0.0; }
+       return c * (1.0 - porous * (0.14 - 0.24 * vnoise(p * 42.0)));
+     }`
+  : OBJ.glsl;
 const U = { uCuts: { value: 0 }, uSlices: { value: 9 }, uXmin: { value: XMIN }, uXext: { value: XEXT }, uCube: { value: 0.1 },
             uLCuts: { value: 0 }, uLayers: { value: 2 }, uYmin: { value: BB.min.y }, uYext: { value: YEXT }, uGap: { value: 0 }, uLGap: { value: 0 },
-            uToLocal: { value: new THREE.Matrix4() } };
+            uBump: { value: BUMP_AMP }, uToLocal: { value: new THREE.Matrix4() } };
 const clipPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 100);
 const GLSL_HEAD = `uniform float uCuts; uniform float uSlices; uniform float uXmin; uniform float uXext;
-  uniform float uLCuts; uniform float uLayers; uniform float uYmin; uniform float uYext;
+  uniform float uLCuts; uniform float uLayers; uniform float uYmin; uniform float uYext; uniform float uBump;
   ${GLSL_LIB}
-  ${OBJ.glsl}
+  ${OBJ_GLSL}
   float cutLine(float vb, float n, float cuts) {     // the first cuts of n-1 evenly spaced cuts, counted from vb = 1
     float sp = 1.0 / n;
     float pxw = max(fwidth(vb), 1e-6), spacingPx = sp / pxw;
     float dl = abs(fract(vb * n + 0.5) - 0.5) * sp;
-    float crisp = 1.0 - smoothstep(0.0, pxw * 1.25, dl);
-    float line = mix(clamp(1.6 / spacingPx, 0.0, 1.0), crisp, smoothstep(1.6, 4.0, spacingPx));
+    float crisp = 1.0 - smoothstep(0.0, pxw * 1.15, dl);
+    float line = mix(clamp(1.15 / spacingPx, 0.0, 0.55), crisp, smoothstep(1.8, 4.5, spacingPx));
     return line * step(1.0 - (cuts + 0.5) * sp, vb) * step(vb, 1.0 - 0.5 * sp);
   }
   float sliceLine(float vb) { return cutLine(vb, uSlices, uCuts); }
   float layerLine(float vy) { return cutLine(vy, uLayers, uLCuts); }
-  // the pieces stand apart (uGap sideways, uLGap upward): piece m is moved by g * (c0 - m). For a coordinate p of the
-  // parted object: t = where it is across the gap after cut k (0..1, else outside every gap), and p moved back home
   uniform float uGap; uniform float uLGap;
   vec3 unpart(float p, float mn, float ext, float n, float cuts, float g, float c0) {     // (home p, t, k)
-    if (g <= 0.0 || cuts < 0.5) return vec3(p, -1.0, 0.0);
+    if (g <= 1e-5 || cuts < 0.5) return vec3(p, -1.0, 0.0);
     float w = ext / n + g, a = mn + ext + g * (c0 + 0.5);
     float k = clamp(floor((a - p) / w + 0.5), 1.0, cuts), t = (p - (a - k * w)) / g + 0.5;
     float m = p > a - k * w ? k - 1.0 : k;
@@ -213,13 +255,13 @@ const GLSL_HEAD = `uniform float uCuts; uniform float uSlices; uniform float uXm
   }
   vec3 unpartX(float p) { return unpart(p, uXmin, uXext, uSlices, uCuts, uGap, uCuts * 0.5); }
   vec3 unpartY(float p) { return unpart(p, uYmin, uYext, uLayers, uLCuts, uLGap, uLCuts); }
-  // the colour inside a groove: the cut face, deeper towards the middle of the groove
+  // realistic crevice inside a parted knife slit: subtle interior color darkened by ambient occlusion
   vec3 grooveColor(vec3 home, vec3 ux, vec3 uy) {
     bool gx = ux.y >= 0.0;
-    float t = gx ? ux.y : uy.y, e = 1.0 - abs(2.0 * t - 1.0), sc = 1.0 - 0.42 * smoothstep(0.3, 1.0, e);
+    float t = gx ? ux.y : uy.y, e = 1.0 - abs(2.0 * t - 1.0), sc = 1.0 - 0.38 * smoothstep(0.3, 1.0, e);
     vec3 pc = gx ? vec3(uXmin + (1.0 - ux.z / uSlices) * uXext, home.y * sc, home.z * sc)
                  : vec3(home.x * sc, uYmin + (1.0 - uy.z / uLayers) * uYext, home.z * sc);
-    return pow(fleshColor(pc), vec3(2.2)) * (0.85 - 0.3 * e);
+    return pow(fleshColor(pc), vec3(2.2)) * (0.68 - 0.34 * e);
   }`;
 function physical(extra = {}) {
   const p = { ...LOOKP, ...extra };
@@ -231,10 +273,8 @@ function physical(extra = {}) {
     attenuationColor: new THREE.Color(p.attenuationColor ?? '#ffffff') });
   return m;
 }
-function withColor(m, vertexDecl, vertexBody, fragDecl, fragBody) {
-  // every material here shares this onBeforeCompile source, so three.js would reuse one material's shader for another
-  // with the same settings (the heap drew with the cubes' shader): key the program on our own code
-  const key = vertexDecl + vertexBody.join('') + fragDecl + fragBody;
+function withColor(m, vertexDecl, vertexBody, fragDecl, fragBody, bumpExpr = '') {
+  const key = vertexDecl + vertexBody.join('') + fragDecl + fragBody + bumpExpr;
   m.customProgramCacheKey = () => key;
   m.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, U);
@@ -242,12 +282,13 @@ function withColor(m, vertexDecl, vertexBody, fragDecl, fragBody) {
       .replace(vertexBody[0], vertexBody[0] + '\n' + vertexBody[1]);
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + fragDecl + GLSL_HEAD)
       .replace('#include <color_fragment>', '#include <color_fragment>\n' + fragBody);
+    if (bumpExpr) {
+      sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_maps>',
+        `#include <normal_fragment_maps>\n if (uBump > 0.001) { float _bh = vnoise((${bumpExpr}) * 42.0); normal = normalize(normal - vec3(dFdx(_bh), dFdy(_bh), 0.0) * uBump * 0.42); }`);
+    }
   };
   return m;
 }
-// the pieces part a little as they are cut: slices sideways (uGap), layers upward (uLGap). Each vertex moves with its
-// piece, so the skin stretched across a cut is the gap; there we show the cut face, deeper towards the middle of the
-// gap (crust at the rims, then mantle, core ...: like looking into the groove between two slices of cake)
 const PART_DECL = `varying vec3 vObj; varying vec3 vOff; varying vec3 vPos; uniform float uGap; uniform float uLGap; uniform float uCuts; uniform float uSlices;
    uniform float uXmin; uniform float uXext; uniform float uLCuts; uniform float uLayers; uniform float uYmin; uniform float uYext;`;
 const PART_VERT = ['#include <begin_vertex>', `vObj = position;
@@ -258,22 +299,24 @@ const PART_VERT = ['#include <begin_vertex>', `vObj = position;
     vPos = transformed;`];
 const skinMat = withColor(physical({ clip: true }), PART_DECL, PART_VERT,
   'varying vec3 vObj; varying vec3 vOff; varying vec3 vPos;',
-  `diffuseColor.rgb = pow(skinColor(vObj), vec3(2.2));${GLOW}
-   // the gaps are found from the moved position (vPos), so their edges are straight planes whatever the mesh
+  `vec3 baseSkin = pow(skinColor(vObj), vec3(2.2));
+   diffuseColor.rgb = baseSkin;${GLOW}
    vec3 ux = unpartX(vPos.x), uy = unpartY(vPos.y);
+   float lineDark = (1.0 - 0.36 * sliceLine((vObj.x - uXmin) / uXext)) * (1.0 - 0.36 * layerLine((vObj.y - uYmin) / uYext));
    if (ux.y >= 0.0 || uy.y >= 0.0) {
-     float gpx = (ux.y >= 0.0 ? uGap / max(fwidth(vPos.x), 1e-6) : uLGap / max(fwidth(vPos.y), 1e-6));     // groove width in pixels
-     diffuseColor.rgb = grooveColor(vObj, ux, uy) * mix(0.3, 1.0, smoothstep(2.0, 9.0, gpx));
+     float gpx = (ux.y >= 0.0 ? uGap / max(fwidth(vPos.x), 1e-6) : uLGap / max(fwidth(vPos.y), 1e-6));
+     float blend = smoothstep(1.5, 5.5, gpx);
+     diffuseColor.rgb = mix(baseSkin * lineDark, grooveColor(vObj, ux, uy), blend);
    }
-   else diffuseColor.rgb *= (1.0 - 0.6 * sliceLine((vObj.x - uXmin) / uXext)) * (1.0 - 0.6 * layerLine((vObj.y - uYmin) / uYext));`);
-const capMat = withColor(physical({ roughness: Math.max(0.35, LOOKP.roughness), clearcoat: 0, iridescence: 0, flatShading: false, transmission: 0, ...(OBJ.capLook || {}),
+   else diffuseColor.rgb *= lineDark;`, 'vObj');
+const capMat = withColor(physical({ roughness: Math.max(0.42, LOOKP.roughness), clearcoat: 0, iridescence: 0, flatShading: false, transmission: 0, ...(OBJ.capLook || {}),
     opacity: LOOKP.transparent ? Math.min(1, (LOOKP.opacity ?? 1) + 0.2) : 1 }),
   'varying vec3 vWorld;', ['#include <worldpos_vertex>', 'vWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;'], 'varying vec3 vWorld; uniform mat4 uToLocal;',
   `vec3 lq = (uToLocal * vec4(vWorld, 1.0)).xyz;
-   vec3 ux = unpartX(lq.x), uy = unpartY(lq.y), lp = vec3(ux.x, uy.x, lq.z);     // the cut face of the parted pieces
+   vec3 ux = unpartX(lq.x), uy = unpartY(lq.y), lp = vec3(ux.x, uy.x, lq.z);
    diffuseColor.rgb = pow(fleshColor(lp), vec3(2.2));${GLOW}
-   if (ux.y >= 0.0 || uy.y >= 0.0) diffuseColor.rgb = grooveColor(lp, ux, uy) * 0.55;     // the groove between two pieces
-   else diffuseColor.rgb *= (1.0 - 0.45 * sliceLine((lp.x - uXmin) / uXext)) * (1.0 - 0.45 * layerLine((lp.y - uYmin) / uYext));`);
+   if (ux.y >= 0.0 || uy.y >= 0.0) diffuseColor.rgb = grooveColor(lp, ux, uy) * 0.65;
+   else diffuseColor.rgb *= (1.0 - 0.32 * sliceLine((lp.x - uXmin) / uXext)) * (1.0 - 0.32 * layerLine((lp.y - uYmin) / uYext));`, '(uToLocal * vec4(vWorld, 1.0)).xyz');
 Object.assign(capMat, { stencilWrite: true, stencilRef: 0, stencilFunc: THREE.NotEqualStencilFunc,
   stencilFail: THREE.ReplaceStencilOp, stencilZFail: THREE.ReplaceStencilOp, stencilZPass: THREE.ReplaceStencilOp });
 // the object's distance field as a 3D texture, so the big cubes of the first rounds can be real chunks: the parts of
@@ -345,16 +388,16 @@ const BLADE_S = Math.max(1.9, ZEXT * 1.5), BLADE_D = Math.max(1.9, XEXT * 1.18);
 // crisp light streaks that sweep along it as it moves, not the dull grey of the scene's soft environment
 const STEEL_ENV = (() => {
   const es = new THREE.Scene();
-  es.add(new THREE.Mesh(new THREE.SphereGeometry(20, 32, 16), new THREE.MeshBasicMaterial({ color: '#1b1d20', side: THREE.BackSide })));
+  es.add(new THREE.Mesh(new THREE.SphereGeometry(20, 32, 16), new THREE.MeshBasicMaterial({ color: '#333842', side: THREE.BackSide })));
   const panel = (w, h, c, k, pos, look) => {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k), side: THREE.DoubleSide }));
     m.position.set(...pos); m.lookAt(...look); es.add(m);
   };
-  panel(14, 5, '#ffffff', 3.0, [0, 9, 2], [0, 0, 0]);          // softbox above
-  panel(1.2, 14, '#fff4e6', 6.0, [-8, 2, 3], [0, 0, 0]);       // strip lights
-  panel(1.2, 14, '#e6f0ff', 5.0, [8, 2, -2], [0, 0, 0]);
-  panel(10, 0.8, '#ffffff', 6.0, [0, 1.5, 9], [0, 0, 0]);      // a thin bar in front: the glint along the edge
-  panel(20, 6, '#6b5a48', 0.6, [0, -6, 0], [0, 0, 0]);         // warm bounce from the board
+  panel(14, 5, '#ffffff', 3.4, [0, 9, 2], [0, 0, 0]);
+  panel(1.4, 14, '#fff4e6', 6.5, [-8, 2, 3], [0, 0, 0]);
+  panel(1.4, 14, '#e6f0ff', 5.5, [8, 2, -2], [0, 0, 0]);
+  panel(10, 0.9, '#ffffff', 6.5, [0, 1.5, 9], [0, 0, 0]);
+  panel(20, 6, '#8b745c', 0.85, [0, -6, 0], [0, 0, 0]);
   return pmrem.fromScene(es, 0).texture;
 })();
 // brushed finish along the blade, a mirror-polished bevel at the edge with a fine grind line, a satin spine
@@ -387,8 +430,9 @@ function makeKnife(opacity, blade) {
   shape.moveTo(0, 0); shape.lineTo(blade - 0.3, 0); shape.quadraticCurveTo(blade - 0.04, 0.02, blade, 0.22);
   shape.lineTo(0.05, 0.36); shape.lineTo(0, 0.36); shape.lineTo(0, 0);
   const bladeMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(shape, { depth: 0.012, bevelEnabled: true, bevelThickness: 0.004, bevelSize: 0.004, bevelSegments: 1 }),
-    new THREE.MeshPhysicalMaterial({ color: '#dfe4e8', metalness: 1, roughness: 1, roughnessMap: steelMap(blade), envMap: STEEL_ENV,
-      envMapIntensity: 1.0, clearcoat: 0.35, clearcoatRoughness: 0.08, transparent: tr, opacity, depthWrite: !tr }));
+    new THREE.MeshPhysicalMaterial({ color: '#e4eaef', metalness: 1, roughness: 1, roughnessMap: steelMap(blade), envMap: STEEL_ENV,
+      envMapIntensity: 1.15, clearcoat: 0.35, clearcoatRoughness: 0.08, transparent: tr, opacity, depthWrite: !tr }));
+  bladeMesh.userData.isBlade = true;
   bladeMesh.position.z = -0.006; bladeMesh.castShadow = !tr; g.add(bladeMesh);
   const handle = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.11, 0.06), new THREE.MeshStandardMaterial({ color: '#4a2817', roughness: 0.35, transparent: tr, opacity, depthWrite: !tr }));
   handle.position.set(-0.25, 0.24, 0); handle.castShadow = !tr; g.add(handle);
@@ -400,12 +444,36 @@ function makeKnife(opacity, blade) {
   const h = new THREE.Group(); h.add(g); frame.add(h);
   return h;
 }
-const GHOSTS = 7;
+const GHOSTS = 4;
 const KN = {
-  slice: { knife: makeKnife(1, BLADE_S), ghosts: Array.from({ length: GHOSTS }, () => makeKnife(0.16, BLADE_S)) },
-  layer: { knife: makeKnife(1, BLADE_D), ghosts: Array.from({ length: GHOSTS }, () => makeKnife(0.16, BLADE_D)) },
-  dice: { knife: makeKnife(1, BLADE_D), ghosts: Array.from({ length: GHOSTS }, () => makeKnife(0.16, BLADE_D)) },
+  slice: { knife: makeKnife(1, BLADE_S), ghosts: Array.from({ length: GHOSTS }, () => makeKnife(0.12, BLADE_S)) },
+  layer: { knife: makeKnife(1, BLADE_D), ghosts: Array.from({ length: GHOSTS }, () => makeKnife(0.12, BLADE_D)) },
+  dice: { knife: makeKnife(1, BLADE_D), ghosts: Array.from({ length: GHOSTS }, () => makeKnife(0.12, BLADE_D)) },
 };
+// sparks & steel shards for unbreakable mode
+const SPARK_N = 48;
+const sparkMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(0.055, 0.025, 0.025),
+  new THREE.MeshBasicMaterial({ color: '#ffcf5c' }), SPARK_N);
+sparkMesh.frustumCulled = false; sparkMesh.visible = false; frame.add(sparkMesh);
+const SPARKS = (() => {
+  const r = rng(901 + SEED);
+  return Array.from({ length: SPARK_N }, (_, i) => ({
+    hit: i % 10, vx: (r() - 0.5) * 2.6, vy: 1.2 + r() * 2.1, vz: (r() - 0.5) * 2.2,
+    rx: (r() - 0.5) * 14, ry: (r() - 0.5) * 14, sz: 0.6 + r() * 0.9,
+  }));
+})();
+function setBladePlasma(on) {
+  for (const K of Object.values(KN)) {
+    for (const h of [K.knife, ...K.ghosts]) {
+      h.children[0].traverse((o) => {
+        if (!o.userData?.isBlade || !o.material) return;
+        o.material.emissive.set(on ? '#1fefff' : '#000000');
+        o.material.emissiveIntensity = on ? 1.55 : 0;
+        o.material.color.set(on ? '#d8ffff' : '#e4eaef');
+      });
+    }
+  }
+}
 function poseKnife(h, mode, x, y, z = 0) {
   const k = h.children[0];
   h.position.set(x, y, z);
@@ -414,16 +482,20 @@ function poseKnife(h, mode, x, y, z = 0) {
   else { k.rotation.set(0, Math.PI, 0); k.position.set(0, 0, 0); }
 }
 
-// ------------------------------------------------------------------ rounds
+// ------------------------------------------------------------------ rounds (with optional Unbreakable fail phase at start)
 const MAXI = CFG.max_visible_cubes;
-const MIN_CUBE = CFG.min_cube || 0.005;      // smallest cube drawn as a mesh (about a pixel and a half at the heap)
+const MIN_CUBE = CFG.min_cube || 0.005;
 const PH = CFG.phases;
+const HAS_UNBREAKABLE = MODE === 'unbreakable' && !XSEC && CFG.rounds.length >= 1;
+const RAW_ROUNDS = HAS_UNBREAKABLE
+  ? [{ slice: 10, dur: 4.8, hold: 0.5, unbreakablePhase: true }, ...CFG.rounds.slice(CFG.rounds.length > 1 ? 1 : 0)]
+  : CFG.rounds;
 let acc = 0;
-const ROUNDS = CFG.rounds.map((r, i) => {
+const ROUNDS = RAW_ROUNDS.map((r, i) => {
   const act = r.dur - r.hold;
-  const S = XEXT / (r.slice + 1);                             // true cube edge
-  const M = Math.max(1, Math.round(ZEXT / S) - 1);            // lengthwise cuts: the pieces come out as cubes
-  const L = Math.max(1, Math.round(YEXT / S) - 1);             // flat (side) cuts: slices -> sticks
+  const S = XEXT / (r.slice + 1);
+  const M = Math.max(1, Math.round(ZEXT / S) - 1);
+  const L = Math.max(1, Math.round(YEXT / S) - 1);
   const o = { ...r, i, act, S, dice: M, layers: L, Ts: PH.slice * act, Tl: (PH.layer || 0) * act, Td: PH.dice * act, start: acc };
   acc += r.dur; o.end = acc;
   return o;
@@ -431,13 +503,15 @@ const ROUNDS = CFG.rounds.map((r, i) => {
 const DURATION = acc;
 const sliceTime = (k, RD) => 0.25 + (RD.Ts - 0.25) * Math.pow(k / RD.slice, 0.75);
 const layerTime = (l, RD) => RD.Ts + 0.25 + (RD.Tl - 0.25) * Math.pow(l / RD.layers, 0.8);
-const layerY = (l, RD) => YEXT * (1 - l / (RD.layers + 1));      // from the top down
+const layerY = (l, RD) => YEXT * (1 - l / (RD.layers + 1));
 const DSTART = (RD) => RD.Ts + RD.Tl;
 const diceTime = (j, RD) => DSTART(RD) + 0.2 + (RD.Td - 0.2) * Math.pow(j / RD.dice, 0.8);
 const sliceX = (k, RD) => XMAXf - (k / (RD.slice + 1)) * XEXT;
 const diceZ = (j, RD) => ZMAXf - (j / (RD.dice + 1)) * ZEXT;
-const gapX = (RD) => Math.min(0.042 * FIT, 0.16 * XEXT / (RD.slice + 1));
-const gapY = (RD) => RD.Tl > 0 ? Math.min(0.042 * FIT, 0.16 * YEXT / (RD.layers + 1)) : 0;
+const gapScale = (RD) => clamp((72 - RD.slice) / 36, 0, 1);     // zero parting gap in fine rounds -> prevents sub-pixel dark artifact
+const gapX = (RD) => RD.unbreakablePhase ? 0 : gapScale(RD) * Math.min(0.026 * FIT, 0.095 * XEXT / (RD.slice + 1));
+const gapY = (RD) => (RD.unbreakablePhase || RD.Tl <= 0) ? 0 : gapScale(RD) * Math.min(0.024 * FIT, 0.095 * YEXT / (RD.layers + 1));
+const unbHitTime = (k, RD) => 0.35 + (RD.act - 0.55) * Math.pow(k / 10, 0.88);
 function partOffset(o, RD) {      // where a point of the object (object frame) stands once every piece is parted
   const m = Math.min(RD.slice, Math.floor((1 - (o[0] - XMIN) / XEXT) * (RD.slice + 1)));
   const l = Math.min(RD.layers, Math.floor((1 - (o[1] - BB.min.y) / YEXT) * (RD.layers + 1)));
@@ -693,8 +767,13 @@ for (let i = 0; i <= HEAP.N; i += 4) for (let k = 0; k <= HEAP.N; k += 4) {
   if (y > 0.02 * HEAP.peak) heapPts.push(new THREE.Vector3(HEAP.x0 + i * HEAP.dx, y, HEAP.z0 + k * HEAP.dz), new THREE.Vector3(HEAP.x0 + i * HEAP.dx, 0, HEAP.z0 + k * HEAP.dz));
 }
 heapPts.forEach((p) => p.applyMatrix4(frame.matrixWorld));
-const D0 = fitView(LOOK0, surfPts, FILL, 0.6);
-const D1 = fitView(LOOK1, heapPts, Math.min(0.9, FILL + 0.08), 0.6);
+const D0 = fitView(LOOK0, surfPts, FILL, 0.52);
+const D1 = fitView(LOOK1, heapPts, Math.min(0.84, FILL + 0.08), 0.52);
+// bias camera look slightly higher in world Y so the 3D subject projects cleanly into the middle-lower safe band (never colliding with top HUD)
+if (!CLEAN) {
+  LOOK0.y += 0.22 * FIT;
+  LOOK1.y += 0.20 * FIT;
+}
 
 // ------------------------------------------------------------------ knife strokes
 function strokeAt(tt, RD) {
@@ -740,16 +819,163 @@ function applyStroke(h, st) {
 }
 const setOpacity = (h, a, solid) => h.children[0].traverse((o) => { if (o.material) { o.material.opacity = a; o.material.transparent = !solid; o.material.depthWrite = solid; } });
 
-// ------------------------------------------------------------------ seek
+// ------------------------------------------------------------------ seek + Chef Chop & story overlay
 const fmt = (v) => Math.round(v).toLocaleString('en-US');
 const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e3 = new THREE.Euler(), p3 = new THREE.Vector3(), s3 = new THREE.Vector3();
 const elCuts = document.querySelector('#cuts .n'), elCubes = document.querySelector('#cubes .n');
+const elCubesLabel = document.querySelector('#cubes .l'), elCubesPill = document.getElementById('cubes');
+const elChef = document.getElementById('chef'), elAudience = document.getElementById('audience');
+const elBubble = document.getElementById('bubble'), elBTag = document.getElementById('btag'), elBTxt = document.getElementById('btxt');
 const LOOK = new THREE.Vector3();
+
+function defaultHook() {
+  if (HOOK_TEXT) return { tag: MODE === 'request' ? 'VIEWER REQUEST' : 'WAIT FOR THE END', text: HOOK_TEXT, cls: '' };
+  if (MODE === 'cake') return { tag: 'REAL OR CAKE?!', text: `Wait until the first cut on this ${OBJ.name}…`, cls: 'twist' };
+  if (MODE === 'unbreakable') return { tag: 'IMPOSSIBLE TEST', text: `Can a steel cleaver cut ${OBJ.name}?!`, cls: 'twist' };
+  if (MODE === 'request' && REQUESTER) return { tag: 'VIEWER PICK', text: `Requested by ${REQUESTER}! Let's slice it!`, cls: '' };
+  return { tag: 'INFINITE SLICE', text: `Watch ${OBJ.name} hit 100M+ cubes!`, cls: '' };
+}
+
+let lastChefKey = '', lastAudKey = '';
+function updateStoryUI(t, RD, tau, { isUnb, plasmaOn, hits, revealedCake, finalPhase, totalCuts }) {
+  if (CLEAN) return;
+  const intensity = clamp(RD.i / Math.max(1, ROUNDS.length - 1), 0, 1);
+  let expr = 'confident', emoji = '🔥', showEmoji = intensity > 0.5;
+  let tag = '', text = '', cls = '';
+
+  if (t < 3.1 && !isUnb) {
+    const h = defaultHook();
+    tag = h.tag; text = h.text; cls = h.cls;
+  }
+
+  if (isUnb) {
+    if (hits === 0) {
+      expr = 'confident'; tag = 'IMPOSSIBLE TEST'; text = `Can steel cut ${OBJ.name}?!`; cls = 'twist';
+    } else if (hits < 6) {
+      expr = 'shock'; emoji = '😱'; showEmoji = true;
+      tag = '0 CUTS?!'; text = `Wait… the blade is chipping!!`; cls = 'twist';
+    } else {
+      expr = 'angry'; emoji = '💀'; showEmoji = true;
+      tag = 'CLEAVER BROKEN'; text = `Steel failed! Bringing out PLASMA BLADE ⚡`; cls = 'plasma';
+    }
+  } else if (plasmaOn) {
+    expr = finalPhase ? 'cheer' : 'starry';
+    emoji = '⚡'; showEmoji = true;
+    if (RD.i === 1 && tau < 3.4) {
+      tag = 'PLASMA BLADE ⚡'; text = `NOW it cuts like butter!!`; cls = 'plasma';
+    } else if (finalPhase) {
+      tag = 'UNBREAKABLE? NOPE!'; text = `${fmt(totalCuts)} plasma cuts! Drop what's next 👇`; cls = 'plasma';
+    }
+  } else if (MODE === 'cake' && revealedCake) {
+    expr = finalPhase ? 'cheer' : 'shock';
+    emoji = '🍰'; showEmoji = true;
+    if (RD.i === 0 || (RD.i === 1 && tau < 3.5)) {
+      tag = 'PLOT TWIST!!'; text = `WAIT… IT WAS CAKE?! 🍰`; cls = 'twist';
+    } else if (finalPhase) {
+      tag = 'CAKE VERIFIED 🍰'; text = `Did it fool you?! Comment 👇`; cls = 'twist';
+    }
+  } else {
+    if (OBJ.reaction === 'cry' && (RD.i >= 1 || tau > 2.2)) {
+      expr = 'cry'; emoji = '😭'; showEmoji = true;
+      if (RD.i === 1 && tau < 3.8) { tag = 'ONION EYES 😭'; text = `I can't stop crying… keep chopping!!`; }
+      else if (RD.i >= ROUNDS.length - 2 && tau < 3.5) { tag = 'SEND HELP 🧅'; text = `Even the front row is crying!!`; }
+    } else if (OBJ.reaction === 'starry' && RD.i >= 1) {
+      expr = 'starry'; emoji = '✨'; showEmoji = true;
+    } else if (finalPhase) {
+      expr = 'cheer'; emoji = '🤯'; showEmoji = true;
+    } else if (RD.i >= ROUNDS.length - 2) {
+      expr = 'sweat'; emoji = '🔥'; showEmoji = true;
+    } else if (RD.i >= 1) {
+      expr = 'focused';
+    }
+    if (!text && FACT_TEXT && RD.i === Math.min(2, ROUNDS.length - 1) && tau > 0.6 && tau < 5.6) {
+      tag = 'REAL SCALE FACT'; text = FACT_TEXT;
+    } else if (!text && finalPhase) {
+      tag = 'WHAT NEXT? 👇'; text = `Comment what I should slice tomorrow!`;
+    }
+  }
+
+  // quantize mascot & audience animation to 10 Hz (3x fewer SVG DOM reparses per second, smooth cartoon 10fps feel!)
+  const tQ = Math.round(t * 10) / 10;
+  const chefKey = `${tQ}|${expr}|${intensity.toFixed(2)}|${plasmaOn}`;
+  if (chefKey !== lastChefKey) {
+    lastChefKey = chefKey;
+    elChef.innerHTML = renderChefSVG(tQ, { expr, intensity, chopPhase: tQ * (2 + 5 * intensity), plasma: plasmaOn });
+  }
+  const audKey = `${Math.round(t * 8)}|${isUnb}|${finalPhase}|${emoji}|${showEmoji}`;
+  if (audKey !== lastAudKey) {
+    lastAudKey = audKey;
+    elAudience.innerHTML = renderAudienceSVG(tQ, { hype: isUnb ? 0.85 : (finalPhase ? 0.95 : intensity * 0.8), reactionEmoji: emoji, showEmoji });
+  }
+  if (text) {
+    elBTag.textContent = tag;
+    elBTxt.textContent = text;
+    elBubble.className = cls;
+    elBubble.style.opacity = '1';
+  } else {
+    elBubble.style.opacity = '0';
+  }
+}
 
 function seek(t) {
   t = clamp(t, 0, DURATION - 1e-4);
   const RD = ROUNDS.find((r) => t < r.end) || ROUNDS[ROUNDS.length - 1];
   const tau = t - RD.start;
+  const isUnb = !!RD.unbreakablePhase;
+  const plasmaOn = HAS_UNBREAKABLE && !isUnb;
+  setBladePlasma(plasmaOn);
+
+  if (isUnb) {
+    let hits = 0; while (hits < 10 && unbHitTime(hits + 1, RD) <= tau) hits++;
+    U.uSlices.value = 10; U.uCuts.value = 0; U.uLayers.value = 2; U.uLCuts.value = 0; U.uGap.value = 0; U.uLGap.value = 0;
+    elCuts.textContent = '0';
+    elCubesPill.classList.add('alert');
+    elCubesLabel.textContent = 'BLADE PIECES';
+    elCubes.textContent = fmt(hits * 3);
+
+    const shake = hits > 0 ? Math.exp(-(tau - unbHitTime(hits, RD)) * 18) * 0.08 : 0;
+    LOOK.copy(LOOK0);
+    camera.position.copy(LOOK).addScaledVector(CAMDIR, D0).add(new THREE.Vector3(Math.sin(t * 75) * shake, Math.cos(t * 90) * shake, 0));
+    camera.lookAt(LOOK); camera.updateMatrixWorld();
+    frame.updateMatrixWorld(true);
+    clipPlane.set(new THREE.Vector3(0, 0, -1), 100).applyMatrix4(frame.matrixWorld);
+    obj.visible = true; cap.visible = false; obj.updateMatrixWorld(true);
+    U.uToLocal.value.copy(obj.matrixWorld).invert();
+
+    // bouncing knife slam on top of the unbreakable block
+    const nextK = Math.min(10, hits + 1);
+    const t0 = nextK === 1 ? 0 : unbHitTime(nextK - 1, RD), t1 = unbHitTime(nextK, RD);
+    const ph = clamp((tau - t0) / Math.max(0.05, t1 - t0));
+    const lift = YTOP + 0.04 + (0.75 * FIT) * Math.pow(Math.sin(Math.PI * ph), 0.7);
+    for (const mode of ['slice', 'layer', 'dice']) {
+      KN[mode].knife.visible = mode === 'slice';
+      KN[mode].ghosts.forEach((g) => (g.visible = false));
+    }
+    poseKnife(KN.slice.knife, 'slice', Math.sin(nextK * 1.7) * 0.16 * XEXT, lift);
+    setOpacity(KN.slice.knife, 1, true);
+
+    // spark & steel-chip burst
+    sparkMesh.visible = hits > 0;
+    for (let i = 0; i < SPARK_N; i++) {
+      const sp = SPARKS[i];
+      if (sp.hit >= hits) { s3.setScalar(0); m4.compose(p3.set(0, -5, 0), q.identity(), s3); sparkMesh.setMatrixAt(i, m4); continue; }
+      const dt = tau - unbHitTime(sp.hit + 1, RD);
+      const x = sp.vx * dt, z = sp.vz * dt, y = Math.max(0.02, YTOP + sp.vy * dt - 4.8 * dt * dt);
+      e3.set(sp.rx * dt, sp.ry * dt, sp.rx * 0.5 * dt); q.setFromEuler(e3);
+      s3.setScalar(sp.sz * clamp(1.3 - dt * 0.5, 0.35, 1.2));
+      m4.compose(p3.set(x, y, z), q, s3); sparkMesh.setMatrixAt(i, m4);
+    }
+    sparkMesh.instanceMatrix.needsUpdate = true;
+    cubes.visible = false; cubesFine.visible = false; heapMesh.visible = false;
+    updateStoryUI(t, RD, tau, { isUnb: true, plasmaOn: false, hits, revealedCake: false, finalPhase: false, totalCuts: 0 });
+    renderer.render(scene, camera);
+    return;
+  }
+
+  sparkMesh.visible = false;
+  elCubesPill.classList.remove('alert');
+  elCubesLabel.textContent = 'CUBES';
+
   const D = roundData(RD);
   U.uSlices.value = RD.slice + 1;
   let ns = 0; while (ns < RD.slice && sliceTime(ns + 1, RD) <= tau) ns++;
@@ -757,11 +983,9 @@ function seek(t) {
   let nd = 0; while (nd < RD.dice && diceTime(nd + 1, RD) <= tau) nd++;
   if (XSEC) { ns = 0; nl = 0; nd = 0; }
   U.uCuts.value = ns; U.uLayers.value = RD.layers + 1; U.uLCuts.value = nl;
-  // the pieces stand a little apart once cut, and stay apart while they are diced (the cubes start from there)
   U.uGap.value = XSEC ? 0 : gapX(RD); U.uLGap.value = XSEC ? 0 : gapY(RD);
   elCuts.textContent = fmt(ns + nl + nd);
 
-  // camera: on the object while slicing, glides to the heap while the cubes fall (a cut back at the next round)
   const cw = XSEC ? 0 : ease.inOutSine(clamp((tau - DSTART(RD)) / (RD.Td + 0.8)));
   LOOK.lerpVectors(LOOK0, LOOK1, cw);
   camera.position.copy(LOOK).addScaledVector(CAMDIR, lerp(D0, D1, cw)).add(new THREE.Vector3(Math.sin(t * 0.21) * 0.04, Math.sin(t * 0.17) * 0.02, 0));
@@ -779,21 +1003,21 @@ function seek(t) {
 
   const st = strokeAt(tau, RD);
   const active = !XSEC && tau < DSTART(RD) + RD.Td + 0.6;
-  const blur = clamp((0.16 - st.dt) / 0.12);
+  const blur = clamp((0.14 - st.dt) / 0.12);
   for (const mode of ['slice', 'layer', 'dice']) {
     const K = KN[mode], on = active && st.mode === mode;
     K.knife.visible = on;
-    if (on) { applyStroke(K.knife, st); setOpacity(K.knife, 1 - 0.7 * blur, blur < 0.5); }
+    if (on) { applyStroke(K.knife, st); setOpacity(K.knife, 1 - 0.35 * blur, blur < 0.7); }
     K.ghosts.forEach((g, i) => {
-      const gs = on && blur > 0 ? strokeAt(tau - (i + 1) * 0.0045 * (1 + 4 * blur), RD) : null;
+      const gs = on && blur > 0.15 ? strokeAt(tau - (i + 1) * 0.004 * (1 + 2.5 * blur), RD) : null;
       g.visible = !!gs && gs.mode === mode;
-      if (g.visible) { applyStroke(g, gs); setOpacity(g, 0.22 * blur * (1 - i / (GHOSTS + 1)), false); }
+      if (g.visible) { applyStroke(g, gs); setOpacity(g, 0.13 * blur * (1 - i / (GHOSTS + 1)), false); }
     });
   }
 
   const fine = D.exact && D.n <= MAXFINE, CM = fine ? cubesFine : cubes, AO = fine ? aOrigF : aOrig;
   cubes.visible = !fine; cubesFine.visible = fine;
-  if (cubesFor !== RD.i) {     // a new round: new cube size, new cells
+  if (cubesFor !== RD.i) {
     D.cells.forEach((c, i) => AO.array.set(c.o, i * 3));
     AO.needsUpdate = true; U.uCube.value = D.sVis; cubesFor = RD.i;
   }
@@ -807,28 +1031,46 @@ function seek(t) {
       p3.set(lerp(c.px, c.t.x, kh), k >= 1 ? c.t.y : lerp(c.py, c.t.y, kv) + Math.sin(Math.PI * k) * c.arc, lerp(c.z, c.t.z, kh));
       const kr = ease.outCubic(k);
       e3.set(c.rx * kr, c.ry * kr + c.restY, c.rz * kr); q.setFromEuler(e3);
-      s3.setScalar(D.sVis * 0.97 * (D.exact ? 1 : clamp(1 - (tau - c.tRel - c.dur) / 0.35)));   // grain rounds: sinks into the heap
+      s3.setScalar(D.sVis * 0.97 * (D.exact ? 1 : clamp(1 - (tau - c.tRel - c.dur) / 0.35)));
     }
     m4.compose(p3, q, s3); CM.setMatrixAt(i, m4);
   }
   CM.count = D.n;
   heapMesh.visible = !D.exact && !XSEC && released > 0;
-  if (heapMesh.visible) {      // the heap grows with what has landed (volume ~ scale^3)
+  if (heapMesh.visible) {
     let lo = 0, hi = D.landT.length;
     while (lo < hi) { const m = (lo + hi) >> 1; if (D.landT[m] <= tau) lo = m + 1; else hi = m; }
     setHeap(lo > 0 ? D.leadZ[lo - 1] : HEAP.zFar + 1);
-    U.uGrain.value = Math.max(D.sVis, GRAIN_MIN);      // grains stay visible (the true size is below a pixel late on)
+    U.uGrain.value = Math.max(D.sVis, GRAIN_MIN);
   }
   CM.instanceMatrix.needsUpdate = true;
   const shown = D.exact ? released : D.trueCount * released / Math.max(1, D.n);
   elCubes.textContent = shown > 100000 ? '≈ ' + fmt(Math.round(shown / 1000) * 1000) : fmt(shown);
+
+  const revealedCake = MODE === 'cake' && (RD.i > 0 || nd > 0);
+  const finalPhase = RD.i === ROUNDS.length - 1 && tau > RD.act - 0.4;
+  updateStoryUI(t, RD, tau, { isUnb: false, plasmaOn, hits: 0, revealedCake, finalPhase, totalCuts: ns + nl + nd });
   renderer.render(scene, camera);
 }
 
 // sound cues for audio.py, from the same formulas as the picture
 function events() {
-  return { obj: OBJ_ID, name: OBJ.name, sound: OBJ.sound || 'crisp', seed: SEED, duration: DURATION, fps: FPS,
+  const story = {};
+  if (HAS_UNBREAKABLE) {
+    const r0 = ROUNDS[0];
+    story.clangs = Array.from({ length: 10 }, (_, i) => +(r0.start + unbHitTime(i + 1, r0)).toFixed(4));
+    story.shatter = +(r0.start + unbHitTime(8, r0)).toFixed(4);
+    if (ROUNDS.length > 1) story.plasma = +(ROUNDS[1].start + 0.05).toFixed(4);
+  }
+  if (MODE === 'cake') {
+    story.gasp = +(ROUNDS[0].start + DSTART(ROUNDS[0]) + 0.15).toFixed(4);
+  }
+  const lastR = ROUNDS[ROUNDS.length - 1];
+  story.cheer = +(lastR.end - Math.min(2.2, lastR.hold * 0.85)).toFixed(4);
+
+  return { obj: OBJ_ID, name: OBJ.name, mode: MODE, sound: OBJ.sound || 'crisp', seed: SEED, duration: DURATION, fps: FPS, story,
     rounds: ROUNDS.map((RD) => {
+      if (RD.unbreakablePhase) return { start: RD.start, end: RD.end, cube: RD.S, exact: true, slices: [], layers: [], dice: [], lands: [] };
       const D = roundData(RD);
       return { start: RD.start, end: RD.end, cube: D.sVis, exact: D.exact,
         slices: Array.from({ length: RD.slice }, (_, i) => +(RD.start + sliceTime(i + 1, RD)).toFixed(4)),
@@ -840,10 +1082,17 @@ function events() {
 // numbers for the title and the QA report
 function info() {
   const last = ROUNDS[ROUNDS.length - 1], D = roundData(last);
-  return { obj: OBJ_ID, name: OBJ.name, sound: OBJ.sound || 'crisp', seed: SEED, variation: VAR, duration: DURATION,
+  const firstCutR = ROUNDS.find((r) => !r.unbreakablePhase) || ROUNDS[0];
+  return { obj: OBJ_ID, name: OBJ.name, mode: MODE, sound: OBJ.sound || 'crisp', seed: SEED, variation: VAR, duration: DURATION,
     triangles: geo.attributes.position.count / 3, volume: VOL,
-    rounds: ROUNDS.map((RD) => ({ slices: RD.slice, layers: RD.Tl > 0 ? RD.layers : 0, dice: RD.dice, cuts: RD.slice + (RD.Tl > 0 ? RD.layers : 0) + RD.dice, cubes: Math.round(roundData(RD).trueCount), drawn: roundData(RD).n, start: RD.start, end: RD.end })),
-    finalCubes: Math.round(D.trueCount), firstCutaway: ROUNDS[0].start + ROUNDS[0].Ts + 0.5 };
+    rounds: ROUNDS.map((RD) => ({
+      unbreakable: !!RD.unbreakablePhase, slices: RD.unbreakablePhase ? 0 : RD.slice,
+      layers: (RD.unbreakablePhase || RD.Tl <= 0) ? 0 : RD.layers, dice: RD.unbreakablePhase ? 0 : RD.dice,
+      cuts: RD.unbreakablePhase ? 0 : RD.slice + (RD.Tl > 0 ? RD.layers : 0) + RD.dice,
+      cubes: RD.unbreakablePhase ? 0 : Math.round(roundData(RD).trueCount),
+      drawn: RD.unbreakablePhase ? 0 : roundData(RD).n, start: RD.start, end: RD.end
+    })),
+    finalCubes: Math.round(D.trueCount), firstCutaway: firstCutR.start + firstCutR.Ts + 0.5 };
 }
 window.FILM = { duration: DURATION, fps: FPS, width: W, height: H, seek, events, info };
 window.FILM_READY = document.fonts.load('600 40px Kanit').then(() => document.fonts.ready).then(() => { seek(0); return true; });

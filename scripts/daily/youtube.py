@@ -92,3 +92,45 @@ class Client:
             r = self.call('GET', 'videos?part=statistics,status&id=' + ','.join(ids[i:i + 50]))
             out.update({it['id']: it for it in r.get('items', [])})
         return out
+
+    def comments(self, video_id, limit=25):
+        """Fetch top-level comments ordered by relevance (viewer requests for Comment-to-Video flywheel)."""
+        q = urllib.parse.urlencode({'part': 'snippet', 'videoId': video_id, 'order': 'relevance', 'maxResults': limit, 'textFormat': 'plainText'})
+        try:
+            items = self.call('GET', f'commentThreads?{q}').get('items', [])
+        except YouTubeError:
+            return []
+        out = []
+        for it in items:
+            sn = (it.get('snippet') or {}).get('topLevelComment', {}).get('snippet', {})
+            if sn.get('textDisplay'):
+                out.append({
+                    'id': it.get('id'),
+                    'author': sn.get('authorDisplayName', ''),
+                    'channel_id': (sn.get('authorChannelId') or {}).get('value', ''),
+                    'text': sn.get('textDisplay', ''),
+                    'likes': int(sn.get('likeCount', 0)),
+                    'published_at': sn.get('publishedAt', ''),
+                })
+        return out
+
+    def analytics_retention(self, start_date, end_date):
+        """Optional YouTube Analytics API v2 fetch for averageViewPercentage per video (gracefully skips if scope absent)."""
+        q = urllib.parse.urlencode({
+            'ids': 'channel==MINE',
+            'startDate': start_date,
+            'endDate': end_date,
+            'metrics': 'views,averageViewPercentage,averageViewDuration',
+            'dimensions': 'video',
+            'maxResults': 200,
+        })
+        req = urllib.request.Request(f'https://youtubeanalytics.googleapis.com/v2/reports?{q}', method='GET')
+        try:
+            data = self._do(req, timeout=30)[0]
+        except YouTubeError:
+            return {}
+        out = {}
+        for row in data.get('rows', []):
+            if len(row) >= 3:
+                out[row[0]] = {'views': int(row[1]), 'avg_view_pct': round(float(row[2]), 1)}
+        return out

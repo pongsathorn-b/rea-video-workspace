@@ -1,0 +1,82 @@
+# Autonomous Weekly Catalogue Expansion:
+# Reads top viewer suggestions (daily/requests.json) + winning tags (daily/weights.json),
+# generates 1 new procedural 3D object via Gemini API, renders 3 verification stills,
+# enforces strict Gemini Vision QA (>= 8.5/10, 0 glitches), and opens a verified PR.
+# Requires repository secret GEMINI_API_KEY (skips cleanly if not configured).
+name: expand-catalogue
+
+on:
+  schedule:
+    - cron: "17 4 * * 6"   # Saturday 04:17 UTC (before Sunday's daily.yml plans the week)
+  workflow_dispatch:
+    inputs:
+      idea:
+        description: "Optional object idea (e.g. pineapple, lava lamp). Empty = auto from viewer requests"
+        default: ""
+      auto_merge:
+        description: "Auto-merge to main if Vision QA passes (true/false)"
+        default: "false"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  propose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: codefilm/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check GEMINI_API_KEY
+        id: key
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "has_key=false" >> "$GITHUB_OUTPUT"
+            echo "GEMINI_API_KEY secret is not configured yet; skipping autonomous object creation."
+          else
+            echo "has_key=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Install Node, Chromium, Pillow
+        if: steps.key.outputs.has_key == 'true'
+        run: |
+          pip install -q pillow==11.0.0 numpy==2.1.3
+          cd codefilm && npm ci --no-audit --no-fund && npx playwright install --with-deps chromium
+      - name: Propose, render, and Vision-QA a new viral object
+        if: steps.key.outputs.has_key == 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          args=()
+          [ -n "${{ inputs.idea }}" ] && args+=(--idea "${{ inputs.idea }}")
+          python3 scripts/daily/propose_object.py "${args[@]}"
+      - name: Open PR (or commit) for verified new object
+        if: steps.key.outputs.has_key == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet; then echo "No new object added."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ "${{ inputs.auto_merge }}" = "true" ]; then
+            git add codefilm/objects/objects.js daily/catalogue.json
+            git commit -m "catalogue: add Vision-QA verified object [skip ci]"
+            git push
+          else
+            branch="auto/object-$(date -u +%Y%m%d-%H%M%S)"
+            git checkout -b "$branch"
+            git add codefilm/objects/objects.js daily/catalogue.json
+            git commit -m "catalogue: add Vision-QA verified object"
+            git push -u origin "$branch"
+            gh pr create --title "Auto-Catalogue: new Vision-QA verified object" \
+              --body "Generated from viewer requests & top-performing tags. Passed syntax, solid-SDF, and strict Gemini Vision QA (>= 8.5/10, 0 glitches)."
+          fi

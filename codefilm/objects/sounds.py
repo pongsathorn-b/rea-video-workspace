@@ -201,5 +201,49 @@ def P_ice_giant():                 # Neptune: gas whoosh outside, icy tinkle ins
         return norm(modes(t, [4000 + 3000 * r.random(), 9100], [0.02, 0.008], [1, 0.3]))
     return dict(cut=g['cut'], chop=g['chop'], land=land, bed=(3000, 11000, 0.12), grains=True, wind=True, music='space', room=0.9)
 
+
+# ---------------------------------------------------------------- viral story SFX (unbreakable clang, plasma, gasp, cheer)
+def sfx_metal_clang(r):
+    t = T(0.45)
+    f0 = 1150 + 350 * r.random()
+    ring = modes(t, [f0, f0 * 1.53, f0 * 2.41, f0 * 3.88, f0 * 5.2], [0.24, 0.16, 0.11, 0.07, 0.04], [1.0, 0.7, 0.45, 0.3, 0.18])
+    hit = hp(noise(r, t), 2200) * env(t, 0.0003, 0.009) * 1.2
+    return norm(ring + hit + 0.5 * knock(r, t, 140, 0.04))
+
+
+def sfx_blade_shatter(r):
+    t = T(0.7)
+    out = np.zeros(len(t))
+    for k in range(10):
+        dt = k * 0.028 + 0.015 * r.random()
+        ts = T(0.18)
+        f0 = 2400 + 3200 * r.random()
+        shard = modes(ts, [f0, f0 * 1.84, f0 * 3.1], [0.06, 0.035, 0.02], [1.0, 0.55, 0.25])
+        add(out, shard, dt, 0.5 + 0.5 * r.random())
+    return norm(out + hp(noise(r, t), 3500) * env(t, 0.001, 0.06) * 0.8)
+
+
+def sfx_plasma_ignite(r):
+    t = T(0.85)
+    hum = (sine(110, t) + 0.6 * sine(220.7, t) + 0.35 * sine(331.2, t)) * env(t, 0.04, 0.45)
+    swoosh = sweep(220, 1400, t, 0.14) * env(t, 0.015, 0.25) * 0.6
+    crackle = bp(noise(r, t), 1800, 6500) * env(t, 0.02, 0.35) * 0.4
+    return norm(hum + swoosh + crackle)
+
+
+def sfx_reveal_gasp(r):            # dramatic "DUN-DUN!" + airy gasp for cake twist / big reveal
+    t = T(0.65)
+    gasp = bp(noise(r, t), 900, 3200) * np.sin(np.pi * np.clip(t / 0.32, 0, 1)) ** 1.5 * 0.65
+    sting = modes(t, [330, 495, 660, 990], [0.35, 0.25, 0.2, 0.15], [0.8, 0.5, 0.4, 0.25]) * env(t, 0.005, 0.32)
+    return norm(gasp + sting)
+
+
+def sfx_crowd_cheer(r):            # warm applause/cheer swell on climax
+    t = T(1.8)
+    claps = bp(noise(r, t), 800, 4200) * (0.6 + 0.4 * np.sin(2 * np.pi * 11 * t)) * np.sin(np.pi * t / t[-1]) ** 1.2
+    warm = bp(noise(r, t), 320, 950) * np.sin(np.pi * t / t[-1]) * 0.55
+    return norm(claps + warm)
+
+
 PROFILES = dict(crisp=P_crisp, juicy=P_juicy, soft=P_soft, fluffy=P_fluffy, wax=P_wax, wood=P_wood, stone=P_stone, jelly=P_jelly,
                 snap=P_snap, glass=P_glass, rocky_planet=P_rocky_planet, gas_giant=P_gas_giant, ice_giant=P_ice_giant)

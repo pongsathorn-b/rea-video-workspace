@@ -84,10 +84,23 @@ def main(whole, cubes, md_path, info_path, out):
     ImageDraw.Draw(im).line([(0, y1), (W, y2)], fill=WHITE, width=10)
 
     d = ImageDraw.Draw(im)
-    paste_center(im, text_layer(name, font_fit(d, name, W - 120, 250), WHITE, 12), W / 2, SAFE0 + 110)
-    band = f'{cuts:,} CUTS'
+    paste_center(im, text_layer(name, font_fit(d, name, W - 120, 240), WHITE, 12), W / 2, SAFE0 + 115)
+    badge = (md.get('thumbnail_text') or {}).get('badge') or ''
+    if badge:
+        # bold diagonal pill badge for viral story modes (REAL OR CAKE?! / 0 CUTS?! / VIEWER PICK)
+        bf = font_fit(d, badge, W - 260, 82)
+        bl, bt, br, bb = d.textbbox((0, 0), badge, font=bf)
+        bw, bh = br - bl + 64, bb - bt + 34
+        pill = Image.new('RGBA', (bw + 40, bh + 40), (0, 0, 0, 0))
+        pd = ImageDraw.Draw(pill)
+        bg = (224, 42, 48, 245) if '0 CUTS' in badge or 'CAKE' in badge else (28, 126, 214, 245)
+        pd.rounded_rectangle([20, 20, 20 + bw, 20 + bh], radius=24, fill=bg, outline=WHITE, width=7)
+        pd.text((20 + 32 - bl, 20 + 17 - bt), badge, font=bf, fill=YELLOW if 'CAKE' in badge else WHITE, stroke_width=4, stroke_fill=BLACK)
+        pill = pill.rotate(-5, resample=Image.BICUBIC, expand=True)
+        paste_center(im, pill, W / 2, SAFE0 + 275)
+    band = f'{cuts:,} CUTS' if md.get('mode') != 'unbreakable' else '0 CUTS -> PLASMA!'
     ang = 9.5      # matches the slash
-    paste_center(im, text_layer(band, font_fit(d, band, W - 160, 190), YELLOW, 12, ang), W / 2, (y1 + y2) / 2)
+    paste_center(im, text_layer(band, font_fit(d, band, W - 160, 185), YELLOW, 12, ang), W / 2, (y1 + y2) / 2)
     tag = md['thumbnail_text']['bottom']          # e.g. 244 MILLION CUBES
     paste_center(im, text_layer(tag, font_fit(d, tag, W - 110, 120), WHITE, 9), W / 2, SAFE1 - 95)
 

@@ -167,6 +167,18 @@
     "category food drawn from food 33%, materials 33%, space 33% (equal: no audience data yet)",
     "jelly: never used"
    ]
+  },
+  {
+   "date": "2026-12-13",
+   "obj": "pluto",
+   "category": "space",
+   "seed": 261153,
+   "status": "planned",
+   "planned_at": "2026-12-06T10:33:10+00:00",
+   "why": [
+    "category space drawn from food 25%, gems 25%, materials 25%, space 25% (equal: no audience data yet)",
+    "pluto: never used"
+   ]
   }
  ]
 }

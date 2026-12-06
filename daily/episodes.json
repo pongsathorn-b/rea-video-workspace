@@ -197,12 +197,14 @@
    "seed": 261150,
    "mode": "standard",
    "scale_fact": "Slicing onion cells fires sulfur tear gas instantly!",
-   "status": "planned",
+   "status": "failed",
    "planned_at": "2026-12-06T18:40:00+00:00",
    "why": [
     "v2 viral launch lineup: Onion crying gag (proven 1.6M-view archetype)",
     "replaced un-uploaded v1 egg slot to ship v2 Chef Chop + Dual QA"
-   ]
+   ],
+   "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/47688941027",
+   "failed_at": "2026-12-06T19:31:00+00:00"
   },
   {
    "date": "2026-12-11",
@@ -211,12 +213,15 @@
    "seed": 261151,
    "mode": "unbreakable",
    "scale_fact": "Hardness -1: even TNT can't scratch Bedrock!",
-   "status": "planned",
+   "status": "rendered",
    "planned_at": "2026-12-06T18:40:00+00:00",
    "why": [
     "v2 viral launch lineup: Unbreakable Bedrock -> Steel Shatter -> Plasma Blade climax",
     "replaced un-uploaded v1 stone slot to ship v2 Chef Chop + Dual QA"
-   ]
+   ],
+   "release": "ep-2026-12-11",
+   "rendered_at": "2026-12-06T19:31:00+00:00",
+   "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/47688941027"
   },
   {
    "date": "2026-12-12",
@@ -225,12 +230,15 @@
    "seed": 261152,
    "mode": "cake",
    "scale_fact": "Mangoes are related to cashews and pistachios!",
-   "status": "planned",
+   "status": "rendered",
    "planned_at": "2026-12-06T18:40:00+00:00",
    "why": [
     "v2 viral launch lineup: Is This Mango Real or Cake? plot-twist reveal",
     "replaced un-uploaded v1 jelly slot to ship v2 Chef Chop + Dual QA"
-   ]
+   ],
+   "release": "ep-2026-12-12",
+   "rendered_at": "2026-12-06T19:31:00+00:00",
+   "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/47688941027"
   },
   {
    "date": "2026-12-13",
@@ -239,12 +247,15 @@
    "seed": 261153,
    "mode": "standard",
    "scale_fact": "Pluto's white heart is a 1,000 km nitrogen glacier!",
-   "status": "planned",
+   "status": "rendered",
    "planned_at": "2026-12-06T18:40:00+00:00",
    "why": [
     "v2 viral launch lineup: matte realistic Pluto + nitrogen glacier scale fact",
     "reset un-uploaded v1 pluto slot to re-render with v2 engine + Dual QA"
-   ]
+   ],
+   "release": "ep-2026-12-13",
+   "rendered_at": "2026-12-06T19:31:00+00:00",
+   "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/47688941027"
   }
  ]
 }

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>DJ Gor Gai (ดีเจ ก.ไก่): character sheet + intro loop</title>
+<style>
+  @font-face { font-family: 'Kanit'; font-weight: 600; src: url('../../fonts/Kanit-SemiBold.ttf'); }
+  @font-face { font-family: 'Kanit'; font-weight: 500; src: url('../../fonts/Kanit-Medium.ttf'); }
+  @font-face { font-family: 'Kanit'; font-weight: 400; src: url('../../fonts/Kanit-Regular.ttf'); }
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #wrap { position: relative; }
+  canvas { display: block; position: absolute; left: 0; top: 0; }
+</style>
+<script type="importmap">{ "imports": { "three": "../../node_modules/three/build/three.module.js" } }</script>
+</head>
+<body>
+<div id="wrap"><canvas id="ui"></canvas></div>
+<script src="../../engine/lib.js"></script>
+<script type="module">
+// Two outputs from one page:
+//   (default)  the character sheet, 1920x1080: turnaround + faces/poses + palette + bio  (render one still)
+//   ?loop=1    "meet the DJ" intro, 1080x1920, 8 s at 135.2 BPM: turnaround orbit, then scratch / hype / "Your turn!"
+import * as THREE from 'three';
+import { makeGorGai, poseGorGai, makeDecks, animateDecks, GORGAI } from '../../characters/gorgai.js';
+
+await document.fonts.load('600 40px Kanit'); await document.fonts.load('500 40px Kanit'); await document.fonts.load('400 40px Kanit');
+const { clamp, lerp, ease, key } = CF;
+const LOOP = new URLSearchParams(location.search).has('loop');
+const W = LOOP ? 1080 : 1920, H = LOOP ? 1920 : 1080;
+const BPM = 135.2, BEAT = 60 / BPM;
+document.getElementById('wrap').style.cssText = `width:${W}px;height:${H}px`;
+const uiC = document.getElementById('ui'); uiC.width = W; uiC.height = H;
+const ui = uiC.getContext('2d');
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.getElementById('wrap').prepend(renderer.domElement);
+const scene = new THREE.Scene();
+scene.add(new THREE.HemisphereLight('#ffe2d0', '#4b3a66', 1.5));
+const sun = new THREE.DirectionalLight('#ffd2a8', 2.0);
+sun.position.set(-4, 7, 6); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 4, bottom: -2, near: 1, far: 25 }); scene.add(sun);
+const rim = new THREE.DirectionalLight('#7ff2ff', 0.9); rim.position.set(4, 3, -5); scene.add(rim);
+if (!LOOP) { scene.children[0].color.set('#ffffff'); scene.children[0].groundColor.set('#9a90b8'); sun.color.set('#fff6ec'); }   // neutral light: true colours on the sheet
+const floor = new THREE.Mesh(new THREE.CircleGeometry(LOOP ? 30 : 1.6, 40), new THREE.MeshLambertMaterial({ color: '#4a3d63' }));
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+
+const G = makeGorGai(scene);
+const D = makeDecks(scene); D.root.position.set(0, 0, 0.62); D.root.visible = false;
+
+// ------------------------------------------------------------------ the loop's set: neon ก sign + pixel city behind
+const setGroup = new THREE.Group(); scene.add(setGroup); setGroup.visible = LOOP;
+if (LOOP) {
+  scene.background = new THREE.Color('#1e1538'); scene.fog = new THREE.Fog('#2a1c4a', 8, 30);
+  const sign = document.createElement('canvas'); sign.width = 256; sign.height = 128;
+  const g = sign.getContext('2d'); g.fillStyle = '#1e1538'; g.fillRect(0, 0, 256, 128);
+  g.font = '600 104px Kanit'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.shadowColor = '#ff4fa3'; g.shadowBlur = 18; g.fillStyle = '#ffd6ec'; g.fillText('ก.ไก่', 128, 60);
+  const st = new THREE.CanvasTexture(sign); st.colorSpace = THREE.SRGBColorSpace;
+  const sm = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 1.4), new THREE.MeshBasicMaterial({ map: st }));
+  sm.position.set(0, 3.15, -3.6); setGroup.add(sm);
+  const r = CF.rng(4);
+  for (let i = 0; i < 14; i++) {
+    const h = 3 + r() * 6, x = -10 + i * 1.6;
+    const b = new THREE.Mesh(new THREE.BoxGeometry(1.5, h, 1.5), new THREE.MeshLambertMaterial({ color: ['#3f3363', '#4a3b70', '#35305a'][i % 3] }));
+    b.position.set(x, h / 2, -6 - r() * 3); setGroup.add(b);
+    for (let k = 0; k < 6; k++) { const wdw = new THREE.Mesh(new THREE.PlaneGeometry(0.22, 0.28), new THREE.MeshBasicMaterial({ color: r() < 0.5 ? '#ffd98a' : '#5a4a80' })); wdw.position.set(x - 0.4 + (k % 3) * 0.4, 1 + Math.floor(k / 3) * 1.1 + r() * h * 0.4, b.position.z + 0.76); setGroup.add(wdw); }
+  }
+}
+
+const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+function shoot(p, l, fov, aspect) { camera.position.set(...p); camera.fov = fov; camera.aspect = aspect; camera.updateProjectionMatrix(); camera.lookAt(...l); }
+const pal = GORGAI.palette;
+
+// ------------------------------------------------------------------ the sheet
+const TURN = [['FRONT', 0], ['3/4', -0.75], ['SIDE', -Math.PI / 2], ['BACK', Math.PI]];
+const POSES = [
+  ['TALK', 'ร้อง/พูด', { pose: 'idle', face: 'happy', mouth: 1, beat: 0.25 }],
+  ['COOL', 'แว่นลง', { pose: 'shrug', face: 'smug', shades: 1, beat: 0.5 }],
+  ['YOUR TURN!', 'ตาคุณแล้ว', { pose: 'point', face: 'happy', mouth: 0.6, beat: 0.1 }],
+  ['FAIL', 'ลิ้นพันกัน', { pose: 'fail', face: 'fail', mouth: 0.4, beat: 0.5 }],
+  ['ON THE DECKS', 'สแครช', { pose: 'scratch', face: 'smug', beat: 0.3, decks: true }],
+];
+function panel(x, y, w, h, bg) {
+  renderer.setViewport(x, H - y - h, w, h); renderer.setScissor(x, H - y - h, w, h);
+  renderer.setClearColor(bg); renderer.clear();
+}
+function text(s, x, y, size, color, weight = 600, align = 'left') {
+  ui.font = `${weight} ${size}px Kanit`; ui.fillStyle = color; ui.textAlign = align; ui.textBaseline = 'alphabetic'; ui.fillText(s, x, y);
+}
+function wrap(s, x, y, size, color, maxW, lh, weight = 400) {
+  ui.font = `${weight} ${size}px Kanit`; const words = s.split(' '); let line = '';
+  for (const w of words) { const t = line ? line + ' ' + w : w; if (ui.measureText(t).width > maxW && line) { text(line, x, y, size, color, weight); y += lh; line = w; } else line = t; }
+  if (line) { text(line, x, y, size, color, weight); y += lh; }
+  return y;
+}
+function drawSheet() {
+  renderer.setScissorTest(true);
+  renderer.setViewport(0, 0, W, H); renderer.setScissor(0, 0, W, H); renderer.setClearColor('#1a1230'); renderer.clear();
+  floor.visible = true;
+  TURN.forEach(([lab, ry], i) => {
+    const x = 30 + i * 340, y = 130, w = 330, h = 540;
+    panel(x, y, w, h, '#2a1f45');
+    D.root.visible = false; G.root.position.set(0, 0, 0); G.root.rotation.y = ry;
+    poseGorGai(G, { beat: 0, groove: 0, pose: 'idle', face: 'happy' });
+    shoot([0, 1.25, 7.4], [0, 1.18, 0], 23, w / h);
+    renderer.render(scene, camera);
+  });
+  POSES.forEach(([lab, th, o], i) => {
+    const x = 30 + i * 278, y = 690, w = 268, h = 360;
+    panel(x, y, w, h, i === 3 ? '#3a1f3c' : '#2a1f45');
+    D.root.visible = !!o.decks; G.root.rotation.y = o.decks ? 0 : -0.25; G.root.position.set(0, 0, o.decks ? -0.05 : 0);
+    poseGorGai(G, { groove: 0.6, ...o });
+    if (o.decks) animateDecks(D, 0.4, 0.3);
+    if (o.decks) shoot([0.4, 2.2, 5.4], [0.1, 1.3, 0], 30, w / h);
+    else shoot([0.25, 1.75, 3.9], [0, 1.62, 0], 30, w / h);
+    renderer.render(scene, camera);
+  });
+  renderer.setScissorTest(false);
+  // labels + bio
+  ui.clearRect(0, 0, W, H);
+  text('DJ GOR GAI', 30, 92, 72, pal.jacket);
+  text('ดีเจ ก.ไก่', 470, 92, 60, pal.gold);
+  text('resident DJ of the channel · โผล่ทุกคลิป', 760, 88, 30, '#bfb3d6', 500);
+  TURN.forEach(([lab], i) => text(lab, 30 + i * 340 + 14, 130 + 34, 24, '#ffffff'));
+  POSES.forEach(([lab, th], i) => { text(lab, 30 + i * 278 + 12, 690 + 30, 21, i === 3 ? '#ff8f6b' : '#ffffff'); text(th, 30 + i * 278 + 12, 690 + 56, 18, '#bfb3d6', 500); });
+  // palette
+  const X = 1420; let y = 160;
+  text('PALETTE', X, y, 24, '#ffffff'); y += 18;
+  const sw = [['feather', pal.feather], ['comb', pal.comb], ['beak/legs', pal.beak], ['jacket', pal.jacket], ['phones', pal.phones], ['gold ก', pal.gold], ['tail', pal.tail1], ['tail', pal.tail2]];
+  sw.forEach(([n, c], i) => {
+    const cx = X + (i % 4) * 118, cy = y + Math.floor(i / 4) * 92;
+    ui.fillStyle = c; ui.fillRect(cx, cy, 104, 56); text(n, cx, cy + 76, 16, '#bfb3d6', 500); text(c, cx + 4, cy + 50, 13, '#1a1230', 500);
+  });
+  y += 210;
+  text('WHO', X, y, 24, '#ffffff'); y += 34;
+  y = wrap('ก ไก่ (gor gai, "G for chicken") is the first letter every Thai kid learns. He is the channel\'s first lesson, every clip.', X, y, 19, '#e9e2f5', 470, 27);
+  y = wrap('London-Thai rooster on the decks. Far too confident ("Thai is easy, innit?") and trips on every tongue-twister he drops.', X, y + 6, 19, '#e9e2f5', 470, 27);
+  y += 14; text('SIGNATURE', X, y, 24, '#ffffff'); y += 32;
+  for (const s of ['head-bob on every beat', 'red comb mohawk + teal headphones', 'gold ก chain, pink track jacket', 'jasmine garland on the decks', 'fail = feathers puff up']) { text('• ' + s, X, y, 19, '#e9e2f5', 400); y += 27; }
+  y += 10; text('EVERY CLIP', X, y, 24, '#ffffff'); y += 32;
+  for (const s of ['1  hook: on the decks', '2  drop: scratch + head-bob', '3  fail: feathers puff', '4  end: wing point "Your turn!"']) { text(s, X, y, 19, pal.gold, 500); y += 27; }
+}
+
+// ------------------------------------------------------------------ the loop
+function drawLoop(t) {
+  const bt = t / BEAT;
+  floor.visible = true; D.root.visible = t >= 2.2; G.root.rotation.y = 0; G.root.position.set(0, 0, 0);
+  let o = { beat: bt, groove: 1, pose: 'idle', face: 'happy', mouth: 0 };
+  if (t < 2.2) { o.groove = 0.4; o.face = 'smug'; }
+  else if (bt < 9) { o.pose = 'scratch'; o.face = 'smug'; }
+  else if (bt < 12) { o.pose = 'hype'; o.face = 'laugh'; }
+  else { o.pose = 'point'; o.face = 'happy'; o.mouth = ((bt % 1) < 0.5) ? 0.9 : 0.2; }
+  o.shades = t < 2.2 ? 1 : 0;
+  poseGorGai(G, o); animateDecks(D, t, bt);
+  let p, l;
+  if (t < 2.2) { const a = lerp(-Math.PI * 0.9, 0, ease.inOutCubic(clamp(t / 2.2))); p = [Math.sin(a) * 4.6, 1.6, Math.cos(a) * 4.6]; l = [0, 1.3, 0]; }
+  else if (bt < 12) p = [lerp(0.6, -0.3, clamp((bt - 5) / 7)), 2.0, 5.6], l = [0, 1.45, 0];
+  else p = [0, 1.9, lerp(4.6, 3.6, ease.outCubic(clamp((bt - 12) / 1)))], l = [0, 1.75, 0];
+  shoot(p, l, 40, W / H);
+  renderer.setScissorTest(false); renderer.setViewport(0, 0, W, H); renderer.render(scene, camera);
+  ui.clearRect(0, 0, W, H);
+  ui.textAlign = 'center';
+  if (bt >= 12) { const k = ease.outBack(clamp((bt - 12) / 0.4)); ui.fillStyle = 'rgba(24,14,48,0.8)'; ui.fillRect(W / 2 - 330 * k, 1560, 660 * k, 170); text('Your turn!', W / 2, 1690, 130 * k, pal.gold, 600, 'center'); }
+}
+
+function seek(t) { if (LOOP) drawLoop(t); else drawSheet(); }
+window.FILM = { duration: LOOP ? 16 * BEAT : 1 / 30, fps: 30, width: W, height: H, seek };
+window.FILM_READY = Promise.resolve(true).then(() => { seek(0); return true; });
+if (!navigator.webdriver && LOOP) { const t0 = performance.now(); const lp = () => { seek(((performance.now() - t0) / 1000) % FILM.duration); requestAnimationFrame(lp); }; lp(); }
+</script>
+</body>
+</html>

@@ -31,6 +31,7 @@
     {"id": "egg", "category": "food", "emoji": "🥚", "tags": ["egg", "soft", "layers"], "approved": true, "fact": "The green ring around an overcooked yolk comes from iron and sulfur reacting in the egg."},
     {"id": "orange", "category": "food", "emoji": "🍊", "tags": ["fruit", "juicy", "citrus", "orange"], "approved": true, "fact": "Botanically, an orange is a berry, a type called a hesperidium."},
     {"id": "avocado", "category": "food", "emoji": "🥑", "tags": ["fruit", "soft", "seed", "avocado"], "approved": true, "fact": "Botanically, an avocado is a large berry with a single seed."},
+    {"id": "potato", "category": "food", "emoji": "🥔", "tags": ["vegetable", "starchy", "potato"], "approved": true, "fact": "In 1995 the potato became the first vegetable grown in space, aboard the Space Shuttle Columbia."},
     {"id": "dragonfruit", "category": "food", "emoji": "🐉", "tags": ["fruit", "juicy", "seeds", "dragon fruit"], "approved": true, "fact": "Dragon fruit grows on a climbing cactus whose flowers open only at night."},
     {"id": "soap", "category": "materials", "emoji": "🧼", "tags": ["soap", "soft", "satisfying"], "approved": true, "fact": "Soap works because one end of its molecule grabs oil and the other end grabs water."},
     {"id": "candle", "category": "materials", "emoji": "🕯️", "tags": ["wax", "candle"], "approved": true, "fact": "The hottest part of a candle flame is the faint blue zone near its base."},

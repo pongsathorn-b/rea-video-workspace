@@ -625,6 +625,29 @@ export const OBJECTS = {
       }`,
   },
   // ---------------------------------------------------------------- more gems
+  potato: {
+    sound: 'juicy', name: 'Potato', bounds: [[-1.12, -0.7, -0.78], [1.12, 0.7, 0.78]],
+    sdf(x, y, z) {      // a lumpy oval with a few shallow eyes
+      const lump = 0.05 * (noise3(x * 2.2 + 3, y * 2.2, z * 2.2 + 1) - 0.5) + 0.012 * (noise3(x * 9, y * 9, z * 9) - 0.5);
+      return sd.ellipsoid(x, y, z, 1.0, 0.56, 0.66) + lump;
+    },
+    look: { roughness: 0.85 },
+    glsl: `
+      vec3 skinColor(vec3 p) {      // russet: dusty brown, darker speckles and eyes
+        vec3 c = mix(vec3(0.55, 0.38, 0.22), vec3(0.7, 0.53, 0.33), fbm(p * 6.0));
+        c *= 0.85 + 0.2 * vnoise(p * 45.0);
+        c = mix(c, vec3(0.32, 0.21, 0.12), smoothstep(0.72, 0.8, vnoise(p * 70.0)) * 0.8);   // speckles
+        c = mix(c, vec3(0.28, 0.18, 0.1), smoothstep(0.82, 0.9, vnoise(p * 9.0 + 4.0)));    // eyes
+        return c;
+      }
+      vec3 fleshColor(vec3 p) {
+        float e = length(p / vec3(1.0, 0.56, 0.66));
+        if (e > 0.965) return vec3(0.6, 0.43, 0.25);                                         // skin
+        vec3 c = mix(vec3(0.98, 0.93, 0.7), vec3(0.95, 0.86, 0.56), smoothstep(0.2, 0.8, e));  // pale centre, yellower outside
+        c = mix(c, vec3(0.9, 0.82, 0.5), smoothstep(0.035, 0.0, abs(e - 0.86)) * 0.6);        // the vascular ring under the skin
+        return c * (0.97 + 0.05 * vnoise(p * 30.0));
+      }`,
+  },
   geode: {
     sound: 'stone', name: 'Geode', bounds: [[-1.15, -0.9, -1.0], [1.15, 0.9, 1.0]],
     sdf(x, y, z) {     // a lumpy rock with a crystal-lined hollow inside

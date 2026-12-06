@@ -17,7 +17,7 @@ TITLE_NAME = {'earth': 'Earth', 'mars': 'Mars', 'jupiter': 'Jupiter', 'saturn': 
               'stone': 'a Granite Stone', 'crystal': 'an Amethyst Crystal',
               'venus': 'Venus', 'mercury': 'Mercury', 'uranus': 'Uranus', 'pluto': 'Pluto', 'sun': 'the Sun', 'io': 'Io',
               'europa': 'Europa', 'titan': 'Titan', 'ganymede': 'Ganymede', 'orange': 'an Orange', 'avocado': 'an Avocado',
-              'dragonfruit': 'a Dragon Fruit', 'geode': 'a Geode', 'diamond': 'a Diamond'}
+              'dragonfruit': 'a Dragon Fruit', 'potato': 'a Potato', 'geode': 'a Geode', 'diamond': 'a Diamond'}
 
 
 def big(n):

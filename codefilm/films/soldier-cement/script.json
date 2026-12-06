@@ -118,7 +118,7 @@
    "t1": 3.5821,
    "kind": "line",
    "rom": "Tha-haan thue puen, baek puun pai bok tuek!",
-   "th": "ทหารถือปืน แบกปูนไปโบกตึก",
+   "th": "ทหารถือปืนแบกปูนไปโบกตึก",
    "words": true
   },
   {
@@ -141,7 +141,7 @@
    "t1": 17.9104,
    "kind": "line",
    "rom": "Tha-haan thue puen, baek puun pai bok tuek!",
-   "th": "ทหารถือปืน แบกปูนไปโบกตึก",
+   "th": "ทหารถือปืนแบกปูนไปโบกตึก",
    "words": true,
    "count": "1x"
   },
@@ -151,7 +151,7 @@
    "t1": 19.7015,
    "kind": "line",
    "rom": "Tha-haan thue puen, baek puun pai bok tuek!",
-   "th": "ทหารถือปืน แบกปูนไปโบกตึก",
+   "th": "ทหารถือปืนแบกปูนไปโบกตึก",
    "words": true,
    "count": "2x"
   },
@@ -161,7 +161,7 @@
    "t1": 21.4925,
    "kind": "line",
    "rom": "Tha-haan thue puen, baek puun pai bok tuek!",
-   "th": "ทหารถือปืน แบกปูนไปโบกตึก",
+   "th": "ทหารถือปืนแบกปูนไปโบกตึก",
    "words": true,
    "count": "3x"
   },
@@ -207,7 +207,7 @@
    "kind": "line",
    "rom": "Tha-haan thue puen, baek puun pai bok tuek!",
    "en": "(a soldier holds a gun, carries cement to plaster a building)",
-   "th": "ทหารถือปืน แบกปูนไปโบกตึก",
+   "th": "ทหารถือปืนแบกปูนไปโบกตึก",
    "words": true
   },
   {
@@ -234,7 +234,7 @@
    "t1": 41.194,
    "kind": "line",
    "rom": "Mai chai! (no!) Tha-haan thue puen, baek puun pai bok tuek!",
-   "th": "ไม่ใช่! ทหารถือปืน แบกปูนไปโบกตึก",
+   "th": "ไม่ใช่! ทหารถือปืนแบกปูนไปโบกตึก",
    "words": true,
    "words_from": 39.403
   },

@@ -47,7 +47,7 @@ WORDS = [  # word -> syllable indexes, for subtitle highlight and the gloss card
     dict(rom="tuek", th="ตึก", en="Building", syl=[8]),
 ]
 LINE_ROM = "Tha-haan thue puen, baek puun pai bok tuek!"
-LINE_TH = "ทหารถือปืน แบกปูนไปโบกตึก"
+LINE_TH = "ทหารถือปืนแบกปูนไปโบกตึก"
 LINE_EN = "(a soldier holds a gun, carries cement to plaster a building)"
 
 TONE = {  # semitone offsets at start / end of the syllable around its note

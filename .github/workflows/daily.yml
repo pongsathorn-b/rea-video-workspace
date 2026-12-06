@@ -204,6 +204,7 @@ jobs:
 
   publish:
     needs: record
+    if: always() && needs.record.result == 'success'      # a day that failed must not hold back the days that passed QA
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4

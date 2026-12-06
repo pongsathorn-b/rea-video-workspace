@@ -82,6 +82,7 @@ function serve(root) {
 
 async function openFilm(browser, url, scale) {
   const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: scale });
+  page.setDefaultTimeout(10 * 60 * 1000);   // heavy objects on slow CI CPUs build/draw for well over Playwright's 30 s default; our own frame guard is the real limit
   page.on('pageerror', (e) => console.error('[page error]', e.message));
   page.on('console', (m) => { if (m.type() === 'error') console.error('[console]', m.text()); });
   await page.goto(url);

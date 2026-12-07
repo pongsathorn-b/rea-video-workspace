@@ -302,13 +302,10 @@ const skinMat = withColor(physical({ clip: true }), PART_DECL, PART_VERT,
   `vec3 baseSkin = pow(skinColor(vObj), vec3(2.2));
    diffuseColor.rgb = baseSkin;${GLOW}
    vec3 ux = unpartX(vPos.x), uy = unpartY(vPos.y);
-   float lineDark = (1.0 - 0.56 * sliceLine((vObj.x - uXmin) / uXext)) * (1.0 - 0.56 * layerLine((vObj.y - uYmin) / uYext));
+   float lineDark = (1.0 - 0.58 * sliceLine((vObj.x - uXmin) / uXext)) * (1.0 - 0.58 * layerLine((vObj.y - uYmin) / uYext));
    if (ux.y >= 0.0 || uy.y >= 0.0) {
-     float gt = ux.y >= 0.0 ? ux.y : uy.y;
-     float ge = 1.0 - abs(2.0 * gt - 1.0);
      float gpx = (ux.y >= 0.0 ? uGap / max(fwidth(vPos.x), 1e-6) : uLGap / max(fwidth(vPos.y), 1e-6));
-     if (ge > 0.46 && gpx > 3.2) discard;
-     float blend = smoothstep(0.9, 2.8, gpx);
+     float blend = smoothstep(0.8, 2.5, gpx);
      diffuseColor.rgb = mix(baseSkin * lineDark, grooveColor(vObj, ux, uy), blend);
    }
    else diffuseColor.rgb *= lineDark;`, 'vObj');
@@ -321,9 +318,7 @@ const capMat = withColor(physical({ roughness: Math.max(0.42, LOOKP.roughness), 
    if (ux.y >= 0.0 || uy.y >= 0.0) {
      float gt = ux.y >= 0.0 ? ux.y : uy.y;
      float ge = 1.0 - abs(2.0 * gt - 1.0);
-     float gpx = (ux.y >= 0.0 ? uGap / max(fwidth(lq.x), 1e-6) : uLGap / max(fwidth(lq.y), 1e-6));
-     if (ge > 0.42 && gpx > 3.2) discard;
-     diffuseColor.rgb = grooveColor(lp, ux, uy) * mix(0.60, 0.14, smoothstep(0.12, 0.75, ge));
+     diffuseColor.rgb = grooveColor(lp, ux, uy) * mix(0.55, 0.10, smoothstep(0.12, 0.80, ge));
    }
    else diffuseColor.rgb *= (1.0 - 0.42 * sliceLine((lp.x - uXmin) / uXext)) * (1.0 - 0.42 * layerLine((lp.y - uYmin) / uYext));`, '(uToLocal * vec4(vWorld, 1.0)).xyz');
 Object.assign(capMat, { stencilWrite: true, stencilRef: 0, stencilFunc: THREE.NotEqualStencilFunc,
@@ -527,8 +522,8 @@ const diceTime = (j, RD) => DSTART(RD) + 0.2 + (RD.Td - 0.2) * Math.pow(j / RD.d
 const sliceX = (k, RD) => XMAXf - (k / (RD.slice + 1)) * XEXT;
 const diceZ = (j, RD) => ZMAXf - (j / (RD.dice + 1)) * ZEXT;
 const gapScale = (RD) => clamp((72 - RD.slice) / 36, 0, 1);     // zero parting gap in fine rounds -> prevents sub-pixel dark artifact
-const gapX = (RD) => RD.unbreakablePhase ? 0 : gapScale(RD) * Math.min(0.125 * FIT, 0.44 * XEXT / (RD.slice + 1));
-const gapY = (RD) => (RD.unbreakablePhase || RD.Tl <= 0) ? 0 : gapScale(RD) * Math.min(0.105 * FIT, 0.38 * YEXT / (RD.layers + 1));
+const gapX = (RD) => RD.unbreakablePhase ? 0 : gapScale(RD) * Math.min(0.088 * FIT, 0.31 * XEXT / (RD.slice + 1));
+const gapY = (RD) => (RD.unbreakablePhase || RD.Tl <= 0) ? 0 : gapScale(RD) * Math.min(0.072 * FIT, 0.26 * YEXT / (RD.layers + 1));
 const unbHitTime = (k, RD) => 0.35 + (RD.act - 0.55) * Math.pow(k / 10, 0.88);
 function partOffset(o, RD) {      // where a point of the object (object frame) stands once every piece is parted
   const m = Math.min(RD.slice, Math.floor((1 - (o[0] - XMIN) / XEXT) * (RD.slice + 1)));
@@ -541,7 +536,7 @@ function partOffset(o, RD) {      // where a point of the object (object frame) 
 // (a soap bar makes a long flat pile, a planet a round one). Heights are the object's column thickness, slumped
 // (blurred = loose grains roll down) and scaled to the loose volume. The pile grows outwards from the object.
 const HEAP = (() => {
-  const SPREAD = 1.42, SHIFT = 0.34 * ZEXT, LOOSE = 1.22;
+  const SPREAD = 1.32, SHIFT = 0.26 * ZEXT, LOOSE = 1.18;
   const xc = XMAXf - XEXT / 2, zc0 = ZMAXf - ZEXT / 2, ZMIN = ZMAXf - ZEXT;
   const M = 0.3 * Math.max(XEXT, ZEXT);                                  // room for the slumped slopes
   const x0 = xc - SPREAD * XEXT / 2 - M, x1 = xc + SPREAD * XEXT / 2 + M, z0 = zc0 + SHIFT - SPREAD * ZEXT / 2 - M, z1 = zc0 + SHIFT + SPREAD * ZEXT / 2 + M;

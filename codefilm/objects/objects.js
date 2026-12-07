@@ -984,5 +984,143 @@ export const OBJECTS = {
         return vec3(0.22, 0.25, 0.32);
       }`,
   },
+  red_cabbage: {
+    sound: 'crisp', name: 'Red cabbage', bounds: [[-1.02, -0.88, -1.02], [1.02, 0.92, 1.02]],
+    sdf(x, y, z) {
+      const a = atan2(z, x);
+      const leaf = 0.032 * sin(a * 7 + y * 3.5) + 0.018 * (noise3(x * 5, y * 5, z * 5) - 0.5);
+      return sd.ellipsoid(x, y, z, 0.9, 0.78, 0.9) + leaf;
+    },
+    look: { roughness: 0.48, clearcoat: 0.22 }, bump: 0.3,
+    glsl: `
+      vec3 skinColor(vec3 p) {
+        float vein = smoothstep(0.62, 0.88, fbm(p * 8.0 + vec3(0.0, p.y * 3.0, 0.0)));
+        float rib = smoothstep(0.84, 0.96, abs(sin(atan(p.z, p.x) * 7.0 + p.y * 2.5)));
+        vec3 base = mix(vec3(0.32, 0.06, 0.38), vec3(0.56, 0.14, 0.56), fbm(p * 4.5));
+        base = mix(base, vec3(0.86, 0.78, 0.88), clamp(rib * 0.45 + vein * 0.22, 0.0, 0.65));
+        if (p.y < -0.66 && length(p.xz) < 0.22) return vec3(0.92, 0.88, 0.82);
+        return base;
+      }
+      vec3 fleshColor(vec3 p) {
+        float r = length(p.xy + vec2(0.0, 0.12));
+        float a = atan(p.y + 0.12, p.x);
+        float swirl = sin(r * 26.0 + a * 2.0 + fbm(p * 6.0) * 3.4);
+        float w = smoothstep(0.28, 0.72, swirl);
+        vec3 purple = mix(vec3(0.36, 0.07, 0.42), vec3(0.62, 0.16, 0.62), fbm(p * 9.0));
+        vec3 whiteVein = vec3(0.95, 0.91, 0.95);
+        vec3 col = mix(purple, whiteVein, w * 0.82);
+        if (p.y < -0.25 && abs(p.x) < 0.16) col = mix(col, vec3(0.94, 0.92, 0.88), smoothstep(-0.25, -0.58, p.y));
+        return col;
+      }`,
+  },
+  butter: {
+    sound: 'soft', name: 'Butter block', bounds: [[-1.18, -0.04, -0.64], [1.18, 0.68, 0.64]],
+    sdf: (x, y, z) => sd.roundBox(x, y - 0.32, z, 1.06, 0.31, 0.52, 0.045),
+    look: { roughness: 0.34, clearcoat: 0.38 }, bump: 0.05,
+    glsl: `
+      vec3 butterCol(vec3 p) {
+        return mix(vec3(0.98, 0.88, 0.46), vec3(1.0, 0.94, 0.64), 0.5 + 0.5 * vnoise(p * 10.0));
+      }
+      vec3 skinColor(vec3 p) { return butterCol(p) * (0.97 + 0.05 * vnoise(p * 28.0)); }
+      vec3 fleshColor(vec3 p) { return butterCol(p * 1.3) * 1.03; }`,
+  },
+  wagyu: {
+    sound: 'soft', name: 'Wagyu A5 steak', reaction: 'starry', bounds: [[-1.22, -0.04, -0.86], [1.22, 0.52, 0.86]],
+    sdf(x, y, z) {
+      const lobe1 = sd.ellipsoid(x + 0.28, y - 0.24, z, 0.82, 0.24, 0.68);
+      const lobe2 = sd.ellipsoid(x - 0.48, y - 0.24, z - 0.06, 0.62, 0.24, 0.52);
+      const flat = max(min(lobe1, lobe2) - 0.04, max(y - 0.44, -y));
+      return flat + 0.012 * (noise3(x * 7, y * 7, z * 7) - 0.5);
+    },
+    look: { roughness: 0.36, clearcoat: 0.48 }, bump: 0.16,
+    glsl: `
+      vec3 marbleMeat(vec3 p, bool surf) {
+        vec3 q = p * vec3(4.2, 6.0, 4.2);
+        float w1 = abs(sin(q.x * 3.1 + fbm(q * 2.2) * 5.2));
+        float w2 = abs(sin(q.z * 3.6 + fbm(q * 2.5 + 4.1) * 5.0));
+        float vein = smoothstep(0.18, 0.02, min(w1, w2));
+        float fatCap = smoothstep(0.68, 0.84, length(vec2(p.x * 0.68, p.z * 1.05)));
+        vec3 meat = surf
+          ? mix(vec3(0.68, 0.14, 0.16), vec3(0.84, 0.22, 0.24), fbm(p * 9.0))
+          : mix(vec3(0.76, 0.16, 0.19), vec3(0.9, 0.28, 0.3), fbm(p * 11.0));
+        vec3 fat = vec3(0.98, 0.94, 0.89);
+        return mix(meat, fat, clamp(vein * 0.88 + fatCap * 0.72, 0.0, 0.96));
+      }
+      vec3 skinColor(vec3 p) { return marbleMeat(p, true); }
+      vec3 fleshColor(vec3 p) { return marbleMeat(p, false); }`,
+  },
+  mille_crepe: {
+    sound: 'soft', name: 'Matcha mille-crepe', bounds: [[-0.96, -0.04, -0.96], [0.96, 1.04, 0.96]],
+    sdf(x, y, z) {
+      const ripple = 0.014 * sin(y * 58.0);
+      return sd.cylY(x, y - 0.48, z, 0.84 + ripple, 0.48) - 0.02;
+    },
+    look: { roughness: 0.72, clearcoat: 0.04 }, bump: 0.24,
+    glsl: `
+      vec3 crepeLayers(vec3 p, bool surf) {
+        if (surf && p.y > 0.93) {
+          return mix(vec3(0.24, 0.48, 0.14), vec3(0.36, 0.62, 0.2), fbm(p * 24.0));
+        }
+        float band = fract(p.y * 19.0);
+        vec3 crepe = vec3(0.38, 0.56, 0.22);
+        vec3 cream = vec3(0.86, 0.94, 0.74);
+        vec3 col = mix(crepe, cream, smoothstep(0.26, 0.42, band) * (1.0 - smoothstep(0.84, 0.96, band)));
+        return col * (0.94 + 0.1 * vnoise(p * 36.0));
+      }
+      vec3 skinColor(vec3 p) { return crepeLayers(p, true); }
+      vec3 fleshColor(vec3 p) { return crepeLayers(p, false); }`,
+  },
+  honeycomb: {
+    sound: 'juicy', name: 'Fresh honeycomb', reaction: 'starry', bounds: [[-1.08, -0.04, -0.82], [1.08, 0.62, 0.82]],
+    sdf: (x, y, z) => sd.roundBox(x, y - 0.28, z, 0.96, 0.27, 0.7, 0.05),
+    look: { roughness: 0.24, clearcoat: 0.82 }, bump: 0.26,
+    glsl: `
+      float hexDist(vec2 p) {
+        p = abs(p);
+        return max(dot(p, normalize(vec2(1.0, 1.73205))), p.x);
+      }
+      float hexGrid(vec2 uv) {
+        vec2 r = vec2(1.0, 1.73205), h = r * 0.5;
+        vec2 a = mod(uv, r) - h, b = mod(uv - h, r) - h;
+        vec2 gv = dot(a, a) < dot(b, b) ? a : b;
+        return 0.5 - hexDist(gv);
+      }
+      vec3 combCol(vec3 p) {
+        float d = hexGrid(p.xz * 7.2);
+        float wall = 1.0 - smoothstep(0.05, 0.11, d);
+        vec3 honey = mix(vec3(0.92, 0.54, 0.04), vec3(1.0, 0.78, 0.14), smoothstep(0.08, 0.42, d));
+        vec3 wax = vec3(0.98, 0.86, 0.42);
+        return mix(honey, wax, wall * 0.85) * (0.94 + 0.1 * vnoise(p * 24.0));
+      }
+      vec3 skinColor(vec3 p) { return combCol(p); }
+      vec3 fleshColor(vec3 p) { return combCol(p) * 1.06; }`,
+  },
+  tanghulu: {
+    sound: 'crisp', name: 'Tanghulu', bounds: [[-1.12, -0.04, -0.68], [1.12, 0.94, 0.68]],
+    sdf(x, y, z) {
+      const b1 = sd.ellipsoid(x + 0.54, y - 0.44, z, 0.42, 0.44, 0.42);
+      const b2 = sd.ellipsoid(x, y - 0.46, z, 0.44, 0.46, 0.44);
+      const b3 = sd.ellipsoid(x - 0.54, y - 0.44, z, 0.42, 0.44, 0.42);
+      const glaze = min(b1, b2, b3) - 0.025;
+      return glaze;
+    },
+    look: { roughness: 0.08, clearcoat: 1.0, envMapIntensity: 1.8 }, bump: 0.04,
+    glsl: `
+      vec3 skinColor(vec3 p) {
+        vec3 g = floor(p * 22.0), f = fract(p * 22.0) - 0.5;
+        vec3 berry = mix(vec3(0.84, 0.05, 0.1), vec3(0.98, 0.16, 0.18), 0.5 + 0.5 * vnoise(p * 12.0));
+        if (hash13(g) < 0.22 && length(f) < 0.2) berry = vec3(0.98, 0.86, 0.34);
+        return mix(berry, vec3(1.0, 0.96, 0.94), 0.14);
+      }
+      vec3 fleshColor(vec3 p) {
+        float d1 = length(p - vec3(-0.54, 0.44, 0.0));
+        float d2 = length(p - vec3(0.0, 0.46, 0.0));
+        float d3 = length(p - vec3(0.54, 0.44, 0.0));
+        float r = min(d1, min(d2, d3));
+        if (r > 0.41) return vec3(0.98, 0.94, 0.86);
+        if (r < 0.14) return vec3(0.99, 0.84, 0.82);
+        return mix(vec3(0.94, 0.14, 0.18), vec3(0.99, 0.44, 0.46), smoothstep(0.36, 0.14, r));
+      }`,
+  },
 };
 OBJECTS.planet = OBJECTS.earth;   // old name

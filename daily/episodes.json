@@ -199,7 +199,7 @@
    "seed": 261150,
    "mode": "standard",
    "scale_fact": "Slicing onion cells fires sulfur tear gas instantly!",
-   "status": "rendered",
+   "status": "approved",
    "planned_at": "2026-12-06T18:40:00+00:00",
    "why": [
     "v2 viral launch lineup: Onion crying gag (proven 1.6M-view archetype)",
@@ -208,7 +208,8 @@
    "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/47870895448",
    "failed_at": "2026-12-06T19:31:00+00:00",
    "release": "ep-2026-12-10",
-   "rendered_at": "2026-12-07T17:11:53+00:00"
+   "rendered_at": "2026-12-07T17:11:53+00:00",
+   "approved_at": "2026-12-07T17:12:43+00:00"
   },
   {
    "date": "2026-12-11",

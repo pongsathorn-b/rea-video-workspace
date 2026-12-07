@@ -9,32 +9,38 @@
   #wrap { position: relative; width: 1080px; height: 1920px; }
   canvas { display: block; }
   .shade { position: absolute; inset: 0; pointer-events: none;
-           background: linear-gradient(rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 18%),
-                       radial-gradient(ellipse 88% 72% at 50% 52%, rgba(0,0,0,0) 58%, rgba(0,0,0,.44) 100%),
-                       linear-gradient(rgba(0,0,0,0) 76%, rgba(0,0,0,.62) 100%); }
-  #name { position: absolute; top: 44px; left: 50%; transform: translateX(-50%); padding: 8px 34px;
-          background: rgba(16,18,22,0.72); border: 2px solid rgba(255,214,92,0.55); border-radius: 999px;
-          font-family: 'Kanit'; font-weight: 600; font-size: 34px; color: #fff; letter-spacing: 2.5px;
-          text-transform: uppercase; white-space: nowrap; box-shadow: 0 6px 20px rgba(0,0,0,0.45); z-index: 6; }
-  #hud { position: absolute; top: 122px; left: 44px; right: 44px; display: flex; justify-content: center; gap: 28px; z-index: 6; }
-  .pill { flex: 1; max-width: 460px; background: rgba(14,16,20,0.74); border: 2px solid rgba(255,255,255,0.16);
-          border-radius: 24px; padding: 12px 22px 14px; text-align: center; box-shadow: 0 8px 24px rgba(0,0,0,0.42); }
-  .pill .n { font-family: 'Kanit'; font-weight: 600; font-size: 74px; color: #fff; line-height: 1.02;
-             text-shadow: 0 3px 12px rgba(0,0,0,0.75); letter-spacing: 0.5px; white-space: nowrap; }
-  .pill .l { font-family: 'Kanit'; font-weight: 600; font-size: 28px; color: #f6b33d; letter-spacing: 2.5px;
-             margin-top: 2px; text-transform: uppercase; }
-  .pill.alert { border-color: rgba(255,96,64,0.8); background: rgba(48,14,12,0.82); }
-  .pill.alert .l { color: #ff6b4a; }
-  #audience { position: absolute; top: 274px; left: 0; width: 1080px; height: 155px; pointer-events: none; z-index: 3; opacity: 0.94; }
-  #chef { position: absolute; left: 22px; bottom: 132px; width: 256px; height: 312px; pointer-events: none; z-index: 7; }
-  #bubble { position: absolute; left: 284px; bottom: 204px; max-width: 608px; padding: 18px 26px;
-            background: rgba(255,252,242,0.96); color: #1d1717; border: 5px solid #241b1a; border-radius: 28px;
-            font-family: 'Kanit'; font-weight: 600; font-size: 38px; line-height: 1.15; letter-spacing: 0.3px;
-            box-shadow: 0 10px 26px rgba(0,0,0,0.48); z-index: 7; opacity: 0; transition: none; }
-  #bubble .tag { display: inline-block; font-size: 22px; letter-spacing: 1.8px; text-transform: uppercase;
-                 background: #e63946; color: #fff; padding: 2px 12px; border-radius: 999px; margin-bottom: 6px; }
-  #bubble.twist { background: #fff0c2; border-color: #d9480f; }
-  #bubble.plasma { background: #0f2533; color: #aef9ff; border-color: #3cf6ff; }
+           background: linear-gradient(rgba(18,8,6,.42) 0%, rgba(0,0,0,0) 16%),
+                       radial-gradient(ellipse 92% 76% at 50% 52%, rgba(0,0,0,0) 64%, rgba(16,6,4,.36) 100%),
+                       linear-gradient(rgba(0,0,0,0) 80%, rgba(16,6,4,.48) 100%); }
+  #name { position: absolute; top: 206px; left: 50%; transform: translateX(-50%); padding: 5px 28px;
+          background: rgba(24,10,8,0.82); border: 2px solid rgba(255,216,120,0.75); border-radius: 999px;
+          font-family: 'Kanit'; font-weight: 600; font-size: 30px; color: #fff8e8; letter-spacing: 2px;
+          text-transform: uppercase; white-space: nowrap; box-shadow: 0 4px 14px rgba(0,0,0,0.65); z-index: 6; }
+  /* Eye-line HUD (y = 260..540px: below YT top UI, right above the knife action) with soft radial scrim for instant legibility */
+  #hud { position: absolute; top: 262px; left: 50%; transform: translateX(-50%); width: 760px; padding: 14px 24px 20px;
+         display: flex; justify-content: center; align-items: flex-start; gap: 56px; z-index: 6; pointer-events: none;
+         background: radial-gradient(ellipse 75% 78% at 50% 48%, rgba(20,8,6,0.78) 0%, rgba(20,8,6,0.45) 55%, rgba(20,8,6,0) 100%); }
+  .stat { display: flex; flex-direction: column; align-items: center; line-height: 0.92; }
+  .stat .n { font-family: 'Kanit'; font-weight: 600; color: #fff; letter-spacing: 0.5px; white-space: nowrap;
+             -webkit-text-stroke: 9px #1a0c0a; paint-order: stroke fill;
+             text-shadow: 0 7px 18px rgba(0,0,0,0.88); }
+  .stat .l { font-family: 'Kanit'; font-weight: 600; font-size: 26px; color: #ffe066; letter-spacing: 2.2px;
+             text-transform: uppercase; margin-top: 8px; padding: 2px 16px; border-radius: 999px;
+             background: rgba(26,10,8,0.88); border: 2px solid rgba(255,214,92,0.55);
+             box-shadow: 0 4px 10px rgba(0,0,0,0.6); }
+  #cuts .n { font-size: 116px; }
+  #cubes .n { font-size: 98px; }
+  #cubes.alert .n { color: #ffdf6b; }
+  #cubes.alert .l { color: #ff7b5c; border-color: rgba(255,107,74,0.8); background: rgba(54,12,10,0.92); }
+  /* YouTube Shorts Safe-Zone Speech Bubble: sits beside Chef Chop's podium, ABOVE bottom UI (bottom: 390px) and LEFT of right buttons */
+  #bubble { position: absolute; left: 420px; bottom: 410px; max-width: 470px; padding: 14px 22px;
+            background: rgba(255,251,240,0.96); color: #241714; border: 4px solid #241714; border-radius: 22px;
+            font-family: 'Kanit'; font-weight: 600; font-size: 31px; line-height: 1.16; text-align: left;
+            box-shadow: 0 10px 26px rgba(0,0,0,0.5); z-index: 7; opacity: 0; pointer-events: none; }
+  #bubble .tag { display: inline-block; font-size: 20px; letter-spacing: 1.8px; text-transform: uppercase;
+                 background: #c92a2a; color: #fff; padding: 2px 12px; border-radius: 999px; margin-right: 10px; vertical-align: middle; }
+  #bubble.twist { background: #fff0c2; border-color: #c93b0e; }
+  #bubble.plasma { background: #0e2230; color: #b8f9ff; border-color: #3cf6ff; }
   #bubble.plasma .tag { background: #00b4d8; color: #051620; }
 </style>
 <script type="importmap">{ "imports": { "three": "../../node_modules/three/build/three.module.js", "three/addons/": "../../node_modules/three/examples/jsm/" } }</script>
@@ -42,32 +48,21 @@
 <body>
 <div id="wrap">
   <div class="shade"></div>
-  <div id="audience"></div>
   <div id="name"></div>
   <div id="hud">
-    <div class="pill" id="cuts"><div class="n">0</div><div class="l">CUTS</div></div>
-    <div class="pill" id="cubes"><div class="n">0</div><div class="l">CUBES</div></div>
+    <div class="stat" id="cuts"><div class="n">0</div><div class="l">CUTS</div></div>
+    <div class="stat" id="cubes"><div class="n">0</div><div class="l">PIECES</div></div>
   </div>
-  <div id="chef"></div>
-  <div id="bubble"><div class="tag" id="btag"></div><div id="btxt"></div></div>
+  <div id="bubble"><span class="tag" id="btag"></span><span id="btxt"></span></div>
 </div>
 <script src="../../engine/lib.js"></script>
 <script type="module">
-// The production template. One engine, any solid object, escalating rounds + Chef Chop mascot + viral story modes.
-//   ?obj=<id>          object from codefilm/objects/objects.js
-//   &preset=daily      rounds/<preset>.json (daily = 5 punchy rounds ~44s; test = 1 round 8s)
-//   &seed=<n>          deterministic variation
-//   &mode=standard|cake|unbreakable|request
-//   &hook=<text>       custom 3-second opening hook
-//   &fact=<text>       real-world scale fact shown at cutaway/climax
-//   &requester=<user>  viewer handle for request mode
-//   &xsec=0.5          cutaway still (thumbnails/checks)
-//   &clean=1           no HUD/mascot/audience (clean 3D thumbnail shots)
+// The production template. One engine, any solid object, escalating rounds inside a warm 3D perspective theater.
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { MarchingCubes } from 'three/addons/objects/MarchingCubes.js';
 import { OBJECTS, GLSL_LIB, noise3 } from '../../objects/objects.js';
-import { renderChefSVG, renderAudienceSVG } from '../../characters/chef-chop.js';
+import { buildTheaterStage, updateTheaterStage } from '../../characters/theater-stage.js';
 
 const params = new URLSearchParams(location.search);
 const OBJ_ID = params.get('obj') || 'watermelon';
@@ -82,11 +77,11 @@ const MODE = params.get('mode') || (OBJ.unbreakable ? 'unbreakable' : 'standard'
 const HOOK_TEXT = params.get('hook') || '';
 const FACT_TEXT = params.get('fact') || '';
 const REQUESTER = params.get('requester') || '';
-const FILL = +(params.get('fill') || 0.72);
+const FILL = +(params.get('fill') || (CLEAN ? 0.72 : 0.44));
 const { clamp, lerp, ease, rng } = CF;
 const MODE_TAG = MODE === 'cake' ? 'REAL OR CAKE?!' : (MODE === 'unbreakable' ? 'UNBREAKABLE?!' : (MODE === 'request' && REQUESTER ? `FOR ${REQUESTER}` : ''));
 document.getElementById('name').textContent = MODE_TAG ? `${OBJ.name} · ${MODE_TAG}` : OBJ.name;
-if (CLEAN) for (const id of ['name', 'hud', 'audience', 'chef', 'bubble']) document.getElementById(id).style.display = 'none';
+if (CLEAN) for (const id of ['name', 'hud', 'bubble']) document.getElementById(id).style.display = 'none';
 
 // ------------------------------------------------------------------ the day's variation (deterministic from the seed)
 const VR = rng(1000 + SEED);
@@ -155,12 +150,14 @@ renderer.localClippingEnabled = true;
 document.getElementById('wrap').prepend(renderer.domElement);
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color('#151714');
+scene.background = new THREE.Color(CLEAN ? '#151714' : '#3a1a16');
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-scene.environmentIntensity = 0.35;
-const camera = new THREE.PerspectiveCamera(30, W / H, 0.1, 80);
-const CAMDIR = new THREE.Vector3(0, 7.6, 9.3).normalize();
+scene.environmentIntensity = 0.38;
+const camera = new THREE.PerspectiveCamera(CLEAN ? 30 : 34, W / H, 0.1, 80);
+const CAMDIR = CLEAN
+  ? new THREE.Vector3(0, 7.6, 9.3).normalize()
+  : new THREE.Vector3(0.0, 5.2, 9.5).normalize();   // warm three-quarter theater camera showing full podium + packed 7-row crowd + sconces!
 
 const key = new THREE.DirectionalLight('#fff0d6', 2.7);
 key.position.set(-3.0 * Math.cos(VAR.light) - 2.6 * Math.sin(VAR.light), 6.0, 2.6 * Math.cos(VAR.light) - 3.0 * Math.sin(VAR.light)).multiplyScalar(FIT);
@@ -200,12 +197,14 @@ const brickTex = canvasTex(1024, 1024, (g, w, h) => {
   }
 }, [3, 2]);
 const wall = new THREE.Mesh(new THREE.PlaneGeometry(16 * FIT, 9 * FIT), new THREE.MeshStandardMaterial({ map: brickTex, roughness: 0.95 }));
-wall.position.set(0, 1.8 * FIT, -3.0 * FIT); wall.receiveShadow = true; scene.add(wall);
+wall.position.set(0, 1.8 * FIT, -3.0 * FIT); wall.receiveShadow = true; wall.visible = CLEAN; scene.add(wall);
 const counter = new THREE.Mesh(new THREE.BoxGeometry(16 * FIT, 1.0, 8 * FIT), new THREE.MeshStandardMaterial({ color: '#242522', roughness: 0.9 }));
-counter.position.set(0, -0.64, 0); counter.receiveShadow = true; scene.add(counter);
+counter.position.set(0, -0.64, 0); counter.receiveShadow = true; counter.visible = CLEAN; scene.add(counter);
 const frame = new THREE.Group();
-frame.rotation.y = VAR.yaw;
+frame.rotation.y = CLEAN ? VAR.yaw : -0.32;
 scene.add(frame);
+const THEATER = buildTheaterStage(scene, frame, FIT, SEED);
+THEATER.setVisible(!CLEAN);
 
 // ------------------------------------------------------------------ materials (colours come from the object's GLSL + optional cake twist & micro-bump)
 const LOOKP = { roughness: 0.5, ...OBJ.look };
@@ -436,6 +435,7 @@ function makeKnife(opacity, blade) {
   bladeMesh.position.z = -0.006; bladeMesh.castShadow = !tr; g.add(bladeMesh);
   const handle = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.11, 0.06), new THREE.MeshStandardMaterial({ color: '#4a2817', roughness: 0.35, transparent: tr, opacity, depthWrite: !tr }));
   handle.position.set(-0.25, 0.24, 0); handle.castShadow = !tr; g.add(handle);
+  g.userData.handle = handle;
   for (const x of [-0.08, -0.25, -0.42]) {
     const rv = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.065, 10),
       new THREE.MeshStandardMaterial({ color: '#d8dce0', metalness: 1, roughness: 0.15, envMap: STEEL_ENV, transparent: tr, opacity, depthWrite: !tr }));
@@ -477,9 +477,17 @@ function setBladePlasma(on) {
 function poseKnife(h, mode, x, y, z = 0) {
   const k = h.children[0];
   h.position.set(x, y, z);
-  if (mode === 'slice') { k.rotation.set(0, -Math.PI / 2, 0); k.position.set(0, 0, -BLADE_S * 0.6); }
-  else if (mode === 'layer') { k.rotation.set(Math.PI / 2, 0, 0); k.position.set(-BLADE_D / 2, 0, 0); }   // flat, edge towards the back
-  else { k.rotation.set(0, Math.PI, 0); k.position.set(0, 0, 0); }
+  if (mode === 'slice') {
+    if (CLEAN) { k.rotation.set(0, -Math.PI / 2, 0); k.position.set(0, 0, -BLADE_S * 0.6); }
+    // In Theater Mode: handle sits at FRONT (+Z, right next to Chef Chop!), blade slices backward across the object!
+    else { k.rotation.set(0, Math.PI / 2, 0); k.position.set(0, 0, BLADE_S * 0.56); }
+  }
+  else if (mode === 'layer') { k.rotation.set(Math.PI / 2, 0, 0); k.position.set(-BLADE_D / 2, 0, 0); }
+  else {
+    // Dice mode: handle on the LEFT (-X, right next to Chef Chop!), blade extends right across the object!
+    if (CLEAN) { k.rotation.set(0, Math.PI, 0); k.position.set(0, 0, 0); }
+    else { k.rotation.set(0, 0, 0); k.position.set(-BLADE_D * 0.92, 0, 0); }
+  }
 }
 
 // ------------------------------------------------------------------ rounds (with optional Unbreakable fail phase at start)
@@ -767,11 +775,15 @@ for (let i = 0; i <= HEAP.N; i += 4) for (let k = 0; k <= HEAP.N; k += 4) {
   if (y > 0.02 * HEAP.peak) heapPts.push(new THREE.Vector3(HEAP.x0 + i * HEAP.dx, y, HEAP.z0 + k * HEAP.dz), new THREE.Vector3(HEAP.x0 + i * HEAP.dx, 0, HEAP.z0 + k * HEAP.dz));
 }
 heapPts.forEach((p) => p.applyMatrix4(frame.matrixWorld));
-const D0 = fitView(LOOK0, surfPts, FILL, 0.52);
-const D1 = fitView(LOOK1, heapPts, Math.min(0.84, FILL + 0.08), 0.52);
-// bias camera look slightly higher in world Y so the 3D subject projects cleanly into the middle-lower safe band (never colliding with top HUD)
+let D0 = fitView(LOOK0, surfPts, FILL, CLEAN ? 0.52 : 0.42);
+let D1 = fitView(LOOK1, heapPts, Math.min(0.84, FILL + 0.08), CLEAN ? 0.52 : 0.42);
+// Theater wide composition: full 3D golden podium + Chef Chop on left, object hero right-of-center, 7 packed rows + warm sconces behind!
 if (!CLEAN) {
+  D0 *= 1.52;
+  D1 *= 1.46;
+  LOOK0.x -= 0.56 * FIT;
   LOOK0.y += 0.22 * FIT;
+  LOOK1.x -= 0.56 * FIT;
   LOOK1.y += 0.20 * FIT;
 }
 
@@ -786,7 +798,7 @@ function strokeAt(tt, RD) {
     }
     const t0 = k === 1 ? 0 : sliceTime(k - 1, RD), t1 = sliceTime(k, RD), dt = k === 1 ? 1 : t1 - t0;
     const ph = clamp((tt - t0) / (t1 - t0));
-    const top = YTOP + Math.min(0.5, 0.06 + 1.3 * dt);
+    const top = YTOP + Math.min(CLEAN ? 0.5 : 0.32, 0.06 + 0.9 * dt);
     const x = k === 1 ? lerp(XMAXf + 0.3, sliceX(1, RD), ease.inOutSine(clamp(ph * 1.5))) : lerp(sliceX(k - 1, RD), sliceX(k, RD), ease.inOutSine(clamp(ph * 1.6)));
     return { mode: 'slice', x, y: top * Math.pow(Math.sin(Math.PI * ph), 0.6), dt };
   }
@@ -815,7 +827,7 @@ function strokeAt(tt, RD) {
 function applyStroke(h, st) {
   if (st.mode === 'slice') poseKnife(h, 'slice', st.x, st.y);
   else if (st.mode === 'layer') poseKnife(h, 'layer', 0, st.y, st.z);
-  else poseKnife(h, 'dice', BLADE_D / 2 + st.slide, st.y, st.z);
+  else poseKnife(h, 'dice', (CLEAN ? BLADE_D / 2 : BLADE_D * 0.42) + st.slide, st.y, st.z);
 }
 const setOpacity = (h, a, solid) => h.children[0].traverse((o) => { if (o.material) { o.material.opacity = a; o.material.transparent = !solid; o.material.depthWrite = solid; } });
 
@@ -824,7 +836,7 @@ const fmt = (v) => Math.round(v).toLocaleString('en-US');
 const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e3 = new THREE.Euler(), p3 = new THREE.Vector3(), s3 = new THREE.Vector3();
 const elCuts = document.querySelector('#cuts .n'), elCubes = document.querySelector('#cubes .n');
 const elCubesLabel = document.querySelector('#cubes .l'), elCubesPill = document.getElementById('cubes');
-const elChef = document.getElementById('chef'), elAudience = document.getElementById('audience');
+const elName = document.getElementById('name');
 const elBubble = document.getElementById('bubble'), elBTag = document.getElementById('btag'), elBTxt = document.getElementById('btxt');
 const LOOK = new THREE.Vector3();
 
@@ -836,12 +848,14 @@ function defaultHook() {
   return { tag: 'INFINITE SLICE', text: `Watch ${OBJ.name} hit 100M+ cubes!`, cls: '' };
 }
 
-let lastChefKey = '', lastAudKey = '';
-function updateStoryUI(t, RD, tau, { isUnb, plasmaOn, hits, revealedCake, finalPhase, totalCuts }) {
-  if (CLEAN) return;
+function updateStoryUI(t, RD, tau, { isUnb, plasmaOn, hits, revealedCake, finalPhase, totalCuts, handlePos = null }) {
+  if (CLEAN) { updateTheaterStage(THEATER, t, { clean: true }); return; }
   const intensity = clamp(RD.i / Math.max(1, ROUNDS.length - 1), 0, 1);
-  let expr = 'confident', emoji = '🔥', showEmoji = intensity > 0.5;
+  let expr = 'confident', mood = intensity > 0.55 ? 'hype' : 'calm';
   let tag = '', text = '', cls = '';
+
+  const rLabel = isUnb ? 'STEEL TEST' : (plasmaOn ? `PLASMA R${RD.i}` : `ROUND ${RD.i + 1}`);
+  elName.textContent = MODE_TAG ? `${OBJ.name} · ${MODE_TAG} · ${rLabel}` : `${OBJ.name} · ${rLabel}`;
 
   if (t < 3.1 && !isUnb) {
     const h = defaultHook();
@@ -850,25 +864,25 @@ function updateStoryUI(t, RD, tau, { isUnb, plasmaOn, hits, revealedCake, finalP
 
   if (isUnb) {
     if (hits === 0) {
-      expr = 'confident'; tag = 'IMPOSSIBLE TEST'; text = `Can steel cut ${OBJ.name}?!`; cls = 'twist';
+      expr = 'confident'; mood = 'calm'; tag = 'IMPOSSIBLE TEST'; text = `Can steel cut ${OBJ.name}?!`; cls = 'twist';
     } else if (hits < 6) {
-      expr = 'shock'; emoji = '😱'; showEmoji = true;
+      expr = 'shock'; mood = 'shock';
       tag = '0 CUTS?!'; text = `Wait… the blade is chipping!!`; cls = 'twist';
     } else {
-      expr = 'angry'; emoji = '💀'; showEmoji = true;
+      expr = 'angry'; mood = 'shock';
       tag = 'CLEAVER BROKEN'; text = `Steel failed! Bringing out PLASMA BLADE ⚡`; cls = 'plasma';
     }
   } else if (plasmaOn) {
     expr = finalPhase ? 'cheer' : 'starry';
-    emoji = '⚡'; showEmoji = true;
+    mood = finalPhase ? 'cheer' : 'hype';
     if (RD.i === 1 && tau < 3.4) {
       tag = 'PLASMA BLADE ⚡'; text = `NOW it cuts like butter!!`; cls = 'plasma';
     } else if (finalPhase) {
-      tag = 'UNBREAKABLE? NOPE!'; text = `${fmt(totalCuts)} plasma cuts! Drop what's next 👇`; cls = 'plasma';
+      tag = 'UNBREAKABLE? NOPE!'; text = `${fmt(totalCuts)} plasma cuts! Comment what's next 👇`; cls = 'plasma';
     }
   } else if (MODE === 'cake' && revealedCake) {
     expr = finalPhase ? 'cheer' : 'shock';
-    emoji = '🍰'; showEmoji = true;
+    mood = finalPhase ? 'cheer' : 'shock';
     if (RD.i === 0 || (RD.i === 1 && tau < 3.5)) {
       tag = 'PLOT TWIST!!'; text = `WAIT… IT WAS CAKE?! 🍰`; cls = 'twist';
     } else if (finalPhase) {
@@ -876,15 +890,15 @@ function updateStoryUI(t, RD, tau, { isUnb, plasmaOn, hits, revealedCake, finalP
     }
   } else {
     if (OBJ.reaction === 'cry' && (RD.i >= 1 || tau > 2.2)) {
-      expr = 'cry'; emoji = '😭'; showEmoji = true;
+      expr = 'cry'; mood = 'cry';
       if (RD.i === 1 && tau < 3.8) { tag = 'ONION EYES 😭'; text = `I can't stop crying… keep chopping!!`; }
       else if (RD.i >= ROUNDS.length - 2 && tau < 3.5) { tag = 'SEND HELP 🧅'; text = `Even the front row is crying!!`; }
     } else if (OBJ.reaction === 'starry' && RD.i >= 1) {
-      expr = 'starry'; emoji = '✨'; showEmoji = true;
+      expr = 'starry'; mood = 'hype';
     } else if (finalPhase) {
-      expr = 'cheer'; emoji = '🤯'; showEmoji = true;
+      expr = 'cheer'; mood = 'cheer';
     } else if (RD.i >= ROUNDS.length - 2) {
-      expr = 'sweat'; emoji = '🔥'; showEmoji = true;
+      expr = 'sweat'; mood = 'hype';
     } else if (RD.i >= 1) {
       expr = 'focused';
     }
@@ -895,18 +909,7 @@ function updateStoryUI(t, RD, tau, { isUnb, plasmaOn, hits, revealedCake, finalP
     }
   }
 
-  // quantize mascot & audience animation to 10 Hz (3x fewer SVG DOM reparses per second, smooth cartoon 10fps feel!)
-  const tQ = Math.round(t * 10) / 10;
-  const chefKey = `${tQ}|${expr}|${intensity.toFixed(2)}|${plasmaOn}`;
-  if (chefKey !== lastChefKey) {
-    lastChefKey = chefKey;
-    elChef.innerHTML = renderChefSVG(tQ, { expr, intensity, chopPhase: tQ * (2 + 5 * intensity), plasma: plasmaOn });
-  }
-  const audKey = `${Math.round(t * 8)}|${isUnb}|${finalPhase}|${emoji}|${showEmoji}`;
-  if (audKey !== lastAudKey) {
-    lastAudKey = audKey;
-    elAudience.innerHTML = renderAudienceSVG(tQ, { hype: isUnb ? 0.85 : (finalPhase ? 0.95 : intensity * 0.8), reactionEmoji: emoji, showEmoji });
-  }
+  updateTheaterStage(THEATER, t, { expr, mood, intensity, plasma: plasmaOn, clean: false, handlePos });
   if (text) {
     elBTag.textContent = tag;
     elBTxt.textContent = text;
@@ -953,6 +956,9 @@ function seek(t) {
     }
     poseKnife(KN.slice.knife, 'slice', Math.sin(nextK * 1.7) * 0.16 * XEXT, lift);
     setOpacity(KN.slice.knife, 1, true);
+    KN.slice.knife.updateMatrixWorld(true);
+    const unbHandlePos = new THREE.Vector3();
+    KN.slice.knife.children[0].userData.handle.getWorldPosition(unbHandlePos);
 
     // spark & steel-chip burst
     sparkMesh.visible = hits > 0;
@@ -967,14 +973,14 @@ function seek(t) {
     }
     sparkMesh.instanceMatrix.needsUpdate = true;
     cubes.visible = false; cubesFine.visible = false; heapMesh.visible = false;
-    updateStoryUI(t, RD, tau, { isUnb: true, plasmaOn: false, hits, revealedCake: false, finalPhase: false, totalCuts: 0 });
+    updateStoryUI(t, RD, tau, { isUnb: true, plasmaOn: false, hits, revealedCake: false, finalPhase: false, totalCuts: 0, handlePos: unbHandlePos });
     renderer.render(scene, camera);
     return;
   }
 
   sparkMesh.visible = false;
   elCubesPill.classList.remove('alert');
-  elCubesLabel.textContent = 'CUBES';
+  elCubesLabel.textContent = 'PIECES';
 
   const D = roundData(RD);
   U.uSlices.value = RD.slice + 1;
@@ -1004,10 +1010,16 @@ function seek(t) {
   const st = strokeAt(tau, RD);
   const active = !XSEC && tau < DSTART(RD) + RD.Td + 0.6;
   const blur = clamp((0.14 - st.dt) / 0.12);
+  let activeHandlePos = null;
   for (const mode of ['slice', 'layer', 'dice']) {
     const K = KN[mode], on = active && st.mode === mode;
     K.knife.visible = on;
-    if (on) { applyStroke(K.knife, st); setOpacity(K.knife, 1 - 0.35 * blur, blur < 0.7); }
+    if (on) {
+      applyStroke(K.knife, st); setOpacity(K.knife, 1 - 0.35 * blur, blur < 0.7);
+      K.knife.updateMatrixWorld(true);
+      activeHandlePos = new THREE.Vector3();
+      K.knife.children[0].userData.handle.getWorldPosition(activeHandlePos);
+    }
     K.ghosts.forEach((g, i) => {
       const gs = on && blur > 0.15 ? strokeAt(tau - (i + 1) * 0.004 * (1 + 2.5 * blur), RD) : null;
       g.visible = !!gs && gs.mode === mode;
@@ -1049,7 +1061,7 @@ function seek(t) {
 
   const revealedCake = MODE === 'cake' && (RD.i > 0 || nd > 0);
   const finalPhase = RD.i === ROUNDS.length - 1 && tau > RD.act - 0.4;
-  updateStoryUI(t, RD, tau, { isUnb: false, plasmaOn, hits: 0, revealedCake, finalPhase, totalCuts: ns + nl + nd });
+  updateStoryUI(t, RD, tau, { isUnb: false, plasmaOn, hits: 0, revealedCake, finalPhase, totalCuts: ns + nl + nd, handlePos: activeHandlePos });
   renderer.render(scene, camera);
 }
 

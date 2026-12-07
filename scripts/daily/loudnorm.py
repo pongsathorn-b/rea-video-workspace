@@ -7,7 +7,7 @@ Pass 1 measures, pass 2 applies a linear gain with those numbers (no pumping).
 import json, re, subprocess, sys
 
 src, dst = sys.argv[1:3]
-TARGET = 'I=-14:TP=-1.5:LRA=11'
+TARGET = 'I=-14:TP=-2.2:LRA=11'
 err = subprocess.run(['ffmpeg', '-hide_banner', '-i', src, '-af', f'loudnorm={TARGET}:print_format=json', '-f', 'null', '-'],
                      capture_output=True, text=True).stderr
 m = json.loads(re.search(r'\{[^{}]*"input_i"[^{}]*\}', err, re.S).group(0))

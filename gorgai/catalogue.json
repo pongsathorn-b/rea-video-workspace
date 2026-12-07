@@ -85,6 +85,37 @@
       "scene": {"sign": "วัดยักษ์", "accent": "#4cae5b", "actor_a": "#4cae5b", "robe_a": "#b8323a", "actor_b": "#e0563f", "robe_b": "#2f5fb0"}
     },
     {
+      "slug": "giant-longan",
+      "line_th": "ยักษ์ใหญ่ไล่ยักษ์เล็กยักษ์เล็กไล่ยักษ์ใหญ่",
+      "line2_th": "ลิงใหญ่ยกลำไยเล็กลิงเล็กยกลำไยใหญ่",
+      "line_rom": "Yak yai lai yak lek, yak lek lai yak yai!",
+      "line2_rom": "Ling yai yok lam-yai lek, ling lek yok lam-yai yai!",
+      "line_en": "Big monkey lifts the small longan, small monkey lifts the big longan!",
+      "emoji": "👹🐒😂",
+      "words": [
+        {"rom": "Yak", "th": "ยักษ์", "en": "Giant", "syl": [0], "sep": " "},
+        {"rom": "yai", "th": "ใหญ่", "en": "Big", "syl": [1], "sep": " "},
+        {"rom": "lai", "th": "ไล่", "en": "Chase", "syl": [2], "sep": " "},
+        {"rom": "yak", "th": "ยักษ์", "en": "Giant", "syl": [3], "sep": " "},
+        {"rom": "lek", "th": "เล็ก", "en": "Small", "syl": [4], "sep": ", "},
+        {"rom": "yak", "th": "ยักษ์", "en": "Giant", "syl": [5], "sep": " "},
+        {"rom": "lek", "th": "เล็ก", "en": "Small", "syl": [6], "sep": " "},
+        {"rom": "lai", "th": "ไล่", "en": "Chase", "syl": [7], "sep": " "},
+        {"rom": "yak", "th": "ยักษ์", "en": "Giant", "syl": [8], "sep": " "},
+        {"rom": "yai", "th": "ใหญ่", "en": "Big", "syl": [9], "sep": "!"}
+      ],
+      "trap": {"q": "Big? Chase?", "rom": "Yai ≠ Lai", "th": "ใหญ่ ≠ ไล่", "explain": "ใหญ่ (yai) = big, ไล่ (lai) = chase. And in line two the monkeys swap big and small longan.", "comment": "Which monkey got the big longan by the 3rd time? 👹🐒😂"},
+      "fail_line": {"rom": "Ling lek yok lam-yai yai... ling yai... lek...?", "th": "ลิงเล็กยกลำไยใหญ่ลิงใหญ่ยกลำไยเล็ก?!"},
+      "verse": [
+        "Big giant chases small giant round the temple gate",
+        "Big monkey grabs the small longan, small monkey takes the big one late",
+        "Swap them round three times and your tongue will flip",
+        "Tried it three times fast and my tongue lost the fight"
+      ],
+      "theme": "chase-ring",
+      "scene": {"sign": "วัดยักษ์", "accent": "#e8a317", "actor_a": "#4cae5b", "robe_a": "#b8323a", "actor_b": "#9c6b42", "robe_b": "#2f5fb0"}
+    },
+    {
       "slug": "clam-bear",
       "line_th": "ยายมีเลี้ยงหอยยายมอยเลี้ยงหมี",
       "line2_th": "วันดีคืนดีหอยยายมีกัดหมียายมอย",
@@ -188,13 +219,15 @@
         "Tried it three times fast and my tongue lost the fight"
       ],
       "theme": "market-stage",
-      "scene": {"sign": "ผ้าไหมไทย", "accent": "#ff4fa3", "actor_color": "#9b59d0", "prop_a": "#ff6fae", "prop_b": "#ff7a2f"}
+      "scene": {"sign": "ผ้าไหมไทย", "accent": "#ff4fa3", "actor_color": "#9b59d0", "prop_a": "#ff6fae", "prop_b": "#ff7a2f", "story": "silk-fire"}
     },
     {
       "slug": "taro-yam",
       "line_th": "กินมันติดเหงือกกินเผือกติดฟัน",
       "line_rom": "Kin man tit ngueak, kin phueak tit fan!",
-      "line_en": "(eat yam it sticks to your gums, eat taro it sticks to your teeth)",
+      "line2_th": "กินทั้งมันกินทั้งเผือกติดทั้งเหงือกติดทั้งฟัน",
+      "line2_rom": "Kin thang man kin thang phueak, tit thang ngueak tit thang fan!",
+      "line_en": "Eat both, and it sticks to both your gums and your teeth!",
       "emoji": "🍠🦷😂",
       "words": [
         {"rom": "Kin", "th": "กิน", "en": "Eat", "syl": [0], "sep": " "},
@@ -210,12 +243,12 @@
       "fail_line": {"rom": "Kin man tit PHUEAK... kin ngueak...?", "th": "กินมันติดเผือกกินเหงือก?!"},
       "verse": [
         "Roasted yam and taro from the street cart late at night",
-        "Sticky on your teeth while you try to say it right",
-        "Ngueak starts with ng, bruv that sound is wild",
+        "Yam sticks to your gums and taro sticks to your teeth",
+        "Eat the both of them and bruv you cannot speak",
         "Tried it three times fast and my tongue lost the fight"
       ],
       "theme": "fruit-stall",
-      "scene": {"sign": "มันเผา-เผือกปิ้ง", "accent": "#b57cff", "actor_color": "#d97b38", "prop_a": "#e08c3b", "prop_b": "#a478d6"}
+      "scene": {"sign": "มันเผา-เผือกปิ้ง", "accent": "#b57cff", "actor_color": "#d97b38", "prop_a": "#e08c3b", "prop_b": "#a478d6", "story": "yam-taro"}
     },
     {
       "slug": "ranong-rayong",

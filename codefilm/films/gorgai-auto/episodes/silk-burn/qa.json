@@ -1,0 +1,63 @@
+{
+  "slug": "silk-burn",
+  "checked_at": "2026-12-07T16:34:46+00:00",
+  "ok": true,
+  "checks": [
+    {
+      "check": "video file exists",
+      "ok": true,
+      "detail": "/Users/pongsathorn/.gemini/antigravity/scratch/rea-video-gorgai/media/silk-burn.mp4"
+    },
+    {
+      "check": "cover file exists",
+      "ok": true,
+      "detail": "/Users/pongsathorn/.gemini/antigravity/scratch/rea-video-gorgai/media/silk-burn-cover.jpg"
+    },
+    {
+      "check": "file size <= 65 MB",
+      "ok": true,
+      "detail": "38.1 MB"
+    },
+    {
+      "check": "video 1080x1920 h264",
+      "ok": true,
+      "detail": "h264 1080x1920"
+    },
+    {
+      "check": "duration 30-85s",
+      "ok": true,
+      "detail": "76.00s"
+    },
+    {
+      "check": "audio aac stereo 48k",
+      "ok": true,
+      "detail": "aac 2ch 48000"
+    },
+    {
+      "check": "loudness -14 LUFS +-2.0",
+      "ok": true,
+      "detail": "-13.96 LUFS"
+    },
+    {
+      "check": "true peak <= -0.9 dBTP",
+      "ok": true,
+      "detail": "-1.34 dBTP"
+    },
+    {
+      "check": "no black frames",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "no frozen picture",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "contact sheet generated",
+      "ok": true,
+      "detail": "/Users/pongsathorn/.gemini/antigravity/scratch/rea-video-gorgai/codefilm/films/gorgai-auto/episodes/silk-burn/contact.jpg"
+    }
+  ],
+  "vision": null
+}

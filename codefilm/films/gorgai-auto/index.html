@@ -469,6 +469,242 @@ if (THEME === 'clam-bear') {
       if (p.spin) p.m.rotation.y = bt * Math.PI * 0.5 * g;
     });
   });
+
+  // ---- story (taro-yam): customer chews sticky yam/taro -> cards react -> build-up pile + puffed cheeks -> glued-mouth party -> yam flies at the DJ
+  if (SC.story === 'yam-taro') {
+    const cust = makeChar({ shirt: '#4fc3f7', pants: '#3a3250', hair: '#2b1f1a', skin: '#d49a6a' });
+    cust.root.position.set(-0.8, 0, 1.55); cust.root.rotation.y = 0.2;
+    const gum = box(0.3, 0.09, 0.04, '#ff7aa8', 0, 0.2, 0.46, cust.head, false), teeth = box(0.3, 0.07, 0.04, '#ffffff', 0, 0.15, 0.47, cust.head, false);
+    const gooA = box(0.13, 0.13, 0.1, '#e08c3b', 0.08, 0.2, 0.5, cust.head, false), gooB = box(0.13, 0.13, 0.1, '#a478d6', -0.08, 0.15, 0.51, cust.head, false);
+    [gum, teeth, gooA, gooB].forEach((m) => { m.visible = false; });
+    box(0.14, 0.14, 0.4, '#e08c3b', 0, -0.72, 0.22, cust.handR, false); // yam in his hand
+    const strA = box(0.06, 0.06, 1, '#f2b25c', 0, 0, 0, scene, false), strB = box(0.06, 0.06, 1, '#c9a0ff', 0, 0, 0, scene, false);
+    const bigYam = box(0.75, 0.42, 0.42, '#e08c3b', -1.4, 2.15, 1.7, scene, false), bigTaro = box(0.52, 0.52, 0.52, '#a478d6', 0.1, 2.15, 1.7, scene, false);
+    bigYam.visible = bigTaro.visible = false;
+    const pile = [];
+    for (let i = 0; i < 16; i++) { const c = box(0.2, 0.16, 0.2, i % 2 ? '#e08c3b' : '#a478d6', -1.45 + (i % 6) * 0.26, 0.08 + Math.floor(i / 6) * 0.17, 2.15 + (i % 2) * 0.22, scene); c.visible = false; pile.push(c); }
+    const shot = box(0.3, 0.2, 0.3, '#e08c3b', 0, -9, 0, scene, false); shot.visible = false; // the yam that flies at the DJ
+    const Va = new THREE.Vector3(), Vb = new THREE.Vector3(), Vd = new THREE.Vector3();
+    const strand = (m, a, b, th = 1) => { m.visible = true; m.position.copy(a).add(b).multiplyScalar(0.5); m.scale.set(th, th, Math.max(0.01, a.distanceTo(b))); m.lookAt(b); };
+    const sm2 = (x) => x * x * (3 - 2 * x);
+    const T_DROP = S.drop_t ?? 36, T_FAIL = S.fail ? S.fail[0] : 72.8;
+    // ---- the giant mouth (set at x = MX): the cards, the build-up avalanche and the club party happen INSIDE the customer's mouth
+    const MX = 40, mouth = grp(scene, MX, 0, 0);
+    const T_IN = 20.2, T_OUT = T_FAIL - 0.8;
+    box(5.2, 0.5, 16, '#ff8fb0', 0, 0.25, 0, mouth);                       // tongue
+    for (const sx of [-1, 1]) {
+      box(1.8, 0.7, 16, '#e0607f', sx * 3.45, 0.35, 0, mouth);              // lower gums
+      box(0.5, 6.4, 16, '#d95f7a', sx * 4.3, 3.2, 0, mouth);                // cheeks
+    }
+    box(9.2, 0.7, 16, '#c94d6b', 0, 6.05, 0, mouth);                       // upper gum / ceiling
+    box(9.2, 6.8, 0.5, '#2a0a1c', 0, 3.2, -8.2, mouth);                    // throat
+    box(9.2, 6.8, 0.5, '#d95f7a', 0, 3.2, 9.6, mouth);                     // wall behind the camera
+    const uvula = grp(mouth, 0, 5.7, -7.5); box(0.6, 1.3, 0.6, '#e8506e', 0, -0.65, 0, uvula);
+    const molars = [];
+    for (let r = 0; r < 2; r++) for (const sx of [-1, 1]) for (let q = 0; q < 8; q++) {
+      const m = new THREE.MeshLambertMaterial({ color: '#fffdf5', emissive: '#000000' });
+      molars.push(box(0.95, 1.5, 1.2, m, sx * 2.85, r ? 5.05 : 1.0, -6.6 + q * 1.9, mouth, false));
+    }
+    box(0.85, 1.5, 0.9, '#a478d6', -2.85, 1.15, -2.0, mouth);              // taro stuck between the lower teeth
+    const gumYam = box(1.3, 1.0, 0.9, '#e08c3b', -1.6, 5.2, -1.6, mouth); // yam stuck on the upper gum
+    const vStr = [], hStr = [];
+    for (let q = 0; q < 6; q++) vStr.push(box(0.09, 3.2, 0.09, '#f2b25c', -2.0 + q * 0.34, 3.5, -1.6 + (q % 2) * 0.25, mouth, false));
+    for (let q = 0; q < 4; q++) hStr.push(box(5.7, 0.09, 0.09, q % 2 ? '#c9a0ff' : '#f2b25c', 0, 2.4 + q * 0.5, -2.4 - q * 0.7, mouth, false));
+    const popY = box(1.1, 0.6, 0.6, '#e08c3b', -0.9, 1.1, 1.6, mouth, false), popT = box(0.8, 0.8, 0.8, '#a478d6', 0.9, 1.1, 1.6, mouth, false);
+    popY.visible = popT.visible = false;
+    const club = new THREE.PointLight('#ff6fae', 1.2, 16); club.position.set(MX, 3.2, 0.5); scene.add(club);
+    const mAmb = new THREE.AmbientLight('#ffc4d8', 0); scene.add(mAmb); // fills the cavern so it never reads as dark
+    const crn = rng(7), chunks = [];
+    for (let q = 0; q < 46; q++) {
+      const big = q === 0, a = crn() * Math.PI * 2, rr = Math.sqrt(crn()) * 1.7;
+      chunks.push({ m: box(big ? 1.1 : 0.42, big ? 0.6 : 0.3, big ? 0.7 : 0.42, q % 2 ? '#e08c3b' : '#a478d6', 0, -30, 0, mouth, false),
+        ts: big ? T_IN + 0.5 : 29.0 + (q - 1) * 0.155, x0: (crn() - 0.5) * 4, lx: Math.cos(a) * rr, lz: -1.4 + Math.sin(a) * rr, rest: big ? 0.95 : 0.6 + 0.9 * (1 - rr / 1.7) * (q / 46), dur: 0.8 + crn() * 0.25 });
+    }
+    const inMouth = (t) => t >= T_IN && t < T_OUT;
+    const conf = [];
+    for (let q = 0; q < 40; q++) conf.push({ m: box(0.16, 0.16, 0.05, ['#ff6fae', '#ffd23f', '#7ff2ff', '#b57cff', '#8de06a'][q % 5], 0, -30, 0, mouth, false), x: (crn() - 0.5) * 6.4, z: -5 + crn() * 11, ph: crn(), sp: 0.5 + crn() * 0.6 });
+    window.ytFlash = (t) => {
+      const f = (a, b, c, d) => (t < a ? 0 : t < b ? (t - a) / (b - a) : t < c ? 1 : t < d ? 1 - (t - c) / (d - c) : 0);
+      return Math.max(f(T_IN - 0.65, T_IN - 0.05, T_IN + 0.05, T_IN + 0.45), f(T_OUT - 0.5, T_OUT - 0.02, T_OUT + 0.05, T_OUT + 0.45));
+    };
+    const cardCam = { G0: [[0, 2.4, 6.6], [0, 2.2, -2], 55], G1: [[1.8, 1.5, 3.6], [0, 0.9, 0.8], 48], G2: [[0, 3.2, 5.0], [0, 3.3, -4], 60],
+      G3: [[0.2, 1.3, 3.6], [-1.6, 5.0, -1.6], 55], G4: [[-1.8, 1.5, 3.6], [0, 0.9, 0.8], 48], G5: [[1.4, 1.3, 2.4], [-2.85, 1.2, -2.0], 52], G_TRAP: [[0, 2.1, 5.6], [0, 2.0, -3], 55] };
+    window.ytCam = (t) => {
+      if (t >= 12.9 && t < 17.9) return { p: [-0.3, 1.9, 5.0], l: [-0.8, 1.55, 1.5], fov: 38 };
+      if (t >= 17.9 && t < T_IN) { const u = sm2(clamp((t - 17.9) / (T_IN - 17.9 - 0.05))); return { p: [lerp(-0.3, -0.8, u), lerp(1.9, 1.62, u), lerp(5.0, 1.9, u)], l: [-0.8, lerp(1.55, 1.6, u), 1.55], fov: lerp(38, 62, u) }; }
+      if (inMouth(t)) {
+        if (t < 29.0) {
+          let pick = 'G0';
+          for (const id of ['G5', 'G4', 'G3', 'G2', 'G1', 'G0']) { const c = S.cards.find((x) => x.id === id); if (c && t >= c.t0) { pick = id; break; } }
+          if (t >= 27.97) pick = 'G_TRAP';
+          const [pp, ll, f] = cardCam[pick];
+          const c = S.cards.find((x) => x.id === pick), u = c ? clamp((t - c.t0) / Math.max(0.1, c.t1 - c.t0)) : 0;
+          return { p: [MX + pp[0] + lerp(-0.25, 0.25, u), pp[1], pp[2] - u * 0.5], l: [MX + ll[0], ll[1], ll[2]], fov: f };
+        }
+        if (t < T_DROP) {
+          const k = clamp((t - 29.0) / (T_DROP - 29.0)), sh2 = 0.02 + 0.09 * k;
+          return { p: [MX + 1.6 + Math.sin(t * 47) * sh2, 1.5 + Math.cos(t * 41) * sh2, 4.2 - k * 0.8], l: [MX, 1.0 + k * 0.5, -1.2], fov: 50 };
+        }
+        const seg = Math.floor((t - T_DROP) / 3.55) % 5, u = ((t - T_DROP) % 3.55) / 3.55, DJx = MX, DJz = 0.55;
+        if (seg === 0) { const a = lerp(-0.7, 0.7, u); return { p: [DJx + Math.sin(a) * 3.6, 1.9, DJz + Math.cos(a) * 3.6], l: [DJx, 1.5, DJz], fov: 46 }; }
+        if (seg === 1) return { p: [DJx, lerp(0.8, 1.2, u), 4.3], l: [DJx, 2.1, DJz], fov: 52 };
+        if (seg === 2) return { p: [DJx - 3.0, 1.6, lerp(2.4, 1.6, u)], l: [DJx, 1.6, DJz], fov: 46 };
+        if (seg === 3) return { p: [DJx + lerp(-0.6, 0.6, u), lerp(4.6, 3.6, u), 4.2], l: [DJx, 1.0, DJz], fov: 50 };
+        return { p: [DJx, 2.6, lerp(7.4, 6.4, u)], l: [DJx, 2.0, 0], fov: 55 };
+      }
+      if (t >= T_OUT) return { p: [0.1, 2.0, 7.6], l: [0.1, 1.5, 0.6], fov: 46 };
+      return null;
+    };
+
+    animHooks.push((t, bt, g) => {
+      const cu = (id) => { const c = S.cards.find((x) => x.id === id); return c && t >= c.t0 && t < c.t1 ? (t - c.t0) / (c.t1 - c.t0) : -1; };
+      const bS = Math.sin(bt * Math.PI * 2), bA = Math.abs(bS);
+      const COVER_ = typeof COVER !== 'undefined' && COVER;
+      const build = clamp((t - 28.9) / (T_DROP - 28.9)), party = t >= T_DROP && t < T_FAIL - 0.6, post = t >= T_FAIL - 0.6;
+      const speed = t >= 28.9 && t < T_DROP ? 2 : 1;
+      // chewing / biting on the beat (faster in the build-up), cheeks puff during build-up and stay puffed until the payoff
+      const chew = 0.5 + 0.5 * Math.sin(bt * Math.PI * 2 * speed);
+      let puff = t < 28.9 ? 0 : t < T_FAIL + 0.1 ? sm2(build) : 0;
+      let open = chew * 0.6, armR = -1.1 - chew * 1.2, y = 0, lean = 0, headY = 0;
+      let showGum = false, showTeeth = false;
+      const gE = cu('G0'), gY = cu('G1'), gS = cu('G2'), gG = cu('G3'), gT = cu('G4'), gD = cu('G5');
+      if (gE >= 0) { lean = 0.35; open = 1; armR = -2.4; }                               // Eat: big bite
+      if (gY >= 0) { y = Math.abs(Math.sin(gY * Math.PI * 3)) * 0.25; }                  // Yam: hops while the big yam pops
+      if (gS >= 0) { armR = -0.5; lean = -0.2; open = 0.2; }                              // Stick: arm pulls the string long
+      if (gG >= 0) { open = 2.2; showGum = true; lean = -0.1; }                           // Gums: mouth wide, yam stuck on gums
+      if (gT >= 0) { y = Math.abs(Math.sin(gT * Math.PI * 3)) * 0.25; }                   // Taro: hops
+      if (gD >= 0) { open = 2.2; showTeeth = true; lean = -0.1; }                         // Teeth: mouth wide, taro stuck on teeth
+      if (party) { open = 0.1; armR = -2.5 + bS * 0.7; y = bA * 0.22; headY = Math.sin(bt * Math.PI) * 0.3; lean = bS * 0.08; }
+      if (t >= T_FAIL - 1.6 && t < T_FAIL - 0.6) { open = 0.1; y = bA * 0.1; }
+      if (post) { const u = clamp((t - (T_FAIL - 0.6)) / 0.6); open = 1.4 * (1 - u) + 0.6 * Math.abs(Math.sin(t * 14)); armR = -2.6; y = Math.abs(Math.sin((t - T_FAIL) * 7)) * 0.3; }
+      cust.root.position.y = y;
+      cust.head.rotation.x = lean; cust.head.rotation.y = headY; cust.head.scale.set(1 + 0.4 * puff, 1, 1 + 0.15 * puff);
+      cust.mouth.scale.set(1, 1 + 2.4 * open, 1);
+      cust.armR.rotation.x = armR; cust.armL.rotation.x = party ? -2.5 - bS * 0.7 : -0.25 + Math.sin(bt * Math.PI) * 0.15;
+      cust.legL.rotation.x = party ? bS * 0.5 : 0; cust.legR.rotation.x = party ? -bS * 0.5 : 0;
+      gum.visible = gooA.visible = showGum; teeth.visible = gooB.visible = showTeeth;
+      // strings: hand->mouth while eating and on the Stick card, mouth->stall while the mouth is glued (build-up + party)
+      cust.mouth.getWorldPosition(Va); cust.handR.getWorldPosition(Vb);
+      const eating = (t >= 12.9 && t < 20.3) || gS >= 0 || (t >= 0.5 && t < 11.3);
+      if (eating) strand(strA, Vb, Va, 1 + 0.4 * Math.abs(Math.sin(bt * Math.PI))); else strA.visible = false;
+      if (build > 0 && t < T_FAIL - 0.6 || party) { Vd.set(STALL_X + 0.4, 1.35, 0.5); strand(strB, Vd, Va, 1 + 0.5 * Math.abs(Math.sin(bt * Math.PI))); } else strB.visible = false;
+      // card pop-ups above the stall
+      bigYam.visible = gY >= 0 || party; bigTaro.visible = gT >= 0 || party;
+      if (bigYam.visible) { const k = party ? 0.8 + 0.25 * bA : 0.4 + 1.1 * Math.sin(Math.min(1, gY * 1.6) * Math.PI / 2); bigYam.scale.setScalar(k); bigYam.rotation.y = bt * 0.6; }
+      if (bigTaro.visible) { const k = party ? 0.8 + 0.25 * bA : 0.4 + 1.1 * Math.sin(Math.min(1, gT * 1.6) * Math.PI / 2); bigTaro.scale.setScalar(k); bigTaro.rotation.y = -bt * 0.6; }
+      // build-up pile
+      pile.forEach((c, i) => { c.visible = t >= 29.5 && build * pile.length > i; });
+      // payoff: strings snap, a yam flies from his mouth into the DJ
+      const fu = (t - (T_FAIL - 0.65)) / 0.65;
+      if (fu >= 0 && fu < 1.7) { shot.visible = true; DJ.root.getWorldPosition(Vd); const hit = clamp(fu); shot.position.set(lerp(Va.x, Vd.x, hit), lerp(Va.y, Vd.y + 1.6, hit) + Math.sin(hit * Math.PI) * 0.5 - Math.max(0, fu - 1) * 1.4, lerp(Va.z, Vd.z, hit)); shot.rotation.set(fu * 9, fu * 6, 0); } else shot.visible = false;
+    });
+
+    animHooks.push((t, bt, g) => {
+      const bS = Math.sin(bt * Math.PI * 2), bA = Math.abs(bS), inside = !COVER && inMouth(t), party = !COVER && t >= T_DROP && t < T_OUT; // the cover keeps DJ at the stall
+      pile.forEach((c) => { c.visible = false; }); bigYam.visible = bigTaro.visible = false;
+      if (party) { decks.root.position.set(MX, 0.55, 1.25); DJ.root.position.set(MX, 0.55, 0.6); } else { decks.root.position.set(DJX, 0, 0.48); DJ.root.position.set(DJX, 0, -0.15); }
+      chunks.forEach((c, q) => {
+        const u = (t - c.ts) / c.dur;
+        if (!inside || u < 0) { c.m.visible = false; return; }
+        c.m.visible = true;
+        if (u < 1) { c.m.position.set(lerp(c.x0, c.lx, u), lerp(5.4, c.rest, u * u), lerp(7.5, c.lz, u)); c.m.rotation.set(u * 5, u * 3, 0); }
+        else { c.m.position.set(c.lx, c.rest + (party ? (q % 2 ? 0.28 : 0.16) * bA : 0), c.lz); c.m.rotation.set(0.2 * (q % 3), q + (party ? bt * 0.4 : 0), 0); }
+      });
+      conf.forEach((f) => { f.m.visible = party; if (party) { const k = ((t * f.sp * 0.5 + f.ph) % 1); f.m.position.set(f.x + Math.sin(t * 2 + f.ph * 9) * 0.3, 5.7 - k * 5.2, f.z); f.m.rotation.set(t * 3 + f.ph * 7, t * 2, 0); } });
+      const win = (id) => { const c = S.cards.find((x) => x.id === id); return c && t >= c.t0 && t < c.t1 ? (t - c.t0) / (c.t1 - c.t0) : -1; };
+      const wy = win('G1'), wt = win('G4');
+      popY.visible = inside && wy >= 0; popT.visible = inside && wt >= 0;
+      if (popY.visible) { popY.scale.setScalar(0.4 + 0.9 * Math.sin(Math.min(1, wy * 2) * Math.PI / 2)); popY.rotation.y = bt; popY.position.y = 1.1 + Math.abs(Math.sin(wy * Math.PI * 3)) * 0.4; }
+      if (popT.visible) { popT.scale.setScalar(0.4 + 0.9 * Math.sin(Math.min(1, wt * 2) * Math.PI / 2)); popT.rotation.y = -bt; popT.position.y = 1.1 + Math.abs(Math.sin(wt * Math.PI * 3)) * 0.4; }
+      const ws = win('G2') >= 0 ? 0.35 : 0.1;
+      vStr.forEach((m, q) => { m.rotation.z = Math.sin(t * 3 + q) * ws; m.rotation.x = Math.cos(t * 2.4 + q) * ws * 0.6; });
+      hStr.forEach((m, q) => { m.position.y = 2.4 + q * 0.5 + Math.sin(t * 5 + q) * ws * 0.6; m.rotation.z = Math.sin(t * 3 + q * 2) * ws * 0.4; });
+      gumYam.scale.setScalar(win('G3') >= 0 ? 1 + 0.12 * Math.sin(t * 9) : 1);
+      uvula.rotation.z = Math.sin(bt * Math.PI * (party ? 2 : 0.5)) * (party ? 0.5 : 0.15);
+      const bulge = t >= 29 && t < T_DROP ? sm2(clamp((t - 29) / (T_DROP - 29))) : 0;
+      mouth.scale.x = 1 + 0.06 * bulge;
+      molars.forEach((m, q) => { m.material.emissive.setHSL(party ? ((q * 0.071 + bt * 0.25) % 1) : 0, 0.9, party ? 0.1 + 0.35 * (bA * ((q + Math.floor(bt)) % 2)) : 0); });
+      club.intensity = inside ? (party ? 0.8 + 1.4 * bA : 1.1) : 0;
+      mAmb.intensity = inside ? 1.25 : 0;
+      if (party) club.color.setHSL((bt * 0.2) % 1, 0.9, 0.6); else club.color.set('#ff6fae');
+    });
+  }
+
+  // ---- story (silk-burn): silk weaver -> each Q&A word becomes an object -> logs grow into a bonfire -> fire dance -> the SILK catches fire -> bucket -> new silk
+  if (SC.story === 'silk-fire') {
+    const smo = (x) => x * x * (3 - 2 * x);
+    const T_DROP = S.drop_t ?? 37.9, T_FAIL = S.fail ? S.fail[0] : 64.7, T_FEND = S.fail ? S.fail[1] : 67.6;
+    const FX = -0.1, FZ = 1.65;                                   // the fire pit, between the stall and the DJ
+    const fire = grp(scene, FX, 0, FZ);
+    const logs = [];
+    for (let q = 0; q < 8; q++) { const a = q * 0.8; const l = box(0.9, 0.16, 0.16, '#7a4a28', 0, 0.1 + Math.floor(q / 4) * 0.17, 0, fire); l.rotation.y = a; l.visible = false; logs.push(l); }
+    const flames = [];
+    for (let q = 0; q < 7; q++) {
+      const g = grp(fire, Math.cos(q * 0.9) * 0.28 * (q % 3 ? 1 : 0.2), 0.2, Math.sin(q * 0.9) * 0.28 * (q % 3 ? 1 : 0.2));
+      box(0.34, 0.4, 0.34, '#ff5a2a', 0, 0.2, 0, g, false); box(0.24, 0.38, 0.24, '#ff9f1c', 0, 0.45, 0, g, false); box(0.14, 0.3, 0.14, '#ffe14d', 0, 0.7, 0, g, false);
+      g.visible = false; flames.push(g);
+    }
+    const fireLight = new THREE.PointLight('#ff8a2a', 0, 9); fireLight.position.set(FX, 1.2, FZ + 0.4); scene.add(fireLight);
+    // silk: a ribbon of 18 boxes hung from the stall; colours magenta/gold
+    const silk = [];
+    for (let q = 0; q < 18; q++) silk.push(box(0.2, 0.06, 0.34, q % 2 ? '#ff4fa3' : '#ffd23f', 0, 0, 0, scene, false));
+    const silkFire = []; for (let q = 0; q < 18; q++) { const f = box(0.18, 0.24, 0.18, q % 2 ? '#ff7a1c' : '#ffd23f', 0, 0, 0, scene, false); f.visible = false; silkFire.push(f); }
+    // one card-prop at a time over the fire pit
+    const pSilk = [], pNew = [], pNot = [], pBurn = grp(scene, FX, 1.35, FZ), pWood = grp(scene, FX, 1.1, FZ);
+    for (let q = 0; q < 12; q++) pSilk.push(box(0.2, 0.06, 0.34, q % 2 ? '#ff4fa3' : '#ffd23f', 0, -9, 0, scene, false));
+    for (let q = 0; q < 14; q++) pNew.push(box(0.12, 0.12, 0.12, q % 2 ? '#ffe14d' : '#fffbe6', 0, -9, 0, scene, false));
+    pNot.push(box(1.0, 0.14, 0.14, '#e8423a', 0, -9, 0, scene, false), box(1.0, 0.14, 0.14, '#e8423a', 0, -9, 0, scene, false), box(0.14, 1.0, 0.14, '#e8423a', 0, -9, 0, scene, false), box(0.14, 1.0, 0.14, '#e8423a', 0, -9, 0, scene, false), box(1.15, 0.14, 0.14, '#e8423a', 0, -9, 0, scene, false));
+    box(0.5, 0.55, 0.5, '#ff5a2a', 0, 0, 0, pBurn, false); box(0.34, 0.5, 0.34, '#ff9f1c', 0, 0.45, 0, pBurn, false); box(0.2, 0.4, 0.2, '#ffe14d', 0, 0.85, 0, pBurn, false);
+    for (let q = 0; q < 3; q++) { const l = box(1.0, 0.22, 0.22, '#7a4a28', 0, q * 0.2 - 0.1, 0, pWood); l.rotation.y = q * 0.9; }
+    [pBurn, pWood].forEach((g) => { g.visible = false; });
+    // fireworks in the party: 3 bursts x 10 sparks
+    const sparks = []; const srn = rng(11);
+    for (let b = 0; b < 3; b++) for (let q = 0; q < 10; q++) { const m = box(0.14, 0.14, 0.14, ['#ff4fa3', '#ffd23f', '#7ff2ff', '#b57cff', '#8de06a'][q % 5], 0, -9, 0, scene, false); sparks.push({ m, b, dir: [srn() - 0.5, srn() * 0.8 + 0.2, srn() - 0.5] }); }
+    const bucketWater = []; for (let q = 0; q < 10; q++) bucketWater.push(box(0.16, 0.16, 0.16, '#5ec8ff', 0, -9, 0, scene, false));
+    const SA = [-1.75, 1.95, 0.95], SB = [-0.5, 2.0, 1.5];        // silk hangs from the stall canopy toward the fire pit
+
+    window.sfCam = (t) => {
+      const sh = (S.shots || []).find((x) => t >= x.t0 && t < x.t1), si = sh ? S.shots.indexOf(sh) : 0, u = sh ? clamp((t - sh.t0) / Math.max(0.01, sh.t1 - sh.t0)) : 0;
+      if (t < 14.3) return { p: [lerp(-0.9, -0.2, clamp(t / 14)), 1.9, 6.8], l: [-0.9, 1.3, 0.8], fov: 42 };
+      if (t < 20.2) return { p: [-1.2, 1.7, 4.2], l: [-1.5, 1.6, 0.3], fov: 38 };
+      if (t < 29.3) { const k = clamp((t - 20.2) / 9.1); return { p: [FX + lerp(-0.3, 0.3, k), 1.55, 5.4 - k * 0.4], l: [FX, 1.25, FZ], fov: 40 }; }
+      if (t < T_DROP) { const k = clamp((t - 29.3) / (T_DROP - 29.3)), sh2 = 0.01 + 0.06 * k; return { p: [FX + Math.sin(t * 40) * sh2, 1.6 + Math.cos(t * 37) * sh2, lerp(6.6, 4.4, k)], l: [FX, 1.2, FZ], fov: 42 }; }
+      if (t >= T_FAIL - 0.3 && t < T_FEND + 0.8) return { p: [-0.9, 1.9, 5.2], l: [-1.0, 1.8, 1.0], fov: 44 };
+      if (t >= T_FEND + 0.8) return { p: [0.0, 2.2, 8.2], l: [0, 1.4, 0.8], fov: 46 };
+      if (si % 2 === 0) { const a = lerp(-0.9, 0.9, u); return { p: [FX + Math.sin(a) * 4.6, 2.0, FZ + Math.cos(a) * 4.6], l: [FX, 1.3, FZ], fov: 44 }; }
+      return null;
+    };
+
+    animHooks.push((t, bt, g) => {
+      const bS = Math.sin(bt * Math.PI * 2), bA = Math.abs(bS), cov = typeof COVER !== 'undefined' && COVER;
+      const cu = (id) => { const c = S.cards.find((x) => x.id === id); return c && t >= c.t0 && t < c.t1 ? (t - c.t0) / (c.t1 - c.t0) : -1; };
+      const build = clamp((t - 29.3) / (T_DROP - 29.3));
+      const burning = t >= T_FAIL && t < T_FAIL + 1.7, putOut = t >= T_FAIL + 1.7;
+      // fire level: none until the build-up, grows to a bonfire, pulses on the beat in the party
+      let lvl = cov ? 0.6 : t < 29.3 ? 0 : t < T_DROP ? smo(build) : (0.85 + 0.3 * bA * g);
+      const tail = clamp((t - (T_FEND + 3)) / 2); if (t > T_FEND) lvl *= 1 - tail * 0.7;
+      logs.forEach((l, q) => { l.visible = cov || t >= 28.5 + q * 0.45; });
+      flames.forEach((f, q) => { const on = lvl > 0.05 && lvl * 7 > q + 0.3; f.visible = on; if (on) f.scale.set(1, (0.6 + 0.9 * lvl) * (0.85 + 0.25 * Math.sin(t * 13 + q * 2)), 1); });
+      fireLight.intensity = lvl * 1.8;
+      // silk ribbon hangs and ripples; turns to flame at the stumble, back to bright silk after
+      silk.forEach((m, q) => { const k = q / 17; m.position.set(lerp(SA[0], SB[0], k), lerp(SA[1], SB[1], k) - Math.sin(k * Math.PI) * 0.35 + Math.sin(t * 3 + q * 0.6) * 0.07 * (1 + (party_ ? bA : 0)), lerp(SA[2], SB[2], k)); m.rotation.z = Math.sin(t * 3 + q * 0.6) * 0.3; m.visible = !(burning && q % 3 === 0); });
+      silkFire.forEach((f, q) => { f.visible = burning; if (burning) { f.position.set(silk[q].position.x, silk[q].position.y + 0.17, silk[q].position.z); f.scale.y = 0.7 + 0.8 * Math.abs(Math.sin(t * 15 + q)); } });
+      // card props over the fire pit
+      const k0 = cu('G0'), k1 = cu('G1'), k2 = cu('G2'), k3 = cu('G3'), k4 = cu('G4');
+      pSilk.forEach((m, q) => { const on = k0 >= 0; m.visible = on; if (on) { const a = k0 * 6 + q * 0.55, r = 0.18 + q * 0.04; m.position.set(FX + Math.cos(a) * r * 2.2, 0.8 + q * 0.12, FZ + Math.sin(a) * r * 2.2); m.rotation.y = a; } });
+      pNew.forEach((m, q) => { const on = k1 >= 0; m.visible = on; if (on) { const e = Math.min(1, k1 * 2), a = q * 0.9 + t * 2; m.position.set(FX + Math.cos(a) * e * 0.9, 1.3 + Math.sin(q * 1.3) * e * 0.6, FZ + Math.sin(a) * e * 0.9); m.rotation.set(t * 3 + q, t * 2, 0); m.scale.setScalar(0.6 + 0.5 * Math.abs(Math.sin(t * 8 + q))); } });
+      pNot.forEach((m, q) => { const on = k2 >= 0; m.visible = on; if (on) { const sc = 0.8 + 0.2 * bA; const rot = q === 4 ? Math.PI / 4 : 0; const pos = [[0, 0.55], [0, -0.55], [0.55, 0], [-0.55, 0], [0, 0]][q]; m.position.set(FX + pos[0] * sc, 1.3 + pos[1] * sc, FZ); m.rotation.z = rot; m.scale.setScalar(sc); } });
+      pBurn.visible = k3 >= 0; if (pBurn.visible) { pBurn.scale.set(1, 0.8 + 0.5 * Math.abs(Math.sin(t * 12)), 1); pBurn.rotation.y = t; }
+      pWood.visible = k4 >= 0; if (pWood.visible) { pWood.rotation.y = t * 0.8; pWood.scale.setScalar(0.8 + 0.3 * bA); }
+      // vendor: arms up and panic at the stumble, then a bucket of water
+      if (burning) { vendor.armL.rotation.x = vendor.armR.rotation.x = -2.8 + Math.sin(t * 18) * 0.4; }
+      const wu = (t - (T_FAIL + 1.1)) / 0.7;
+      bucketWater.forEach((m, q) => { const on = wu >= 0 && wu < 1.2; m.visible = on; if (on) { const e = clamp(wu); m.position.set(lerp(-1.3, SB[0] - 0.3 - (q % 3) * 0.25, e), lerp(1.4, SB[1] - 0.2, e) + Math.sin(e * Math.PI) * 0.7, lerp(0.2, SB[2] + (q % 4) * 0.1, e)); } });
+      // fireworks during the party (bursts on bars, centres above the stage)
+      sparks.forEach((sp) => { const on = !cov && t >= T_DROP + 8 && t < T_FAIL - 1; if (!on) { sp.m.visible = false; return; } const ph = ((t - T_DROP) / (BAR * 2) + sp.b / 3) % 1; sp.m.visible = ph < 0.6; const e = ph / 0.6; sp.m.position.set(FX + (sp.b - 1) * 1.6 + sp.dir[0] * e * 2.2, 3.0 + sp.dir[1] * e * 1.8 - e * e * 0.8, FZ - 0.5 + sp.dir[2] * e * 2); sp.m.scale.setScalar(1 - e * 0.7); });
+    });
+    var party_ = false; animHooks.push((t) => { party_ = t >= T_DROP && t < T_FAIL; });
+  }
 }
 
 // ------------------------------------------------------------------ timing & animation helpers
@@ -501,6 +737,8 @@ function poseDJ(t) {
 function cam(t) {
   if (COVER) return { p: [0.0, 2.35, THEME === 'clam-bear' ? 11.4 : 9.6], l: [0.0, 2.05, 0.2], fov: 44 };
   if (THEME === 'clam-bear' && window.cbCam) { const o = window.cbCam(t); if (o) return o; }
+  if (S.scene && S.scene.story === 'yam-taro' && window.ytCam) { const o = window.ytCam(t); if (o) return o; }
+  if (S.scene && S.scene.story === 'silk-fire' && window.sfCam) { const o = window.sfCam(t); if (o) return o; }
   const sh = (S.shots || []).find((s) => t >= s.t0 && t < s.t1) || { name: 'S1_hook_wide', t0: 0, t1: S.duration };
   const u = clamp((t - sh.t0) / Math.max(0.01, sh.t1 - sh.t0));
   const isRing = THEME === 'chase-ring' || THEME === 'clam-bear';
@@ -643,6 +881,7 @@ function drawUI(t) {
   for (const ln of S.lines) if (t >= ln.t0 && t < ln.t1) drawLine(t, ln);
   for (const c of S.cards) drawCard(t, c);
   ui.clearRect(0, 0, W, H); ui.imageSmoothingEnabled = false; ui.drawImage(low, 0, 0, W, H);
+  if (window.ytFlash) { const fa = window.ytFlash(t); if (fa > 0.01) { ui.fillStyle = `rgba(255,120,170,${fa})`; ui.fillRect(0, 0, W, H); } }
 }
 
 // ------------------------------------------------------------------ seek

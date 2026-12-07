@@ -301,7 +301,7 @@ def render_audio_wav(song_path, clip0, duration, out_wav):
         os.replace(tmp_wav, out_wav)
 
 
-def build_script(slug, song_path):
+def build_script(slug, song_path, map_path=None):
     cfg = config()
     ep = find_cat(slug)
     ep_dir = os.path.join(EPISODES_DIR, slug)
@@ -320,8 +320,12 @@ def build_script(slug, song_path):
     save_json(os.path.join(ep_dir, "song_timing.json"), dsp)
     print(f"      BPM={dsp['bpm']} bar={dsp['bar']}s origin={dsp['origin']}s onsets={len(dsp['onsets'])}")
 
-    print("[2/4] Gemini Audio semantic section mapping ...")
-    smap = gemini_song_map(local_song, ep, dsp)
+    if map_path:  # hand-made map (e.g. when the Gemini quota is out): same JSON shape as gemini_song_map returns
+        print(f"[2/4] Using hand-made song map {map_path} ...")
+        smap = load_json(map_path)
+    else:
+        print("[2/4] Gemini Audio semantic section mapping ...")
+        smap = gemini_song_map(local_song, ep, dsp)
     save_json(os.path.join(ep_dir, "song_map.json"), smap)
 
     bpm, bar, orig = dsp["bpm"], dsp["bar"], dsp["origin"]
@@ -489,8 +493,9 @@ def build_script(slug, song_path):
         else:
             poses.append([sh["t0"], sh["t1"], "idle", "happy"])
 
-    # Night sky transition: late afternoon -> vibrant Bangkok neon night at the drop
-    night = [[0.0, 0.12], [max(2.0, round(drop_clip - bar, 2)), 0.35], [round(drop_clip, 2), 1.0]]
+    # Sky transition: late afternoon -> Bangkok dusk with lamps at the drop. Peak 0.5, not 1.0: full night made the
+    # last third of the clip dark and the actors silhouettes (user: "ตอนหลังมันฉากมืดตลอด").
+    night = [[0.0, 0.12], [max(2.0, round(drop_clip - bar, 2)), 0.25], [round(drop_clip, 2), 0.5]]
 
     # Slice vocal envelope from clip0
     i0 = int(clip0 * FPS)
@@ -547,11 +552,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("slug")
     ap.add_argument("--song", help="Path to winning song.mp3 (defaults to episodes/<slug>/song.mp3)")
+    ap.add_argument("--map", help="Use this song_map.json instead of asking Gemini (quota out / offline)")
     a = ap.parse_args()
     song = a.song or os.path.join(EPISODES_DIR, a.slug, "song.mp3")
     if not os.path.exists(song):
         raise SystemExit(f"Song file not found: {song}")
-    build_script(a.slug, song)
+    build_script(a.slug, song, a.map)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,27 @@
+{
+  "note": "hand-mapped (Gemini quota out): whisper large-v3-turbo English anchors + syllable-onset counts (A=14, B=22 syllables)",
+  "hook_start_sec": 0.0,
+  "clip_end_sec": 78.9,
+  "hook_lines": [{"t0": 0.0, "t1": 4.25}, {"t0": 4.25, "t1": 11.3}],
+  "can_you_say": {"t0": 12.9, "t1": 17.1},
+  "thai_is_easy": {"t0": 17.9, "t1": 20.2},
+  "gloss_cards": [
+    {"word_index": 0, "q_t": 20.3, "a_t": 20.8},
+    {"word_index": 1, "q_t": 21.9, "a_t": 22.4},
+    {"word_index": 2, "q_t": 22.7, "a_t": 23.2},
+    {"word_index": 3, "q_t": 23.95, "a_t": 24.2},
+    {"word_index": 5, "q_t": 25.35, "a_t": 25.95},
+    {"word_index": 7, "q_t": 26.3, "a_t": 26.85}
+  ],
+  "trap_card": {"t0": 27.2, "pop_t": 27.9, "easy_t": 28.1, "t1": 28.9},
+  "fail_stutter": {"t0": 72.8, "t1": 78.1, "note": "stumbles: kin man tit PHUEAK kin ngueak"},
+  "say_3x_go": {"t0": 28.9, "go_t": 34.0, "t1": 36.0},
+  "chant_lines": [
+    {"t0": 36.0, "t1": 39.65, "label": "1x"},
+    {"t0": 39.65, "t1": 45.45, "label": "2x"},
+    {"t0": 45.45, "t1": 50.3, "label": "3x"}
+  ],
+  "drop_sec": 36.0,
+  "drop_lines": [],
+  "outro_sec": 76.5
+}

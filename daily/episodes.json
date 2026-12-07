@@ -25,10 +25,11 @@
    "thumbnail": true,
    "comment_id": "Ugx2fBljlULngO8SDE94AaABAg",
    "stats": {
-    "views": 4539,
-    "likes": 46,
+    "views": 4968,
+    "likes": 47,
     "comments": 2,
-    "updated": "2026-12-06T19:31:18+00:00"
+    "updated": "2026-12-07T14:09:56+00:00",
+    "views_48h": 4968
    },
    "thumb_final": "2026-12-06T14:51:10+00:00"
   },
@@ -55,10 +56,10 @@
    "title": "Mars vs 2,967 Knife Cuts 🔴",
    "thumbnail": true,
    "stats": {
-    "views": 1266,
+    "views": 1295,
     "likes": 15,
     "comments": 1,
-    "updated": "2026-12-06T19:31:18+00:00"
+    "updated": "2026-12-07T14:09:56+00:00"
    },
    "comment_id": "UgwNhzUhyrBhX0OAEjp4AaABAg",
    "thumb_final": "2026-12-06T14:51:15+00:00"
@@ -100,19 +101,20 @@
    "title": "What's Inside a Bar of Soap? 76 Million Cubes Later 🧼",
    "thumbnail": true,
    "stats": {
-    "views": 1136,
-    "likes": 11,
+    "views": 1462,
+    "likes": 15,
     "comments": 1,
-    "updated": "2026-12-06T19:31:18+00:00"
+    "updated": "2026-12-07T14:09:56+00:00"
    },
-   "thumb_final": "2026-12-06T14:51:19+00:00"
+   "thumb_final": "2026-12-06T14:51:19+00:00",
+   "comment_id": "UgyalEr1faTT1pMKJj94AaABAg"
   },
   {
    "date": "2026-12-08",
    "obj": "crystal",
    "category": "gems",
    "seed": 261148,
-   "status": "scheduled",
+   "status": "published",
    "planned_at": "2026-12-05T09:44:35+00:00",
    "why": [
     "category gems drawn from food 25%, gems 25%, materials 25%, space 25% (equal: no audience data yet)",
@@ -151,10 +153,10 @@
    "title": "I Cut an Amethyst Crystal into 28 Million Pieces 💎",
    "thumbnail": true,
    "stats": {
-    "views": 1,
-    "likes": 0,
-    "comments": 0,
-    "updated": "2026-12-06T19:31:18+00:00"
+    "views": 1075,
+    "likes": 29,
+    "comments": 1,
+    "updated": "2026-12-07T14:09:56+00:00"
    },
    "thumb_final": "2026-12-06T14:51:22+00:00"
   },
@@ -163,7 +165,7 @@
    "obj": "kiwi",
    "category": "food",
    "seed": 261149,
-   "status": "scheduled",
+   "status": "published",
    "planned_at": "2026-12-05T09:44:35+00:00",
    "why": [
     "category food drawn from food 33%, materials 33%, space 33% (equal: no audience data yet)",
@@ -183,10 +185,10 @@
    "title": "A Kiwi vs 3,424 Knife Cuts 🥝",
    "thumbnail": true,
    "stats": {
-    "views": 1,
+    "views": 8,
     "likes": 0,
     "comments": 0,
-    "updated": "2026-12-06T19:31:18+00:00"
+    "updated": "2026-12-07T14:09:56+00:00"
    },
    "thumb_final": "2026-12-06T19:28:30+00:00"
   },

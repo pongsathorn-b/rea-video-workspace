@@ -1,8 +1,25 @@
 {
- "updated": "2026-12-06T19:28:30+00:00",
- "videos": 0,
- "categories": {},
- "category_scores": {},
- "tags": {},
- "modes": {}
+ "updated": "2026-12-07T14:09:57+00:00",
+ "videos": 1,
+ "categories": {
+  "food": 0.25,
+  "gems": 0.25,
+  "materials": 0.25,
+  "space": 0.25
+ },
+ "category_scores": {
+  "food": 0.0,
+  "gems": 0.0,
+  "materials": 0.0,
+  "space": 0.0
+ },
+ "tags": {
+  "earth": 0.0,
+  "layers": 0.0,
+  "planet": 0.0,
+  "rocky": 0.0
+ },
+ "modes": {
+  "standard": 0.0
+ }
 }

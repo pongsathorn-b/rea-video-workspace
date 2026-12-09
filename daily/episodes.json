@@ -25,10 +25,10 @@
    "thumbnail": true,
    "comment_id": "Ugx2fBljlULngO8SDE94AaABAg",
    "stats": {
-    "views": 5129,
-    "likes": 47,
+    "views": 5181,
+    "likes": 48,
     "comments": 2,
-    "updated": "2026-12-08T22:36:36+00:00",
+    "updated": "2026-12-09T17:19:54+00:00",
     "views_48h": 4968
    },
    "thumb_final": "2026-12-06T14:51:10+00:00"
@@ -56,10 +56,10 @@
    "title": "Mars vs 2,967 Knife Cuts 🔴",
    "thumbnail": true,
    "stats": {
-    "views": 1317,
+    "views": 1321,
     "likes": 16,
     "comments": 1,
-    "updated": "2026-12-08T22:36:36+00:00",
+    "updated": "2026-12-09T17:19:54+00:00",
     "views_48h": 1306
    },
    "comment_id": "UgwNhzUhyrBhX0OAEjp4AaABAg",
@@ -102,10 +102,11 @@
    "title": "What's Inside a Bar of Soap? 76 Million Cubes Later 🧼",
    "thumbnail": true,
    "stats": {
-    "views": 1500,
+    "views": 1508,
     "likes": 16,
     "comments": 2,
-    "updated": "2026-12-08T22:36:36+00:00"
+    "updated": "2026-12-09T17:19:54+00:00",
+    "views_48h": 1508
    },
    "thumb_final": "2026-12-06T14:51:19+00:00",
    "comment_id": "UgyalEr1faTT1pMKJj94AaABAg"
@@ -154,10 +155,10 @@
    "title": "I Cut an Amethyst Crystal into 28 Million Pieces 💎",
    "thumbnail": true,
    "stats": {
-    "views": 1846,
+    "views": 1853,
     "likes": 36,
     "comments": 2,
-    "updated": "2026-12-08T22:36:36+00:00"
+    "updated": "2026-12-09T17:19:54+00:00"
    },
    "thumb_final": "2026-12-06T14:51:22+00:00",
    "comment_id": "UgwDYXUAHffq9J_q7n94AaABAg"
@@ -187,12 +188,13 @@
    "title": "A Kiwi vs 3,424 Knife Cuts 🥝",
    "thumbnail": true,
    "stats": {
-    "views": 24,
+    "views": 29,
     "likes": 2,
     "comments": 0,
-    "updated": "2026-12-08T22:36:36+00:00"
+    "updated": "2026-12-09T17:19:54+00:00"
    },
-   "thumb_final": "2026-12-06T19:28:30+00:00"
+   "thumb_final": "2026-12-06T19:28:30+00:00",
+   "comment_id": "UgyR8aNnOjifm6r3o7B4AaABAg"
   },
   {
    "date": "2026-12-10",
@@ -220,10 +222,10 @@
    "title": "3,663 Chops Into One Onion (Chef Chop Cried) 🧅😭",
    "thumbnail": true,
    "stats": {
-    "views": 1170,
+    "views": 1241,
     "likes": 14,
     "comments": 0,
-    "updated": "2026-12-08T22:36:36+00:00"
+    "updated": "2026-12-09T17:19:54+00:00"
    },
    "thumb_final": "2026-12-08T00:44:38+00:00"
   },
@@ -252,11 +254,12 @@
    "title": "Chef Chop Tried to Cut Minecraft Bedrock (Blade Shattered) 💀",
    "thumbnail": true,
    "stats": {
-    "views": 0,
-    "likes": 0,
+    "views": 1,
+    "likes": 1,
     "comments": 0,
-    "updated": "2026-12-08T22:36:36+00:00"
-   }
+    "updated": "2026-12-09T17:19:54+00:00"
+   },
+   "thumb_final": "2026-12-09T17:19:59+00:00"
   },
   {
    "date": "2026-12-12",
@@ -265,7 +268,7 @@
    "seed": 261152,
    "mode": "cake",
    "scale_fact": "Mangoes are related to cashews and pistachios!",
-   "status": "approved",
+   "status": "scheduled",
    "planned_at": "2026-12-06T18:40:00+00:00",
    "why": [
     "v2 viral launch lineup: Is This Mango Real or Cake? plot-twist reveal",
@@ -274,7 +277,20 @@
    "release": "ep-2026-12-12",
    "rendered_at": "2026-12-06T19:31:00+00:00",
    "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/47688941027",
-   "approved_at": "2026-12-06T19:31:16+00:00"
+   "approved_at": "2026-12-06T19:31:16+00:00",
+   "video_id": "Y99E26Wh4zI",
+   "url": "https://youtube.com/shorts/Y99E26Wh4zI",
+   "uploaded_at": "2026-12-09T17:19:50+00:00",
+   "published_at": "2026-12-12T11:00:00+00:00",
+   "first_comment": "Be honest: did you expect what was inside This Mango? Drop your next object below 👇",
+   "title": "Wait Until Cut #1 on This Mango… 🍰",
+   "thumbnail": true,
+   "stats": {
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "updated": "2026-12-09T17:19:54+00:00"
+   }
   },
   {
    "date": "2026-12-13",

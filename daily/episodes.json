@@ -25,10 +25,10 @@
    "thumbnail": true,
    "comment_id": "Ugx2fBljlULngO8SDE94AaABAg",
    "stats": {
-    "views": 5203,
+    "views": 5202,
     "likes": 48,
     "comments": 2,
-    "updated": "2026-12-10T01:42:32+00:00",
+    "updated": "2026-12-10T18:54:06+00:00",
     "views_48h": 4968
    },
    "thumb_final": "2026-12-06T14:51:10+00:00"
@@ -59,7 +59,7 @@
     "views": 1321,
     "likes": 16,
     "comments": 1,
-    "updated": "2026-12-10T01:42:32+00:00",
+    "updated": "2026-12-10T18:54:06+00:00",
     "views_48h": 1306
    },
    "comment_id": "UgwNhzUhyrBhX0OAEjp4AaABAg",
@@ -102,10 +102,10 @@
    "title": "What's Inside a Bar of Soap? 76 Million Cubes Later 🧼",
    "thumbnail": true,
    "stats": {
-    "views": 1510,
+    "views": 1522,
     "likes": 16,
     "comments": 2,
-    "updated": "2026-12-10T01:42:32+00:00",
+    "updated": "2026-12-10T18:54:06+00:00",
     "views_48h": 1508
    },
    "thumb_final": "2026-12-06T14:51:19+00:00",
@@ -155,10 +155,11 @@
    "title": "I Cut an Amethyst Crystal into 28 Million Pieces 💎",
    "thumbnail": true,
    "stats": {
-    "views": 1859,
+    "views": 1886,
     "likes": 36,
     "comments": 2,
-    "updated": "2026-12-10T01:42:32+00:00"
+    "updated": "2026-12-10T18:54:06+00:00",
+    "views_48h": 1886
    },
    "thumb_final": "2026-12-06T14:51:22+00:00",
    "comment_id": "UgwDYXUAHffq9J_q7n94AaABAg"
@@ -191,7 +192,7 @@
     "views": 31,
     "likes": 2,
     "comments": 1,
-    "updated": "2026-12-10T01:42:32+00:00"
+    "updated": "2026-12-10T18:54:06+00:00"
    },
    "thumb_final": "2026-12-06T19:28:30+00:00",
    "comment_id": "UgyR8aNnOjifm6r3o7B4AaABAg"
@@ -222,12 +223,13 @@
    "title": "3,663 Chops Into One Onion (Chef Chop Cried) 🧅😭",
    "thumbnail": true,
    "stats": {
-    "views": 1274,
+    "views": 1304,
     "likes": 14,
     "comments": 0,
-    "updated": "2026-12-10T01:42:32+00:00"
+    "updated": "2026-12-10T18:54:06+00:00"
    },
-   "thumb_final": "2026-12-08T00:44:38+00:00"
+   "thumb_final": "2026-12-08T00:44:38+00:00",
+   "comment_id": "UgwhxnV05exNVa4D62h4AaABAg"
   },
   {
    "date": "2026-12-11",
@@ -257,7 +259,7 @@
     "views": 1,
     "likes": 1,
     "comments": 0,
-    "updated": "2026-12-10T01:42:32+00:00"
+    "updated": "2026-12-10T18:54:06+00:00"
    },
    "thumb_final": "2026-12-09T17:19:59+00:00"
   },
@@ -289,7 +291,7 @@
     "views": 0,
     "likes": 0,
     "comments": 0,
-    "updated": "2026-12-10T01:42:32+00:00"
+    "updated": "2026-12-10T18:54:06+00:00"
    },
    "thumb_final": "2026-12-10T01:42:38+00:00"
   },
@@ -300,7 +302,7 @@
    "seed": 261153,
    "mode": "standard",
    "scale_fact": "Pluto's white heart is a 1,000 km nitrogen glacier!",
-   "status": "approved",
+   "status": "scheduled",
    "planned_at": "2026-12-06T18:40:00+00:00",
    "why": [
     "v2 viral launch lineup: matte realistic Pluto + nitrogen glacier scale fact",
@@ -309,7 +311,20 @@
    "release": "ep-2026-12-13",
    "rendered_at": "2026-12-06T19:31:00+00:00",
    "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/47688941027",
-   "approved_at": "2026-12-06T19:31:16+00:00"
+   "approved_at": "2026-12-06T19:31:16+00:00",
+   "video_id": "TtyMnbY4MvM",
+   "url": "https://youtube.com/shorts/TtyMnbY4MvM",
+   "uploaded_at": "2026-12-10T18:54:01+00:00",
+   "published_at": "2026-12-13T11:00:00+00:00",
+   "first_comment": "Which planet or moon should Chef Chop slice open next? 🪐👇",
+   "title": "3,589 Chops Into Pluto — Wait for Round 5 🤍",
+   "thumbnail": true,
+   "stats": {
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "updated": "2026-12-10T18:54:06+00:00"
+   }
   }
  ]
 }

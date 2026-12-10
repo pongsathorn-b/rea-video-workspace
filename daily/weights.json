@@ -1,29 +1,33 @@
 {
- "updated": "2026-12-10T01:42:38+00:00",
- "videos": 3,
+ "updated": "2026-12-10T18:54:07+00:00",
+ "videos": 4,
  "categories": {
-  "food": 0.223,
-  "gems": 0.223,
-  "materials": 0.224,
-  "space": 0.331
+  "food": 0.228,
+  "gems": 0.25,
+  "materials": 0.215,
+  "space": 0.307
  },
  "category_scores": {
   "food": 0.0,
-  "gems": 0.0,
-  "materials": 0.002,
-  "space": 0.197
+  "gems": 0.047,
+  "materials": -0.029,
+  "space": 0.149
  },
  "tags": {
-  "earth": 0.283,
-  "layers": 0.197,
-  "mars": -0.036,
-  "planet": 0.197,
-  "rocky": 0.197,
-  "satisfying": 0.002,
-  "soap": 0.002,
-  "soft": 0.002
+  "amethyst": 0.047,
+  "earth": 0.252,
+  "gem": 0.047,
+  "glassy": 0.047,
+  "layers": 0.149,
+  "mars": -0.066,
+  "planet": 0.149,
+  "rocky": 0.149,
+  "satisfying": -0.029,
+  "see-through": 0.047,
+  "soap": -0.029,
+  "soft": -0.029
  },
  "modes": {
-  "standard": 0.166
+  "standard": 0.117
  }
 }

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T17:19:59+00:00",
+ "updated": "2026-12-10T01:42:38+00:00",
  "videos": 3,
  "categories": {
   "food": 0.223,
@@ -11,14 +11,14 @@
   "food": 0.0,
   "gems": 0.0,
   "materials": 0.002,
-  "space": 0.198
+  "space": 0.197
  },
  "tags": {
   "earth": 0.283,
-  "layers": 0.198,
+  "layers": 0.197,
   "mars": -0.036,
-  "planet": 0.198,
-  "rocky": 0.198,
+  "planet": 0.197,
+  "rocky": 0.197,
   "satisfying": 0.002,
   "soap": 0.002,
   "soft": 0.002

@@ -25,10 +25,10 @@
    "thumbnail": true,
    "comment_id": "Ugx2fBljlULngO8SDE94AaABAg",
    "stats": {
-    "views": 5206,
+    "views": 5207,
     "likes": 48,
     "comments": 2,
-    "updated": "2026-12-12T04:28:58+00:00",
+    "updated": "2026-12-12T18:53:34+00:00",
     "views_48h": 4968
    },
    "thumb_final": "2026-12-06T14:51:10+00:00"
@@ -59,7 +59,7 @@
     "views": 1321,
     "likes": 16,
     "comments": 1,
-    "updated": "2026-12-12T04:28:58+00:00",
+    "updated": "2026-12-12T18:53:34+00:00",
     "views_48h": 1306
    },
    "comment_id": "UgwNhzUhyrBhX0OAEjp4AaABAg",
@@ -102,10 +102,10 @@
    "title": "What's Inside a Bar of Soap? 76 Million Cubes Later 🧼",
    "thumbnail": true,
    "stats": {
-    "views": 1522,
+    "views": 1526,
     "likes": 16,
     "comments": 2,
-    "updated": "2026-12-12T04:28:58+00:00",
+    "updated": "2026-12-12T18:53:34+00:00",
     "views_48h": 1508
    },
    "thumb_final": "2026-12-06T14:51:19+00:00",
@@ -155,10 +155,10 @@
    "title": "I Cut an Amethyst Crystal into 28 Million Pieces 💎",
    "thumbnail": true,
    "stats": {
-    "views": 1891,
+    "views": 1896,
     "likes": 36,
     "comments": 2,
-    "updated": "2026-12-12T04:28:58+00:00",
+    "updated": "2026-12-12T18:53:34+00:00",
     "views_48h": 1886
    },
    "thumb_final": "2026-12-06T14:51:22+00:00",
@@ -192,7 +192,7 @@
     "views": 31,
     "likes": 2,
     "comments": 1,
-    "updated": "2026-12-12T04:28:58+00:00",
+    "updated": "2026-12-12T18:53:34+00:00",
     "views_48h": 31
    },
    "thumb_final": "2026-12-06T19:28:30+00:00",
@@ -224,10 +224,11 @@
    "title": "3,663 Chops Into One Onion (Chef Chop Cried) 🧅😭",
    "thumbnail": true,
    "stats": {
-    "views": 1331,
+    "views": 1332,
     "likes": 14,
     "comments": 1,
-    "updated": "2026-12-12T04:28:58+00:00"
+    "updated": "2026-12-12T18:53:34+00:00",
+    "views_48h": 1332
    },
    "thumb_final": "2026-12-08T00:44:38+00:00",
    "comment_id": "UgwhxnV05exNVa4D62h4AaABAg"
@@ -257,10 +258,10 @@
    "title": "Chef Chop Tried to Cut Minecraft Bedrock (Blade Shattered) 💀",
    "thumbnail": true,
    "stats": {
-    "views": 1165,
+    "views": 1178,
     "likes": 8,
     "comments": 1,
-    "updated": "2026-12-12T04:28:58+00:00"
+    "updated": "2026-12-12T18:53:34+00:00"
    },
    "thumb_final": "2026-12-09T17:19:59+00:00",
    "comment_id": "UgzBl8Hr_2INhdUzKhV4AaABAg"
@@ -272,7 +273,7 @@
    "seed": 261152,
    "mode": "cake",
    "scale_fact": "Mangoes are related to cashews and pistachios!",
-   "status": "scheduled",
+   "status": "published",
    "planned_at": "2026-12-06T18:40:00+00:00",
    "why": [
     "v2 viral launch lineup: Is This Mango Real or Cake? plot-twist reveal",
@@ -290,12 +291,13 @@
    "title": "Wait Until Cut #1 on This Mango… 🍰",
    "thumbnail": true,
    "stats": {
-    "views": 0,
-    "likes": 0,
+    "views": 1081,
+    "likes": 9,
     "comments": 0,
-    "updated": "2026-12-12T04:28:58+00:00"
+    "updated": "2026-12-12T18:53:34+00:00"
    },
-   "thumb_final": "2026-12-10T01:42:38+00:00"
+   "thumb_final": "2026-12-10T01:42:38+00:00",
+   "comment_id": "UgzBhd-JLrGWR4H2Ksx4AaABAg"
   },
   {
    "date": "2026-12-13",
@@ -325,7 +327,7 @@
     "views": 0,
     "likes": 0,
     "comments": 0,
-    "updated": "2026-12-12T04:28:58+00:00"
+    "updated": "2026-12-12T18:53:34+00:00"
    },
    "thumb_final": "2026-12-11T04:39:58+00:00"
   }

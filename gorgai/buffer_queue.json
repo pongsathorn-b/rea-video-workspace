@@ -133,7 +133,7 @@
       "platform": "tiktok",
       "post_id": "6b1eb6e974fb1334095cdca1",
       "due_at": "2026-12-14T12:00:00.000Z",
-      "status": "scheduled"
+      "status": "cancelled"
     },
     {
       "slug": "bowl-flip",
@@ -247,6 +247,13 @@
       "post_id": "6b1ebc512efac0defc2646d9",
       "due_at": "NOW",
       "status": "sent-now"
+    },
+    {
+      "slug": "clam-bear",
+      "platform": "tiktok",
+      "post_id": "6b1ebe2b5764005428886cfe",
+      "due_at": "2026-12-14T12:00:00.000Z",
+      "status": "scheduled"
     }
   ]
 }

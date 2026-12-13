@@ -230,7 +230,14 @@
       "platform": "youtube",
       "post_id": "6b1eb964cc218f1d97b225ee",
       "due_at": "2026-12-18T12:00:00.000Z",
-      "status": "scheduled"
+      "status": "cancelled"
+    },
+    {
+      "slug": "tatee-palm",
+      "platform": "youtube",
+      "post_id": "6b1ebaf22efac0defc25dc26",
+      "due_at": "NOW",
+      "status": "sent-now"
     }
   ]
 }

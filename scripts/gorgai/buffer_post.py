@@ -58,16 +58,17 @@ def branch():
     return subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--abbrev-ref", "HEAD"], capture_output=True, text=True).stdout.strip()
 
 
-def media_url(slug):
-    f = ROOT / "media" / f"{slug}.mp4"
+def media_url(slug, name=None):
+    name = name or slug
+    f = ROOT / "media" / f"{name}.mp4"
     if not f.exists():
-        raise SystemExit(f"media/{slug}.mp4 is not in the repo")
+        raise SystemExit(f"media/{name}.mp4 is not in the repo")
     git = lambda *a: subprocess.run(["git", "-C", str(ROOT), *a], capture_output=True, text=True)
     b = branch()
     git("fetch", "-q", "origin", b)
-    if git("diff", "--quiet", "HEAD", f"origin/{b}", "--", f"media/{slug}.mp4").returncode != 0 or git("ls-files", "--error-unmatch", f"media/{slug}.mp4").returncode != 0:
-        raise SystemExit(f"media/{slug}.mp4 is not committed and pushed to origin/{b}")
-    return f"https://raw.githubusercontent.com/{REPO}/{b}/media/{slug}.mp4"
+    if git("diff", "--quiet", "HEAD", f"origin/{b}", "--", f"media/{name}.mp4").returncode != 0 or git("ls-files", "--error-unmatch", f"media/{name}.mp4").returncode != 0:
+        raise SystemExit(f"media/{name}.mp4 is not committed and pushed to origin/{b}")
+    return f"https://raw.githubusercontent.com/{REPO}/{b}/media/{name}.mp4"
 
 
 def episode(slug):
@@ -126,8 +127,9 @@ def cover_offset_ms(slug):
 
 def build(slug, platform, due=None, draft=False):
     title, tags, body = caption(slug)
-    vid = {"url": media_url(slug)}
-    if platform in ("instagram", "tiktok"):  # Buffer cannot take a cover image: it only takes a frame offset (not for YouTube)
+    tt = ROOT / "media" / f"{slug}-tiktok.mp4"  # TikTok ignores Buffer's cover offset: its own version starts with 4 frames of the cover frame
+    vid = {"url": media_url(slug, f"{slug}-tiktok" if platform == "tiktok" and tt.exists() else None)}
+    if platform == "instagram" or (platform == "tiktok" and not tt.exists()):  # Buffer cannot take a cover image: it only takes a frame offset (not for YouTube)
         vid["metadata"] = {"thumbnailOffset": cover_offset_ms(slug)}
     asset = [{"video": vid}]
     if platform == "instagram":

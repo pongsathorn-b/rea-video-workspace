@@ -105,3 +105,13 @@ Instagram's API has no "publish later" for Reels (the Composio tool rejects `sch
 ## Fixing text or art after the first render (no Gemini needed)
 Do NOT re-run `run_episode.py`: it re-judges the audio and rewrites `script.json` (timings can shift). Edit `index.html` / `script.json` / catalogue, render stills at the problem times first (`node engine/render.mjs films/gorgai-auto --query ep=<slug> --prefix chk --stills T1,T2`, run from `codefilm/`), look at them full size, then run only: cover still → `ffmpeg` to `media/<slug>-cover.jpg`, the video render with `--audio episodes/<slug>/audio.wav --out media/<slug>.mp4`, and `scripts/gorgai/qa.py <slug> --video … --cover …` (about 19 min for a 72 s clip).
 Text legibility: overlay text lives on a small layer (432×768 units). It is supersampled by `K = 2.5` in `index.html` so Thai vowels and tone marks stay sharp; do not set `K` back to 1. Keep on-screen English to one short line (≥ 18 px); a long translation at 14 px is unreadable. A translation line must translate the line it sits under.
+
+## What the audience rewards (data 2026-12-13, Instagram @claudw.island)
+
+- User's rule: **the animation must be frantic ("ปั่นๆ")**: spinning, tumbling, ghosts, constant motion tied to the sung words. A person only hopping around is not enough.
+- Evidence: `tatee-palm` (palm-fall theme: Tatee somersaults off a spinning-hat fall, ghost rises, party) had 31,969 views and 3,351 shares (10.5%) in about 5.5 hours,
+  the fastest start of all 10 clips and the same share rate as the two best clips (clam-bear 10.4%, bowl-flip 10.1%, ~72k views each after 6 days).
+  Slow or talky clips do worst (police-bars 1.6% shares, giraffe-drawing 2.5%).
+- So for every new episode: write the story as a chain of physical events on the sung words (fall, spin, jab, ghost, burst), set matching the line's subject, high intensity in the build-up, never a static stretch.
+- Share rate (shares / views) is the number to watch, not likes.
+- TikTok/YouTube numbers are not readable through Buffer on our plan (TikTok needs the `insights:read` scope); read them in the apps.

@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+"""Stand-in for the `composio` CLI, for cloud sessions where the CLI is not installed.
+
+It speaks to Composio's hosted MCP (https://connect.composio.dev/mcp) and supports only what the gorgai scripts use:
+  composio execute <TOOL_SLUG> [--account <id>] -d '<json>'   -> {"successful":..,"data":..,"error":..} on stdout, exit 1 on error
+  composio link <toolkit> --list                              -> {"items":[{"word_id":<account id>,"status":"ACTIVE"}]}
+
+Auth: the environment holds the Composio API key as a network secret for connect.composio.dev and the proxy writes it into
+the `x-consumer-api-key` header. This script therefore sends a placeholder (`$COMPOSIO_API_KEY` if set, else `proxy-injected`).
+No key is ever stored in the repo. scripts/gorgai/common.py puts this folder on PATH only when no real `composio` exists.
+"""
+import json
+import os
+import sys
+import urllib.error
+import urllib.request
+
+URL = os.environ.get("COMPOSIO_MCP_URL", "https://connect.composio.dev/mcp")
+KEY = os.environ.get("COMPOSIO_API_KEY", "proxy-injected")
+
+
+def rpc(method, params=None):
+    req = urllib.request.Request(
+        URL,
+        data=json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params or {}}).encode(),
+        headers={"x-consumer-api-key": KEY, "Content-Type": "application/json", "Accept": "application/json, text/event-stream"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=300) as f:
+            body = f.read().decode()
+    except urllib.error.HTTPError as e:
+        raise SystemExit(json.dumps({"successful": False, "error": f"HTTP {e.code}: {e.read().decode()[:300]}"}))
+    for line in body.splitlines():
+        if line.startswith("data:"):
+            return json.loads(line[5:])
+    return {}
+
+
+def tool(name, args):
+    d = rpc("tools/call", {"name": name, "arguments": args})
+    return json.loads(d["result"]["content"][0]["text"])
+
+
+def main(a):
+    if a[:1] == ["link"] and len(a) >= 2:
+        toolkit = a[1]
+        r = tool("COMPOSIO_SEARCH_TOOLS", {"queries": [{"use_case": f"list accounts of {toolkit}", "known_fields": f"toolkit: {toolkit}"}], "session": {"generate_id": True}})
+        items = []
+        for st in r.get("data", {}).get("toolkit_connection_statuses", []):
+            if st.get("toolkit") == toolkit:
+                items = [{"word_id": x["id"], "status": x.get("status")} for x in st.get("accounts", [])]
+        print(json.dumps({"items": items}))
+        return 0
+    if a[:1] == ["execute"] and len(a) >= 2:
+        slug = a[1]
+        acc = a[a.index("--account") + 1] if "--account" in a else None
+        data = json.loads(a[a.index("-d") + 1]) if "-d" in a else {}
+        item = {"tool_slug": slug, "arguments": data}
+        if acc:
+            item["account"] = acc
+        try:
+            outer = tool("COMPOSIO_MULTI_EXECUTE_TOOL", {"tools": [item], "sync_response_to_workbench": False})
+            res = outer["data"]["results"][0]
+            r = res.get("response", res)
+            out = r if isinstance(r, dict) and "successful" in r else {"successful": not res.get("error"), "data": r, "error": res.get("error")}
+        except Exception as e:  # noqa: BLE001
+            out = {"successful": False, "error": f"composio shim: {e}"}
+        print(json.dumps(out, ensure_ascii=False))
+        return 0 if out.get("successful") else 1
+    print("composio shim supports only: execute <slug> [--account A] -d JSON | link <toolkit> --list", file=sys.stderr)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

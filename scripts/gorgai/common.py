@@ -3,6 +3,7 @@ import datetime as dt
 import json
 import os
 import re
+import shutil
 import subprocess
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -13,6 +14,10 @@ LEDGER_PATH = os.path.join(GORGAI_DIR, "episodes.json")
 ENGINE_DIR = os.path.join(ROOT, "codefilm", "films", "gorgai-auto")
 EPISODES_DIR = os.path.join(ENGINE_DIR, "episodes")
 MEDIA_DIR = os.path.join(ROOT, "media")
+
+# Cloud sessions have no `composio` CLI: fall back to scripts/gorgai/bin/composio (talks to Composio MCP; the key is injected by the proxy).
+if not shutil.which("composio"):
+    os.environ["PATH"] = os.path.join(ROOT, "scripts", "gorgai", "bin") + os.pathsep + os.environ.get("PATH", "")
 
 
 # Everything that changes with the language of the tongue-twister (catalogue `lang`, default "th").

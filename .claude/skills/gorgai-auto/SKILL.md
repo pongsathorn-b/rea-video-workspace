@@ -7,6 +7,15 @@ description: Fully automated end-to-end DJ Gor Gai Thai tongue-twister Reels fac
 
 Everything runs end-to-end with **zero manual human input** once a Composio `suno_mcp` connection has credits and Composio `instagram_deer-burgle` (`@claudw.island`) is active.
 
+## Cloud and phone sessions (Composio key, no CLI)
+Sessions started from Claude mobile or the web run in a cloud container with no `composio` CLI and no login. Setup (done once, Dec 2026):
+- Environment **`rea-video-workspace`** (personal, saved for this repo). Network is limited to package registries plus `connect.composio.dev`, `api.github.com`, `uploads.github.com`; add a host with `update_environment` only when a request is refused. Its setup script runs `npm install` in `codefilm/` (without `three` the renderer hangs forever with no error).
+- The **Composio API key** is a *network secret* of that environment for host `connect.composio.dev` (header `x-consumer-api-key`). The proxy writes it into every request, so **no variable holds it and the repo never contains it**. Never paste it into chat or a file. If a call answers 401/403, ask the user to re-save it (`request_credential`, host `connect.composio.dev`, header `x-consumer-api-key`) or regenerate it at composio.dev and save the new one.
+- `scripts/gorgai/bin/composio` is a stand-in for the CLI (`execute` and `link <toolkit> --list` only) that calls Composio's hosted MCP. `common.py` puts it on PATH when no real `composio` exists, so `suno_composio.py`, `publish_ig.py` and the rest run unchanged. Check: `python3 scripts/gorgai/suno_composio.py accounts` lists the Suno accounts with credits.
+- Suno accounts seen on the connection are **Free** (50 credits each, `v6-mini`, 0 download credits). Free output is personal, non-commercial only. A batch costs 10 credits (2 takes), so `generate` is cheap, but the MP3 must be downloaded by the user with Suno's own button (`get_song.py`, see step 2). Say so up front instead of promising a finished clip.
+- **Phone flow** (user sends a line or "ทำตอน <slug>"): add it to `catalogue.json` (true fact, word glosses, a set that matches the line) -> `plan.py --slug` -> `suno_composio.py generate <slug> --allow-no-download` -> send the take links and ask the user to press Download -> `get_song.py <slug>` -> `run_episode.py --skip-publish` -> check stills, send the MP4 and cover -> publish only after the user's yes. Never post on your own.
+- `codefilm/node_modules` is gitignored: if a render hangs with no output, run `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install` in `codefilm/` (the setup script does this on a fresh session).
+
 ## Language of the line (th default, ko)
 The series is not Thai only. Set `lang` on the catalogue entry; the look, the DJ and the UK garage style stay the same.
 - Language-dependent text lives in one place, `LANGS` in `scripts/gorgai/common.py` (spoken and on-screen "… is easy, innit?", the "no!" line, music-style swaps, hashtags). `plan.py`, the judge question, `auto_script.py` (subtitles, `ig.md`) all read it. A new language = a new entry there plus its letters in `NOT_THAI` (`judge_song.py`) and `auto_script.py`'s text filter.

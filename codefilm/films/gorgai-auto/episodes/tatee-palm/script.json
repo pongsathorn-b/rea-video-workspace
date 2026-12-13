@@ -3,7 +3,35 @@
   "line_th": "ตาตี่ตกต้นตาลตอตำตูดตายใต้ต้นตาล",
   "line2_th": null,
   "line_rom": "Taa-tii tok ton taan, tor tam tuut taai tai ton taan!",
-  "line_en": "Tatee falls off the palm, a stump jabs his bum, he dies!",
+  "line_en": "Tatee falls, a stump jabs his bum, he dies!",
+  "syllables": [
+    "ตา",
+    "ตี่",
+    "ตก",
+    "ต้น",
+    "ตาล",
+    "ตอ",
+    "ตำ",
+    "ตูด",
+    "ตาย",
+    "ใต้",
+    "ต้น",
+    "ตาล"
+  ],
+  "rom_syllables": [
+    "Taa",
+    "tii",
+    "tok",
+    "ton",
+    "taan",
+    "tor",
+    "tam",
+    "tuut",
+    "taai",
+    "tai",
+    "ton",
+    "taan"
+  ],
   "emoji": "🌴😵👻",
   "theme": "palm-fall",
   "scene": {
@@ -108,7 +136,7 @@
         3.332,
         3.55
       ],
-      "en": "Tatee falls off the palm, a stump jabs his bum, he dies!"
+      "en": "Tatee falls, a stump jabs his bum, he dies!"
     },
     {
       "id": "H2",
@@ -131,7 +159,7 @@
         6.86,
         7.073
       ],
-      "en": "Tatee falls off the palm, a stump jabs his bum, he dies!"
+      "en": "Tatee falls, a stump jabs his bum, he dies!"
     },
     {
       "id": "Q1",
@@ -142,7 +170,7 @@
       "cta": true
     },
     {
-      "rom": "Tatee falls off the palm, a stump jabs his bum, he dies!",
+      "rom": "Tatee falls, a stump jabs his bum, he dies!",
       "size": 17,
       "id": "X0",
       "t0": 10.165,
@@ -187,7 +215,7 @@
       "cue": true
     },
     {
-      "rom": "Tatee falls off the palm, a stump jabs his bum, he dies!",
+      "rom": "Tatee falls, a stump jabs his bum, he dies!",
       "size": 17,
       "id": "X3",
       "t0": 32.474,
@@ -228,7 +256,7 @@
       "cue": true
     },
     {
-      "rom": "Tatee falls off the palm, a stump jabs his bum, he dies!",
+      "rom": "Tatee falls, a stump jabs his bum, he dies!",
       "size": 17,
       "id": "X8",
       "t0": 49.595,
@@ -3017,6 +3045,6 @@
     0.94
   ],
   "venv_fps": 30,
-  "built_at": "2026-12-13T08:23:12+00:00",
+  "built_at": "2026-12-13T08:38:26+00:00",
   "lines_synced": "sung words from Suno alignment (sync_lines.py)"
 }

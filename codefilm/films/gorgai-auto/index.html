@@ -1879,18 +1879,22 @@ function drawLine(t, ln) {
   const k = clamp((t - ln.t0) / 0.1), endK = clamp((ln.t1 - t) / 0.12);
   if (k <= 0 || endK <= 0) return;
   const hl = ln.syl ? activeWord(t, ln) : -1;
-  const rom = ln.words
+  // syllable karaoke (catalogue `syllables` + `rom_syllables`): sung syllables turn gold, the one being sung is pink, so people can sing along
+  const SK = ln.words && ln.syl && S.syllables && S.rom_syllables && S.syllables.length === S.rom_syllables.length && ln.syl.length === S.syllables.length;
+  let cs = -1; if (SK) { ln.syl.forEach((x, i) => { if (t >= x - 0.03) cs = i; }); if (t > ln.syl[ln.syl.length - 1] + 0.6) cs = -1; }
+  const sc = (i, base) => (i === cs ? COL.pink : i < cs ? COL.gold : base);
+  const rom = SK ? S.rom_syllables.map((r, i) => ({ text: r + (i < S.rom_syllables.length - 1 ? ' ' : '!'), color: sc(i, COL.light) })) : ln.words
     ? S.words.map((w, i) => ({ text: w.rom + (w.rtail || '') + SEP_ROM[i], color: i === hl ? COL.pink : COL.gold }))
     : [{ text: ln.rom, color: ln.fail ? COL.pink : COL.gold }];
   const bt = (t - ORG) / BEAT, pulse = ln.cta ? Math.round(2 * Math.exp(-6 * (bt - Math.floor(bt)) * BEAT)) : 0;
-  const romFull = ln.words ? S.words.map((w, i) => w.rom + (w.rtail || '') + SEP_ROM[i]).join('') : ln.rom;
+  const romFull = SK ? S.rom_syllables.join(' ') + '!' : ln.words ? S.words.map((w, i) => w.rom + (w.rtail || '') + SEP_ROM[i]).join('') : ln.rom;
   const romSize = Math.min((ln.size ?? 19) + pulse, fitSize(romFull, ln.size ?? 19, maxW));
   const blocks = [{ lines: layoutTokens(rom, romSize, maxW), size: romSize, lh: Math.round(romSize * 1.25) }];
   if (ln.en) blocks.push({ lines: layoutTokens([{ text: ln.en, color: COL.light }], 18, maxW), size: 18, lh: 22 });
   let thBlock = null;
   if (ln.th) {
     const thSize = fitSize(ln.th, 22, maxW - 12);
-    const th = ln.words
+    const th = SK ? S.syllables.map((y, i) => ({ text: y, color: sc(i, COL.white) })) : ln.words
       ? S.words.map((w, i) => ({ text: w.th + (w.tail || '') + (KO || (THEME === 'bear-pig' && i === 3) ? ' ' : ''), color: i === hl ? COL.gold : COL.white }))
       : [{ text: ln.th, color: COL.white }];
     thBlock = { lines: layoutTokens(th, thSize, maxW), size: thSize, lh: Math.round(thSize * 1.42) };

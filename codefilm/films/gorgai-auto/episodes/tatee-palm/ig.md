@@ -10,7 +10,7 @@ Say it 3x fast: ตาตี่ตกต้นตาลตอตำตูดต�
 
 Thai is easy, innit? 😏
 Taa-tii tok ton taan, tor tam tuut taai tai ton taan
-= Tatee falls off the palm, a stump jabs his bum, he dies!
+= Tatee falls, a stump jabs his bum, he dies!
 
 The trap 👉 All 12 syllables start with ต (the 'dt' sound): ตา ตี่ ตก ต้น ตาล ตอ ตำ ตูด ตาย ใต้ ต้น ตาล. Your tongue taps the same spot twelve times in a row.
 

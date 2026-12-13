@@ -719,6 +719,8 @@ def build_script(slug, song_path, map_path=None):
         "line2_th": ep.get("line2_th"),
         "line_rom": ep["line_rom"],
         "line_en": ep["line_en"],
+        "syllables": ep.get("syllables"),
+        "rom_syllables": ep.get("rom_syllables"),
         "emoji": ep["emoji"],
         "theme": ep["theme"],
         "scene": ep["scene"],

@@ -1,0 +1,57 @@
+{
+  "slug": "tatee-palm",
+  "judged_at": "2026-12-13T08:21:45+00:00",
+  "judge": "code (dsp + suno alignment)",
+  "passed": true,
+  "winner": "/home/user/rea-video-workspace/codefilm/films/gorgai-auto/episodes/tatee-palm/takes/6d723be7.mp3",
+  "takes": [
+    {
+      "file": "/home/user/rea-video-workspace/codefilm/films/gorgai-auto/episodes/tatee-palm/takes/6d723be7.mp3",
+      "issues": [],
+      "duration": 102.0,
+      "max_silence": 0.0,
+      "estimated_bpm": 135.2,
+      "bar": 1.7751,
+      "origin": 1.66,
+      "vocal_activity": 0.988,
+      "drum_cover": 0.811,
+      "first_onset_sec": 0.17,
+      "clip_id": "6d723be7-da7d-412a-82f8-8cf40467280a",
+      "account": "suno_mcp_teem-gad",
+      "lyrics": {
+        "words": 161,
+        "placed_ratio": 1.0,
+        "longest_line_run": 1.0,
+        "hook_exact_hits": 3,
+        "traps": {
+          "ตก": {
+            "in_line": 1,
+            "sung": 5
+          },
+          "ตอ": {
+            "in_line": 1,
+            "sung": 5
+          },
+          "ตำ": {
+            "in_line": 1,
+            "sung": 4
+          },
+          "ตูด": {
+            "in_line": 1,
+            "sung": 4
+          }
+        },
+        "trap_words_distinct": true,
+        "first_vocal_sec": 0.86
+      },
+      "thai_clarity_score": 10,
+      "trap_words_distinct": true,
+      "intro_instrumental_sec": 0.86,
+      "hook_start_sec": 0.86,
+      "energy_groove_score": 9,
+      "recommended_end_sec": 77.99,
+      "composite_score": 11.65,
+      "gate_fails": []
+    }
+  ]
+}

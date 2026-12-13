@@ -123,10 +123,10 @@ Inspect strictly for visual defects and return ONLY valid JSON:
         check("every sung line shows its English translation", not miss, "missing: " + ", ".join(miss))
         spans = sorted([(l["t0"], l["t1"]) for l in sj.get("lines", [])] + [(c["t0"], c["t1"]) for c in sj.get("cards", [])])
         cur, dead = 0.0, []
-        for a, b in spans:
-            if a - cur >= 2.2:
-                dead.append(f"{cur:.1f}-{a:.1f}s")
-            cur = max(cur, b)
+        for s0, s1 in spans:
+            if s0 - cur >= 2.2:
+                dead.append(f"{cur:.1f}-{s0:.1f}s")
+            cur = max(cur, s1)
         if sj.get("duration", 0) - cur >= 2.2:
             dead.append(f"{cur:.1f}-{sj['duration']:.1f}s")
         check("no text-free stretch >= 2.2 s", not dead, ", ".join(dead))

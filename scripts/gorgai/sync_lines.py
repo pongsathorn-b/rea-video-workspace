@@ -142,6 +142,8 @@ def main(slug):
             continue
         j = min(hits, key=lambda h: abs(flat[h][1] - clip0 - l["t0"]))   # the occurrence nearest to where auto_script put it
         t = round(flat[j][1] - clip0 - 0.08, 3)
+        if t > dur - 1.5 or t < 0:   # that sung phrase is outside this clip: keep the time auto_script chose
+            continue
         if abs(l["t0"] - t) > 0.15:
             notes.append(f"{lid}: {l['t0']:.2f} -> {t:.2f}")
             l["t0"] = max(0.0, t)
@@ -162,7 +164,7 @@ def main(slug):
     # Silent stretches (no sung text, no card) get cue captions that are true whatever is sung there:
     # the trap question, the trap words, the challenge. Never lyrics, so they cannot be out of sync.
     trap = ep["trap"]
-    cues = [dict(rom=trap["q"]), dict(rom=trap["rom"], th=trap["th"]), dict(rom="Say it 3x fast!", size=24, cta=True), dict(rom="Comment your try!", size=22, cta=True)]
+    cues = [dict(rom=ep["line_en"].strip("()"), size=17), dict(rom=trap["q"]), dict(rom=trap["rom"], th=trap["th"]), dict(rom="Say it 3x fast!", size=24, cta=True), dict(rom="Comment your try!", size=22, cta=True)]
     busy = sorted([(l["t0"], l["t1"]) for l in s["lines"]] + [(c["t0"], c["t1"]) for c in cards])
     gaps, t = [], 0.0
     for a, b in busy:

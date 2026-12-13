@@ -7,8 +7,10 @@
       "publish_at": "2026-12-13T18:00+07:00",
       "approved": true,
       "approved_by": "user: ลงวันนี้ 6 โมง (chat 2026-12-13)",
-      "status": "queued",
-      "added": "2026-12-13T08:41:08+00:00"
+      "status": "published",
+      "added": "2026-12-13T08:41:08+00:00",
+      "published_at": "2026-12-13T11:07:26+00:00",
+      "permalink": "https://www.instagram.com/reel/Dg4u5xYB4Ff/"
     }
   ]
 }

@@ -112,7 +112,7 @@ function lightAt(n) {
 
 // ------------------------------------------------------------------ Bangkok soi backdrop (hidden for custom-world themes like cool-duck)
 const soiGroup = grp(scene);
-soiGroup.visible = THEME !== 'cool-duck' && THEME !== 'giraffe-art' && THEME !== 'jail-bars';
+soiGroup.visible = THEME !== 'cool-duck' && THEME !== 'giraffe-art' && THEME !== 'jail-bars' && THEME !== 'palm-fall';
 const KO = /[가-힣]/.test(S.line_th); // Korean episodes: spaced subtitles, Korean tagline
 const groundTex = canvasTex(256, 256, (g, w, h) => {
   g.fillStyle = '#8d7f96'; g.fillRect(0, 0, w, h); g.strokeStyle = '#7a6d84'; g.lineWidth = 3;
@@ -173,7 +173,7 @@ for (let i = 0; i <= 28; i++) {
 }
 
 // ------------------------------------------------------------------ DJ Gor Gai (resident host — in every clip, no neon sign above!)
-const DJX = (THEME === 'chase-ring' || THEME === 'clam-bear' || THEME === 'bear-pig' || THEME === 'giraffe-art' || THEME === 'jail-bars') ? 0 : 1.15;
+const DJX = (THEME === 'chase-ring' || THEME === 'clam-bear' || THEME === 'bear-pig' || THEME === 'giraffe-art' || THEME === 'jail-bars' || THEME === 'palm-fall') ? 0 : 1.15;
 const decks = makeDecks(scene); decks.root.position.set(DJX, 0, 0.48);
 const DJ = makeGorGai(scene); DJ.root.position.set(DJX, 0, -0.15);
 
@@ -1189,6 +1189,254 @@ if (THEME === 'cool-duck') {
     cage.position.y = caged ? (t < TF + 4.1 ? lerp(8, 0, drop * drop) + (drop >= 1 ? Math.abs(Math.sin((t - TF - 0.35) * 9)) * 0.12 * Math.exp(-(t - TF - 0.35) * 3) : 0) : lerp(0, 8, lift * lift)) : 8;
     conf.forEach((p) => { p.m.visible = party && !caged; if (!p.m.visible) return; p.m.position.set(p.x, 5.6 - (((t - TD) * p.sp + p.ph) % 1) * 5.6, p.z); p.m.rotation.set(t * 3 + p.ph * 7, t * 2, 0); });
   });
+} else if (THEME === 'palm-fall') {
+  // ตาตี่ตกต้นตาลตอตำตูดตายใต้ต้นตาล (12 syllables, every one starts with ต). A sugar-palm grove at sunset, no city.
+  // Every sung line plays the whole story once, locked to the sung syllables (S.lines[].syl):
+  //   ตาตี่ 0-1 Tatee waves from the top   ตก 2-4 he slips and falls, somersaulting   ตอ 5 the stump spikes pop up
+  //   ตำ 6 the stump jabs him (eyes fly WIDE open, hat flies off)   ตูด 7 star burst, hands on his bum   ตาย 8 flat out, ghost rises
+  //   ใต้ต้นตาล 9-11 the ghost floats up the palm and takes his place on top, ready for the next line.
+  // The camera follows the story with keyframes cut to the same syllables.
+  const sm = (x) => x * x * (3 - 2 * x), TAU = Math.PI * 2, SKIN = '#c98e5e';
+  const rr = rng(31);
+  const glowM = (c, o) => new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: o, depthWrite: false, fog: false });
+  box(150, 7, 1, glowM('#ff9a6a', 0.55), 0, 3.5, -68, scene, false); box(150, 14, 1, glowM('#ffb88a', 0.25), 0, 7, -69, scene, false);
+  const sunGlow = box(20, 20, 1, glowM('#ffd08a', 0.28), -16, 8, -67, scene, false); box(11, 11, 1, glowM('#ffe0a0', 0.4), -16, 7, -66, scene, false);
+
+  // ---- ground: paddy fields with dikes, one dusty patch for the stage
+  const paddy = canvasTex(512, 512, (g, w, h) => {
+    const r = rng(11), cols = ['#8cc15a', '#7db64f', '#97ca62', '#74aa49', '#e3b093', '#82b855', '#a2cf6b'];
+    const split = (x, y, ww, hh, d) => {
+      if (d === 0 || ww < 90 || hh < 90) {
+        const c = cols[Math.floor(r() * cols.length)]; g.fillStyle = c; g.fillRect(x, y, ww, hh);
+        if (c === '#e3b093') { g.fillStyle = '#f6d2b4'; for (let i = 0; i < 6; i++) g.fillRect(x + 8 + r() * (ww * 0.4), y + 10 + i * (hh / 7), ww * 0.4, 4); }
+        else { g.strokeStyle = 'rgba(46,96,34,0.28)'; g.lineWidth = 2; const vert = r() > 0.5; for (let i = 6; i < (vert ? ww : hh) - 4; i += 9) { g.beginPath(); if (vert) { g.moveTo(x + i, y + 4); g.lineTo(x + i, y + hh - 4); } else { g.moveTo(x + 4, y + i); g.lineTo(x + ww - 4, y + i); } g.stroke(); } }
+        g.strokeStyle = '#a78555'; g.lineWidth = 4; g.strokeRect(x + 1, y + 1, ww - 2, hh - 2); return;
+      }
+      const vert = ww > hh ? true : (ww < hh ? false : r() > 0.5), k = 0.35 + r() * 0.3;
+      if (vert) { split(x, y, ww * k, hh, d - 1); split(x + ww * k, y, ww * (1 - k), hh, d - 1); } else { split(x, y, ww, hh * k, d - 1); split(x, y + hh * k, ww, hh * (1 - k), d - 1); }
+    };
+    split(0, 0, w, h, 4);
+  }, [8, 8], true);
+  const gnd = new THREE.Mesh(new THREE.PlaneGeometry(150, 150), new THREE.MeshLambertMaterial({ map: paddy })); gnd.rotation.x = -Math.PI / 2; gnd.receiveShadow = true; scene.add(gnd);
+  box(7.4, 0.05, 4.4, '#c29a62', 0.1, 0.02, 0.3, scene, false); box(6.2, 0.05, 3.4, '#b58c55', 0.1, 0.04, 0.3, scene, false);
+  for (let i = 0; i < 26; i++) box(0.12, 0.2 + rr() * 0.2, 0.12, i % 3 ? '#5f9a3c' : '#79b24a', (rr() - 0.5) * 7.4, 0.1, 1.6 + rr() * 1.4, scene, false);
+  for (const [x, z, w, h, c] of [[-40, -62, 46, 9, '#7a6aa0'], [-6, -66, 52, 12, '#6d5d94'], [34, -64, 48, 8, '#7a6aa0'], [64, -60, 30, 10, '#6d5d94']]) box(w, h, 6, c, x, h / 2, z, scene, false);
+
+  // ---- palms (leaves, fruit); the hero palm gets a bendable trunk
+  const leafCols = ['#5fa83a', '#4c9132', '#6cb445'];
+  const makeCrown = (parent, scale, shadow) => {
+    const cg = grp(parent), leaves = [];
+    for (let i = 0; i < 10; i++) {
+      const a = (i / 10) * TAU + (i % 2) * 0.2, root = grp(cg, 0, 0, 0); root.rotation.y = a;
+      const s1 = grp(root, 0, 0, 0), s2 = grp(s1, 0.95 * scale, 0, 0), s3 = grp(s2, 0.85 * scale, 0, 0);
+      const wd = 0.62 * scale, col = leafCols[i % 3];
+      box(0.95 * scale, 0.05, wd, col, 0.475 * scale, 0, 0, s1, shadow); box(0.85 * scale, 0.05, wd * 0.85, col, 0.425 * scale, 0, 0, s2, shadow);
+      box(0.7 * scale, 0.05, wd * 0.6, '#3f7d2b', 0.35 * scale, 0, 0, s3, shadow);
+      s1.rotation.z = 0.42; s2.rotation.z = -0.35; s3.rotation.z = -0.55; leaves.push({ s1, s2, s3, a });
+    }
+    box(0.5 * scale, 0.4 * scale, 0.5 * scale, '#5a4a3c', 0, -0.1, 0, cg, shadow);
+    const fruit = [[0.3, -0.45, 0.2], [-0.25, -0.5, 0.25], [0.05, -0.55, -0.3]].map(([x, y, z]) => box(0.3 * scale, 0.3 * scale, 0.3 * scale, '#35283a', x * scale, y * scale, z * scale, cg, shadow));
+    return { cg, leaves, fruit };
+  };
+  const swayCrown = (C, t, amp, ph, bounce) => C.leaves.forEach((l, i) => {
+    const w = Math.sin(t * 1.7 + ph + i * 0.7) * amp;
+    l.s1.rotation.z = 0.42 + w + bounce * 0.28; l.s2.rotation.z = -0.35 + w * 0.7 - bounce * 0.2; l.s3.rotation.z = -0.55 + w * 0.5;
+  });
+  const palms = [];
+  const bgPalm = (x, z, h) => {
+    const g = grp(scene, x, 0, z);
+    for (let i = 0; i < 3; i++) box(0.5 - i * 0.08, h / 3, 0.46 - i * 0.08, i % 2 ? '#6e5d4c' : '#5e4f40', 0, (i + 0.5) * h / 3, 0, g, false);
+    const top = grp(g, 0, h, 0), C = makeCrown(top, 0.85, false); palms.push({ g, top, C, ph: rr() * 6, h, x, z });
+  };
+  for (let i = 0; i < 26; i++) {
+    const side = i % 2 ? 1 : -1, x = side * (3.6 + rr() * 11), z = -3 - rr() * 24, h = 4.8 + rr() * 2.6;
+    if (Math.abs(x) < 3.8 && z > -8) continue; bgPalm(x, z, h);
+  }
+  bgPalm(2.7, -2.6, 5.4); bgPalm(-3.4, -3.4, 6.1); bgPalm(4.4, -1.1, 4.9);
+
+  // ---- hut and the sap-boiling pot (set dressing that matches the story: palm sugar farm)
+  const hut = grp(scene, -5.4, 0, -3.8);
+  for (const [x, z] of [[-1.1, -0.9], [1.1, -0.9], [-1.1, 0.9], [1.1, 0.9]]) box(0.14, 1.5, 0.14, '#7a5a34', x, 0.75, z, hut);
+  box(2.5, 0.12, 2.2, '#c9b45c', 0, 1.5, 0, hut); box(2.3, 1.0, 0.1, '#c9b45c', 0, 2.05, -0.95, hut);
+  for (let i = 0; i < 4; i++) box(3.2 - i * 0.7, 0.3, 2.9 - i * 0.65, i % 2 ? '#a68b4b' : '#b59a58', 0, 2.65 + i * 0.28, 0, hut);
+  const hs = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 0.42), tmat(textTex(S.scene?.sign || 'น้ำตาลสด', { w: 320, h: 84, bg: '#f8f2e4', fg: '#b8323a', border: '#ffb23f', size: 44 }))); hs.position.set(0, 1.0, 1.15); hut.add(hs);
+  const stove = grp(scene, 5.0, 0, -2.6); box(1.1, 0.7, 0.9, '#a85a3a', 0, 0.35, 0, stove); box(0.95, 0.3, 0.8, '#2d2a35', 0, 0.85, 0, stove); box(0.8, 0.06, 0.7, '#e8a63a', 0, 1.02, 0, stove, false);
+  const steam = []; for (let i = 0; i < 6; i++) steam.push({ m: box(0.22, 0.22, 0.22, '#f4efe6', 0, 0, 0, stove, false), ph: i / 6 });
+
+  // ---- hero palm: 14 trunk segments that can bend (the fail ties it in a knot)
+  const PX = -1.3, PZ = -0.6, NSEG = 10, SEGH = 0.43, HERO_H = NSEG * SEGH;
+  const trunk = grp(scene, PX, 0, PZ), segs = [];
+  for (let i = 0; i < NSEG; i++) {
+    const w = lerp(0.68, 0.46, i / NSEG), m = grp(trunk);
+    box(w, SEGH * 1.02, w * 0.92, i % 2 ? '#6e5d4c' : '#5e4f40', 0, SEGH / 2, 0, m); box(w + 0.07, 0.07, w * 0.92 + 0.07, '#44382e', 0, 0.02, 0, m);
+    if (i >= 1 && i % 2) box(0.5, 0.07, 0.2, '#d2bd62', 0, SEGH * 0.55, w * 0.46 + 0.08, m);
+    segs.push(m);
+  }
+  const crownG = grp(trunk), HC = makeCrown(crownG, 1.0, true);
+  box(1.3, 0.09, 0.62, '#d2bd62', 0.75, -0.25, 0.52, crownG); box(0.06, 0.4, 0.06, '#d2bd62', 0.2, -0.45, 0.52, crownG); box(0.06, 0.4, 0.06, '#d2bd62', 1.3, -0.45, 0.52, crownG);
+  for (const x of [-0.55, -0.85]) box(0.17, 0.5, 0.17, '#c9a24a', x, -0.65, 0.35, crownG);   // bamboo sap tubes
+  const drips = []; for (let i = 0; i < 4; i++) drips.push({ m: box(0.06, 0.1, 0.06, new THREE.MeshBasicMaterial({ color: '#ffb23f' }), 0, 0, 0, crownG, false), ph: i / 4 });
+  let TOP = { x: PX, y: HERO_H, th: 0 };
+  const layTrunk = (knot, sway, t, squash) => {
+    let x = 0, y = 0, th = 0;
+    for (let i = 0; i < NSEG; i++) {
+      const s = i / NSEG; th += sway * Math.sin(t * 1.3 + s * 1.6) * 0.012 * (0.4 + s) + (i >= 3 ? knot * 0.9 : 0);
+      segs[i].position.set(x, y, 0); segs[i].rotation.z = th; segs[i].scale.y = squash;
+      x += -Math.sin(th) * SEGH * squash; y += Math.cos(th) * SEGH * squash;
+    }
+    crownG.position.set(x, y, 0); crownG.rotation.z = th; TOP = { x: PX + x, y, th };
+  };
+
+  // ---- the stump (ตอ): splintered top
+  const stump = grp(scene, 1.55, 0, 0.35), stumpMat = new THREE.MeshLambertMaterial({ color: '#6b5a4a', emissive: '#000000' });
+  box(0.78, 0.85, 0.74, stumpMat, 0, 0.425, 0, stump); box(0.84, 0.1, 0.8, '#4a3d32', 0, 0.06, 0, stump); box(0.7, 0.06, 0.66, '#7d6b57', 0, 0.55, 0, stump);
+  box(0.74, 0.1, 0.7, '#6aa845', 0, 0.84, 0, stump);
+  const spikes = [[-0.26, 0.26, 0.34, 0.1], [0.0, 0.0, 0.5, 0.11], [0.27, -0.2, 0.4, 0.1], [-0.12, -0.26, 0.3, 0.09], [0.2, 0.24, 0.28, 0.09]].map(([x, z, h, w]) => { const s = grp(stump, x, 0.89, z); box(w, h, w, '#eed7a0', 0, h / 2, 0, s); box(w * 0.55, h * 0.45, w * 0.55, '#f8ecc8', 0, h * 1.12, 0, s); return s; });
+  const STUMP_TOP = 1.2;
+
+  // ---- Tatee: squint-eyed farmer, straw hat, indigo shirt. Lids make the squint; they vanish when his eyes fly open.
+  const TT = grp(scene), TC = makeChar({ shirt: '#2e4a8a', sleeve: '#2e4a8a', pants: '#1d2745', hair: '#1d1424', skin: SKIN, shoes: '#3b2c22' });
+  TT.add(TC.root); TC.root.position.set(0, -0.95, 0);
+  const hatG = grp(TC.head, 0, 0, 0); box(1.12, 0.05, 1.12, '#e8c872', 0, 0.72, 0, hatG); box(0.56, 0.2, 0.56, '#f0d68a', 0, 0.84, 0, hatG); box(0.58, 0.05, 0.58, '#c0392b', 0, 0.78, 0, hatG);
+  const lids = [-0.14, 0.14].map((sx) => box(0.17, 0.07, 0.03, SKIN, sx, 0.378, 0.325, TC.head, false));
+  const wide = [-0.14, 0.14].map((sx) => { const g = grp(TC.head, sx, 0.352, 0.33); box(0.22, 0.22, 0.02, '#ffffff', 0, 0, 0, g, false); box(0.07, 0.07, 0.02, '#1d1726', 0, 0, 0.015, g, false); g.visible = false; return g; });
+  const xeyes = [-0.14, 0.14].map((sx) => { const g = grp(TC.head, sx, 0.352, 0.335); const a = box(0.2, 0.04, 0.02, '#1d1726', 0, 0, 0, g, false), b = box(0.2, 0.04, 0.02, '#1d1726', 0, 0, 0, g, false); a.rotation.z = 0.78; b.rotation.z = -0.78; g.visible = false; return g; });
+  const tongue = box(0.1, 0.16, 0.02, '#e0508a', 0.04, 0.1, 0.31, TC.head, false); tongue.visible = false;
+
+  // ---- ghost (white, translucent, halo, squint eyes, straw hat): he floats back up the palm
+  const gMat = new THREE.MeshBasicMaterial({ color: '#eaf6ff', transparent: true, opacity: 0.8, depthWrite: false });
+  const haloMat = new THREE.MeshBasicMaterial({ color: '#ffe066' });
+  const mkGhost = () => {
+    const g = grp(scene), tail = [];
+    box(0.78, 0.5, 0.52, gMat, 0, 0.95, 0, g, false); box(0.66, 0.5, 0.46, gMat, 0, 0.5, 0, g, false);
+    [[0.56, 0.3, -0.04], [0.4, 0.28, -0.32], [0.24, 0.26, -0.58]].forEach(([w, h, y], i) => tail.push(box(w, h, 0.4, gMat, 0, y, 0, g, false)));
+    for (const s of [-1, 1]) box(0.14, 0.4, 0.16, gMat, s * 0.46, 0.62, 0.05, g, false);
+    for (const sx of [-0.15, 0.15]) box(0.18, 0.05, 0.02, '#1d1726', sx, 1.0, 0.27, g, false);
+    box(0.1, 0.12, 0.02, '#1d1726', 0, 0.82, 0.27, g, false); box(0.12, 0.07, 0.02, '#ff9ac8', -0.3, 0.9, 0.27, g, false); box(0.12, 0.07, 0.02, '#ff9ac8', 0.3, 0.9, 0.27, g, false);
+    box(0.8, 0.04, 0.8, '#e8c872', 0, 1.27, 0, g, false); box(0.4, 0.14, 0.4, '#f0d68a', 0, 1.36, 0, g, false);
+    const halo = grp(g, 0, 1.6, 0); for (let i = 0; i < 8; i++) { const a = (i / 8) * TAU; box(0.12, 0.05, 0.12, haloMat, Math.cos(a) * 0.38, 0, Math.sin(a) * 0.38, halo, false); }
+    g.visible = false; return { g, tail, halo };
+  };
+  const GH = mkGhost(), PG = [mkGhost(), mkGhost(), mkGhost()];
+
+  // ---- effects: star burst on the jab, smoke when the body vanishes, sap fountain at the party, drop ring, lights
+  const stars = [], puffs = [], sap = [];
+  for (let i = 0; i < 12; i++) stars.push({ m: box(0.16, 0.16, 0.05, new THREE.MeshBasicMaterial({ color: i % 2 ? '#ffe066' : '#ffffff' }), 0, -9, 0, scene, false), a: (i / 12) * TAU });
+  for (let i = 0; i < 9; i++) puffs.push({ m: box(0.3, 0.3, 0.3, '#ffffff', 0, -9, 0, scene, false), a: (i / 9) * TAU, h: rr() });
+  for (let i = 0; i < 22; i++) sap.push({ m: box(0.1, 0.1, 0.1, new THREE.MeshBasicMaterial({ color: i % 3 ? '#ffb23f' : '#ffe9a8' }), 0, -9, 0, scene, false), a: rr() * TAU, v: 2.2 + rr() * 2.6, ph: rr() });
+  const dizzy = []; for (let i = 0; i < 4; i++) dizzy.push(box(0.14, 0.14, 0.04, new THREE.MeshBasicMaterial({ color: '#ffe066' }), 0, -9, 0, scene, false));
+  const ring = new THREE.Mesh(new THREE.RingGeometry(0.9, 1.1, 48), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.8, side: THREE.DoubleSide, depthWrite: false }));
+  ring.rotation.x = -Math.PI / 2; ring.position.set(0, 0.06, 0.4); ring.visible = false; scene.add(ring);
+  const bulbs = []; for (let i = 0; i <= 20; i++) { const x = -3.9 + (7.8 * i) / 20, m = new THREE.MeshBasicMaterial({ color: '#7a6a50' }); lampMats.push(m); bulbs.push(m); box(0.14, 0.14, 0.14, m, x, 3.3 - 0.55 * (1 - (x / 3.9) ** 2), -1.9, scene, false); }
+
+  // ---- timing
+  const card = (id) => S.cards.find((c) => c.id === id);
+  const TD = S.drop_t ?? 49, TF = S.fail ? S.fail[0] : 57;
+  const sylLines = S.lines.filter((l) => l.syl);
+  const lastC = Math.max(...S.lines.filter((l) => /^C\d+$/.test(l.id)).map((l) => l.t1), 0);
+  const buildK = (t) => (t > lastC && t < TD ? sm(clamp((t - lastC) / Math.max(1, TD - lastC))) : 0);
+  const SPACE = 0.13;
+  const ctxAt = (t) => {   // which story is playing: a card demo (that word's moment lands on the card pop) or a sung line (real syllable times)
+    const c = S.cards.find((x) => /^G\d+$/.test(x.id) && t >= x.t0 && t < x.t1);
+    if (c) { const w = S.words[Number(c.id.slice(1))], s0 = w ? w.syl[0] : 0; const sy = Array.from({ length: 12 }, (_, i) => c.pop + (i - s0) * SPACE); return { sy, te: sy[11] + 0.4, ci: 0 }; }
+    const ln = sylLines.find((l) => t >= l.t0 - 0.08 && t < l.t1);
+    return ln ? { sy: ln.syl, te: ln.t1, ci: sylLines.indexOf(ln) } : null;
+  };
+
+  // ---- Tatee's state machine, one pass per story
+  const stand = () => ({ x: TOP.x + 0.75, y: TOP.y - 0.25 + 0.95, z: 0.52, rz: 0, ry: 0, legs: [0, 0], arms: [0, 0], eyes: 'slit', mouth: 1, hat: [0, 0], body: true, ghost: null, star: -9, poof: -9, tongue: false, stump: 0 });
+  const story = (t, bt) => {
+    const o = stand(), cx = ctxAt(t); o.arms = [-0.2 + Math.sin(bt * Math.PI * 2) * 0.15, -0.2 - Math.sin(bt * Math.PI * 2) * 0.15];
+    if (!cx) return o;
+    const { sy, te, ci } = cx, x0 = TOP.x + 0.75, y0 = TOP.y + 0.7, x1 = 1.55, y1 = STUMP_TOP + 0.18, z0 = 0.52, z1 = 0.38;
+    const xL = 2.5, yL = 0.42, zL = 0.9, hi = 1.5 + 0.3 * Math.min(ci, 3), flips = 1 + (ci % 2);
+    o.stump = t >= sy[5] - 0.1 ? 1 : 0;
+    if (t < sy[1]) { const u = clamp((t - sy[0]) / Math.max(0.05, sy[1] - sy[0])); o.arms[1] = -2.6 + Math.sin(t * 34) * 0.35 * (u > 0 ? 1 : 0); o.legs = [0, 0]; o.mouth = 2; return o; }
+    if (t < sy[2]) { const u = clamp((t - sy[1]) / Math.max(0.05, sy[2] - sy[1])); o.rz = 0.45 * sm(u); o.arms = [-2.6 * u, -2.6 * u + Math.sin(t * 40) * 0.5]; o.legs = [Math.sin(t * 50) * 0.6 * u, 0]; o.eyes = u > 0.55 ? 'wide' : 'slit'; o.mouth = 3; return o; }
+    if (t < sy[6]) {   // fall: somersault, accelerating, landing butt-first on the stump
+      const u = clamp((t - sy[2]) / Math.max(0.1, sy[6] - sy[2])), e = u * u;
+      o.x = lerp(x0, x1, u); o.y = lerp(y0, y1, e) + 0.7 * Math.sin(Math.PI * Math.min(1, u * 1.3)) * (1 - u); o.z = lerp(z0, z1, u);
+      o.rz = lerp(0.45, -TAU * flips, sm(u)); o.legs = [lerp(Math.sin(t * 45) * 0.9, -1.4, sm(clamp((u - 0.7) / 0.3))), lerp(Math.cos(t * 45) * 0.9, -1.4, sm(clamp((u - 0.7) / 0.3)))];
+      o.arms = [-2.7 + Math.sin(t * 30) * 0.4, -2.7 - Math.sin(t * 30) * 0.4]; o.eyes = 'wide'; o.mouth = 3.4; o.hat = [0.9 * u, -u * 6]; return o;
+    }
+    if (t < sy[8]) {   // jabbed: shoots up, hands on bum, hat spinning, star burst on ตูด
+      const u = clamp((t - sy[6]) / Math.max(0.1, sy[8] - sy[6])), a = 4 * u * (1 - u);
+      o.x = lerp(x1, xL, u); o.y = lerp(y1, yL, sm(u)) + hi * a; o.z = lerp(z1, zL, u); o.rz = lerp(-TAU * flips, -Math.PI / 2 - TAU * (ci % 2 ? 1 : 0) - TAU * flips, u);
+      o.legs = [Math.sin(t * 40) * 1.0, -Math.sin(t * 40) * 1.0]; o.arms = [0.9, 0.9]; o.eyes = 'wide'; o.mouth = 3.6; o.hat = [0.9 + 1.4 * a, -t * 14]; o.star = t - sy[7]; return o;
+    }
+    // dead: flat on the ground, X eyes, then the ghost leaves and the body pops into smoke
+    o.x = xL; o.y = yL; o.z = zL; o.rz = -Math.PI / 2 - TAU * flips - (ci % 2 ? TAU : 0); o.legs = [0.3, -0.2]; o.arms = [-0.4, 0.4]; o.eyes = 'x'; o.mouth = 1; o.tongue = true; o.hat = [0.05, 0];
+    const gs = sy[8] + 0.06, gu = clamp((t - gs) / Math.max(0.1, te - gs));
+    o.body = t < sy[9]; o.poof = t - (sy[9] - 0.02);
+    const a = [xL, 0.75, zL], c = [0.2, 3.4, 1.7], b = [x0 - 0.1, TOP.y + 0.1, z0 + 0.1];
+    o.ghost = [(1 - gu) * (1 - gu) * a[0] + 2 * (1 - gu) * gu * c[0] + gu * gu * b[0], (1 - gu) * (1 - gu) * a[1] + 2 * (1 - gu) * gu * c[1] + gu * gu * b[1], (1 - gu) * (1 - gu) * a[2] + 2 * (1 - gu) * gu * c[2] + gu * gu * b[2], gu];
+    if (t >= te - 0.05) { o.body = true; const s = stand(); s.arms = [-2.6, -0.2]; return s; }   // he is back on top
+    return o;
+  };
+
+  // ---- camera: keyframes cut to the syllables of whichever story is playing
+  const cyc = (cx, t) => {
+    const { sy, te, ci } = cx, vv = ci % 3;
+    const K = [
+      [sy[0], [-0.2, 3.6, 9.8], [-0.6, 4.9, 0], 44], [sy[2], [-0.2, 3.5, 9.4], [-0.3, 4.6, 0], 43], [sy[4], [0.4, 2.8, 9.0], [0.2, 2.9, 0.2], 44],
+      [sy[6], [1.4, 1.8, 6.8], [1.4, 1.9, 0.4], 38], [(sy[7] + sy[8]) / 2, [1.1, 2.3, 7.8], [1.5, 2.3, 0.3], 40], [sy[8] + 0.12, [1.4, 1.8, 8.2], [1.7, 1.9, 0.6], 40],
+      [sy[10], [0.2, 3.2, 9.6], [-0.4, 3.6, 0], 44], [te, [-0.2, 3.6, 9.8], [-0.6, 4.9, 0], 44],
+    ];
+    let a = K[0], b = K[K.length - 1]; if (t <= K[0][0]) b = K[0]; else if (t >= b[0]) a = b; else for (let i = 0; i < K.length - 1; i++) if (t < K[i + 1][0]) { a = K[i]; b = K[i + 1]; break; }
+    const u = a === b ? 1 : sm(clamp((t - a[0]) / Math.max(0.01, b[0] - a[0])));
+    const sh = Math.exp(-Math.max(0, t - sy[6]) * 7) * (t >= sy[6] ? 0.16 : 0);
+    const dx = vv === 1 ? 0.5 : vv === 2 ? -0.35 : 0, dz = vv === 2 ? 0.8 : 0, dy = vv === 1 ? -0.25 : vv === 2 ? 0.45 : 0;
+    const L = (i) => lerp(a[i][0], b[i][0], u);
+    return { p: [lerp(a[1][0], b[1][0], u) + dx + Math.sin(t * 90) * sh, lerp(a[1][1], b[1][1], u) + dy + Math.cos(t * 83) * sh, lerp(a[1][2], b[1][2], u) + dz], l: [lerp(a[2][0], b[2][0], u), lerp(a[2][1], b[2][1], u), lerp(a[2][2], b[2][2], u)], fov: lerp(a[3], b[3], u) };
+  };
+  window.bpCam = (t) => {
+    if (S.fail && t >= TF - 0.2 && t < TF + 4.4) { const v = clamp((t - TF + 0.2) / 3.4); return { p: [lerp(-0.2, -0.6, v), lerp(3.4, 3.7, v), lerp(10.2, 7.6, v)], l: [PX + 0.3, 3.6, 0], fov: 44 }; }
+    const cx = ctxAt(t); if (cx) return cyc(cx, t);
+    if (t >= lastC && t < TD) { const b = buildK(t), sh = 0.02 + 0.07 * b; return { p: [lerp(0, -0.3, b) + Math.sin(t * 47) * sh, lerp(3.2, 3.9, b) + Math.sin(t * 53) * sh, lerp(10.8, 8.0, b)], l: [lerp(0, -0.6, b), lerp(3.2, 4.4, b), 0], fov: lerp(46, 41, b) }; }
+    if (t >= TD && t < TD + 8) { const a = Math.sin((t - TD) * 0.7) * 0.9, punch = Math.max(0, 1 - ((t - ORG) / BEAT % 1) * 4); return { p: [Math.sin(a) * 9.8, 3.4, Math.cos(a) * 9.8], l: [0, 3.0, -0.3], fov: 46 - 3 * punch }; }
+    if (S.fail && t > TF + 4.4) { const v = sm(clamp((t - TF - 4.4) / 6)); return { p: [lerp(0.6, 0, v), lerp(3.2, 5.2, v), lerp(9.0, 13.5, v)], l: [0, lerp(3.2, 3.8, v), 0], fov: 46 }; }
+    const u = t / Math.max(1, S.duration); return { p: [lerp(-1.2, 1.0, (t * 0.07) % 1), 3.1, lerp(10.8, 9.4, (t * 0.05) % 1)], l: [0, 3.3, 0], fov: 46 };
+  };
+
+  animHooks.push((t, bt, g) => {
+    const cov = COVER, bS = Math.sin(bt * Math.PI * 2), bA = Math.abs(bS), party = !cov && t >= TD, bk = cov ? 0 : buildK(t);
+    const failK = !cov && S.fail ? sm(clamp((t - TF) / 0.5)) * (1 - sm(clamp((t - TF - 3.9) / 0.5))) : 0;
+    // palms: sway (wind rises in the build-up), bounce on the beat at the party, hero trunk bends in the knot
+    const wind = 0.05 + 0.18 * bk + (party ? 0.05 : 0), bounce = party ? bA : 0;
+    palms.forEach((p) => { swayCrown(p.C, t, wind, p.ph, bounce * 0.7); p.g.rotation.z = Math.sin(t * 1.1 + p.ph) * (0.01 + 0.04 * bk); p.g.scale.y = 1 + (party ? 0.05 * Math.abs(Math.sin((bt + p.ph * 0.16) * Math.PI)) : 0); p.g.visible = true; });
+    layTrunk(failK, 0.4 + 7 * bk + (party ? 2 : 0), t, 1 + (party ? 0.05 * bA : 0));
+    swayCrown(HC, t, wind * 1.2 + (failK > 0 ? 0.2 * Math.sin(t * 25) : 0), 0.4, bounce);
+    HC.fruit.forEach((f, i) => { f.position.y = -0.5 + Math.sin(t * 3 + i) * 0.03 * (1 + 6 * bk); });
+    drips.forEach((d) => { const k = (t * 0.9 + d.ph) % 1; d.m.position.set(-0.55 - (d.ph > 0.5 ? 0.3 : 0), -0.95 - k * 1.2, 0.35); d.m.visible = k > 0.1; });
+    steam.forEach((s) => { const k = (t * 0.4 + s.ph) % 1; s.m.position.set(Math.sin(k * 6 + s.ph * 9) * 0.15, 1.1 + k * 1.8, 0); s.m.scale.setScalar(0.5 + k); });
+    // Tatee
+    const st = cov ? Object.assign(stand(), { x: 0.35, y: 4.2, z: 0.9, rz: -0.9, legs: [0.8, -0.6], arms: [-2.7, -2.4], eyes: 'wide', mouth: 3.4, hat: [0.55, -3] }) : story(t, bt);
+    if (!cov && t >= lastC && t < TD) { const sh = Math.sin(t * 70) * 0.04 * bk; st.x += sh; st.arms = [-0.4 + bk * Math.sin(t * 40) * 0.4, -0.4]; st.eyes = bk > 0.6 ? 'wide' : 'slit'; }
+    if (party) { st.arms = [-2.6 + bS * 0.6, -2.6 - bS * 0.6]; st.y += bA * 0.18; st.mouth = 2.2; st.eyes = 'slit'; }
+    if (failK > 0.3) { st.arms = [-0.3, -0.3]; st.eyes = 'x'; st.rz = Math.sin(t * 7) * 0.25; st.legs = [Math.sin(t * 9) * 0.3, 0]; st.x = TOP.x + 0.75; st.y = TOP.y + 0.7; }
+    TT.visible = st.body; TT.position.set(st.x, st.y, st.z); TT.rotation.z = st.rz; TT.rotation.y = party ? Math.sin(t * 2) * 0.4 : 0;
+    TC.legL.rotation.x = st.legs[0]; TC.legR.rotation.x = st.legs[1]; TC.armL.rotation.x = st.arms[0]; TC.armR.rotation.x = st.arms[1];
+    TC.mouth.scale.y = st.mouth * (st.mouth > 1.5 ? 1 : 1); TC.mouth.scale.x = st.mouth > 1.5 ? 0.8 : 1; tongue.visible = st.tongue;
+    lids.forEach((l) => { l.visible = st.eyes === 'slit'; }); wide.forEach((w) => { w.visible = st.eyes === 'wide'; }); xeyes.forEach((x) => { x.visible = st.eyes === 'x'; });
+    hatG.position.set(0, st.hat[0], 0); hatG.rotation.y = st.hat[1];
+    // ghost: one that rises in the story; three more dance around the booth at the party
+    const gs = (G, x, y, z, k, ph) => { G.g.visible = true; G.g.position.set(x, y + Math.sin(t * 3 + ph) * 0.1, z); G.g.rotation.y = Math.sin(t * 2 + ph) * 0.3; G.halo.rotation.y = t * 3; G.tail.forEach((m, i) => { m.position.x = Math.sin(t * 9 + i * 1.3 + ph) * 0.07 * (i + 1); }); G.g.scale.setScalar(k); };
+    if (st.ghost && !cov) gs(GH, st.ghost[0], st.ghost[1] - 0.2, st.ghost[2], lerp(0.55, 0.95, st.ghost[3]), 0); else GH.g.visible = false;
+    PG.forEach((G, i) => { if (party && !cov) gs(G, [-2.2, 2.2, -0.9][i] + Math.sin(t * 1.4 + i) * 0.2, 1.2 + bA * 0.3, [0.9, 1.0, -0.2][i], 0.85, i * 2); else G.g.visible = false; });
+    // stump: pops up before the jab, squashes and flashes red on the hit, shakes during the build-up
+    const cx = cov ? null : ctxAt(t); let hit = 0, sq = 1;
+    if (cx) { const d = t - cx.sy[6]; hit = d >= 0 ? Math.exp(-d * 9) : 0; sq = d >= 0 ? 1 - 0.22 * hit : 1; }
+    stumpMat.emissive.set(new THREE.Color('#e02020').multiplyScalar(hit * 0.45 + (bk > 0.4 ? 0.25 * bk * Math.abs(Math.sin(t * 14)) : 0)));
+    stump.scale.y = sq * (1 + (party ? 0.06 * bA : 0)); stump.position.x = 1.55 + Math.sin(t * 60) * 0.02 * (bk + hit);
+    spikes.forEach((s, i) => { const pop = cx ? ease.outBack(clamp((t - (cx.sy[5] - 0.12)) / 0.18)) : 1; s.scale.setScalar(cov ? 1 : Math.max(0.01, (cx ? pop : 1) * (1 + 0.15 * bk))); s.rotation.y = i; });
+    // effects
+    stars.forEach((s, i) => { const d = st.star; s.m.visible = d >= 0 && d < 0.45; if (!s.m.visible) return; const r = 0.3 + d * 3.4 + (cx ? Math.min(cx.ci, 3) * 0.25 : 0) * d; s.m.position.set(1.55 + Math.cos(s.a) * r, STUMP_TOP + 0.2 + Math.sin(s.a) * r * 0.9, 0.9); s.m.scale.setScalar(1 - d / 0.45 + 0.2); s.m.rotation.z = d * 8; });
+    puffs.forEach((p) => { const d = st.poof; p.m.visible = d >= 0 && d < 0.6; if (!p.m.visible) return; p.m.position.set(2.5 + Math.cos(p.a) * d * 1.3, 0.5 + d * 1.6 * (0.5 + p.h), 0.9 + Math.sin(p.a) * d * 0.7); p.m.scale.setScalar(0.4 + d * 2.2 * (1 - d / 0.8)); });
+    sap.forEach((s) => { s.m.visible = party && !cov; if (!s.m.visible) return; const k = ((t - TD) * 0.9 + s.ph) % 1; s.m.position.set(TOP.x + 0.1 + Math.cos(s.a) * s.v * k * 0.5, TOP.y + 0.2 + s.v * k * 1.5 - 4.2 * k * k * 1.6, 0.4 + Math.sin(s.a) * s.v * k * 0.4); s.m.rotation.set(t * 4 + s.ph * 9, t * 3, 0); });
+    dizzy.forEach((d, i) => { d.visible = failK > 0.3; if (!d.visible) return; const a = t * 6 + i * (TAU / 4); d.position.set(TOP.x + 0.75 + Math.cos(a) * 0.55, TOP.y + 1.9 + Math.sin(t * 5 + i) * 0.05, 0.52 + Math.sin(a) * 0.55); d.rotation.z = t * 4; });
+    ring.visible = party && t < TD + 1.4; if (ring.visible) { const r = (t - TD) * 5 + 0.3; ring.scale.setScalar(r); ring.material.opacity = 0.8 * (1 - (t - TD) / 1.4); }
+    bulbs.forEach((m, i) => { if (party) m.color.set(((i + Math.floor(bt * 2)) % 3) ? '#ffd98a' : '#ff6fae'); });
+  });
 } else if (THEME === 'chase-ring') {
   const R = 2.65;
   const ringTex = canvasTex(256, 256, (g) => {
@@ -1542,8 +1790,8 @@ function poseDJ(t) {
 
 function cam(t) {
   if (THEME === 'cool-duck' && window.cdCam) return window.cdCam(t);
-  if (COVER) return { p: [0.0, 2.35, THEME === 'clam-bear' ? 11.4 : THEME === 'bear-pig' ? 10.6 : THEME === 'giraffe-art' ? 10.8 : THEME === 'jail-bars' ? 11.2 : 9.6], l: [0.0, THEME === 'giraffe-art' ? 3.05 : THEME === 'jail-bars' ? 2.7 : 2.05, 0.2], fov: 44 };
-  if ((THEME === 'bear-pig' || THEME === 'giraffe-art' || THEME === 'jail-bars') && window.bpCam) { const o = window.bpCam(t); if (o) return o; }
+  if (COVER) return { p: [0.0, 2.35, THEME === 'clam-bear' ? 11.4 : THEME === 'bear-pig' ? 10.6 : THEME === 'giraffe-art' ? 10.8 : THEME === 'jail-bars' ? 11.2 : THEME === 'palm-fall' ? 11.4 : 9.6], l: [0.0, THEME === 'giraffe-art' ? 3.05 : THEME === 'jail-bars' ? 2.7 : THEME === 'palm-fall' ? 3.1 : 2.05, 0.2], fov: 44 };
+  if ((THEME === 'bear-pig' || THEME === 'giraffe-art' || THEME === 'jail-bars' || THEME === 'palm-fall') && window.bpCam) { const o = window.bpCam(t); if (o) return o; }
   if (THEME === 'clam-bear' && window.cbCam) { const o = window.cbCam(t); if (o) return o; }
   if (S.scene && S.scene.story === 'yam-taro' && window.ytCam) { const o = window.ytCam(t); if (o) return o; }
   if (S.scene && S.scene.story === 'silk-fire' && window.sfCam) { const o = window.sfCam(t); if (o) return o; }

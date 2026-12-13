@@ -5,7 +5,9 @@ Why: auto_script.py maps the lyrics we SENT onto the audio. Suno often sings a l
 (police-bars: line 1, line 1 again, line 2 in the hook), and the onset-based karaoke times drifted up to 0.43 s from
 Suno's own word times. Viewers notice text that is early, late or missing.
 
-What this does (Korean, where one Hangul letter = one syllable; Thai episodes are left as auto_script wrote them):
+What this does (Korean, where one Hangul letter = one syllable; Thai episodes with a catalogue `syllables` list
+(["ตา","ตี่",...], joined = line_th) get the same treatment from Suno's character times; Thai episodes without one are
+left as auto_script wrote them):
   1. Takes the per-word spans from alignment.json and splits each word evenly over its letters -> one start time per syllable.
   2. Finds every occurrence of line 1 / line 2 in that letter stream (exact letters, no long gaps).
   3. Rewrites the hook (H*) and chant (C*) lines from those occurrences, with the 13 real syllable times for the karaoke highlight.
@@ -23,16 +25,17 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import EPISODES_DIR, find_cat, lang_of, load_json, save_json
 
 HANGUL = re.compile(r"[가-힣]")
+THAI = re.compile(r"[\u0e01-\u0e5b]")
 MAX_GAP = 0.8      # seconds between two letters of the same sung line
 LEAD = 0.06        # subtitle appears this long before its first syllable
 
 
-def letter_stream(words):
+def letter_stream(words, pat=HANGUL):
     out = []
     for w in words:
         if w.get("start_s") is None:
             continue
-        letters = HANGUL.findall(w.get("word", ""))
+        letters = pat.findall(w.get("word", ""))
         if not letters:
             continue
         a, b = float(w["start_s"]), float(w.get("end_s") if w.get("end_s") is not None else w["start_s"])
@@ -41,8 +44,9 @@ def letter_stream(words):
     return out
 
 
-def find_occurrences(stream, lines):
-    """lines: {key: letters}. Returns time-ordered [(key, [syllable starts], t_end)]."""
+def find_occurrences(stream, lines, starts=None):
+    """lines: {key: letters}; starts: {key: indices of the letters that begin a syllable} (default: every letter).
+    Returns time-ordered [(key, [syllable starts], t_end)]."""
     occ, i = [], 0
     while i < len(stream):
         hit = None
@@ -50,7 +54,8 @@ def find_occurrences(stream, lines):
             n = len(letters)
             seg = stream[i:i + n]
             if len(seg) == n and "".join(s[0] for s in seg) == letters and all(seg[j + 1][1] - seg[j][2] < MAX_GAP for j in range(n - 1)):
-                hit = (key, [round(s[1], 3) for s in seg], round(seg[-1][2], 3), n)
+                idx = (starts or {}).get(key) or range(n)
+                hit = (key, [round(seg[j][1], 3) for j in idx], round(seg[-1][2], 3), n)
                 break
         if hit:
             occ.append(hit[:3]); i += hit[3]
@@ -64,22 +69,29 @@ def main(slug):
     path = os.path.join(ep_dir, "script.json")
     s = load_json(path)
     ep = find_cat(slug)
-    if not HANGUL.search(ep["line_th"]):
-        print(f"{slug}: not a Korean episode, subtitles left as auto_script wrote them")
+    ko = bool(HANGUL.search(ep["line_th"]))
+    pat = HANGUL if ko else THAI
+    if not ko and not ep.get("syllables"):
+        print(f"{slug}: no Hangul and no catalogue `syllables`, subtitles left as auto_script wrote them")
         return
     al = load_json(os.path.join(ep_dir, "alignment.json"), {}) or {}
     words = al.get("words") or []
     if not words:
         raise SystemExit(f"{slug}: no alignment.json (run judge_song.py first); cannot sync subtitles")
 
-    l1 = "".join(HANGUL.findall(ep["line_th"]))
-    l2 = "".join(HANGUL.findall(ep.get("line2_th") or "")) or None
+    l1 = "".join(pat.findall(ep["line_th"]))
+    l2 = "".join(pat.findall(ep.get("line2_th") or "")) or None
     targets = {"l1": l1}
     if l2:
         targets["l2"] = l2
+    starts = None
+    if not ko:   # first letter of every syllable inside l1
+        sy = [len("".join(pat.findall(x))) for x in ep["syllables"]]
+        assert "".join("".join(pat.findall(x)) for x in ep["syllables"]) == l1, "catalogue `syllables` must join to line_th"
+        starts = {"l1": [sum(sy[:i]) for i in range(len(sy))]}
     clip0 = s.get("clip0", 0.0)
     dur = s["duration"]
-    occ = [(k, [round(x - clip0, 3) for x in sy], round(te - clip0, 3)) for k, sy, te in find_occurrences(letter_stream(words), targets)]
+    occ = [(k, [round(x - clip0, 3) for x in sy], round(te - clip0, 3)) for k, sy, te in find_occurrences(letter_stream(words, pat), targets, starts)]
     occ = [o for o in occ if o[1][0] >= -0.05 and o[1][0] < dur]
 
     by = {l["id"]: l for l in s["lines"]}
@@ -119,7 +131,7 @@ def main(slug):
     # spoken English lines: start them on the first sung letter of their phrase (Suno word times)
     flat = [(ch.lower(), a + (b - a) * i / max(len(w["word"]), 1)) for w in words if w.get("start_s") is not None
             for a, b in [(float(w["start_s"]), float(w["end_s"] if w.get("end_s") is not None else w["start_s"]))]
-            for i, ch in enumerate(w["word"]) if ch.isalpha() and not HANGUL.match(ch)]
+            for i, ch in enumerate(w["word"]) if ch.isascii() and ch.isalpha()]
     text = "".join(c for c, _ in flat)
     phrases = {"Q1": "canyousayit", "E1": re.sub(r"[^a-z]", "", lang_of(ep)["easy"].lower()), "Q2": "sayitthreetimesfast", "END": "yourturn"}
     notes = []

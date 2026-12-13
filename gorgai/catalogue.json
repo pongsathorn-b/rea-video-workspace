@@ -868,6 +868,98 @@
         "sign": "경찰청",
         "accent": "#3d6bff"
       }
+    },
+    {
+      "slug": "tatee-palm",
+      "line_th": "ตาตี่ตกต้นตาลตอตำตูดตายใต้ต้นตาล",
+      "syllables": ["ตา", "ตี่", "ตก", "ต้น", "ตาล", "ตอ", "ตำ", "ตูด", "ตาย", "ใต้", "ต้น", "ตาล"],
+      "line_rom": "Taa-tii tok ton taan, tor tam tuut taai tai ton taan!",
+      "line_en": "Tatee falls from the palm, a stump jabs his bum, and he dies under the tree!",
+      "emoji": "🌴😵👻",
+      "words": [
+        {
+          "rom": "Taa-tii",
+          "th": "ตาตี่",
+          "en": "Tatee",
+          "syl": [
+            0,
+            1
+          ],
+          "sep": " "
+        },
+        {
+          "rom": "tok ton taan",
+          "th": "ตกต้นตาล",
+          "en": "Fall",
+          "syl": [
+            2,
+            3,
+            4
+          ],
+          "sep": ", "
+        },
+        {
+          "rom": "tor",
+          "th": "ตอ",
+          "en": "Stump",
+          "syl": [
+            5
+          ],
+          "sep": " "
+        },
+        {
+          "rom": "tam",
+          "th": "ตำ",
+          "en": "Jab",
+          "syl": [
+            6
+          ],
+          "sep": " "
+        },
+        {
+          "rom": "tuut",
+          "th": "ตูด",
+          "en": "Bum",
+          "syl": [
+            7
+          ],
+          "sep": ", "
+        },
+        {
+          "rom": "taai tai ton taan",
+          "th": "ตายใต้ต้นตาล",
+          "en": "Die",
+          "syl": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "sep": "!"
+        }
+      ],
+      "trap": {
+        "q": "Fall? Stump? Jab? Bum?",
+        "rom": "Tok · Tor · Tam · Tuut",
+        "th": "ตก · ตอ · ตำ · ตูด",
+        "explain": "All 12 syllables start with ต (the 'dt' sound): ตา ตี่ ตก ต้น ตาล ตอ ตำ ตูด ตาย ใต้ ต้น ตาล. Your tongue taps the same spot twelve times in a row.",
+        "comment": "All 12 syllables start with ต. How many did you get through before your tongue tied itself in a knot? 🌴😵"
+      },
+      "fail_line": {
+        "rom": "Taa-tii tor tok... tam tuut ton... taai?!",
+        "th": "ตาตอตก ตำตูดต้น... ตาย?!"
+      },
+      "verse": [
+        "Tatee climbs the palm for the sap up high",
+        "Slips right off and the stump says hi",
+        "Said it three times fast and my tongue got tied",
+        "Gor Gai on the decks and his ghost floats by"
+      ],
+      "theme": "palm-fall",
+      "scene": {
+        "sign": "น้ำตาลสด",
+        "accent": "#ffb23f"
+      }
     }
   ]
 }

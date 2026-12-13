@@ -12,7 +12,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import EPISODES_DIR, catalogue, config, find_cat, ledger, now_utc, save_json
+from common import EPISODES_DIR, catalogue, config, find_cat, lang_of, ledger, now_utc, save_json, style_for
 
 
 def build_lyrics(ep):
@@ -36,7 +36,7 @@ Can you say it three times fast?
 
 [Break, beat stops]
 [Spoken]
-Thai is easy, innit?
+{lang_of(ep)["easy"]}
 
 [Call and Response, light beat]
 {chr(10).join(unique_gloss)}
@@ -55,7 +55,7 @@ Say it three times fast. Go!
 {fail_th}
 
 [Second Voice, laughing]
-ไม่ใช่! {line}! {line2 or ''}
+{lang_of(ep)['no']}! {line}! {line2 or ''}
 
 [Hook]
 {full_hook}
@@ -73,7 +73,7 @@ def build_suno_payload(ep, cfg):
         "vocal_gender": s["vocal_gender"],
         "weirdness": s["weirdness"],
         "style_influence": s["style_influence"],
-        "style": s["style"],
+        "style": style_for(ep, s["style"]),
         "exclude_styles": s["exclude_styles"],
         "lyrics": build_lyrics(ep),
         "generated_at": now_utc(),

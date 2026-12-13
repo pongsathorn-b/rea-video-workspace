@@ -1,0 +1,33 @@
+{
+  "slug": "taro-yam",
+  "judged_at": "2026-12-10T12:21:27+00:00",
+  "judge": "code (dsp + suno alignment)",
+  "passed": false,
+  "winner": "/Users/pongsathorn/.gemini/antigravity/scratch/rea-video-gorgai/codefilm/films/gorgai-auto/episodes/taro-yam/song.mp3",
+  "takes": [
+    {
+      "file": "/Users/pongsathorn/.gemini/antigravity/scratch/rea-video-gorgai/codefilm/films/gorgai-auto/episodes/taro-yam/song.mp3",
+      "issues": [
+        "no lyric alignment: the Thai line was not checked"
+      ],
+      "duration": 150.0,
+      "max_silence": 0.0,
+      "estimated_bpm": 135.2,
+      "bar": 1.7751,
+      "origin": 0.78,
+      "vocal_activity": 0.995,
+      "drum_cover": 1.0,
+      "first_onset_sec": 0.17,
+      "clip_id": null,
+      "account": null,
+      "lyrics": null,
+      "thai_clarity_score": null,
+      "trap_words_distinct": null,
+      "intro_instrumental_sec": 0.17,
+      "hook_start_sec": 0.17,
+      "energy_groove_score": 10,
+      "recommended_end_sec": 77.11,
+      "composite_score": -0.5
+    }
+  ]
+}

@@ -2,6 +2,24 @@
   "note": "Curated Thai tongue-twister catalogue for DJ Gor Gai. Thai lines are ALWAYS joined with no spaces.",
   "episodes": [
     {
+      "slug": "cool-duck",
+      "line_th": "ก๊าบก๊าบก๊าบเป็ดอาบน้ำในคลอง",
+      "line2_th": "เป็ดใส่แว่นโคตรจ๊าบ 152 BPM",
+      "line_rom": "Kaap kaap kaap, duck bathing in the canal!",
+      "line_en": "(Cool Duck canal party — 152 BPM Sai-Yor Remix)",
+      "emoji": "🦆🕶️🦀🔥",
+      "words": [
+        {"rom": "Kaap", "th": "ก๊าบ", "en": "Quack", "syl": [0], "sep": " "},
+        {"rom": "Pet", "th": "เป็ด", "en": "Duck", "syl": [1], "sep": " "},
+        {"rom": "Khlong", "th": "คลอง", "en": "Canal", "syl": [2], "sep": "!"}
+      ],
+      "trap": {"q": "Staring at what?!", "rom": "Hoi · Plaa · Puu", "th": "หอย · ปลา · ปู", "explain": "Classic Thai childhood song remixed into 152 BPM Gen-Z Sai-Yor canal party!", "comment": "ท่อนไหนฮาสุด: จ้องแต่หอย... เฮ้ย จ้องปลาสิเป็ด! หรือ เดี๋ยวปูหนีบไข่ 😂🦆🦀"},
+      "fail_line": {"rom": "CRAB PINCHED HIM!! 🦀💥", "th": "ปูหนีบแล้ววู้ว!!"},
+      "verse": ["เดินลงคลองแบบไม่ใส่กางเกง", "ใส่แค่แว่นตาดำ ถือว่าแต่งตัวเก่ง"],
+      "theme": "cool-duck",
+      "scene": {"sign": "คลองจ๊าบ", "accent": "#ff4fa3", "boat_sign": "รถแห่คลองจ๊าบ"}
+    },
+    {
       "slug": "soldier-cement-suno",
       "line_th": "ทหารถือปืนแบกปูนไปโบกตึก",
       "line_rom": "Tha-haan thue puen, baek puun pai bok tuek!",
@@ -522,6 +540,250 @@
       ],
       "theme": "market-stage",
       "scene": {"sign": "ตากลม", "accent": "#ffe066", "actor_color": "#ff9e44", "prop_a": "#ffe066", "prop_b": "#7fe0ff"}
+    },
+    {
+      "slug": "bear-pig",
+      "line_th": "หมีมีสองหู หมูมีสองหูเหมือนหมี",
+      "line2_th": "หมีไม่ใช่หมู หมูไม่ใช่หมี",
+      "line_rom": "Mii mii song huu, muu mii song huu muean mii!",
+      "line2_rom": "Mii mai chai muu, muu mai chai mii!",
+      "line_en": "A bear has two ears, a pig has two ears like a bear!",
+      "emoji": "🐻🐷👂",
+      "words": [
+        {
+          "rom": "Mii",
+          "th": "หมี",
+          "en": "Bear",
+          "syl": [
+            0
+          ],
+          "sep": " "
+        },
+        {
+          "rom": "mii",
+          "th": "มี",
+          "en": "Has",
+          "syl": [
+            1
+          ],
+          "sep": " "
+        },
+        {
+          "rom": "song",
+          "th": "สอง",
+          "en": "Two",
+          "syl": [
+            2
+          ],
+          "sep": " "
+        },
+        {
+          "rom": "huu",
+          "th": "หู",
+          "en": "Ears",
+          "syl": [
+            3
+          ],
+          "sep": ", "
+        },
+        {
+          "rom": "muu",
+          "th": "หมู",
+          "en": "Pig",
+          "syl": [
+            4
+          ],
+          "sep": " "
+        },
+        {
+          "rom": "mii",
+          "th": "มี",
+          "en": "Has",
+          "syl": [
+            5
+          ],
+          "sep": " "
+        },
+        {
+          "rom": "song",
+          "th": "สอง",
+          "en": "Two",
+          "syl": [
+            6
+          ],
+          "sep": " "
+        },
+        {
+          "rom": "huu",
+          "th": "หู",
+          "en": "Ears",
+          "syl": [
+            7
+          ],
+          "sep": " "
+        },
+        {
+          "rom": "muean",
+          "th": "เหมือน",
+          "en": "Like",
+          "syl": [
+            8
+          ],
+          "sep": " "
+        },
+        {
+          "rom": "mii",
+          "th": "หมี",
+          "en": "Bear",
+          "syl": [
+            9
+          ],
+          "sep": "!"
+        }
+      ],
+      "trap": {
+        "q": "Bear? Pig? Has?!",
+        "rom": "Mii (หมี) ≠ Mii (มี) ≠ Muu (หมู)",
+        "th": "หมี · หมู · หู",
+        "explain": "หมี (rising) = bear, มี (mid) = has, หมู (rising) = pig, หู (rising) = ear.",
+        "comment": "Say it 3x fast: did your pig turn into a bear? 🐻🐷"
+      },
+      "fail_line": {
+        "rom": "Muu mii song... MII?!",
+        "th": "หมูมีสองหมี?!"
+      },
+      "verse": [
+        "Bear got two ears and he's proud of the pair",
+        "Pig stuck on two more, now he's walking like a bear",
+        "Bear said oi, them ears are mine, take them off your head",
+        "Tried it three times fast and my tongue fell dead"
+      ],
+      "theme": "bear-pig",
+      "scene": {
+        "sign": "หมีหรือหมู",
+        "accent": "#ff6fae"
+      }
+    },
+    {
+      "slug": "giraffe-drawing",
+      "lang": "ko",
+      "line_th": "내가 그린 기린 그림은 잘 그린 기린 그림이고",
+      "line2_th": "네가 그린 기린 그림은 못 그린 기린 그림이다",
+      "line_rom": "Naega geurin girin geurimeun jal geurin girin geurimigo",
+      "line2_rom": "Nega geurin girin geurimeun mot geurin girin geurimida",
+      "line_en": "The giraffe I drew is a well-drawn giraffe,",
+      "line2_en": "the giraffe you drew is a badly drawn one!",
+      "emoji": "🦒🎨😂",
+      "words": [
+        {
+          "rom": "Naega",
+          "th": "내가",
+          "en": "I",
+          "syl": [
+            0,
+            1
+          ],
+          "sep": " "
+        },
+        {
+          "rom": "geurin",
+          "th": "그린",
+          "en": "Drew",
+          "syl": [
+            2,
+            3
+          ],
+          "sep": " "
+        },
+        {
+          "rom": "girin",
+          "th": "기린",
+          "en": "Giraffe",
+          "syl": [
+            4,
+            5
+          ],
+          "sep": " "
+        },
+        {
+          "rom": "geurim",
+          "th": "그림",
+          "en": "Picture",
+          "syl": [
+            6,
+            7,
+            8
+          ],
+          "sep": " ",
+          "tail": "은",
+          "rtail": "eun"
+        },
+        {
+          "rom": "jal",
+          "th": "잘",
+          "en": "Well",
+          "syl": [
+            9
+          ],
+          "sep": " "
+        },
+        {
+          "rom": "geurin",
+          "th": "그린",
+          "en": "Drew",
+          "syl": [
+            10,
+            11
+          ],
+          "sep": " "
+        },
+        {
+          "rom": "girin",
+          "th": "기린",
+          "en": "Giraffe",
+          "syl": [
+            12,
+            13
+          ],
+          "sep": " "
+        },
+        {
+          "rom": "geurim",
+          "th": "그림",
+          "en": "Picture",
+          "syl": [
+            14,
+            15,
+            16,
+            17
+          ],
+          "sep": "!",
+          "tail": "이고",
+          "rtail": "igo"
+        }
+      ],
+      "trap": {
+        "q": "Giraffe? Picture? Drew?!",
+        "rom": "Girin · Geurim · Geurin",
+        "th": "기린 · 그림 · 그린",
+        "explain": "기린 = giraffe, 그림 = picture, 그린 = drew.",
+        "comment": "Say it 3x fast: did your giraffe turn into a picture? 🦒🎨"
+      },
+      "fail_line": {
+        "rom": "Girin rin gi... geurin?!",
+        "th": "기린 린 기... 그린?!"
+      },
+      "verse": [
+        "I drew a giraffe with a neck to the sky",
+        "You drew a giraffe with a wonky eye",
+        "Mine got a frame and a spot on the wall",
+        "Yours got up and it tripped on a ball"
+      ],
+      "theme": "giraffe-art",
+      "scene": {
+        "sign": "기린 그림",
+        "accent": "#ffb000"
+      }
     }
   ]
 }

@@ -1,0 +1,95 @@
+{
+  "slug": "giraffe-drawing",
+  "checked_at": "2026-12-12T14:52:26+00:00",
+  "ok": true,
+  "checks": [
+    {
+      "check": "video file exists",
+      "ok": true,
+      "detail": "media/giraffe-drawing.mp4"
+    },
+    {
+      "check": "cover file exists",
+      "ok": true,
+      "detail": "media/giraffe-drawing-cover.jpg"
+    },
+    {
+      "check": "file size <= 65 MB",
+      "ok": true,
+      "detail": "51.7 MB"
+    },
+    {
+      "check": "video 1080x1920 h264",
+      "ok": true,
+      "detail": "h264 1080x1920"
+    },
+    {
+      "check": "duration 30-105s",
+      "ok": true,
+      "detail": "78.87s"
+    },
+    {
+      "check": "audio aac stereo 48k",
+      "ok": true,
+      "detail": "aac 2ch 48000"
+    },
+    {
+      "check": "loudness -14 LUFS +-2.0",
+      "ok": true,
+      "detail": "-13.91 LUFS"
+    },
+    {
+      "check": "true peak <= -0.9 dBTP",
+      "ok": true,
+      "detail": "-1.28 dBTP"
+    },
+    {
+      "check": "no black frames",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "no frozen picture",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "contact sheet generated",
+      "ok": true,
+      "detail": "/Users/pongsathorn/.gemini/antigravity/scratch/rea-video-gorgai/codefilm/films/gorgai-auto/episodes/giraffe-drawing/contact.jpg"
+    },
+    {
+      "check": "vision: DJ Gor Gai visible",
+      "ok": true,
+      "detail": "DJ Gor Gai, the DJ booth, and both giraffe paintings are clearly visible across the episode and cover with crisp, well-contained subtitles in the sky area. No visual glitches or text corruption detected, and the cover title stack is centered and legible within the 3:4 grid zone."
+    },
+    {
+      "check": "vision: no severe text overlap",
+      "ok": true,
+      "detail": "DJ Gor Gai, the DJ booth, and both giraffe paintings are clearly visible across the episode and cover with crisp, well-contained subtitles in the sky area. No visual glitches or text corruption detected, and the cover title stack is centered and legible within the 3:4 grid zone."
+    },
+    {
+      "check": "vision: cover crisp & readable",
+      "ok": true,
+      "detail": "DJ Gor Gai, the DJ booth, and both giraffe paintings are clearly visible across the episode and cover with crisp, well-contained subtitles in the sky area. No visual glitches or text corruption detected, and the cover title stack is centered and legible within the 3:4 grid zone."
+    },
+    {
+      "check": "vision: no visual glitch",
+      "ok": true,
+      "detail": "DJ Gor Gai, the DJ booth, and both giraffe paintings are clearly visible across the episode and cover with crisp, well-contained subtitles in the sky area. No visual glitches or text corruption detected, and the cover title stack is centered and legible within the 3:4 grid zone."
+    },
+    {
+      "check": "vision: overall_score >= 8",
+      "ok": true,
+      "detail": "9/10 — DJ Gor Gai, the DJ booth, and both giraffe paintings are clearly visible across the episode and cover with crisp, well-contained subtitles in the sky area. No visual glitches or text corruption detected, and the cover title stack is centered and legible within the 3:4 grid zone."
+    }
+  ],
+  "vision": {
+    "dj_gorgai_visible": true,
+    "subtitle_overlap_issue": false,
+    "cover_readable_3x4": true,
+    "visual_glitch": false,
+    "overall_score": 9,
+    "notes": "DJ Gor Gai, the DJ booth, and both giraffe paintings are clearly visible across the episode and cover with crisp, well-contained subtitles in the sky area. No visual glitches or text corruption detected, and the cover title stack is centered and legible within the 3:4 grid zone."
+  }
+}

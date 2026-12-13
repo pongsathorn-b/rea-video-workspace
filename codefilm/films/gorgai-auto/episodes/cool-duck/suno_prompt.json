@@ -1,0 +1,24 @@
+{
+  "slug": "cool-duck",
+  "title": "ก๊าบก๊าบก๊าบเป็ดอาบน้ำในคลอง",
+  "workspace": "Gor Gai Garage",
+  "mode": "Advanced",
+  "vocal_gender": "Male",
+  "weirdness": 35,
+  "style_influence": 80,
+  "bpm_target": 152,
+  "suno_clip_id": "44288ac8-baa3-4999-9917-c95cc9f305e4",
+  "clean_edit_note": "48.0s clean cut (0:00-0:38.55 + 0:51.66-1:01.122) — removes Bad Ducky, โชว์คนแก่, Oh my Ducky, and จะไหม้ completely.",
+  "style": "Thai T-Pop dance rap, Thai Sai-Yor 3cha EDM, 152 BPM, bright bouncy four-on-the-floor kick, punchy offbeat synth bass, crisp claps, catchy pitched vocal chop hook, upbeat festival synth lead, Thai parade truck rot-hae party energy, playful duck quack and rooster crow sample chopped into the drop, confident cheeky Gen-Z Thai male melodic rap and chant vocals, funny comedic ad-libs, clear articulate Thai pronunciation, loud upfront dry lead vocal, Thai-English slang, ultra catchy viral TikTok dance hook, no slow intro",
+  "exclude_styles": "ballad, slow, acoustic, sad, rock, heavy metal, long instrumental intro, muddy vocal, quiet vocal",
+  "clean_48s_edit_segments": [
+    [
+      0.0,
+      38.55
+    ],
+    [
+      51.66,
+      61.122
+    ]
+  ]
+}

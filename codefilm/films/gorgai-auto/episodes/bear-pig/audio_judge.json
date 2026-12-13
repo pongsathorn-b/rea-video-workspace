@@ -1,0 +1,53 @@
+{
+  "slug": "bear-pig",
+  "judged_at": "2026-12-12T13:31:41+00:00",
+  "judge": "code (dsp + suno alignment)",
+  "passed": true,
+  "winner": "/Users/pongsathorn/.gemini/antigravity/scratch/rea-video-gorgai/codefilm/films/gorgai-auto/episodes/bear-pig/takes/45b38c9f.mp3",
+  "takes": [
+    {
+      "file": "/Users/pongsathorn/.gemini/antigravity/scratch/rea-video-gorgai/codefilm/films/gorgai-auto/episodes/bear-pig/takes/45b38c9f.mp3",
+      "issues": [],
+      "duration": 97.25,
+      "max_silence": 0.0,
+      "estimated_bpm": 135.2,
+      "bar": 1.7751,
+      "origin": 0.86,
+      "vocal_activity": 0.981,
+      "drum_cover": 0.981,
+      "first_onset_sec": 0.2,
+      "clip_id": "45b38c9f-1f9f-4e24-b24a-441b77287428",
+      "account": "suno_mcp_tig-torch",
+      "lyrics": {
+        "words": 260,
+        "placed_ratio": 1.0,
+        "longest_line_run": 1.0,
+        "hook_exact_hits": 5,
+        "traps": {
+          "หมี": {
+            "in_line": 2,
+            "sung": 23
+          },
+          "หมู": {
+            "in_line": 1,
+            "sung": 18
+          },
+          "หู": {
+            "in_line": 2,
+            "sung": 11
+          }
+        },
+        "trap_words_distinct": false,
+        "first_vocal_sec": 1.11
+      },
+      "thai_clarity_score": 10,
+      "trap_words_distinct": false,
+      "intro_instrumental_sec": 1.11,
+      "hook_start_sec": 1.11,
+      "energy_groove_score": 10,
+      "recommended_end_sec": 78.96,
+      "composite_score": 6.0,
+      "gate_fails": []
+    }
+  ]
+}

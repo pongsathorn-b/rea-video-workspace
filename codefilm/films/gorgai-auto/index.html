@@ -33,7 +33,9 @@ await document.fonts.load('600 40px Kanit');
 await document.fonts.load('500 40px Kanit');
 
 const { clamp, lerp, ease, rng } = CF;
-const W = S.width || 1080, H = S.height || 1920;
+const LAND = params.has('land');   // ?land = 16:9 long-form render of the same film
+const W = LAND ? 1920 : (S.width || 1080), H = LAND ? 1080 : (S.height || 1920);
+if (LAND) { const uc = document.getElementById('ui'); uc.width = W; uc.height = H; const wp = document.getElementById('wrap'); wp.style.width = W + 'px'; wp.style.height = H + 'px'; }
 const BAR = S.bar, BEAT = S.bar / 4, ORG = S.origin;
 const THEME = S.theme || 'market-stage';
 const SC = S.scene || {};

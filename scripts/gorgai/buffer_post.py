@@ -151,7 +151,7 @@ def build(slug, platform, due=None, draft=False):
     else:
         text = body if yt_meta(slug) else f"{title}\n{body}\n\n{tags} #Shorts".strip()
         yt_title = re.sub(r"\s+", " ", title)[:100]
-        meta = {"youtube": {"type": "short", "title": yt_title, "privacy": "public", "categoryId": "27", "madeForKids": False, "isAiGenerated": True,
+        meta = {"youtube": {"type": (yt_meta(slug) or {}).get("type", "short"), "title": yt_title, "privacy": "public", "categoryId": "27", "madeForKids": False, "isAiGenerated": True,
                             "notifySubscribers": False}}
     i = {"channelId": CHANNEL[platform], "text": text, "assets": asset, "metadata": meta, "aiAssisted": True, "needsApproval": False,
          "schedulingType": "automatic", "source": "gorgai"}

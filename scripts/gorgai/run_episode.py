@@ -66,6 +66,8 @@ def main():
 
     # 2. Auto-script + DSP beat/vocal + loudness-normalized audio.wav + ig.md
     run([py, os.path.join(sd, "auto_script.py"), a.slug])
+    # 2b. Subtitles from the words Suno says were SUNG (Korean): real syllable times, repeated lines, no text in gaps
+    run([py, os.path.join(sd, "sync_lines.py"), a.slug])
     script = load_json(os.path.join(ep_dir, "script.json"))
     audio_wav = os.path.join(ep_dir, "audio.wav")
 

@@ -59,6 +59,14 @@ This single command automatically runs:
 Pass `--dry-publish` to run everything through Dual QA and verify IG connection without posting publicly.
 The user wants to watch every clip before it goes out: always run with `--skip-publish`, send the MP4, and publish only after their yes. `--force-audio` lets a take through a failed code check (the user's ear decides, e.g. clam-bear scored 6/10 and was approved). Only the Vision QA still uses `gemini-api`, which shares a 5-hour quota: `ask-gemini --usage` before a run, or pass `--skip-vision`.
 
+## Subtitle sync (viewers complain when text is early, late or missing)
+`auto_script.py` maps the lyrics we SENT onto the audio, and that drifts: Suno repeats lines, and the onset-based karaoke times were up to 0.43 s off (police-bars). So `run_episode.py` runs `scripts/gorgai/sync_lines.py <slug>` right after it (Korean; Thai episodes are left alone):
+- It finds every real occurrence of line 1 and line 2 in Suno's word alignment (`alignment.json`, each Hangul letter = one syllable) and rebuilds the hook (H*) and chant (C*) lines with Suno's own syllable times, so a line Suno sings three times gets three subtitles. English cues (Q1, E1, Q2, END) are retimed to the sung phrase; drop lines show the English verse; cards never overlap.
+- **It never writes text for a stretch with no sung words.** It prints those stretches (police-bars: 35–49 s and 59.6–68.7 s). Check them: do not fill them with guessed lines.
+- Sanity check (needs no listening): compare the syllable times with the DSP onsets in `song_timing.json`; median offset should be well under 0.1 s (police-bars 0.07 s).
+- **Do not trust Suno's `audio-listen` for what is sung or when**: it heard "Sari, sari, sari, da" for a clearly sung Korean line and gave two contradicting answers for the same window. It is fine for clarity/groove scores only. You cannot hear: say which stretches are unverified and let the user listen before anything is posted.
+- If an episode's catalogue words/lines change, re-run `auto_script.py` then `sync_lines.py`; hand edits to `script.json` are lost.
+
 ## What is reused and what is new per episode
 - Reused for every clip: the engine, DJ Gor Gai (`codefilm/characters/gorgai.js`), the shot library (`S1_…S14_…` camera moves), text overlay, word cards, and five theme scenes picked by `catalogue.json -> theme` (`market-stage`, `chase-ring`, `egg-stall`, `wok-stall`, `fruit-stall`, each with its `scene` colors and sign).
 - Fitted to the song automatically: `auto_script.py` writes `script.json` (shot cuts on the bars, syllable highlight times, card pop times, clip start at the hook, duration) from the MP3, so the picture matches each song without new art.

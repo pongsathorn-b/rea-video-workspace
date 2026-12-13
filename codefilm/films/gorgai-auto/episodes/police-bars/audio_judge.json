@@ -1,0 +1,57 @@
+{
+  "slug": "police-bars",
+  "judged_at": "2026-12-13T07:16:52+00:00",
+  "judge": "code (dsp + suno alignment)",
+  "passed": true,
+  "winner": "/home/user/rea-video-workspace/codefilm/films/gorgai-auto/episodes/police-bars/takes/acfaf68a.mp3",
+  "takes": [
+    {
+      "file": "/home/user/rea-video-workspace/codefilm/films/gorgai-auto/episodes/police-bars/takes/acfaf68a.mp3",
+      "issues": [],
+      "duration": 96.84,
+      "max_silence": 0.0,
+      "estimated_bpm": 135.0,
+      "bar": 1.7778,
+      "origin": 0.38,
+      "vocal_activity": 0.996,
+      "drum_cover": 0.981,
+      "first_onset_sec": 0.18,
+      "clip_id": "acfaf68a-c872-4a2e-bba6-0ba5549eee22",
+      "account": "suno_mcp_tig-torch",
+      "lyrics": {
+        "words": 203,
+        "placed_ratio": 1.0,
+        "longest_line_run": 1.0,
+        "hook_exact_hits": 5,
+        "traps": {
+          "경찰청": {
+            "in_line": 1,
+            "sung": 7
+          },
+          "검찰청": {
+            "in_line": 0,
+            "sung": 6
+          },
+          "외": {
+            "in_line": 1,
+            "sung": 7
+          },
+          "쌍": {
+            "in_line": 0,
+            "sung": 5
+          }
+        },
+        "trap_words_distinct": true,
+        "first_vocal_sec": 0.43
+      },
+      "thai_clarity_score": 10,
+      "trap_words_distinct": true,
+      "intro_instrumental_sec": 0.43,
+      "hook_start_sec": 0.43,
+      "energy_groove_score": 10,
+      "recommended_end_sec": 76.83,
+      "composite_score": 12.0,
+      "gate_fails": []
+    }
+  ]
+}

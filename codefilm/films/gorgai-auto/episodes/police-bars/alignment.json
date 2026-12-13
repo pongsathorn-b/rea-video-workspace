@@ -1,0 +1,1428 @@
+{
+  "clip_id": "acfaf68a-c872-4a2e-bba6-0ba5549eee22",
+  "account": "suno_mcp_tig-torch",
+  "fetched_at": "2026-12-13T07:16:52+00:00",
+  "words": [
+    {
+      "end_s": 0.64,
+      "p_align": 1,
+      "start_s": 0.427,
+      "success": true,
+      "word": "경"
+    },
+    {
+      "end_s": 0.88,
+      "p_align": 1,
+      "start_s": 0.657,
+      "success": true,
+      "word": "찰"
+    },
+    {
+      "end_s": 1.04,
+      "p_align": 1,
+      "start_s": 0.897,
+      "success": true,
+      "word": "청"
+    },
+    {
+      "end_s": 1.261,
+      "p_align": 1,
+      "start_s": 1.065,
+      "success": true,
+      "word": " 철"
+    },
+    {
+      "end_s": 1.519,
+      "p_align": 1,
+      "start_s": 1.261,
+      "success": true,
+      "word": "창"
+    },
+    {
+      "end_s": 1.68,
+      "p_align": 1,
+      "start_s": 1.519,
+      "success": true,
+      "word": "살"
+    },
+    {
+      "end_s": 1.82,
+      "p_align": 1,
+      "start_s": 1.745,
+      "success": true,
+      "word": "은"
+    },
+    {
+      "end_s": 1.92,
+      "p_align": 1,
+      "start_s": 1.82,
+      "success": true,
+      "word": " 외"
+    },
+    {
+      "end_s": 2,
+      "p_align": 1,
+      "start_s": 1.983,
+      "success": true,
+      "word": "철창살이"
+    },
+    {
+      "end_s": 2.164,
+      "p_align": 1,
+      "start_s": 2,
+      "success": true,
+      "word": "고\n경찰청 철"
+    },
+    {
+      "end_s": 2.244,
+      "p_align": 1,
+      "start_s": 2.164,
+      "success": true,
+      "word": "창"
+    },
+    {
+      "end_s": 2.45,
+      "p_align": 1,
+      "start_s": 2.37,
+      "success": true,
+      "word": "살"
+    },
+    {
+      "end_s": 2.603,
+      "p_align": 1,
+      "start_s": 2.523,
+      "success": true,
+      "word": "은"
+    },
+    {
+      "end_s": 2.649,
+      "p_align": 1,
+      "start_s": 2.625,
+      "success": true,
+      "word": " 외"
+    },
+    {
+      "end_s": 2.861,
+      "p_align": 1,
+      "start_s": 2.649,
+      "success": true,
+      "word": "철"
+    },
+    {
+      "end_s": 3.113,
+      "p_align": 1,
+      "start_s": 2.861,
+      "success": true,
+      "word": "창"
+    },
+    {
+      "end_s": 3.28,
+      "p_align": 1,
+      "start_s": 3.113,
+      "success": true,
+      "word": "살"
+    },
+    {
+      "end_s": 3.437,
+      "p_align": 1,
+      "start_s": 3.357,
+      "success": true,
+      "word": "이"
+    },
+    {
+      "end_s": 3.75,
+      "p_align": 1,
+      "start_s": 3.68,
+      "success": true,
+      "word": "고"
+    },
+    {
+      "end_s": 3.83,
+      "p_align": 1,
+      "start_s": 3.75,
+      "success": true,
+      "word": "\n검"
+    },
+    {
+      "end_s": 4.4,
+      "p_align": 1,
+      "start_s": 3.998,
+      "success": true,
+      "word": "찰"
+    },
+    {
+      "end_s": 4.64,
+      "p_align": 1,
+      "start_s": 4.437,
+      "success": true,
+      "word": "청"
+    },
+    {
+      "end_s": 4.853,
+      "p_align": 1,
+      "start_s": 4.648,
+      "success": true,
+      "word": " 철"
+    },
+    {
+      "end_s": 5.04,
+      "p_align": 1,
+      "start_s": 4.853,
+      "success": true,
+      "word": "창"
+    },
+    {
+      "end_s": 5.2,
+      "p_align": 1,
+      "start_s": 5.046,
+      "success": true,
+      "word": "살"
+    },
+    {
+      "end_s": 5.341,
+      "p_align": 1,
+      "start_s": 5.285,
+      "success": true,
+      "word": "은"
+    },
+    {
+      "end_s": 5.52,
+      "p_align": 1,
+      "start_s": 5.341,
+      "success": true,
+      "word": " 쌍"
+    },
+    {
+      "end_s": 5.67,
+      "p_align": 1,
+      "start_s": 5.527,
+      "success": true,
+      "word": "철"
+    },
+    {
+      "end_s": 5.908,
+      "p_align": 1,
+      "start_s": 5.67,
+      "success": true,
+      "word": "창"
+    },
+    {
+      "end_s": 6,
+      "p_align": 1,
+      "start_s": 5.908,
+      "success": true,
+      "word": "살"
+    },
+    {
+      "end_s": 6.152,
+      "p_align": 1,
+      "start_s": 6.03,
+      "success": true,
+      "word": "이"
+    },
+    {
+      "end_s": 6.376,
+      "p_align": 1,
+      "start_s": 6.152,
+      "success": true,
+      "word": "다"
+    },
+    {
+      "end_s": 6.814,
+      "p_align": 1,
+      "start_s": 6.609,
+      "success": true,
+      "word": "\nCan"
+    },
+    {
+      "end_s": 6.832,
+      "p_align": 1,
+      "start_s": 6.814,
+      "success": true,
+      "word": " yo"
+    },
+    {
+      "end_s": 6.969,
+      "p_align": 1,
+      "start_s": 6.832,
+      "success": true,
+      "word": "u"
+    },
+    {
+      "end_s": 7.238,
+      "p_align": 1,
+      "start_s": 6.998,
+      "success": true,
+      "word": " say"
+    },
+    {
+      "end_s": 7.4,
+      "p_align": 1,
+      "start_s": 7.24,
+      "success": true,
+      "word": " it"
+    },
+    {
+      "end_s": 7.761,
+      "p_align": 1,
+      "start_s": 7.538,
+      "success": true,
+      "word": " three"
+    },
+    {
+      "end_s": 7.987,
+      "p_align": 1,
+      "start_s": 7.761,
+      "success": true,
+      "word": " times"
+    },
+    {
+      "end_s": 8.307,
+      "p_align": 1,
+      "start_s": 7.987,
+      "success": true,
+      "word": " fast"
+    },
+    {
+      "end_s": 10.088,
+      "p_align": 1,
+      "start_s": 9.943,
+      "success": true,
+      "word": "?\n\nK"
+    },
+    {
+      "end_s": 10.25,
+      "p_align": 1,
+      "start_s": 10.088,
+      "success": true,
+      "word": "ore"
+    },
+    {
+      "end_s": 10.372,
+      "p_align": 1,
+      "start_s": 10.25,
+      "success": true,
+      "word": "an"
+    },
+    {
+      "end_s": 10.533,
+      "p_align": 1,
+      "start_s": 10.372,
+      "success": true,
+      "word": " is"
+    },
+    {
+      "end_s": 10.834,
+      "p_align": 1,
+      "start_s": 10.533,
+      "success": true,
+      "word": " easy"
+    },
+    {
+      "end_s": 10.983,
+      "p_align": 1,
+      "start_s": 10.834,
+      "success": true,
+      "word": ", in"
+    },
+    {
+      "end_s": 11.223,
+      "p_align": 1,
+      "start_s": 10.983,
+      "success": true,
+      "word": "nit"
+    },
+    {
+      "end_s": 13.201,
+      "p_align": 1,
+      "start_s": 12.721,
+      "success": true,
+      "word": "?\n\nPolice"
+    },
+    {
+      "end_s": 13.91,
+      "p_align": 1,
+      "start_s": 13.584,
+      "success": true,
+      "word": "? 경찰청\nIron"
+    },
+    {
+      "end_s": 14.202,
+      "p_align": 1,
+      "start_s": 13.91,
+      "success": true,
+      "word": " bar"
+    },
+    {
+      "end_s": 14.508,
+      "p_align": 1,
+      "start_s": 14.493,
+      "success": true,
+      "word": "s"
+    },
+    {
+      "end_s": 14.716,
+      "p_align": 1,
+      "start_s": 14.508,
+      "success": true,
+      "word": "? 철"
+    },
+    {
+      "end_s": 14.973,
+      "p_align": 1,
+      "start_s": 14.716,
+      "success": true,
+      "word": "창"
+    },
+    {
+      "end_s": 15.297,
+      "p_align": 1,
+      "start_s": 14.975,
+      "success": true,
+      "word": "살"
+    },
+    {
+      "end_s": 16.401,
+      "p_align": 1,
+      "start_s": 15.908,
+      "success": true,
+      "word": "\nSing"
+    },
+    {
+      "end_s": 16.563,
+      "p_align": 1,
+      "start_s": 16.401,
+      "success": true,
+      "word": "l"
+    },
+    {
+      "end_s": 16.961,
+      "p_align": 1,
+      "start_s": 16.822,
+      "success": true,
+      "word": "e"
+    },
+    {
+      "end_s": 17.701,
+      "p_align": 1,
+      "start_s": 17.694,
+      "success": true,
+      "word": "? 외"
+    },
+    {
+      "end_s": 17.781,
+      "p_align": 1,
+      "start_s": 17.701,
+      "success": true,
+      "word": "\n경"
+    },
+    {
+      "end_s": 18.246,
+      "p_align": 1,
+      "start_s": 18.011,
+      "success": true,
+      "word": "찰"
+    },
+    {
+      "end_s": 18.444,
+      "p_align": 1,
+      "start_s": 18.246,
+      "success": true,
+      "word": "청"
+    },
+    {
+      "end_s": 18.745,
+      "p_align": 1,
+      "start_s": 18.665,
+      "success": true,
+      "word": "... 검"
+    },
+    {
+      "end_s": 19.004,
+      "p_align": 1,
+      "start_s": 18.909,
+      "success": true,
+      "word": "찰"
+    },
+    {
+      "end_s": 19.311,
+      "p_align": 1,
+      "start_s": 19.138,
+      "success": true,
+      "word": "청"
+    },
+    {
+      "end_s": 19.925,
+      "p_align": 1,
+      "start_s": 19.605,
+      "success": true,
+      "word": "... Easy"
+    },
+    {
+      "end_s": 21.099,
+      "p_align": 1,
+      "start_s": 20.862,
+      "success": true,
+      "word": "?\n\nSay"
+    },
+    {
+      "end_s": 21.259,
+      "p_align": 1,
+      "start_s": 21.099,
+      "success": true,
+      "word": " it"
+    },
+    {
+      "end_s": 21.752,
+      "p_align": 1,
+      "start_s": 21.352,
+      "success": true,
+      "word": " three"
+    },
+    {
+      "end_s": 22.181,
+      "p_align": 1,
+      "start_s": 21.781,
+      "success": true,
+      "word": " times"
+    },
+    {
+      "end_s": 22.584,
+      "p_align": 1,
+      "start_s": 22.264,
+      "success": true,
+      "word": " fast"
+    },
+    {
+      "end_s": 23.294,
+      "p_align": 1,
+      "start_s": 23.294,
+      "success": true,
+      "word": ". Go"
+    },
+    {
+      "end_s": 23.534,
+      "p_align": 1,
+      "start_s": 23.294,
+      "success": true,
+      "word": "!\n경"
+    },
+    {
+      "end_s": 23.773,
+      "p_align": 1,
+      "start_s": 23.546,
+      "success": true,
+      "word": "찰"
+    },
+    {
+      "end_s": 24.013,
+      "p_align": 1,
+      "start_s": 23.793,
+      "success": true,
+      "word": "청"
+    },
+    {
+      "end_s": 24.413,
+      "p_align": 1,
+      "start_s": 24.035,
+      "success": true,
+      "word": " 철"
+    },
+    {
+      "end_s": 24.649,
+      "p_align": 1,
+      "start_s": 24.416,
+      "success": true,
+      "word": "창"
+    },
+    {
+      "end_s": 24.814,
+      "p_align": 1,
+      "start_s": 24.649,
+      "success": true,
+      "word": "살"
+    },
+    {
+      "end_s": 24.972,
+      "p_align": 1,
+      "start_s": 24.864,
+      "success": true,
+      "word": "은"
+    },
+    {
+      "end_s": 25.053,
+      "p_align": 1,
+      "start_s": 24.972,
+      "success": true,
+      "word": " 외"
+    },
+    {
+      "end_s": 25.197,
+      "p_align": 1,
+      "start_s": 25.099,
+      "success": true,
+      "word": "철"
+    },
+    {
+      "end_s": 25.369,
+      "p_align": 1,
+      "start_s": 25.197,
+      "success": true,
+      "word": "창"
+    },
+    {
+      "end_s": 25.453,
+      "p_align": 1,
+      "start_s": 25.369,
+      "success": true,
+      "word": "살"
+    },
+    {
+      "end_s": 25.613,
+      "p_align": 1,
+      "start_s": 25.499,
+      "success": true,
+      "word": "이"
+    },
+    {
+      "end_s": 25.709,
+      "p_align": 1,
+      "start_s": 25.629,
+      "success": true,
+      "word": "고"
+    },
+    {
+      "end_s": 25.842,
+      "p_align": 1,
+      "start_s": 25.762,
+      "success": true,
+      "word": "\n검"
+    },
+    {
+      "end_s": 26.093,
+      "p_align": 1,
+      "start_s": 26.051,
+      "success": true,
+      "word": "찰"
+    },
+    {
+      "end_s": 26.251,
+      "p_align": 1,
+      "start_s": 26.093,
+      "success": true,
+      "word": "청"
+    },
+    {
+      "end_s": 26.493,
+      "p_align": 1,
+      "start_s": 26.251,
+      "success": true,
+      "word": " 철창"
+    },
+    {
+      "end_s": 26.654,
+      "p_align": 1,
+      "start_s": 26.493,
+      "success": true,
+      "word": "살"
+    },
+    {
+      "end_s": 26.812,
+      "p_align": 1,
+      "start_s": 26.719,
+      "success": true,
+      "word": "은"
+    },
+    {
+      "end_s": 26.949,
+      "p_align": 1,
+      "start_s": 26.812,
+      "success": true,
+      "word": " 쌍"
+    },
+    {
+      "end_s": 27.119,
+      "p_align": 1,
+      "start_s": 26.949,
+      "success": true,
+      "word": "철창"
+    },
+    {
+      "end_s": 27.294,
+      "p_align": 1,
+      "start_s": 27.119,
+      "success": true,
+      "word": "살"
+    },
+    {
+      "end_s": 27.534,
+      "p_align": 1,
+      "start_s": 27.331,
+      "success": true,
+      "word": "이"
+    },
+    {
+      "end_s": 27.613,
+      "p_align": 1,
+      "start_s": 27.613,
+      "success": true,
+      "word": "다"
+    },
+    {
+      "end_s": 27.853,
+      "p_align": 1,
+      "start_s": 27.613,
+      "success": true,
+      "word": "\n경"
+    },
+    {
+      "end_s": 28.003,
+      "p_align": 1,
+      "start_s": 27.864,
+      "success": true,
+      "word": "찰"
+    },
+    {
+      "end_s": 28.093,
+      "p_align": 1,
+      "start_s": 28.003,
+      "success": true,
+      "word": "청"
+    },
+    {
+      "end_s": 28.197,
+      "p_align": 1,
+      "start_s": 28.152,
+      "success": true,
+      "word": " 철창"
+    },
+    {
+      "end_s": 28.334,
+      "p_align": 1,
+      "start_s": 28.197,
+      "success": true,
+      "word": "살"
+    },
+    {
+      "end_s": 28.494,
+      "p_align": 1,
+      "start_s": 28.398,
+      "success": true,
+      "word": "은"
+    },
+    {
+      "end_s": 28.654,
+      "p_align": 1,
+      "start_s": 28.523,
+      "success": true,
+      "word": " 외"
+    },
+    {
+      "end_s": 28.732,
+      "p_align": 1,
+      "start_s": 28.696,
+      "success": true,
+      "word": "철"
+    },
+    {
+      "end_s": 28.887,
+      "p_align": 1,
+      "start_s": 28.732,
+      "success": true,
+      "word": "창"
+    },
+    {
+      "end_s": 29.053,
+      "p_align": 1,
+      "start_s": 28.887,
+      "success": true,
+      "word": "살"
+    },
+    {
+      "end_s": 29.213,
+      "p_align": 1,
+      "start_s": 29.104,
+      "success": true,
+      "word": "이"
+    },
+    {
+      "end_s": 29.318,
+      "p_align": 1,
+      "start_s": 29.238,
+      "success": true,
+      "word": "고"
+    },
+    {
+      "end_s": 29.424,
+      "p_align": 1,
+      "start_s": 29.344,
+      "success": true,
+      "word": "\n검"
+    },
+    {
+      "end_s": 29.624,
+      "p_align": 1,
+      "start_s": 29.555,
+      "success": true,
+      "word": "찰"
+    },
+    {
+      "end_s": 29.763,
+      "p_align": 1,
+      "start_s": 29.624,
+      "success": true,
+      "word": "청"
+    },
+    {
+      "end_s": 29.926,
+      "p_align": 1,
+      "start_s": 29.763,
+      "success": true,
+      "word": " 철"
+    },
+    {
+      "end_s": 30.09,
+      "p_align": 1,
+      "start_s": 29.926,
+      "success": true,
+      "word": "창"
+    },
+    {
+      "end_s": 30.173,
+      "p_align": 1,
+      "start_s": 30.09,
+      "success": true,
+      "word": "살"
+    },
+    {
+      "end_s": 30.324,
+      "p_align": 1,
+      "start_s": 30.234,
+      "success": true,
+      "word": "은"
+    },
+    {
+      "end_s": 30.474,
+      "p_align": 1,
+      "start_s": 30.324,
+      "success": true,
+      "word": " 쌍"
+    },
+    {
+      "end_s": 30.717,
+      "p_align": 1,
+      "start_s": 30.474,
+      "success": true,
+      "word": "철창"
+    },
+    {
+      "end_s": 30.893,
+      "p_align": 1,
+      "start_s": 30.717,
+      "success": true,
+      "word": "살"
+    },
+    {
+      "end_s": 30.993,
+      "p_align": 1,
+      "start_s": 30.942,
+      "success": true,
+      "word": "이"
+    },
+    {
+      "end_s": 31.134,
+      "p_align": 1,
+      "start_s": 30.993,
+      "success": true,
+      "word": "다"
+    },
+    {
+      "end_s": 31.212,
+      "p_align": 1,
+      "start_s": 31.212,
+      "success": true,
+      "word": "\n\n아니야"
+    },
+    {
+      "end_s": 31.373,
+      "p_align": 1,
+      "start_s": 31.212,
+      "success": true,
+      "word": "! 경"
+    },
+    {
+      "end_s": 31.598,
+      "p_align": 1,
+      "start_s": 31.391,
+      "success": true,
+      "word": "찰"
+    },
+    {
+      "end_s": 31.773,
+      "p_align": 1,
+      "start_s": 31.598,
+      "success": true,
+      "word": "청"
+    },
+    {
+      "end_s": 31.992,
+      "p_align": 1,
+      "start_s": 31.782,
+      "success": true,
+      "word": " 철창살"
+    },
+    {
+      "end_s": 32.093,
+      "p_align": 1,
+      "start_s": 31.992,
+      "success": true,
+      "word": "은"
+    },
+    {
+      "end_s": 32.253,
+      "p_align": 1,
+      "start_s": 32.116,
+      "success": true,
+      "word": " 외"
+    },
+    {
+      "end_s": 32.323,
+      "p_align": 1,
+      "start_s": 32.296,
+      "success": true,
+      "word": "철"
+    },
+    {
+      "end_s": 32.485,
+      "p_align": 1,
+      "start_s": 32.323,
+      "success": true,
+      "word": "창"
+    },
+    {
+      "end_s": 32.653,
+      "p_align": 1,
+      "start_s": 32.485,
+      "success": true,
+      "word": "살"
+    },
+    {
+      "end_s": 32.751,
+      "p_align": 1,
+      "start_s": 32.71,
+      "success": true,
+      "word": "이"
+    },
+    {
+      "end_s": 32.893,
+      "p_align": 1,
+      "start_s": 32.751,
+      "success": true,
+      "word": "고"
+    },
+    {
+      "end_s": 33.053,
+      "p_align": 1,
+      "start_s": 32.927,
+      "success": true,
+      "word": "! 검"
+    },
+    {
+      "end_s": 33.206,
+      "p_align": 1,
+      "start_s": 33.066,
+      "success": true,
+      "word": "찰"
+    },
+    {
+      "end_s": 33.358,
+      "p_align": 1,
+      "start_s": 33.206,
+      "success": true,
+      "word": "청"
+    },
+    {
+      "end_s": 33.694,
+      "p_align": 1,
+      "start_s": 33.358,
+      "success": true,
+      "word": " 철창"
+    },
+    {
+      "end_s": 33.794,
+      "p_align": 1,
+      "start_s": 33.714,
+      "success": true,
+      "word": "살"
+    },
+    {
+      "end_s": 33.918,
+      "p_align": 1,
+      "start_s": 33.831,
+      "success": true,
+      "word": "은"
+    },
+    {
+      "end_s": 34.07,
+      "p_align": 1,
+      "start_s": 33.918,
+      "success": true,
+      "word": " 쌍"
+    },
+    {
+      "end_s": 34.311,
+      "p_align": 1,
+      "start_s": 34.07,
+      "success": true,
+      "word": "철창"
+    },
+    {
+      "end_s": 34.493,
+      "p_align": 1,
+      "start_s": 34.311,
+      "success": true,
+      "word": "살"
+    },
+    {
+      "end_s": 34.637,
+      "p_align": 1,
+      "start_s": 34.526,
+      "success": true,
+      "word": "이"
+    },
+    {
+      "end_s": 34.74,
+      "p_align": 1,
+      "start_s": 34.637,
+      "success": true,
+      "word": "다"
+    },
+    {
+      "end_s": 49.36,
+      "p_align": 1,
+      "start_s": 49.014,
+      "success": true,
+      "word": "\n\nPolice"
+    },
+    {
+      "end_s": 49.492,
+      "p_align": 1,
+      "start_s": 49.36,
+      "success": true,
+      "word": " got"
+    },
+    {
+      "end_s": 49.492,
+      "p_align": 1,
+      "start_s": 49.492,
+      "success": true,
+      "word": " the"
+    },
+    {
+      "end_s": 49.581,
+      "p_align": 1,
+      "start_s": 49.492,
+      "success": true,
+      "word": " ce"
+    },
+    {
+      "end_s": 49.789,
+      "p_align": 1,
+      "start_s": 49.581,
+      "success": true,
+      "word": "lls"
+    },
+    {
+      "end_s": 49.881,
+      "p_align": 1,
+      "start_s": 49.789,
+      "success": true,
+      "word": " with"
+    },
+    {
+      "end_s": 49.9,
+      "p_align": 1,
+      "start_s": 49.881,
+      "success": true,
+      "word": " a"
+    },
+    {
+      "end_s": 50.1,
+      "p_align": 1,
+      "start_s": 49.9,
+      "success": true,
+      "word": " sing"
+    },
+    {
+      "end_s": 50.252,
+      "p_align": 1,
+      "start_s": 50.1,
+      "success": true,
+      "word": "le"
+    },
+    {
+      "end_s": 50.462,
+      "p_align": 1,
+      "start_s": 50.252,
+      "success": true,
+      "word": " iron"
+    },
+    {
+      "end_s": 50.662,
+      "p_align": 1,
+      "start_s": 50.462,
+      "success": true,
+      "word": " bar"
+    },
+    {
+      "end_s": 50.751,
+      "p_align": 1,
+      "start_s": 50.662,
+      "success": true,
+      "word": "\nPr"
+    },
+    {
+      "end_s": 50.888,
+      "p_align": 1,
+      "start_s": 50.751,
+      "success": true,
+      "word": "ose"
+    },
+    {
+      "end_s": 51.021,
+      "p_align": 1,
+      "start_s": 50.888,
+      "success": true,
+      "word": "cut"
+    },
+    {
+      "end_s": 51.134,
+      "p_align": 1,
+      "start_s": 51.021,
+      "success": true,
+      "word": "ors"
+    },
+    {
+      "end_s": 51.193,
+      "p_align": 1,
+      "start_s": 51.134,
+      "success": true,
+      "word": " dou"
+    },
+    {
+      "end_s": 51.416,
+      "p_align": 1,
+      "start_s": 51.193,
+      "success": true,
+      "word": "bled"
+    },
+    {
+      "end_s": 51.519,
+      "p_align": 1,
+      "start_s": 51.416,
+      "success": true,
+      "word": " up"
+    },
+    {
+      "end_s": 51.728,
+      "p_align": 1,
+      "start_s": 51.519,
+      "success": true,
+      "word": ", now"
+    },
+    {
+      "end_s": 51.833,
+      "p_align": 1,
+      "start_s": 51.728,
+      "success": true,
+      "word": " they"
+    },
+    {
+      "end_s": 51.853,
+      "p_align": 1,
+      "start_s": 51.833,
+      "success": true,
+      "word": "'"
+    },
+    {
+      "end_s": 51.906,
+      "p_align": 1,
+      "start_s": 51.875,
+      "success": true,
+      "word": "ve"
+    },
+    {
+      "end_s": 51.993,
+      "p_align": 1,
+      "start_s": 51.906,
+      "success": true,
+      "word": " gone"
+    },
+    {
+      "end_s": 52.124,
+      "p_align": 1,
+      "start_s": 51.993,
+      "success": true,
+      "word": " too"
+    },
+    {
+      "end_s": 52.364,
+      "p_align": 1,
+      "start_s": 52.124,
+      "success": true,
+      "word": " far"
+    },
+    {
+      "end_s": 52.584,
+      "p_align": 1,
+      "start_s": 52.417,
+      "success": true,
+      "word": "\nSaid"
+    },
+    {
+      "end_s": 52.666,
+      "p_align": 1,
+      "start_s": 52.584,
+      "success": true,
+      "word": " it"
+    },
+    {
+      "end_s": 52.864,
+      "p_align": 1,
+      "start_s": 52.666,
+      "success": true,
+      "word": " three"
+    },
+    {
+      "end_s": 53.06,
+      "p_align": 1,
+      "start_s": 52.864,
+      "success": true,
+      "word": " times"
+    },
+    {
+      "end_s": 53.351,
+      "p_align": 1,
+      "start_s": 53.06,
+      "success": true,
+      "word": " fast"
+    },
+    {
+      "end_s": 53.463,
+      "p_align": 1,
+      "start_s": 53.351,
+      "success": true,
+      "word": " and"
+    },
+    {
+      "end_s": 53.604,
+      "p_align": 1,
+      "start_s": 53.463,
+      "success": true,
+      "word": " my"
+    },
+    {
+      "end_s": 53.832,
+      "p_align": 1,
+      "start_s": 53.604,
+      "success": true,
+      "word": " tongue"
+    },
+    {
+      "end_s": 53.98,
+      "p_align": 1,
+      "start_s": 53.832,
+      "success": true,
+      "word": " got"
+    },
+    {
+      "end_s": 54.234,
+      "p_align": 1,
+      "start_s": 53.98,
+      "success": true,
+      "word": " locked"
+    },
+    {
+      "end_s": 54.462,
+      "p_align": 1,
+      "start_s": 54.234,
+      "success": true,
+      "word": "\nGor"
+    },
+    {
+      "end_s": 54.691,
+      "p_align": 1,
+      "start_s": 54.462,
+      "success": true,
+      "word": " Gai"
+    },
+    {
+      "end_s": 54.827,
+      "p_align": 1,
+      "start_s": 54.691,
+      "success": true,
+      "word": " on"
+    },
+    {
+      "end_s": 54.919,
+      "p_align": 1,
+      "start_s": 54.827,
+      "success": true,
+      "word": " the"
+    },
+    {
+      "end_s": 55.013,
+      "p_align": 1,
+      "start_s": 54.919,
+      "success": true,
+      "word": " de"
+    },
+    {
+      "end_s": 55.14,
+      "p_align": 1,
+      "start_s": 55.013,
+      "success": true,
+      "word": "cks"
+    },
+    {
+      "end_s": 55.351,
+      "p_align": 1,
+      "start_s": 55.14,
+      "success": true,
+      "word": " and"
+    },
+    {
+      "end_s": 55.399,
+      "p_align": 1,
+      "start_s": 55.351,
+      "success": true,
+      "word": " the"
+    },
+    {
+      "end_s": 55.635,
+      "p_align": 1,
+      "start_s": 55.399,
+      "success": true,
+      "word": " bars"
+    },
+    {
+      "end_s": 55.815,
+      "p_align": 1,
+      "start_s": 55.635,
+      "success": true,
+      "word": " all"
+    },
+    {
+      "end_s": 55.874,
+      "p_align": 1,
+      "start_s": 55.815,
+      "success": true,
+      "word": " ro"
+    },
+    {
+      "end_s": 56.194,
+      "p_align": 1,
+      "start_s": 55.874,
+      "success": true,
+      "word": "cked"
+    },
+    {
+      "end_s": 57.214,
+      "p_align": 1,
+      "start_s": 56.958,
+      "success": true,
+      "word": "\n\n검"
+    },
+    {
+      "end_s": 57.526,
+      "p_align": 1,
+      "start_s": 57.214,
+      "success": true,
+      "word": "찰"
+    },
+    {
+      "end_s": 57.777,
+      "p_align": 1,
+      "start_s": 57.526,
+      "success": true,
+      "word": "청"
+    },
+    {
+      "end_s": 58.489,
+      "p_align": 1,
+      "start_s": 58.099,
+      "success": true,
+      "word": " 경"
+    },
+    {
+      "end_s": 58.76,
+      "p_align": 1,
+      "start_s": 58.489,
+      "success": true,
+      "word": "찰"
+    },
+    {
+      "end_s": 59.144,
+      "p_align": 1,
+      "start_s": 58.855,
+      "success": true,
+      "word": "... 쌍"
+    },
+    {
+      "end_s": 59.598,
+      "p_align": 1,
+      "start_s": 59.295,
+      "success": true,
+      "word": "... 외"
+    },
+    {
+      "end_s": 68.833,
+      "p_align": 1,
+      "start_s": 68.683,
+      "success": true,
+      "word": "?!\nYour"
+    },
+    {
+      "end_s": 69.153,
+      "p_align": 1,
+      "start_s": 68.833,
+      "success": true,
+      "word": " turn"
+    },
+    {
+      "end_s": 69.385,
+      "p_align": 1,
+      "start_s": 69.164,
+      "success": true,
+      "word": "! Say"
+    },
+    {
+      "end_s": 69.545,
+      "p_align": 1,
+      "start_s": 69.385,
+      "success": true,
+      "word": " it"
+    },
+    {
+      "end_s": 69.835,
+      "p_align": 1,
+      "start_s": 69.614,
+      "success": true,
+      "word": " three"
+    },
+    {
+      "end_s": 70.045,
+      "p_align": 1,
+      "start_s": 69.835,
+      "success": true,
+      "word": " times"
+    },
+    {
+      "end_s": 70.365,
+      "p_align": 1,
+      "start_s": 70.045,
+      "success": true,
+      "word": " fast!\n\n"
+    }
+  ]
+}

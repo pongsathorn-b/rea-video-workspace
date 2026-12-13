@@ -66,3 +66,9 @@ For each clip: the normal flow in `.claude/skills/gorgai-auto/SKILL.md` with `--
 - YouTube: Buffer cannot set a thumbnail. Composio `YOUTUBE_UPDATE_THUMBNAIL` (videoId + public jpg URL) answers 403 "channel not verified": the YouTube channel needs phone verification at youtube.com/verify first.
   After that run it with the raw GitHub URL of `media/<slug>-cover.jpg` after each YouTube post.
 - Cover set through the app for tatee-palm on TikTok was NOT possible via API (post was already sent before this change).
+
+### YouTube thumbnails (2026-12-13)
+
+- Works: Composio account `youtube_audion-forky` owns the Catnap Jazz channel and `YOUTUBE_UPDATE_THUMBNAIL` succeeded on tatee-palm (A-3s5FhY7t8) with `media/<slug>-cover.jpg` from the raw GitHub URL.
+  `buffer_post.py yt-thumb <slug>` does it after the YouTube post is sent (needs the permalink in `gorgai/buffer_queue.json`; copy it from `status`).
+- The other two Composio YouTube accounts hit the YouTube quota (403) and one is a different channel; do not use them.

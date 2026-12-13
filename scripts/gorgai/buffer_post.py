@@ -27,6 +27,7 @@ LEDGER = ROOT / "gorgai" / "buffer_queue.json"
 ORG = "6b1eb010f4d9d5b488277ae9"
 CHANNEL = {"instagram": "6b1eb18fce80d47a499d679a", "tiktok": "6b1eb05fce80d47a499d5db2", "youtube": "6b1eb8fdce80d47a499e0010"}
 REPO = "pongsathorn-b/rea-video-workspace"
+YT_ACCOUNT = "youtube_audion-forky"  # Composio account that owns the Catnap Jazz channel (verified: it could edit its video)
 
 
 def composio():
@@ -179,6 +180,8 @@ def main():
     ap = argparse.ArgumentParser()
     sp = ap.add_subparsers(dest="cmd", required=True)
     sp.add_parser("channels")
+    th = sp.add_parser("yt-thumb", help="set the YouTube thumbnail of a posted Short to media/<slug>-cover.jpg")
+    th.add_argument("slug")
     sp.add_parser("list")
     sp.add_parser("status")
     for n in ("draft", "schedule", "cancel"):
@@ -192,6 +195,15 @@ def main():
     if a.cmd == "channels":
         d = gql("{ account { organizations { id channels { id name service isDisconnected isLocked } } } }")
         print(json.dumps(d, ensure_ascii=False, indent=1))
+    elif a.cmd == "yt-thumb":
+        p = next((x for x in led["posts"] if x["slug"] == a.slug and x["platform"] == "youtube" and x.get("permalink")), None)
+        if not p:
+            raise SystemExit("no YouTube permalink in the ledger for this clip: run `status` first")
+        vid = p["permalink"].split("v=")[-1]
+        url = f"https://raw.githubusercontent.com/{REPO}/{branch()}/media/{a.slug}-cover.jpg"
+        r = subprocess.run([str(ROOT / "scripts/gorgai/bin/composio"), "execute", "YOUTUBE_UPDATE_THUMBNAIL", "--account", YT_ACCOUNT,
+                            "-d", json.dumps({"videoId": vid, "thumbnailUrl": url})], capture_output=True, text=True)
+        print(r.stdout[:300])
     elif a.cmd == "list":
         for p in sorted(led["posts"], key=lambda x: x["due_at"]):
             print(p["due_at"], p["platform"], p["slug"], p["status"], p["post_id"])

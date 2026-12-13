@@ -70,6 +70,6 @@ For each clip: the normal flow in `.claude/skills/gorgai-auto/SKILL.md` with `--
 ### YouTube thumbnails (2026-12-13)
 
 - `buffer_post.py yt-thumb <slug>` calls Composio `YOUTUBE_UPDATE_THUMBNAIL` (video id from the ledger permalink, `media/<slug>-cover.jpg` via raw GitHub URL).
-- **Unreliable, unverified.** On tatee-palm (A-3s5FhY7t8) one call answered `successful: true` with thumbnail URLs, but repeating it answered "quota exceeded" or "channel not verified" for the same account.
+- **Works but flaky (user confirmed the cover was set on tatee-palm, 2026-12-13).** On tatee-palm (A-3s5FhY7t8) one call answered `successful: true` with thumbnail URLs, but repeating it answered "quota exceeded" or "channel not verified" for the same account.
   The `--account` value does not seem to pin the account reliably (the three Composio YouTube accounts are: Moneycraft Podcast, and two others that hit the YouTube quota).
-  The sandbox cannot fetch i.ytimg.com to check. Always ask the user to confirm the thumbnail in YouTube Studio; fallback is to set it by hand there.
+  So: if a call fails with quota/not-verified, call again a few times; the sandbox cannot fetch i.ytimg.com, so ask the user to confirm in YouTube Studio; last resort is setting it by hand there.

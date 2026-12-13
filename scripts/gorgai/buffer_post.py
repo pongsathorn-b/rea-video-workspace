@@ -196,7 +196,7 @@ def main():
         for p in sorted(led["posts"], key=lambda x: x["due_at"]):
             print(p["due_at"], p["platform"], p["slug"], p["status"], p["post_id"])
     elif a.cmd == "status":
-        for p in led["posts"]:
+        for p in [x for x in led["posts"] if x["status"] != "cancelled"]:
             d = gql("query($id: PostId!) { post(input: {id: $id}) { id status dueAt sentAt externalLink error { message } } }", {"id": p["post_id"]})
             print(p["platform"], p["slug"], json.dumps(d.get("post"), ensure_ascii=False))
     elif a.cmd == "draft":

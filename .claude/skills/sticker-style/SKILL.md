@@ -28,3 +28,13 @@ Everything returns SVG strings, seeded, pure: renders with the codefilm engine (
 - Keep Thai text horizontal; one `text()` call per line (`lh` sets the line gap, `dx` shifts lines for a staggered look).
 - Characters overflow their cell at the bottom if `y` is above ~314 (feet): neighbouring rows show the feet.
 - Hands (OK sign, pointing) and props (bowl, clock) look wrong first: draw them in isolation on a test view before putting them in a sticker.
+
+## Hybrid: image-generator sheet -> LINE files (`scripts/sticker/`)
+The user may generate the characters with an image generator (e.g. ChatGPT: one prompt = a sheet of 40) and send the sheet. Code then does the production work:
+`scripts/sticker/setup.sh` once (CPU torch + Real-ESRGAN weights from Hugging Face, venv and weights are gitignored), then
+`scripts/sticker/.venv/bin/python scripts/sticker/pack.py refs/<name>/sheet.png -o out/<name> --cols 8 --rows 5`
+-> transparent background, split per grid cell (small decorations follow the nearest big shape), Real-ESRGAN x4, white sticker outline,
+fit into 370x320 (even sizes), `NN.png`, `main.png` 240x240, `tab.png` 96x74, `contact.png` to check by eye. `--only 7,12` redoes single stickers, `--no-ai` = Lanczos baseline.
+- A 1536 px sheet of 8x5 gives ~190 px per sticker: AI upscaling makes lines crisp but cannot invent detail; ask the generator for 4x2 sheets (~380 px per sticker) when quality matters.
+- Check each sticker for wrong Thai spelling / odd hands; the upscaler can add small artefacts on tiny mouths. Keep the generator's sheets and prompts in `refs/` (gitignored), not in git.
+- CLAUDE.md forbids AI image generation for video remakes; for stickers the user chose to allow it, note which tool made the art in the case README.

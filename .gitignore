@@ -7,3 +7,5 @@ __pycache__/
 codefilm/films/gorgai-auto/episodes/*/takes/
 codefilm/films/gorgai-auto/episodes/*/audio.wav
 codefilm/films/gorgai-auto/episodes/*/contact.jpg
+scripts/sticker/.venv
+scripts/sticker/weights/

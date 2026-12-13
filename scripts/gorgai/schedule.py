@@ -9,6 +9,7 @@ Usage:
   python3 scripts/gorgai/schedule.py add <slug> [--at 2026-12-13T18:00] [--approve "who/when"]   # next free slot when --at is missing
   python3 scripts/gorgai/schedule.py approve <slug> "who/when"                                  # the user watched it and said yes
   python3 scripts/gorgai/schedule.py cancel <slug>
+  python3 scripts/gorgai/schedule.py check             # pre-flight for the next post (files, public URLs, Instagram login, queue depth); exit 1 on a problem
   python3 scripts/gorgai/schedule.py due [--dry]       # publish the earliest due + approved clip (one per run), reschedule other overdue ones
 
 Rules (the user's): a clip is published only when `approved` is set from the user's own yes, QA has passed, and the media is
@@ -68,6 +69,47 @@ def media_pushed(slug):
         return False, f"{files} are not committed"
     d = git("diff", "--quiet", f"origin/{br}", "--", *files)
     return d.returncode == 0, "" if d.returncode == 0 else f"media of {slug} differs from origin/{br}: push first"
+
+
+def cmd_check(s):
+    """Pre-flight, run daily before the slot: everything `due` needs, without posting."""
+    import urllib.request
+    from common import EPISODES_DIR, config
+    res = []
+    def ok(name, good, detail=""):
+        res.append(good); print(("PASS " if good else "FAIL ") + name + (f"  ({detail})" if detail else ""))
+    queued = sorted([q for q in s["queue"] if q["status"] == "queued"], key=lambda q: q["publish_at"])
+    failed = [q["slug"] for q in s["queue"] if q["status"] == "failed"]
+    ok("no failed clip waiting for a human look", not failed, ", ".join(failed))
+    appr = [q for q in queued if q.get("approved")]
+    ok("queue has approved clips", bool(appr), f"{len(appr)} approved, {len(queued) - len(appr)} waiting for the user's yes")
+    print(f"INFO  {len(appr)} approved clip(s) queued" + ("  <- NEW CLIPS NEEDED SOON" if len(appr) <= 1 else ""))
+    if appr:
+        q = appr[0]; slug = q["slug"]
+        qa = load_json(os.path.join(EPISODES_DIR, slug, "qa.json"), {}) or {}
+        ok(f"{slug}: QA passed", qa.get("ok"))
+        pushed, why = media_pushed(slug)
+        ok(f"{slug}: media committed and equal to origin", pushed, why)
+        br = git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip()
+        repo = config()["channel"]["github_repo"]
+        for f in (f"{slug}.mp4", f"{slug}-cover.jpg"):
+            url = f"https://raw.githubusercontent.com/{repo}/{br}/media/{f}"
+            try:
+                r = urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=30)
+                n = int(r.headers.get("Content-Length", -1)); want = os.path.getsize(os.path.join(MEDIA_DIR, f))
+                ok(f"public URL serves {f}", r.status == 200 and n == want, f"{n} bytes, local {want}")
+            except Exception as e:
+                ok(f"public URL serves {f}", False, repr(e)[:120])
+    try:
+        import publish_ig  # noqa: F401
+        ch = config()["channel"]
+        info = common.composio_exec("INSTAGRAM_GET_USER_INFO", {}, account=ch["composio_account"])
+        uname = (info.get("data") or {}).get("username")
+        ok("Instagram login via Composio is @" + ch["ig_username"], uname == ch["ig_username"], f"got @{uname}")
+    except BaseException as e:   # includes SystemExit from a refused call
+        ok("Instagram login via Composio", False, repr(e)[:160] + "  (key revoked? re-save it: see SKILL.md 'Cloud and phone sessions')")
+    print("PREFLIGHT " + ("OK" if all(res) else "PROBLEM"))
+    return 0 if all(res) else 1
 
 
 def cmd_list(s):
@@ -146,6 +188,7 @@ def main():
     a = sub.add_parser("add"); a.add_argument("slug"); a.add_argument("--at"); a.add_argument("--approve")
     p = sub.add_parser("approve"); p.add_argument("slug"); p.add_argument("by")
     c = sub.add_parser("cancel"); c.add_argument("slug")
+    sub.add_parser("check")
     d = sub.add_parser("due"); d.add_argument("--dry", action="store_true")
     r = ap.parse_args()
     s = state()
@@ -155,6 +198,8 @@ def main():
         cmd_add(s, r.slug, r.at, r.approve)
     elif r.cmd == "approve":
         q = find(s, r.slug); q.update(approved=True, approved_by=r.by); save_json(PATH, s); print(f"{r.slug} approved: {r.by}")
+    elif r.cmd == "check":
+        sys.exit(cmd_check(s))
     elif r.cmd == "cancel":
         q = find(s, r.slug); q["status"] = "cancelled"; save_json(PATH, s); print(f"{r.slug} cancelled")
     else:

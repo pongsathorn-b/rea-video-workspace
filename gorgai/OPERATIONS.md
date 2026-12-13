@@ -1,0 +1,36 @@
+# DJ Gor Gai channel: operations handbook (for any Claude session)
+
+Channel: Instagram `@claudw.island` (Creator account, Composio connection `instagram_deer-burgle`). One Reel a day at **18:00 Asia/Bangkok**.
+Dev branch for everything: `claude/nifty-bell-uu3e7b` (the media must stay pushed on it, see "Hosting"). The user writes Thai: answer in Thai.
+
+## The user's rules (never break)
+1. **The user approves every clip before it goes out.** `approved` in the queue is set only from the user's own yes (or their explicit "post it at <time>"). A session never approves for them and never posts anything that is not in the queue.
+2. No AI image/video, no stock assets, no third-party Suno downloaders (Suno terms). The Composio key is a network secret of the environment, **never** pasted in chat or written to a file.
+3. Subtitles must match what is sung, with the English translation on every sung line, no dead air, the animation tied to the sung words (not just people jumping), a set that matches the line. Details: `.claude/skills/gorgai-auto/SKILL.md`.
+
+## How a post happens
+Instagram's API cannot schedule Reels (Composio rejects `scheduled_publish_time`; checked 2026-12-13; Meta's scheduling only exists in the app / Business Suite). So we keep our own queue and publish with the official API at the slot:
+
+| Piece | Where | Job |
+|---|---|---|
+| Queue | `gorgai/schedule.json` | clips with `publish_at`, `approved`, `status` (queued / published / failed / cancelled) |
+| CLI | `scripts/gorgai/schedule.py` | `list`, `add <slug> [--at ISO] [--approve "who/when"]`, `approve`, `cancel`, `check` (pre-flight, posts nothing), `due [--dry]` (posts ONE due + approved clip) |
+| Publisher | `scripts/gorgai/publish_ig.py` | uploads via Composio `INSTAGRAM_POST_IG_USER_MEDIA` -> polls -> publish -> first comment -> ledger `gorgai/episodes.json` |
+| Triggers | Claude scheduled tasks bound to session `session_01FzwyyXV6eDvg5nGvFefsUX` | see below |
+| Hosting | `media/<slug>.mp4` + `-cover.jpg` committed and pushed | Meta downloads from `raw.githubusercontent.com/pongsathorn-b/rea-video-workspace/claude/nifty-bell-uu3e7b/media/…` (the repo is public; creating GitHub Releases is refused in cloud sessions, `publish_ig.py` falls back to this URL) |
+
+Triggers (list them with `list_triggers`; they say "scheduled tasks" to the user):
+- `trig_017WBDbk1MGS758xPBkwsaWE` `CRON_TZ=Asia/Bangkok 0 17 * * *`: pre-flight, runs `schedule.py check`, tells the user if anything is wrong or the queue is nearly empty. Posts nothing.
+- `trig_01DvzvbMCZwrkAn5ArY2kD6a` `CRON_TZ=Asia/Bangkok 0 18 * * *`: `git pull`, `schedule.py due`, commit + push `gorgai/schedule.json` and `gorgai/episodes.json`, report the permalink (it may start a few minutes late).
+- (2026-12-13 only) one-shot at 18:40 checking that the 18:00 post happened.
+If a trigger is gone (`list_triggers`), recreate it with `create_trigger` (same cron, `persistent_session_id` = the session that will run it, prompts as above) and tell the user.
+
+## Making clips ahead (batch)
+For each clip: the normal flow in `.claude/skills/gorgai-auto/SKILL.md` with `--skip-publish` -> send the MP4 -> the user watches. On their yes: `python3 scripts/gorgai/schedule.py add <slug> --approve "user, <date>"` (without `--at` it takes the next free 18:00), then **commit and push** the clip's media, episode folder, `gorgai/schedule.json`. Keep at least 2 approved clips queued; the pre-flight says when the queue is nearly empty. Reliability plan agreed with the user: confirm two successful days before queueing a whole week.
+
+## Failure playbook
+- `due` printed `FAILED <slug>`: do **not** retry blindly, the Reel may already be live. Check Instagram (`INSTAGRAM_GET_IG_USER_MEDIA`, account `instagram_deer-burgle`), then fix `schedule.json` by hand (`published` + permalink, or `queued` to retry) and tell the user.
+- Composio 401/403: the key was revoked. Ask the user to re-save it with `request_credential` (host `connect.composio.dev`, header `x-consumer-api-key`). The user was told to regenerate the key once because it was pasted in chat earlier.
+- Media differs from origin / not pushed: `git add media/<slug>* && git commit && git push -u origin claude/nifty-bell-uu3e7b`.
+- Do not delete or force-push the branch while clips are queued (their video URLs break). Instagram access tokens expire after ~60 days: a login failure in `check` is the first sign.
+- Never run two publishes for one slug: `schedule.py` and the ledger refuse a slug already `published`.

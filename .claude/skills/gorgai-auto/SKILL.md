@@ -72,6 +72,7 @@ The user wants to watch every clip before it goes out: always run with `--skip-p
 - If an episode's catalogue words/lines change, re-run `auto_script.py` then `sync_lines.py`; hand edits to `script.json` are lost.
 
 ## Post queue: make clips ahead, they post at the agreed slot (user 2026-12-13)
+**Read `gorgai/OPERATIONS.md` first: it lists the triggers, the user's rules and the failure playbook.** `schedule.py check` is the pre-flight (a daily 17:00 trigger runs it).
 Instagram's API has no "publish later" for Reels (the Composio tool rejects `scheduled_publish_time`), so the schedule is ours:
 - `gorgai/schedule.json` (tz Asia/Bangkok, slot 18:00 daily) is the queue. `python3 scripts/gorgai/schedule.py list | add <slug> [--at ISO] [--approve "who/when"] | approve <slug> "who/when" | cancel <slug> | due [--dry]`. `add` without `--at` takes the next free 18:00 slot (one clip per day).
 - A recurring scheduled task of this Claude session (trigger `trig_01DvzvbMCZwrkAn5ArY2kD6a`, cron `CRON_TZ=Asia/Bangkok 0 18 * * *`, fires into session `session_01FzwyyXV6eDvg5nGvFefsUX`) runs `git pull`, `schedule.py due`, commits the ledger and tells the user. `due` posts ONE clip per run: the earliest queued one that is **approved**, has `qa.json ok`, and whose `media/<slug>.mp4` and cover are **committed and pushed** (Meta downloads them from raw.githubusercontent.com on the branch; release upload is refused in cloud sessions). Overdue extras are moved to the next free slots, never posted together.

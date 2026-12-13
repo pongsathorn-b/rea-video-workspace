@@ -193,6 +193,16 @@ def contact(files, cols, path):
         sheet.paste(t, ((i % cols) * cw + (cw - t.width) // 2, (i // cols) * ch + (ch - t.height) // 2), t)
     sheet.save(path)
 
+def qa_pages(files, path_prefix, per=10, cols=5):
+    """Full-size pages (ten stickers each, white background) for reading text and checking hands one by one on a phone."""
+    for k in range(0, len(files), per):
+        part = files[k:k + per]; rows = (len(part) + cols - 1) // cols
+        cv = Image.new('RGB', (cols * 380, rows * 330), (255, 255, 255))
+        for i, f in enumerate(part):
+            im = Image.open(f).convert('RGBA'); bg = Image.new('RGBA', im.size, (255, 255, 255, 255)); bg.alpha_composite(im)
+            cv.paste(bg.convert('RGB'), ((i % cols) * 380 + (380 - im.width) // 2, (i // cols) * 330 + (330 - im.height) // 2))
+        cv.save(f'{path_prefix}-{k // per + 1}.png')
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('sheet'); ap.add_argument('-o', '--out', required=True)
@@ -226,7 +236,8 @@ def main():
             if only is None or n in only:
                 out = process(Image.fromarray(crop, 'RGBA'), up, a.outline, box, retext.get(n)); out.save(f)
                 print(f'{n:02d}: {im.width // a.cols}px cell -> {out.width}x{out.height}', flush=True)
-    contact([f for f in files if os.path.exists(f)], a.cols, os.path.join(a.out, 'contact.png'))
+    done = [f for f in files if os.path.exists(f)]
+    contact(done, a.cols, os.path.join(a.out, 'contact.png')); qa_pages(done, os.path.join(a.out, 'qa'))
     mf = os.path.join(a.out, f'{a.main:02d}.png')
     if os.path.exists(mf):
         s = Image.open(mf)

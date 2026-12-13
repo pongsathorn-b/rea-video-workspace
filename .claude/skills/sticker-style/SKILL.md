@@ -39,3 +39,11 @@ fit into 370x320 (even sizes), `NN.png`, `main.png` 240x240, `tab.png` 96x74, `c
 - Generators misspell Thai (seen in a 40-sheet: เหย้ for เห้ย, เบื่อไหร่ for เมื่อไหร่, สูข for สุข, a malformed ๆ, a broken ง่): fix with `--retext "24=เห้ย!@classic;38=เมื่อไหร่จะเสร็จ..."` (finds the old words, removes them, typesets Mali in the same place, colour and tilt; modes `@tight`/`@classic` when words touch the head or sit beside decorations). Better: ask the generator for NO text and typeset everything from a phrase list.
 - Check each sticker for wrong Thai spelling / odd hands; the upscaler can add small artefacts on tiny mouths. Keep the generator's sheets and prompts in `refs/` (gitignored), not in git.
 - CLAUDE.md forbids AI image generation for video remakes; for stickers the user chose to allow it, note which tool made the art in the case README.
+
+## Playbook when the user sends a sheet from Claude mobile (cloud session)
+1. The photo/PNG arrives as an upload (path in the message). Run `scripts/sticker/run.sh <that path> <name> [--cols C --rows R]` (first run installs the tool, ~4 min; later sessions on a fresh container install again unless the environment has a setup script).
+2. Look at `out/<name>/qa-1.png` ... one by one (full size): spelling, hands, stray marks. List the wrong ones to the user in one short message with the fix you propose.
+3. Fix words with `--retext` on the same `<name>` (reuses the stored sheet, redoes only those numbers), regenerate, look again.
+4. `SendUserFile` the contact sheet first (`display: render`), then the zip (`display: attach`). Keep messages short, the user reads on a phone.
+5. Network: the tool needs PyPI, `download.pytorch.org`, `download-r2.pytorch.org`, `huggingface.co` and its CDN (`us.aws.cdn.hf.co`). The Default environment allows them; the limited `rea-video-workspace` environment needs those hosts added (update_environment, user approves).
+6. Uploading to LINE Creators Market is a manual web step for the user (login + review); prepare the zip, title and description, do not try to log in for them.

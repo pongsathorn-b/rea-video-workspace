@@ -1049,7 +1049,7 @@ if (THEME === 'cool-duck') {
       p.a.position.x = p.c - 0.07 * d; p.b.position.x = p.c + 0.07 * d; p.b.visible = d > 0.05;
       const y = 2.55 + (bob ? Math.sin(t * 6 + i * 0.9) * 0.07 : 0); p.a.position.y = y; p.b.position.y = y;
     });
-    O.barMat.emissive.set(glow > 0 ? new THREE.Color('#ffb000').multiplyScalar(glow) : new THREE.Color('#000000'));
+    O.barMat.emissive.set(glow > 0 ? new THREE.Color('#e02020').multiplyScalar(glow) : new THREE.Color('#000000'));
   };
 
   // ---- the two officials
@@ -1064,7 +1064,7 @@ if (THEME === 'cool-duck') {
     }
     c.root.position.set(x, 0, 0.35); c.root.rotation.y = x < 0 ? 0.35 : -0.35; return c;
   };
-  const cop = official(-1.6, 'cop'), pro = official(1.6, 'pro');
+  const cop = official(-1.45, 'cop'), pro = official(1.45, 'pro');
 
   // ---- the cage that drops on the booth at the fail, with a padlock
   const cage = grp(scene, 0, 8, 0.2);

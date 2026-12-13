@@ -12,7 +12,7 @@
       "platform": "youtube",
       "post_id": "6b1eb4b8cc218f1d97b0c858",
       "due_at": "2026-12-14T12:00:00.000Z",
-      "status": "scheduled"
+      "status": "cancelled"
     },
     {
       "slug": "bowl-flip",
@@ -26,7 +26,7 @@
       "platform": "youtube",
       "post_id": "6b1eb4bacc218f1d97b0c875",
       "due_at": "2026-12-15T12:00:00.000Z",
-      "status": "scheduled"
+      "status": "cancelled"
     },
     {
       "slug": "giant-chase",
@@ -40,7 +40,7 @@
       "platform": "youtube",
       "post_id": "6b1eb4bebee0e9daaee9f951",
       "due_at": "2026-12-16T12:00:00.000Z",
-      "status": "scheduled"
+      "status": "cancelled"
     },
     {
       "slug": "soldier-cement-suno",
@@ -54,7 +54,7 @@
       "platform": "youtube",
       "post_id": "6b1eb4c04e5641fbccccb61f",
       "due_at": "2026-12-17T12:00:00.000Z",
-      "status": "scheduled"
+      "status": "cancelled"
     },
     {
       "slug": "tatee-palm",
@@ -82,7 +82,7 @@
       "platform": "youtube",
       "post_id": "6b1eb4c5bee0e9daaee9fcba",
       "due_at": "2026-12-19T12:00:00.000Z",
-      "status": "scheduled"
+      "status": "cancelled"
     },
     {
       "slug": "taro-yam",
@@ -96,7 +96,7 @@
       "platform": "youtube",
       "post_id": "6b1eb4c84e5641fbccccb62a",
       "due_at": "2026-12-20T12:00:00.000Z",
-      "status": "scheduled"
+      "status": "cancelled"
     },
     {
       "slug": "silk-burn",
@@ -110,7 +110,7 @@
       "platform": "youtube",
       "post_id": "6b1eb4cb2efac0defc23e89f",
       "due_at": "2026-12-21T12:00:00.000Z",
-      "status": "scheduled"
+      "status": "cancelled"
     },
     {
       "slug": "tatee-palm",

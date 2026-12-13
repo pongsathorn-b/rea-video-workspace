@@ -130,7 +130,9 @@ def build(slug, platform, due=None, draft=False):
                             "notifySubscribers": False}}
     i = {"channelId": CHANNEL[platform], "text": text, "assets": asset, "metadata": meta, "aiAssisted": True, "needsApproval": False,
          "schedulingType": "automatic", "source": "gorgai"}
-    if draft:
+    if due == "NOW":
+        i.update(mode="shareNow")
+    elif draft:
         i.update(mode="addToQueue", saveToDraft=True)
     else:
         i.update(mode="customScheduled", dueAt=due)
@@ -193,11 +195,11 @@ def main():
             for pl in CHANNEL:
                 subprocess.run([sys.executable, __file__, "schedule", a.slug, pl, "--at", a.at], check=True)
             return
-        due = dt.datetime.fromisoformat(a.at).astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+        due = "NOW" if a.at == "now" else dt.datetime.fromisoformat(a.at).astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
         if any(p["slug"] == a.slug and p["platform"] == a.platform and p["status"] != "cancelled" for p in led["posts"]):
             raise SystemExit(f"{a.slug} is already queued for {a.platform}")
         p = create(a.slug, a.platform, due, False)
-        led["posts"].append({"slug": a.slug, "platform": a.platform, "post_id": p["id"], "due_at": due, "status": "scheduled"})
+        led["posts"].append({"slug": a.slug, "platform": a.platform, "post_id": p["id"], "due_at": due, "status": "sent-now" if due == "NOW" else "scheduled"})
         save(led)
     elif a.cmd == "cancel":
         for p in led["posts"]:

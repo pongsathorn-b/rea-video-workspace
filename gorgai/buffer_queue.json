@@ -61,14 +61,14 @@
       "platform": "tiktok",
       "post_id": "6b1eb4c274fb1334095c24fa",
       "due_at": "2026-12-18T12:00:00.000Z",
-      "status": "scheduled"
+      "status": "cancelled"
     },
     {
       "slug": "tatee-palm",
       "platform": "youtube",
       "post_id": "6b1eb4c32efac0defc23e6fd",
       "due_at": "2026-12-18T12:00:00.000Z",
-      "status": "scheduled"
+      "status": "cancelled"
     },
     {
       "slug": "police-bars",
@@ -111,6 +111,21 @@
       "post_id": "6b1eb4cb2efac0defc23e89f",
       "due_at": "2026-12-21T12:00:00.000Z",
       "status": "scheduled"
+    },
+    {
+      "slug": "tatee-palm",
+      "platform": "tiktok",
+      "post_id": "6b1eb58c4e5641fbcccd01cd",
+      "due_at": "2026-12-13T15:11:00.000Z",
+      "status": "sent-now"
+    },
+    {
+      "slug": "tatee-palm",
+      "platform": "youtube",
+      "post_id": "6b1eb59774fb1334095c5b21",
+      "due_at": "2026-12-13T15:11:00.000Z",
+      "status": "sent-now",
+      "permalink": "https://www.youtube.com/watch?v=wm-iIb8BxVY"
     }
   ]
 }

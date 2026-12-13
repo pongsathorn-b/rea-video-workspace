@@ -71,6 +71,14 @@ The user wants to watch every clip before it goes out: always run with `--skip-p
 - Long twisters: keep the subtitle panel small: `line_en` <= ~55 chars (two lines), romanization auto-shrinks to one line.
 - If an episode's catalogue words/lines change, re-run `auto_script.py` then `sync_lines.py`; hand edits to `script.json` are lost.
 
+## Post queue: make clips ahead, they post at the agreed slot (user 2026-12-13)
+Instagram's API has no "publish later" for Reels (the Composio tool rejects `scheduled_publish_time`), so the schedule is ours:
+- `gorgai/schedule.json` (tz Asia/Bangkok, slot 18:00 daily) is the queue. `python3 scripts/gorgai/schedule.py list | add <slug> [--at ISO] [--approve "who/when"] | approve <slug> "who/when" | cancel <slug> | due [--dry]`. `add` without `--at` takes the next free 18:00 slot (one clip per day).
+- A recurring scheduled task of this Claude session (trigger `trig_01DvzvbMCZwrkAn5ArY2kD6a`, cron `CRON_TZ=Asia/Bangkok 0 18 * * *`, fires into session `session_01FzwyyXV6eDvg5nGvFefsUX`) runs `git pull`, `schedule.py due`, commits the ledger and tells the user. `due` posts ONE clip per run: the earliest queued one that is **approved**, has `qa.json ok`, and whose `media/<slug>.mp4` and cover are **committed and pushed** (Meta downloads them from raw.githubusercontent.com on the branch; release upload is refused in cloud sessions). Overdue extras are moved to the next free slots, never posted together.
+- **Approval is the user's own yes, never mine.** The user may batch-review several finished clips and approve them at once: `add <slug> --approve "user, <date>"`. Unapproved clips stay queued and never post.
+- Batch flow for "make clips ahead": for each clip run the normal flow with `--skip-publish`, send the MP4, on the user's yes `schedule.py add`, commit and **push** (schedule.json, media, episode files). Keep >= 2 approved clips queued; the 18:00 run tells the user when the queue is nearly empty.
+- Limits: it only fires while the session's scheduled task exists (re-create the trigger if it is deleted); do not delete the branch or force-push over the queued media; if the Composio key is revoked the post fails and the run says so. Check `schedule.py list` and Instagram after a failure before retrying (a half-done publish may have posted).
+
 ## What is reused and what is new per episode
 - Reused for every clip: the engine, DJ Gor Gai (`codefilm/characters/gorgai.js`), the shot library (`S1_…S14_…` camera moves), text overlay, word cards, and five theme scenes picked by `catalogue.json -> theme` (`market-stage`, `chase-ring`, `egg-stall`, `wok-stall`, `fruit-stall`, each with its `scene` colors and sign).
 - Fitted to the song automatically: `auto_script.py` writes `script.json` (shot cuts on the bars, syllable highlight times, card pop times, clip start at the hook, duration) from the MP3, so the picture matches each song without new art.

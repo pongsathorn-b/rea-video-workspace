@@ -1,6 +1,6 @@
 {
   "slug": "tatee-palm",
-  "checked_at": "2026-12-13T08:35:27+00:00",
+  "checked_at": "2026-12-13T08:50:57+00:00",
   "ok": true,
   "checks": [
     {
@@ -16,7 +16,7 @@
     {
       "check": "file size <= 65 MB",
       "ok": true,
-      "detail": "29.3 MB"
+      "detail": "31.8 MB"
     },
     {
       "check": "video 1080x1920 h264",

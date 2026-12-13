@@ -69,6 +69,7 @@ For each clip: the normal flow in `.claude/skills/gorgai-auto/SKILL.md` with `--
 
 ### YouTube thumbnails (2026-12-13)
 
-- Works: Composio account `youtube_audion-forky` owns the Catnap Jazz channel and `YOUTUBE_UPDATE_THUMBNAIL` succeeded on tatee-palm (A-3s5FhY7t8) with `media/<slug>-cover.jpg` from the raw GitHub URL.
-  `buffer_post.py yt-thumb <slug>` does it after the YouTube post is sent (needs the permalink in `gorgai/buffer_queue.json`; copy it from `status`).
-- The other two Composio YouTube accounts hit the YouTube quota (403) and one is a different channel; do not use them.
+- `buffer_post.py yt-thumb <slug>` calls Composio `YOUTUBE_UPDATE_THUMBNAIL` (video id from the ledger permalink, `media/<slug>-cover.jpg` via raw GitHub URL).
+- **Unreliable, unverified.** On tatee-palm (A-3s5FhY7t8) one call answered `successful: true` with thumbnail URLs, but repeating it answered "quota exceeded" or "channel not verified" for the same account.
+  The `--account` value does not seem to pin the account reliably (the three Composio YouTube accounts are: Moneycraft Podcast, and two others that hit the YouTube quota).
+  The sandbox cannot fetch i.ytimg.com to check. Always ask the user to confirm the thumbnail in YouTube Studio; fallback is to set it by hand there.

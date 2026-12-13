@@ -58,3 +58,11 @@ For each clip: the normal flow in `.claude/skills/gorgai-auto/SKILL.md` with `--
 - A clip goes through exactly ONE Instagram path: either our own queue (`schedule.py`, 18:00 trigger) or Buffer. Never both, or it posts twice.
   The 8 old clips are already on Instagram: only TikTok and YouTube were queued for them.
 - Instagram only posts the user has approved, like every other channel.
+
+### Covers on Buffer posts (2026-12-13)
+
+- Buffer takes no cover image, only a frame: `buffer_post.py` sets `thumbnailOffset` = `drop_t` of the episode's `script.json` (the same frame as `media/<slug>-cover.jpg`),
+  or 60% of the duration for old clips without `script.json` (soldier-cement-suno, bowl-flip, giant-chase). Instagram and TikTok only.
+- YouTube: Buffer cannot set a thumbnail. Composio `YOUTUBE_UPDATE_THUMBNAIL` (videoId + public jpg URL) answers 403 "channel not verified": King-ling needs phone verification at youtube.com/verify first.
+  After that run it with the raw GitHub URL of `media/<slug>-cover.jpg` after each YouTube post.
+- Cover set through the app for tatee-palm on TikTok was NOT possible via API (post was already sent before this change).

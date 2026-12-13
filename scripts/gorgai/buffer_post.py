@@ -113,9 +113,22 @@ def ig_texts(slug):
     return (cap.group(1).strip() + "\n\n" + cap.group(2).strip()), (com.group(1).strip() if com else "")
 
 
+def cover_offset_ms(slug):
+    """The cover is the frame at the drop (script.json drop_t); clips without script.json use 60% of the duration."""
+    f = ROOT / "codefilm" / "films" / "gorgai-auto" / "episodes" / slug / "script.json"
+    if f.exists() and json.loads(f.read_text()).get("drop_t"):
+        return int(round(json.loads(f.read_text())["drop_t"] * 1000))
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(ROOT / "media" / f"{slug}.mp4")],
+                         capture_output=True, text=True).stdout.strip()
+    return int(float(out) * 600)
+
+
 def build(slug, platform, due=None, draft=False):
     title, tags, body = caption(slug)
-    asset = [{"video": {"url": media_url(slug)}}]
+    vid = {"url": media_url(slug)}
+    if platform in ("instagram", "tiktok"):  # Buffer cannot take a cover image: it only takes a frame offset (not for YouTube)
+        vid["metadata"] = {"thumbnailOffset": cover_offset_ms(slug)}
+    asset = [{"video": vid}]
     if platform == "instagram":
         text, _first = ig_texts(slug)
         meta = {"instagram": {"type": "reel", "shouldShareToFeed": True, "isAiGenerated": True}}

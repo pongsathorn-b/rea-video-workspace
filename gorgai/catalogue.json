@@ -784,6 +784,90 @@
         "sign": "기린 그림",
         "accent": "#ffb000"
       }
+    },
+    {
+      "slug": "police-bars",
+      "lang": "ko",
+      "line_th": "경찰청 철창살은 외철창살이고",
+      "line2_th": "검찰청 철창살은 쌍철창살이다",
+      "line_rom": "Gyeongchalcheong cheolchangsareun oecheolchangsarigo",
+      "line2_rom": "Geomchalcheong cheolchangsareun ssangcheolchangsarida",
+      "line_en": "The police agency's iron bars are single bars,",
+      "line2_en": "the prosecutors' office's iron bars are double bars!",
+      "emoji": "🚓⛓️😂",
+      "words": [
+        {
+          "rom": "Gyeongchalcheong",
+          "th": "경찰청",
+          "en": "Police",
+          "syl": [
+            0,
+            1,
+            2
+          ],
+          "sep": " "
+        },
+        {
+          "rom": "cheolchangsal",
+          "th": "철창살",
+          "en": "Iron bars",
+          "syl": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "sep": " ",
+          "tail": "은",
+          "rtail": "eun"
+        },
+        {
+          "rom": "oe",
+          "th": "외",
+          "en": "Single",
+          "syl": [
+            7
+          ],
+          "sep": ""
+        },
+        {
+          "rom": "cheolchangsal",
+          "th": "철창살",
+          "en": "Iron bars",
+          "syl": [
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "sep": "!",
+          "tail": "이고",
+          "rtail": "igo"
+        }
+      ],
+      "trap": {
+        "q": "Police? Prosecutors? Single? Double?!",
+        "rom": "Gyeongchal ≠ Geomchal · Oe ≠ Ssang",
+        "th": "경찰청 · 검찰청 · 외 · 쌍",
+        "explain": "경찰청 = police agency, 검찰청 = prosecutors' office, 외 = single, 쌍 = double. Same bars, one syllable apart.",
+        "comment": "Say it 3x fast: whose bars are double, the police's or the prosecutors'? 🚓⛓️"
+      },
+      "fail_line": {
+        "rom": "Geomchal... gyeongchal... ssang... oe?!",
+        "th": "검찰청 경찰... 쌍... 외?!"
+      },
+      "verse": [
+        "Police got the cells with a single iron bar",
+        "Prosecutors doubled up, now they've gone too far",
+        "Said it three times fast and my tongue got locked",
+        "Gor Gai on the decks and the bars all rocked"
+      ],
+      "theme": "jail-bars",
+      "scene": {
+        "sign": "경찰청",
+        "accent": "#3d6bff"
+      }
     }
   ]
 }

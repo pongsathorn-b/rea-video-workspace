@@ -73,7 +73,7 @@ class Up:
             y = self.m(x)
         return Image.fromarray((y[0].permute(1, 2, 0).clamp(0, 1).numpy() * 255).round().astype('uint8'))
 
-def mali_ttf(weight=400):
+def mali_ttf(weight=300):
     """Mali (OFL, Thai handwriting) as a TTF for Pillow; converted once from the repo's woff2."""
     from fontTools.ttLib import TTFont
     dst = os.path.join(HERE, 'weights', f'Mali-{weight}.ttf')
@@ -119,7 +119,7 @@ def strip_text(rgba, y_limit_frac=0.4, mode='soft'):
     a[..., 3] = np.where(clear, 0, a[..., 3])
     return Image.fromarray(a, 'RGBA'), dict(box=box, angle=float(ang), color=col)
 
-def latin_ttf(weight=400):
+def latin_ttf(weight=300):
     from fontTools.ttLib import TTFont
     dst = os.path.join(HERE, 'weights', f'Mali-latin-{weight}.ttf')
     if not os.path.exists(dst):
@@ -136,17 +136,20 @@ def draw_text(canvas, info, text, scale):
         if runs and runs[-1][0] == th: runs[-1][1] += ch
         else: runs.append([th, ch])
     def fonts(size):
-        return {True: ImageFont.truetype(mali_ttf(400), size, layout_engine=ImageFont.Layout.RAQM), False: ImageFont.truetype(latin_ttf(400), size)}
-    size = max(20, int(bh * 1.6))
-    for _ in range(14):  # shrink until it fits the old width
-        F = fonts(size); total = sum(F[t].getlength(r) for t, r in runs)
-        if total <= bw * 1.05 or size < 20: break
-        size = int(size * 0.92)
-    asc = max(F[t].getbbox(r)[3] for t, r in runs) - min(F[t].getbbox(r)[1] for t, r in runs)
-    top = min(F[t].getbbox(r)[1] for t, r in runs)
+        return {True: ImageFont.truetype(mali_ttf(), size, layout_engine=ImageFont.Layout.RAQM), False: ImageFont.truetype(latin_ttf(), size)}
+    def measure(size):
+        F = fonts(size); w = sum(F[t].getlength(r) for t, r in runs)
+        top = min(F[t].getbbox(r)[1] for t, r in runs); bot = max(F[t].getbbox(r)[3] for t, r in runs)
+        return F, w, top, bot - top
+    _, w100, _, h100 = measure(100)
+    size = max(12, int(min(100 * bh / h100, 100 * bw * 1.08 / w100)))   # same height as the old words, never wider than them
+    F, total, top, asc = measure(size)
+    # the generator's pen is thin and anti-aliased, so it reads lighter than a solid glyph: lighten the sampled ink a little
+    col = info['color'] if sum(info['color']) / 3 < 120 else (80, 65, 65)      # a glow round the old words can make the sample beige
+    ink = tuple(int(c + (255 - c) * 0.15) for c in col) + (255,)
     layer = Image.new('RGBA', (int(total) + 60, int(asc) + 60), (0, 0, 0, 0)); d = ImageDraw.Draw(layer); x = 30
     for t, r in runs:
-        d.text((x, 30 - top), r, font=F[t], fill=info['color'] + (255,), stroke_width=max(1, size // 40), stroke_fill=info['color'] + (255,)); x += F[t].getlength(r)
+        d.text((x, 30 - top), r, font=F[t], fill=ink); x += F[t].getlength(r)
     layer = layer.rotate(-info['angle'], resample=Image.BICUBIC, expand=True)
     canvas.alpha_composite(layer, (int((x0 + x1) / 2 - layer.width / 2), int((y0 + y1) / 2 - layer.height / 2)))
 

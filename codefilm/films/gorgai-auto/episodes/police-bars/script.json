@@ -249,6 +249,39 @@
       "count": "3x"
     },
     {
+      "rom": "Police? Prosecutors? Single? Double?!",
+      "id": "X0",
+      "t0": 35.29,
+      "t1": 38.646,
+      "cue": true
+    },
+    {
+      "rom": "Gyeongchal ≠ Geomchal · Oe ≠ Ssang",
+      "th": "경찰청 · 검찰청 · 외 · 쌍",
+      "id": "X1",
+      "t0": 38.696,
+      "t1": 42.052,
+      "cue": true
+    },
+    {
+      "rom": "Say it 3x fast!",
+      "size": 24,
+      "cta": true,
+      "id": "X2",
+      "t0": 42.102,
+      "t1": 45.458,
+      "cue": true
+    },
+    {
+      "rom": "Comment your try!",
+      "size": 22,
+      "cta": true,
+      "id": "X3",
+      "t0": 45.508,
+      "t1": 48.864,
+      "cue": true
+    },
+    {
       "id": "D0",
       "t0": 49.014,
       "t1": 50.662,
@@ -284,6 +317,24 @@
       "th": "검찰청 경찰... 쌍... 외?!",
       "en": "(tongue-tied!)",
       "fail": true
+    },
+    {
+      "rom": "Say it 3x fast!",
+      "size": 24,
+      "cta": true,
+      "id": "X4",
+      "t0": 59.748,
+      "t1": 64.108,
+      "cue": true
+    },
+    {
+      "rom": "Comment your try!",
+      "size": 22,
+      "cta": true,
+      "id": "X5",
+      "t0": 64.157,
+      "t1": 68.517,
+      "cue": true
     },
     {
       "id": "END",
@@ -2703,6 +2754,6 @@
     0.69
   ],
   "venv_fps": 30,
-  "built_at": "2026-12-13T07:23:43+00:00",
+  "built_at": "2026-12-13T07:39:59+00:00",
   "lines_synced": "sung words from Suno alignment (sync_lines.py)"
 }

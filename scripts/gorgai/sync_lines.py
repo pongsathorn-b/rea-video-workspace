@@ -146,6 +146,29 @@ def main(slug):
         if a["t1"] > b["t0"]:
             a["t1"] = round(b["t0"], 3)
     s["cards"] = cards
+
+    # Silent stretches (no sung text, no card) get cue captions that are true whatever is sung there:
+    # the trap question, the trap words, the challenge. Never lyrics, so they cannot be out of sync.
+    trap = ep["trap"]
+    cues = [dict(rom=trap["q"]), dict(rom=trap["rom"], th=trap["th"]), dict(rom="Say it 3x fast!", size=24, cta=True), dict(rom="Comment your try!", size=22, cta=True)]
+    busy = sorted([(l["t0"], l["t1"]) for l in s["lines"]] + [(c["t0"], c["t1"]) for c in cards])
+    gaps, t = [], 0.0
+    for a, b in busy:
+        if a - t >= 2.2:
+            gaps.append((t, a))
+        t = max(t, b)
+    if dur - t >= 2.2:
+        gaps.append((t, dur))
+    n = 0
+    for gi, (a, b) in enumerate(gaps):
+        a += 0.15; b -= 0.1
+        k = max(1, int((b - a) // 3.4))       # cues of 2.5-4 s
+        w = (b - a) / k
+        for i in range(k):
+            c = dict(cues[(gi * 2 + i) % len(cues)]); c.update(id=f"X{n + i}", t0=round(a + i * w, 3), t1=round(a + (i + 1) * w - 0.05, 3), cue=True)
+            s["lines"].append(c)
+        n += k
+    s["lines"].sort(key=lambda l: l["t0"])
     s["lines_synced"] = "sung words from Suno alignment (sync_lines.py)"
     save_json(path, s)
 
@@ -163,7 +186,7 @@ def main(slug):
         t = max(t, b)
     if dur - t > 3.0:
         gaps.append((round(t, 1), round(dur, 1)))
-    print("  stretches with NO subtitle (Suno reports no sung words there, or only cards): " + (", ".join(f"{a}-{b}s" for a, b in gaps) or "none"))
+    print("  stretches with no sung subtitle (filled with cue captions X*): " + (", ".join(f"{a}-{b}s" for a, b in gaps) or "none"))
 
 
 if __name__ == "__main__":

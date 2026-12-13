@@ -1020,8 +1020,9 @@ if (THEME === 'cool-duck') {
     stars.forEach((s, i) => { s.visible = tied && k > 0.6; if (!s.visible) return; const a = t * 5 + i * 1.26; s.position.set(0.9 + Math.cos(a) * 0.65, 4.55 + Math.sin(a * 2) * 0.08, -2.2 + Math.sin(a) * 0.4); });
   });
 } else if (THEME === 'jail-bars') {
-  // 경찰청 철창살은 외철창살이고 검찰청 철창살은 쌍철창살이다: two government buildings, one window with single bars and one with paired bars.
-  // The fail drops a cage on the booth and swaps the bars; the drop turns the bars into a keyboard and the sirens into a light show.
+  // 경찰청 철창살은 외철창살이고 검찰청 철창살은 쌍철창살이다. 외 = single: ONE prisoner behind single bars. 쌍 = pair: TWO prisoners behind paired bars.
+  // The officials hit the bars on every sung word, the sirens sweep beams, the buildings lean in during the build-up and slam apart at the drop,
+  // the fail drops a cage and swaps the prisoners, and the camera swings to whichever building the line is about.
   const pave = canvasTex(256, 256, (g, w, h) => {
     g.fillStyle = '#b9b4c4'; g.fillRect(0, 0, w, h); g.strokeStyle = '#9a94aa'; g.lineWidth = 4;
     for (let i = 0; i <= 4; i++) { g.beginPath(); g.moveTo(i * 64, 0); g.lineTo(i * 64, h); g.stroke(); g.beginPath(); g.moveTo(0, i * 64); g.lineTo(w, i * 64); g.stroke(); }
@@ -1029,8 +1030,9 @@ if (THEME === 'cool-duck') {
   const gnd = new THREE.Mesh(new THREE.PlaneGeometry(140, 140), new THREE.MeshLambertMaterial({ map: pave })); gnd.rotation.x = -Math.PI / 2; gnd.receiveShadow = true; scene.add(gnd);
   for (const [x, z, w, h, c] of [[-22, -34, 16, 20, '#4a3b70'], [-4, -38, 14, 26, '#3f3363'], [16, -36, 18, 18, '#35305a'], [34, -40, 14, 24, '#4a3b70']]) box(w, h, 4, c, x, h / 2, z, scene, false);
 
+  const BZ = 1.45; // bars stand 0.35 in front of the wall so the prisoners fit between glass and bars
   const glowMat = new THREE.MeshBasicMaterial({ color: '#ffd98a' });
-  const office = (x, wall, trim, sign, signBg, doubled) => {
+  const office = (x, wall, trim, sign, signBg) => {
     const b = grp(scene, x, 0, -3.4);
     box(2.9, 4.7, 2.2, wall, 0, 2.35, 0, b);
     box(3.1, 0.3, 2.4, trim, 0, 4.85, 0, b); box(3.0, 0.2, 2.3, trim, 0, 0.1, 0, b);
@@ -1038,21 +1040,50 @@ if (THEME === 'cool-duck') {
     const sg = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 0.62), tmat(textTex(sign, { w: 320, h: 86, bg: signBg, fg: '#ffffff', size: 54, border: '#ffffff' })));
     sg.position.set(0, 3.95, 1.115); b.add(sg);
     box(1.62, 1.34, 0.12, trim, 0, 2.55, 1.1, b); box(1.4, 1.12, 0.1, glowMat, 0, 2.55, 1.15, b, false);
+    box(1.62, 0.1, 0.4, trim, 0, 1.9, 1.3, b);
     const barMat = new THREE.MeshLambertMaterial({ color: '#2b2b38', emissive: '#000000' });
-    const bars = [-0.54, -0.18, 0.18, 0.54].map((c) => ({ c, a: box(0.07, 1.12, 0.07, barMat, c, 2.55, 1.24, b), b: box(0.07, 1.12, 0.07, barMat, c, 2.55, 1.24, b) }));
+    const bars = [-0.54, -0.18, 0.18, 0.54].map((c) => ({ c, a: box(0.07, 1.12, 0.07, barMat, c, 2.55, BZ, b), b: box(0.07, 1.12, 0.07, barMat, c, 2.55, BZ, b) }));
     const siren = box(0.4, 0.3, 0.4, new THREE.MeshBasicMaterial({ color: '#7a7a8a' }), 0, 5.15, 0, b, false);
-    return { root: b, bars, barMat, siren, d: doubled ? 1 : 0 };
+    // two sweeping light beams from the roof
+    const beams = grp(b, 0, 5.15, 0);
+    const beamMat = new THREE.MeshBasicMaterial({ color: '#ff3b3b', transparent: true, opacity: 0.22, depthWrite: false, blending: THREE.AdditiveBlending });
+    box(0.6, 0.5, 8, beamMat, 0, 0, 4, beams, false); const beam2 = box(0.6, 0.5, 8, beamMat, 0, 0, -4, beams, false); beam2.visible = false;
+    return { root: b, bars, barMat, siren, beams, beamMat, x0: x };
   };
-  const PO = office(-1.55, '#3d6bff', '#e8eefc', '경찰청', '#1d3a9a', false), PR = office(1.55, '#7b7f92', '#f1efe6', '검찰청', '#3a3a4c', true);
-  const setBars = (O, d, bob, t, glow) => {
+  const PO = office(-1.55, '#3d6bff', '#e8eefc', '경찰청', '#1d3a9a'), PR = office(1.55, '#7b7f92', '#f1efe6', '검찰청', '#3a3a4c');
+  const setBars = (O, d, bob, t, glow, jit) => {
     O.bars.forEach((p, i) => {
-      p.a.position.x = p.c - 0.07 * d; p.b.position.x = p.c + 0.07 * d; p.b.visible = d > 0.05;
+      p.a.position.x = p.c - 0.07 * d + (jit ? Math.sin(t * 90 + i) * jit : 0); p.b.position.x = p.c + 0.07 * d + (jit ? Math.sin(t * 90 + i + 2) * jit : 0); p.b.visible = d > 0.05;
       const y = 2.55 + (bob ? Math.sin(t * 6 + i * 0.9) * 0.07 : 0); p.a.position.y = y; p.b.position.y = y;
     });
     O.barMat.emissive.set(glow > 0 ? new THREE.Color('#e02020').multiplyScalar(glow) : new THREE.Color('#000000'));
   };
 
-  // ---- the two officials
+  // ---- prisoners: whack-a-mole heads behind the bars; one slot per bar pair
+  const prisoner = (O) => {
+    const g = grp(O.root, 0, 2.2, 1.3);
+    box(0.44, 0.46, 0.12, '#f4f4f4', 0, 0, 0, g); box(0.44, 0.07, 0.13, '#22222c', 0, 0.12, 0, g); box(0.44, 0.07, 0.13, '#22222c', 0, -0.06, 0, g);
+    const head = grp(g, 0, 0.42, 0);
+    box(0.42, 0.38, 0.16, '#e8b890', 0, 0, 0, head); box(0.44, 0.1, 0.18, '#2a2a34', 0, 0.21, 0, head);
+    for (const sx of [-0.1, 0.1]) { box(0.09, 0.09, 0.02, '#ffffff', sx, 0.03, 0.085, head, false); box(0.045, 0.06, 0.02, '#1d1726', sx, 0.025, 0.1, head, false); }
+    const mouth = box(0.16, 0.06, 0.02, '#5a1f2e', 0, -0.1, 0.085, head, false);
+    const hl = box(0.12, 0.12, 0.1, '#e8b890', -0.3, 0.12, 0.05, g), hr = box(0.12, 0.12, 0.1, '#e8b890', 0.3, 0.12, 0.05, g);
+    return { g, head, mouth, hl, hr };
+  };
+  const cell = (O) => ({ O, A: prisoner(O), B: prisoner(O) });
+  const CO = cell(PO), CR = cell(PR);
+  const popCell = (C, d, up, t, bt, sing) => { // d: 0 = one prisoner (single bars), 1 = two (paired bars); up: 0..1 pop
+    const sc = lerp(1.2, 0.86, d), uA = ease.outBack(clamp(up)), uB = ease.outBack(clamp(up * clamp((d - 0.4) / 0.6)));
+    const bA = Math.abs(Math.sin(bt * Math.PI));
+    [[C.A, lerp(0, -0.37, d), uA, 0], [C.B, 0.37, uB, 1.3]].forEach(([P, x, u, ph]) => {
+      P.g.visible = u > 0.02; if (!P.g.visible) return;
+      P.g.position.set(x, 2.2 + bA * 0.05 * up, 1.3); P.g.scale.setScalar(sc * Math.max(u, 0.01));
+      P.mouth.scale.y = sing ? 0.5 + 1.8 * (0.5 + 0.5 * Math.sin(t * 20 + ph)) : 1;
+      P.hl.position.y = P.hr.position.y = 0.12 + (sing ? 0.14 * bA : 0); P.head.rotation.z = sing ? Math.sin(bt * Math.PI + ph) * 0.12 : 0;
+    });
+  };
+
+  // ---- the two officials (cop swings the baton, prosecutor bangs a gavel)
   const official = (x, kind) => {
     const c = kind === 'cop' ? makeChar({ shirt: '#2f5fb0', pants: '#1d2c5a', hair: '#1d1424', skin: '#e8b890' }) : makeChar({ shirt: '#2c2c3e', pants: '#1c1c28', hair: '#1d1424', skin: '#e0ad84' });
     if (kind === 'cop') {
@@ -1061,6 +1092,7 @@ if (THEME === 'cool-duck') {
     } else {
       box(0.5, 0.05, 0.02, '#111118', 0, 0.36, 0.5, c.head);
       box(0.1, 0.52, 0.03, '#c0303a', 0, 0.38, 0.22, c.hips); box(0.5, 0.38, 0.14, '#5a3a22', 0, -0.3, 0.12, c.handL);
+      box(0.1, 0.1, 0.55, '#8a5a30', 0, -0.02, 0.3, c.handR); box(0.28, 0.2, 0.2, '#5a3a22', 0, -0.02, 0.62, c.handR);
     }
     c.root.position.set(x, 0, 0.35); c.root.rotation.y = x < 0 ? 0.35 : -0.35; return c;
   };
@@ -1074,14 +1106,18 @@ if (THEME === 'cool-duck') {
   for (const y of [0.05, 1.5, 2.95]) { box(2.3, 0.08, 0.08, cageMat, 0, y, 0.95, cage); box(2.3, 0.08, 0.08, cageMat, 0, y, -0.75, cage); box(0.08, 0.08, 1.8, cageMat, -1.1, y, 0.1, cage); box(0.08, 0.08, 1.8, cageMat, 1.1, y, 0.1, cage); }
   box(0.34, 0.3, 0.14, '#ffd23f', 0, 1.25, 1.02, cage); box(0.18, 0.2, 0.06, '#c9a21c', 0, 1.5, 1.02, cage);
 
-  // ---- confetti for the drop
+  // ---- confetti and the drop shockwave
   const cr = rng(63), conf = [];
   for (let i = 0; i < 30; i++) { const m = box(0.13, 0.13, 0.13, ['#3d6bff', '#ff4f4f', '#ffd23f', '#ffffff'][i % 4], 0, -9, 0, scene, false); conf.push({ m, x: (cr() - 0.5) * 6.4, z: -1.8 + cr() * 3.4, ph: cr(), sp: 0.2 + cr() * 0.2 }); }
+  const ring = new THREE.Mesh(new THREE.RingGeometry(0.9, 1.1, 48), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.8, side: THREE.DoubleSide, depthWrite: false }));
+  ring.rotation.x = -Math.PI / 2; ring.position.set(0, 0.05, 0.4); ring.visible = false; scene.add(ring);
 
   const card = (id) => S.cards.find((c) => c.id === id);
-  const lineOn = (t, re) => S.lines.find((l) => re.test(l.id) && t >= l.t0 && t < l.t1);
+  const sung = (t) => S.lines.find((l) => /^[HC]\d+$/.test(l.id) && t >= l.t0 - 0.08 && t < l.t1);
   const TD = S.drop_t ?? 57.5, TF = S.fail ? S.fail[0] : 66.2;
+  const lastC = Math.max(...S.lines.filter((l) => /^C\d+$/.test(l.id)).map((l) => l.t1), 0);   // end of the sung chant: the build-up runs from here to the drop
   const sm = (x) => x * x * (3 - 2 * x);
+  const buildK = (t) => (t > lastC && t < TD ? sm(clamp((t - lastC) / Math.max(1, TD - lastC))) : 0);
   window.bpCam = (t) => {
     const sh = (S.shots || []).find((x) => t >= x.t0 && t < x.t1); if (!sh) return null;
     const u = clamp((t - sh.t0) / Math.max(0.01, sh.t1 - sh.t0)), k = S.shots.indexOf(sh);
@@ -1091,7 +1127,18 @@ if (THEME === 'cool-duck') {
     if (on('G1')) return { p: [0, 2.9, 9.0], l: [0, 2.6, -2.3], fov: 46 };
     if (on('G2')) return { p: [-0.9, 2.7, 6.6], l: [-1.55, 2.55, -2.3], fov: 36 };
     if (on('G_TRAP')) return { p: [0, 2.6, 9.4], l: [0, 2.5, -1.0], fov: 46 };
-    if (sh.name === 'S10_drop_orbit') { const a = lerp(-0.4, 0.4, u); return { p: [Math.sin(a) * 10.2, 3.0, Math.cos(a) * 10.2], l: [0, 2.6, -0.4], fov: 44 }; }
+    if (t < 1.8) { const v = sm(t / 1.8); return { p: [lerp(-1.2, 0, v), lerp(0.7, 2.5, v), lerp(7.0, 10.4, v)], l: [0, lerp(2.9, 2.7, v), 0], fov: lerp(50, 42, v) }; }   // crane up while the officials run in
+    const ln = sung(t);
+    if (ln && t >= 20 && t < lastC + 0.2) {   // chant: whip to the building that the line is about
+      const side = ln.words ? -1 : 1, v = clamp((t - ln.t0) / Math.max(0.2, ln.t1 - ln.t0));
+      return { p: [side * lerp(1.7, 1.0, v), 2.5, lerp(8.2, 7.2, v)], l: [side * 1.2, 2.5, -0.4], fov: 42 };
+    }
+    if (t >= lastC && t < TD) {   // build-up: push in with a growing shake
+      const b = buildK(t), sh2 = 0.02 + 0.07 * b;
+      return { p: [Math.sin(t * 47) * sh2, 2.5 + Math.sin(t * 53) * sh2, lerp(10.2, 7.0, b)], l: [0, lerp(2.7, 2.6, b), 0], fov: lerp(44, 38, b) };
+    }
+    if (t >= TD && t < TD + 8) { const a = Math.sin((t - TD) * 0.7) * 0.9, punch = Math.max(0, 1 - ((t - ORG) / BEAT % 1) * 4); return { p: [Math.sin(a) * 9.4, 2.8, Math.cos(a) * 9.4], l: [0, 2.5, -0.3], fov: 44 - 3 * punch }; }   // fast orbit with a beat punch
+    if (t > TF + 4.5) { const v = sm(clamp((t - TF - 4.5) / 6)); return { p: [lerp(1.2, 0, v), lerp(2.6, 4.6, v), lerp(8.6, 12.5, v)], l: [0, lerp(2.6, 2.4, v), 0], fov: 44 }; }   // pull back and up for the finale
     const alt = k % 3;
     if (alt === 0) return { p: [lerp(-0.5, 0.5, u), 2.5, lerp(10.4, 9.6, u)], l: [0, 2.7, 0], fov: 42 };
     if (alt === 1) return { p: [lerp(1.7, 1.0, u), 1.7, lerp(9.4, 8.8, u)], l: [0.1, 2.8, 0], fov: 42 };
@@ -1100,24 +1147,40 @@ if (THEME === 'cool-duck') {
 
   animHooks.push((t, bt, g) => {
     const bS = Math.sin(bt * Math.PI * 2), bA = Math.abs(bS), cov = COVER;
-    const party = !cov && t >= TD, caged = !cov && t >= TF && t < TF + 4.6;
-    const c1 = !cov && lineOn(t, /^(C|D)\d+$/) && Number(lineOn(t, /^(C|D)\d+$/).id.slice(1)) % 2 === 0;
-    const c2 = !cov && lineOn(t, /^(C|D)\d+$/) && Number(lineOn(t, /^(C|D)\d+$/).id.slice(1)) % 2 === 1;
+    const party = !cov && t >= TD, caged = !cov && t >= TF && t < TF + 4.6, bk = cov ? 0 : buildK(t);
+    const ln = cov ? null : sung(t), s1 = !!(ln && ln.words), s2 = !!(ln && !ln.words);
     const g0 = !cov && card('G0') && t >= card('G0').t0 && t < card('G0').t1, g1 = !cov && card('G1') && t >= card('G1').t0 && t < card('G1').t1;
     const g2 = !cov && card('G2') && t >= card('G2').t0 && t < card('G2').t1, gT = !cov && card('G_TRAP') && t >= card('G_TRAP').t0 && t < card('G_TRAP').t1;
-    // bars: police single, prosecutors paired; swapped while caged
+    // time since the last sung word of the current line (baton / gavel / bar rattle)
+    let dt = 9; if (ln) { const st = ln.syl ? [0, 3, 7, 8].map((i) => ln.syl[i]) : [0, 0.25, 0.5, 0.75].map((f) => ln.t0 + (ln.t1 - ln.t0) * f); for (const x of st) if (t >= x) dt = Math.min(dt, t - x); }
+    const hit = Math.exp(-dt * 10);
+    // bars: police single, prosecutors paired; swapped (and so are the prisoners) while caged
     const sw = caged ? sm(clamp((t - TF) / 0.5)) * (1 - sm(clamp((t - TF - 4.0) / 0.5))) : 0;
-    setBars(PO, lerp(0, 1, sw), g1 || party || caged, t, (g1 || g2 || c1 || gT) ? 0.6 + 0.4 * bA : party ? 0.4 * bA : 0);
-    setBars(PR, lerp(1, 0, sw), g1 || party || caged, t, (g1 || c2 || gT) ? 0.6 + 0.4 * bA : party ? 0.4 * bA : 0);
-    // sirens
-    const flash = (on, a, b) => (on ? (bt % 1 < 0.5 ? a : b) : '#7a7a8a');
-    PO.siren.material.color.set(flash(g0 || c1 || party || gT || caged, '#ff3b3b', '#3d6bff')); PR.siren.material.color.set(flash(c2 || party || gT || caged, '#3d6bff', '#ff3b3b'));
-    // officials
+    const dO = sw, dR = 1 - sw;
+    setBars(PO, dO, g1 || party || caged, t, (g1 || g2 || s1 || gT) ? 0.5 + 0.5 * hit : party ? 0.4 * bA : 0, s1 ? 0.04 * hit : 0);
+    setBars(PR, dR, g1 || party || caged, t, (g1 || s2 || gT) ? 0.5 + 0.5 * hit : party ? 0.4 * bA : 0, s2 ? 0.04 * hit : 0);
+    // prisoners pop up on their building's words, all pop up on the drop
+    const sirenOn = (a, o) => { o.siren.material.color.set(a ? (bt % 1 < 0.5 ? '#ff3b3b' : '#3d6bff') : '#7a7a8a'); o.beams.visible = a; if (a) { o.beams.rotation.y = Math.sin(t * 2.2 + (o === PR ? 1.6 : 0)) * 0.9; o.beams.rotation.x = -0.12; o.beamMat.color.set(bt % 2 < 1 ? '#ff3b3b' : '#3d6bff'); } };
+    const bOn = bk > 0.15;
+    sirenOn(g0 || s1 || party || gT || caged || bOn, PO); sirenOn(s2 || party || gT || caged || bOn, PR);
+    const upO = (cov || s1 || g0 || g2 || gT || party || caged || bk > 0.3) ? 1 : 0, upR = (cov || s2 || g1 || gT || party || caged || bk > 0.3) ? 1 : 0;
+    popCell(CO, dO, upO, t, bt, s1 || party || caged || bk > 0.3); popCell(CR, dR, upR, t, bt, s2 || party || caged || bk > 0.3);
+    // buildings: lean toward each other during the build-up, slam apart at the drop, squash on the beat
+    const sl = party ? 0.32 * Math.exp(-(t - TD) * 2.4) * Math.abs(Math.cos((t - TD) * 8)) : 0, shk = (bk * 0.03 + (party ? 0.006 : 0)) * Math.sin(t * 60);
+    PO.root.position.x = -1.55 - sl + shk; PR.root.position.x = 1.55 + sl - shk;
+    PO.root.rotation.z = -0.07 * bk * (1 - sl); PR.root.rotation.z = 0.07 * bk * (1 - sl);
+    PO.root.scale.y = PR.root.scale.y = 1 + (party ? 0.035 * bA * g : 0) + 0.04 * bk * bA;
+    ring.visible = party && t < TD + 1.4; if (ring.visible) { const r = (t - TD) * 5 + 0.3; ring.scale.setScalar(r); ring.material.opacity = 0.8 * (1 - (t - TD) / 1.4); }
+    // officials: entrance run, baton / gavel on the sung words, arms up for the party
+    const enter = !cov && t < 1.7 ? sm(clamp(t / 1.5)) : 1, run = Math.sin(t * 14) * 0.9 * (1 - enter > 0 ? 1 : 0);
+    cop.root.position.x = lerp(-3.4, -1.45, enter); pro.root.position.x = lerp(3.4, 1.45, enter);
+    const legs = enter < 1 ? run : 0; cop.legL.rotation.x = legs; cop.legR.rotation.x = -legs; pro.legL.rotation.x = -legs; pro.legR.rotation.x = legs;
     let aL = -0.2 + bS * 0.2, aR = -0.3 - bS * 0.2, bL = -0.3 + bS * 0.2, bR = -0.2 - bS * 0.2, y1 = bA * 0.08 * g, y2 = bA * 0.08 * g;
     if (g0) { aR = -2.7; y1 = bA * 0.2 * g; }
-    if (c1) { aL = aR = -2.6 + bS * 0.5; y1 = bA * 0.3 * g; }
-    if (c2) { bL = bR = -2.6 + bS * 0.5; y2 = bA * 0.3 * g; }
-    if (gT) { aL = -2.2; bR = -2.2; y1 = y2 = bA * 0.15 * g; }
+    if (s1) { aR = -2.4 + 2.0 * hit; aL = -0.5; y1 = hit * 0.12; }
+    if (s2) { bR = -2.4 + 2.0 * hit; bL = -0.5; y2 = hit * 0.12; }
+    if (gT) { aL = -2.2; bL = -2.2; y1 = y2 = bA * 0.15 * g; }
+    if (bk > 0.15) { aR = -2.4 + 2.0 * Math.abs(Math.sin(t * 7)); bR = -2.4 + 2.0 * Math.abs(Math.sin(t * 7 + 1.6)); y1 = y2 = Math.abs(Math.sin(t * 7)) * 0.1 * bk; }
     if (party) { aL = -2.6 + bS * 0.6; aR = -2.6 - bS * 0.6; bL = -2.6 - bS * 0.6; bR = -2.6 + bS * 0.6; y1 = y2 = bA * 0.28 * g; }
     if (caged) { aL = aR = bL = bR = -2.9; y1 = y2 = Math.abs(Math.sin((t - TF) * 6)) * 0.3; }
     cop.root.position.y = y1; pro.root.position.y = y2; cop.armL.rotation.x = aL; cop.armR.rotation.x = aR; pro.armL.rotation.x = bL; pro.armR.rotation.x = bR;

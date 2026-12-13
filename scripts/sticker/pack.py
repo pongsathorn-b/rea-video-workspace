@@ -178,11 +178,14 @@ def process(piece_rgba, up, outline, box, retext=None):
         halo = Image.fromarray((m * 255).astype('uint8'), 'L').filter(ImageFilter.GaussianBlur(0.7))
         white = Image.new('RGBA', canvas.size, (255, 255, 255, 255)); white.putalpha(halo)
         white.alpha_composite(canvas); canvas = white
-    # fit into box (LINE: max 370x320), even dimensions
-    bw, bh = box
-    s = min(bw / canvas.width, bh / canvas.height)
-    w, h = max(2, int(canvas.width * s) // 2 * 2), max(2, int(canvas.height * s) // 2 * 2)
-    return canvas.resize((w, h), Image.LANCZOS)
+    # fit into box (LINE: max 370x320) leaving a transparent margin (LINE asks for ~10 px), even dimensions
+    bw, bh = box; mg = 11
+    s = min((bw - 2 * mg) / canvas.width, (bh - 2 * mg) / canvas.height)
+    w, h = max(2, int(canvas.width * s)), max(2, int(canvas.height * s))
+    art = canvas.resize((w, h), Image.LANCZOS)
+    W, H = (w + 2 * mg + 1) // 2 * 2, (h + 2 * mg + 1) // 2 * 2
+    out = Image.new('RGBA', (W, H), (255, 255, 255, 0)); out.alpha_composite(art, ((W - w) // 2, (H - h) // 2))
+    return out
 
 def contact(files, cols, path):
     ims = [Image.open(f) for f in files]

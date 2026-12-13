@@ -25,8 +25,9 @@ import sys, zipfile, glob
 n = sys.argv[1]; z = zipfile.ZipFile(f'{n}.zip', 'w', zipfile.ZIP_DEFLATED)
 import os
 for f in sorted(glob.glob(f'{n}/[0-9][0-9].png')) + [f'{n}/main.png', f'{n}/tab.png']:
-    if os.path.exists(f): z.write(f)
+    if os.path.exists(f): z.write(f, os.path.basename(f))       # files at the zip root, as LINE wants
 print(f'zip: out/{n}.zip ({len(z.namelist())} files)')
 PY
 )
+"$HERE/.venv/bin/python" "$HERE/specs.py" "out/$name" || echo "(spec gate failed: fix before uploading to LINE)"
 echo "send: out/$name/contact.png (overview), out/$name/qa-*.png (check), out/$name.zip (files)"

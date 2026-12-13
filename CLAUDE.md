@@ -18,7 +18,7 @@ then to make a new video in the same style. There will be many cases, of many ki
   lyrics template in `suno.md` next to it), example `codefilm/films/soldier-cement-suno/`, the DJ in `codefilm/characters/` (`README.md` = bible).
 - Cloud / phone sessions: environment `rea-video-workspace` holds the Composio key as a network secret (never in the repo, never pasted in chat);
   `scripts/gorgai/bin/composio` stands in for the CLI. Flow and limits: `.claude/skills/gorgai-auto/SKILL.md` -> "Cloud and phone sessions".
-- Post queue: clips made ahead are queued in `gorgai/schedule.json` (`scripts/gorgai/schedule.py`) and posted by a recurring scheduled task at 18:00 Bangkok, one per day, only if the user approved them and the media is pushed. Handbook for any session (rules, triggers, failure playbook): `gorgai/OPERATIONS.md`. Details: `.claude/skills/gorgai-auto/SKILL.md` -> "Post queue".
+- Post queue: clips made ahead are queued in `gorgai/schedule.json` (`scripts/gorgai/schedule.py`) and posted by a recurring scheduled task at 18:00 Bangkok, one per day, only if the user approved them and the media is pushed. Handbook for any session (rules, triggers, failure playbook): `gorgai/OPERATIONS.md`. TikTok and YouTube Shorts go through Buffer (`scripts/gorgai/buffer_post.py`, same handbook). Details: `.claude/skills/gorgai-auto/SKILL.md` -> "Post queue".
 - `refs/<case-id>/` (downloaded reference) and `out/<case-id>/` (raw rea-video output) are gitignored. Never commit the creator's
   video or frames; keep text-only artifacts (review answers, summary) in the case folder.
 - `scripts/new-case.sh <slug> <url>` creates the next numbered case, downloads the video and runs `rea-video decompose`.

@@ -1,0 +1,193 @@
+#!/usr/bin/env python3
+"""Send clips that are already published on Instagram to TikTok and YouTube Shorts through Buffer.
+
+Buffer is reached through Composio (connected account `buffer_*`), using Buffer's GraphQL API through COMPOSIO_PROXY_EXECUTE.
+(The ready-made BUFFER_CREATE_CONTENT_ITEM tool answered "Internal server error" on 2026-12-13, so we call createPost ourselves.)
+
+  buffer_post.py channels                         list Buffer channels
+  buffer_post.py draft <slug> <tiktok|youtube>    save a DRAFT only (nothing is scheduled or posted)
+  buffer_post.py schedule <slug> <tiktok|youtube> --at 2026-12-14T19:00+07:00
+  buffer_post.py list                             what our ledger says (gorgai/buffer_queue.json)
+  buffer_post.py status                           ask Buffer for the state of every ledger entry
+  buffer_post.py cancel <slug> <platform>         delete the Buffer post and mark it cancelled
+
+Rules (see gorgai/OPERATIONS.md): only clips the user approved; media must be committed AND pushed (Buffer pulls the raw GitHub URL);
+the AI-generated flag is always on; one post per channel per day.
+"""
+import argparse
+import datetime as dt
+import json
+import pathlib
+import re
+import subprocess
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+LEDGER = ROOT / "gorgai" / "buffer_queue.json"
+ORG = "6b1eb010f4d9d5b488277ae9"
+CHANNEL = {"tiktok": "6b1eb05fce80d47a499d5db2", "youtube": "6b1eb121ce80d47a499d63ca"}
+REPO = "pongsathorn-b/rea-video-workspace"
+
+
+def composio():
+    sys.path.insert(0, str(ROOT / "scripts" / "gorgai"))
+    import importlib.machinery
+    import importlib.util
+    p = ROOT / "scripts" / "gorgai" / "bin" / "composio"
+    l = importlib.machinery.SourceFileLoader("composio_shim", str(p))
+    s = importlib.util.spec_from_loader("composio_shim", l)
+    m = importlib.util.module_from_spec(s)
+    l.exec_module(m)
+    return m
+
+
+def gql(query, variables=None):
+    m = composio()
+    r = m.tool("COMPOSIO_PROXY_EXECUTE", {"toolkit_slug": "buffer", "endpoint": "https://api.buffer.com", "method": "POST",
+                                          "body": {"query": query, "variables": variables or {}}})
+    if not r.get("successful"):
+        raise SystemExit(f"Buffer call failed: {json.dumps(r)[:400]}")
+    out = r["data"]["data"]
+    if out.get("errors"):
+        raise SystemExit(f"Buffer GraphQL error: {json.dumps(out['errors'])[:600]}")
+    return out["data"]
+
+
+def branch():
+    return subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--abbrev-ref", "HEAD"], capture_output=True, text=True).stdout.strip()
+
+
+def media_url(slug):
+    f = ROOT / "media" / f"{slug}.mp4"
+    if not f.exists():
+        raise SystemExit(f"media/{slug}.mp4 is not in the repo")
+    git = lambda *a: subprocess.run(["git", "-C", str(ROOT), *a], capture_output=True, text=True)
+    b = branch()
+    git("fetch", "-q", "origin", b)
+    if git("diff", "--quiet", "HEAD", f"origin/{b}", "--", f"media/{slug}.mp4").returncode != 0 or git("ls-files", "--error-unmatch", f"media/{slug}.mp4").returncode != 0:
+        raise SystemExit(f"media/{slug}.mp4 is not committed and pushed to origin/{b}")
+    return f"https://raw.githubusercontent.com/{REPO}/{b}/media/{slug}.mp4"
+
+
+def episode(slug):
+    d = json.loads((ROOT / "gorgai" / "episodes.json").read_text())["episodes"]
+    for e in d:
+        if e["slug"] == slug:
+            return e
+    raise SystemExit(f"{slug} is not in gorgai/episodes.json")
+
+
+def caption(slug):
+    """-> (title, hashtags, body). Uses the episode's ig.md when it exists, else a plain fallback from the ledger."""
+    ep = episode(slug)
+    if ep.get("status") != "published":
+        raise SystemExit(f"{slug} was not published on Instagram, so it is not eligible")
+    f = ROOT / "codefilm" / "films" / "gorgai-auto" / "episodes" / slug / "ig.md"
+    title = f"Say it 3x fast: {ep['line_th']} 😵"
+    tags = "#learnthai #thaitonguetwister #tonguetwister #ภาษาไทย #voxel #3danimation"
+    body = ""
+    if f.exists():
+        t = f.read_text()
+        m = re.search(r"## Title[^\n]*\n(.+)", t)
+        if m:
+            title = m.group(1).strip()
+        m = re.search(r"## Hashtags\n(.+)", t)
+        if m:
+            tags = " ".join(m.group(1).split()[:8])
+        m = re.search(r"## Caption\n(.*?)\n## Hashtags", t, re.S)
+        if m:
+            lines = [x for x in m.group(1).strip().splitlines() if x.strip()]
+            tr = [x for x in lines if x.startswith("=")]
+            body = tr[0].lstrip("= ").strip() if tr else ""
+    return title, tags, body
+
+
+def build(slug, platform, due=None, draft=False):
+    title, tags, body = caption(slug)
+    asset = [{"video": {"url": media_url(slug)}}]
+    if platform == "tiktok":
+        text = f"{title}\n{tags}"[:2200]
+        meta = {"tiktok": {"isAiGenerated": True}}
+    else:
+        text = f"{title}\n{body}\n\n{tags} #Shorts".strip()
+        yt_title = re.sub(r"\s+", " ", title)[:90]
+        meta = {"youtube": {"type": "short", "title": yt_title, "privacy": "public", "categoryId": "27", "madeForKids": False, "isAiGenerated": True,
+                            "notifySubscribers": False}}
+    i = {"channelId": CHANNEL[platform], "text": text, "assets": asset, "metadata": meta, "aiAssisted": True, "needsApproval": False,
+         "schedulingType": "automatic", "source": "gorgai"}
+    if draft:
+        i.update(mode="addToQueue", saveToDraft=True)
+    else:
+        i.update(mode="customScheduled", dueAt=due)
+    return i
+
+
+MUT = """mutation($i: CreatePostInput!) { createPost(input: $i) { __typename
+  ... on PostActionSuccess { post { id status dueAt schedulingType channelService } }
+  ... on InvalidInputError { message } ... on UnexpectedError { message } ... on LimitReachedError { message }
+  ... on NotFoundError { message } ... on UnauthorizedError { message } ... on RestProxyError { message } } }"""
+
+
+def load():
+    return json.loads(LEDGER.read_text()) if LEDGER.exists() else {"posts": []}
+
+
+def save(d):
+    LEDGER.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n")
+
+
+def create(slug, platform, due, draft):
+    r = gql(MUT, {"i": build(slug, platform, due, draft)})["createPost"]
+    if r["__typename"] != "PostActionSuccess":
+        raise SystemExit(f"Buffer refused: {json.dumps(r, ensure_ascii=False)}")
+    p = r["post"]
+    print(f"OK {platform} {slug}: post {p['id']} status={p['status']} due={p.get('dueAt')}")
+    return p
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    sp = ap.add_subparsers(dest="cmd", required=True)
+    sp.add_parser("channels")
+    sp.add_parser("list")
+    sp.add_parser("status")
+    for n in ("draft", "schedule", "cancel"):
+        x = sp.add_parser(n)
+        x.add_argument("slug")
+        x.add_argument("platform", choices=list(CHANNEL))
+        if n == "schedule":
+            x.add_argument("--at", required=True, help="ISO time with offset, e.g. 2026-12-14T19:00+07:00")
+    a = ap.parse_args()
+    led = load()
+    if a.cmd == "channels":
+        d = gql("{ account { organizations { id channels { id name service isDisconnected isLocked } } } }")
+        print(json.dumps(d, ensure_ascii=False, indent=1))
+    elif a.cmd == "list":
+        for p in sorted(led["posts"], key=lambda x: x["due_at"]):
+            print(p["due_at"], p["platform"], p["slug"], p["status"], p["post_id"])
+    elif a.cmd == "status":
+        for p in led["posts"]:
+            d = gql("query($id: PostId!) { post(input: {id: $id}) { id status dueAt sentAt externalLink error { message } } }", {"id": p["post_id"]})
+            print(p["platform"], p["slug"], json.dumps(d.get("post"), ensure_ascii=False))
+    elif a.cmd == "draft":
+        create(a.slug, a.platform, None, True)
+    elif a.cmd == "schedule":
+        due = dt.datetime.fromisoformat(a.at).astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+        if any(p["slug"] == a.slug and p["platform"] == a.platform and p["status"] != "cancelled" for p in led["posts"]):
+            raise SystemExit(f"{a.slug} is already queued for {a.platform}")
+        p = create(a.slug, a.platform, due, False)
+        led["posts"].append({"slug": a.slug, "platform": a.platform, "post_id": p["id"], "due_at": due, "status": "scheduled"})
+        save(led)
+    elif a.cmd == "cancel":
+        for p in led["posts"]:
+            if p["slug"] == a.slug and p["platform"] == a.platform and p["status"] == "scheduled":
+                gql("mutation($id: PostId!) { deletePost(input: {id: $id}) { __typename } }", {"id": p["post_id"]})
+                p["status"] = "cancelled"
+                save(led)
+                print("cancelled", a.slug, a.platform)
+                return
+        raise SystemExit("not in ledger")
+
+
+if __name__ == "__main__":
+    main()

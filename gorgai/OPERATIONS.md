@@ -34,3 +34,18 @@ For each clip: the normal flow in `.claude/skills/gorgai-auto/SKILL.md` with `--
 - Media differs from origin / not pushed: `git add media/<slug>* && git commit && git push -u origin claude/nifty-bell-uu3e7b`.
 - Do not delete or force-push the branch while clips are queued (their video URLs break). Instagram access tokens expire after ~60 days: a login failure in `check` is the first sign.
 - Never run two publishes for one slug: `schedule.py` and the ledger refuse a slug already `published`.
+
+## TikTok and YouTube Shorts through Buffer (added 2026-12-13)
+
+- Buffer (user's account, org "My organization", Free plan) holds three channels: claudw.island (Instagram), mintpaiyaaa (TikTok), King-ling (YouTube).
+  Composio has one Buffer connection (`buffer_try-gentle`, user's own Buffer OAuth app). Instagram still goes through our own queue (`schedule.py`), not Buffer.
+- Tool: `scripts/gorgai/buffer_post.py` (`draft`, `schedule <slug> <tiktok|youtube> --at ISO`, `list`, `status`, `cancel`). Ledger: `gorgai/buffer_queue.json`.
+  It calls Buffer's GraphQL `createPost` through `COMPOSIO_PROXY_EXECUTE`, because the ready-made `BUFFER_CREATE_CONTENT_ITEM` tool returns "Internal server error" (its enums are snake_case, Buffer wants camelCase).
+- Only clips already published on Instagram qualify, and only with the user's yes. The user approved all 8 clips with media in `media/` on 2026-12-13 for TikTok and YouTube.
+  Schedule: one per day per channel at 19:00 Bangkok, 2026-12-14 .. 12-21 (clam-bear, bowl-flip, giant-chase, soldier-cement-suno, tatee-palm, police-bars, taro-yam, silk-burn). Buffer posts them itself.
+- Buffer pulls the video from `https://raw.githubusercontent.com/pongsathorn-b/rea-video-workspace/<branch>/media/<slug>.mp4`. Keep `media/*.mp4` on branch `claude/nifty-bell-uu3e7b` until all are sent.
+  If the branch is merged or deleted before then, run `status`; failed posts need `cancel` + `schedule` again with the new branch.
+- AI-generated flag is always on (TikTok `isAiGenerated`, YouTube `isAiGenerated`). YouTube category is 27 (Education), made-for-kids false.
+- Free plan caps scheduled posts per channel (about 10). Check `status` daily; a new Instagram clip goes to TikTok/YouTube only after the user says so.
+- bear-pig and giraffe-drawing have no mp4 in `media/`, so they are not queued.
+- TikTok through Composio's own TikTok connection cannot post publicly (unaudited app); Buffer is the route that works.

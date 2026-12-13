@@ -1,0 +1,85 @@
+{
+  "slug": "bear-pig",
+  "takes": [
+    {
+      "id": "45b38c9f-1f9f-4e24-b24a-441b77287428",
+      "created_at": "2026-12-12T08:46:50Z",
+      "source": "composio",
+      "account": "suno_mcp_tig-torch",
+      "song_url": "https://suno.com/song/45b38c9f-1f9f-4e24-b24a-441b77287428",
+      "status": "complete",
+      "duration": 97.24,
+      "model": "v6-mini",
+      "lyrics_chars": 977,
+      "alignment": {
+        "status": "complete",
+        "words": 260,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 1.114
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 136,
+        "key": "Bb minor",
+        "uk_garage": 0.0,
+        "singing": 0.96
+      },
+      "listen": {
+        "thai_clarity_score": 8,
+        "trap_words_distinct": true,
+        "energy_groove_score": 9,
+        "hook_start_sec": 0.0,
+        "issues": [
+          "Rapid sections occasionally blur the Mii/Muu distinction"
+        ]
+      },
+      "intro_sec": 1.114,
+      "composite_score": 10.35,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-12T08:52:01+00:00"
+    },
+    {
+      "id": "fd96f2d6-7a91-4b2c-9e50-98b4a3e25c08",
+      "created_at": "2026-12-12T08:46:50Z",
+      "source": "composio",
+      "account": "suno_mcp_tig-torch",
+      "song_url": "https://suno.com/song/fd96f2d6-7a91-4b2c-9e50-98b4a3e25c08",
+      "status": "complete",
+      "duration": 93,
+      "model": "v6-mini",
+      "lyrics_chars": 977,
+      "alignment": {
+        "status": "complete",
+        "words": 258,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 1.108
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 136,
+        "key": "Bb minor",
+        "uk_garage": 0.89,
+        "singing": 0.97
+      },
+      "listen": {
+        "thai_clarity_score": 7,
+        "trap_words_distinct": false,
+        "energy_groove_score": 9,
+        "hook_start_sec": 1.0,
+        "issues": [
+          "Rapid-fire processing blurs Thai tones and consonants",
+          "Occasional หมี/หมู/มี substitutions reported"
+        ]
+      },
+      "intro_sec": 1.108,
+      "composite_score": 3.7,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-12T08:52:01+00:00"
+    }
+  ],
+  "best": "45b38c9f-1f9f-4e24-b24a-441b77287428"
+}

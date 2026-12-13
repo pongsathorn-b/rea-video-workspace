@@ -15,6 +15,33 @@ EPISODES_DIR = os.path.join(ENGINE_DIR, "episodes")
 MEDIA_DIR = os.path.join(ROOT, "media")
 
 
+# Everything that changes with the language of the tongue-twister (catalogue `lang`, default "th").
+# The music style stays the channel's UK garage; `style_swap` only trades the Thai parts of it.
+LANGS = {
+    "th": {"name": "Thai", "easy": "Thai is easy, innit?", "no": "ไม่ใช่", "style_swap": [], "drop_tags": [], "add_tags": []},
+    "ko": {"name": "Korean", "easy": "Korean is easy, innit?", "no": "아니야",
+           "style_swap": [("Thai-English bilingual", "Korean-English bilingual, Korean lines pronounced clearly"),
+                          ("Thai phin lute riff, ranat xylophone fills", "gayageum riff, janggu drum fills")],
+           "drop_tags": ["#learnthai", "#thailanguage", "#thaitonguetwister", "#ภาษาไทย"],
+           "add_tags": ["#learnkorean", "#koreanlanguage", "#koreantonguetwister", "#한국어", "#잰말놀이"]},
+}
+
+
+def lang_of(ep):
+    code = ep.get("lang", "th")
+    if code not in LANGS:
+        raise SystemExit(f"{ep.get('slug')}: lang '{code}' is not set up. Add it to LANGS in scripts/gorgai/common.py.")
+    return LANGS[code]
+
+
+def style_for(ep, base):
+    for old, new in lang_of(ep)["style_swap"]:
+        if old not in base:
+            raise SystemExit(f"config suno.style no longer contains '{old}': update LANGS style_swap in common.py")
+        base = base.replace(old, new)
+    return base
+
+
 def now_utc():
     return dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()
 

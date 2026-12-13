@@ -1,0 +1,49 @@
+{
+  "slug": "chao-fat-phat-fak",
+  "judged_at": "2026-12-10T12:39:19+00:00",
+  "judge": "code (dsp + suno alignment)",
+  "passed": true,
+  "winner": "/Users/pongsathorn/.gemini/antigravity/scratch/rea-video-gorgai/codefilm/films/gorgai-auto/episodes/chao-fat-phat-fak/takes/42310436.mp3",
+  "takes": [
+    {
+      "file": "/Users/pongsathorn/.gemini/antigravity/scratch/rea-video-gorgai/codefilm/films/gorgai-auto/episodes/chao-fat-phat-fak/takes/42310436.mp3",
+      "issues": [],
+      "duration": 88.05,
+      "max_silence": 0.0,
+      "estimated_bpm": 135.2,
+      "bar": 1.7751,
+      "origin": 0.2,
+      "vocal_activity": 0.975,
+      "drum_cover": 0.918,
+      "first_onset_sec": 0.39,
+      "clip_id": "42310436-7a05-444b-ae52-fb5c0e64db8f",
+      "account": "suno_mcp_oromo-getae",
+      "lyrics": {
+        "words": 202,
+        "placed_ratio": 1.0,
+        "longest_line_run": 1.0,
+        "hook_exact_hits": 6,
+        "traps": {
+          "ผัด": {
+            "in_line": 2,
+            "sung": 15
+          },
+          "ฟัก": {
+            "in_line": 2,
+            "sung": 15
+          }
+        },
+        "trap_words_distinct": true,
+        "first_vocal_sec": 0.32
+      },
+      "thai_clarity_score": 10,
+      "trap_words_distinct": true,
+      "intro_instrumental_sec": 0.32,
+      "hook_start_sec": 0.32,
+      "energy_groove_score": 10,
+      "recommended_end_sec": 78.3,
+      "composite_score": 12.0,
+      "gate_fails": []
+    }
+  ]
+}

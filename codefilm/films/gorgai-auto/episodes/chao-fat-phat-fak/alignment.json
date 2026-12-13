@@ -1,0 +1,1421 @@
+{
+  "clip_id": "42310436-7a05-444b-ae52-fb5c0e64db8f",
+  "account": "suno_mcp_oromo-getae",
+  "fetched_at": "2026-12-10T12:39:22+00:00",
+  "words": [
+    {
+      "end_s": 0.465,
+      "p_align": 1,
+      "start_s": 0.324,
+      "success": true,
+      "word": "เช"
+    },
+    {
+      "end_s": 0.746,
+      "p_align": 1,
+      "start_s": 0.465,
+      "success": true,
+      "word": "้า"
+    },
+    {
+      "end_s": 0.88,
+      "p_align": 1,
+      "start_s": 0.746,
+      "success": true,
+      "word": "ฟ"
+    },
+    {
+      "end_s": 1.077,
+      "p_align": 1,
+      "start_s": 0.917,
+      "success": true,
+      "word": "าด"
+    },
+    {
+      "end_s": 1.166,
+      "p_align": 1,
+      "start_s": 1.093,
+      "success": true,
+      "word": "ผ"
+    },
+    {
+      "end_s": 1.323,
+      "p_align": 1,
+      "start_s": 1.166,
+      "success": true,
+      "word": "ัด"
+    },
+    {
+      "end_s": 1.44,
+      "p_align": 1,
+      "start_s": 1.323,
+      "success": true,
+      "word": "ฟ"
+    },
+    {
+      "end_s": 1.6,
+      "p_align": 1,
+      "start_s": 1.457,
+      "success": true,
+      "word": "ัก"
+    },
+    {
+      "end_s": 1.764,
+      "p_align": 1,
+      "start_s": 1.684,
+      "success": true,
+      "word": "เ"
+    },
+    {
+      "end_s": 2.48,
+      "p_align": 1,
+      "start_s": 2.169,
+      "success": true,
+      "word": "ย"
+    },
+    {
+      "end_s": 2.548,
+      "p_align": 1,
+      "start_s": 2.548,
+      "success": true,
+      "word": "็น"
+    },
+    {
+      "end_s": 2.64,
+      "p_align": 1,
+      "start_s": 2.548,
+      "success": true,
+      "word": "ฟ"
+    },
+    {
+      "end_s": 2.88,
+      "p_align": 1,
+      "start_s": 2.667,
+      "success": true,
+      "word": "าด"
+    },
+    {
+      "end_s": 2.963,
+      "p_align": 1,
+      "start_s": 2.883,
+      "success": true,
+      "word": "ฟ"
+    },
+    {
+      "end_s": 3.12,
+      "p_align": 1,
+      "start_s": 2.969,
+      "success": true,
+      "word": "ัก"
+    },
+    {
+      "end_s": 3.245,
+      "p_align": 1,
+      "start_s": 3.167,
+      "success": true,
+      "word": "ผ"
+    },
+    {
+      "end_s": 3.458,
+      "p_align": 1,
+      "start_s": 3.245,
+      "success": true,
+      "word": "ัด"
+    },
+    {
+      "end_s": 3.987,
+      "p_align": 1,
+      "start_s": 3.843,
+      "success": true,
+      "word": "\nเช"
+    },
+    {
+      "end_s": 4.271,
+      "p_align": 1,
+      "start_s": 3.987,
+      "success": true,
+      "word": "้า"
+    },
+    {
+      "end_s": 4.4,
+      "p_align": 1,
+      "start_s": 4.271,
+      "success": true,
+      "word": "ฟ"
+    },
+    {
+      "end_s": 4.599,
+      "p_align": 1,
+      "start_s": 4.439,
+      "success": true,
+      "word": "าด"
+    },
+    {
+      "end_s": 4.689,
+      "p_align": 1,
+      "start_s": 4.615,
+      "success": true,
+      "word": "ผ"
+    },
+    {
+      "end_s": 4.845,
+      "p_align": 1,
+      "start_s": 4.689,
+      "success": true,
+      "word": "ัด"
+    },
+    {
+      "end_s": 4.96,
+      "p_align": 1,
+      "start_s": 4.845,
+      "success": true,
+      "word": "ฟ"
+    },
+    {
+      "end_s": 5.2,
+      "p_align": 1,
+      "start_s": 4.966,
+      "success": true,
+      "word": "ัก"
+    },
+    {
+      "end_s": 5.267,
+      "p_align": 1,
+      "start_s": 5.263,
+      "success": true,
+      "word": "เ"
+    },
+    {
+      "end_s": 5.676,
+      "p_align": 1,
+      "start_s": 5.267,
+      "success": true,
+      "word": "ย"
+    },
+    {
+      "end_s": 6.028,
+      "p_align": 1,
+      "start_s": 5.676,
+      "success": true,
+      "word": "็น"
+    },
+    {
+      "end_s": 6.16,
+      "p_align": 1,
+      "start_s": 6.028,
+      "success": true,
+      "word": "ฟ"
+    },
+    {
+      "end_s": 6.384,
+      "p_align": 1,
+      "start_s": 6.182,
+      "success": true,
+      "word": "าด"
+    },
+    {
+      "end_s": 6.48,
+      "p_align": 1,
+      "start_s": 6.384,
+      "success": true,
+      "word": "ฟ"
+    },
+    {
+      "end_s": 6.64,
+      "p_align": 1,
+      "start_s": 6.494,
+      "success": true,
+      "word": "ัก"
+    },
+    {
+      "end_s": 6.765,
+      "p_align": 1,
+      "start_s": 6.685,
+      "success": true,
+      "word": "ผ"
+    },
+    {
+      "end_s": 7,
+      "p_align": 1,
+      "start_s": 6.765,
+      "success": true,
+      "word": "ัด"
+    },
+    {
+      "end_s": 7.667,
+      "p_align": 1,
+      "start_s": 7.405,
+      "success": true,
+      "word": "\nCan"
+    },
+    {
+      "end_s": 7.846,
+      "p_align": 1,
+      "start_s": 7.667,
+      "success": true,
+      "word": " you"
+    },
+    {
+      "end_s": 8.086,
+      "p_align": 1,
+      "start_s": 7.846,
+      "success": true,
+      "word": " say"
+    },
+    {
+      "end_s": 8.282,
+      "p_align": 1,
+      "start_s": 8.122,
+      "success": true,
+      "word": " it"
+    },
+    {
+      "end_s": 8.78,
+      "p_align": 1,
+      "start_s": 8.384,
+      "success": true,
+      "word": " three"
+    },
+    {
+      "end_s": 9.18,
+      "p_align": 1,
+      "start_s": 8.78,
+      "success": true,
+      "word": " times"
+    },
+    {
+      "end_s": 9.55,
+      "p_align": 1,
+      "start_s": 9.23,
+      "success": true,
+      "word": " fast"
+    },
+    {
+      "end_s": 13.939,
+      "p_align": 1,
+      "start_s": 13.839,
+      "success": true,
+      "word": "?\n\nTh"
+    },
+    {
+      "end_s": 14.099,
+      "p_align": 1,
+      "start_s": 13.939,
+      "success": true,
+      "word": "ai"
+    },
+    {
+      "end_s": 14.273,
+      "p_align": 1,
+      "start_s": 14.113,
+      "success": true,
+      "word": " is"
+    },
+    {
+      "end_s": 14.646,
+      "p_align": 1,
+      "start_s": 14.326,
+      "success": true,
+      "word": " easy"
+    },
+    {
+      "end_s": 14.732,
+      "p_align": 1,
+      "start_s": 14.699,
+      "success": true,
+      "word": ", in"
+    },
+    {
+      "end_s": 14.812,
+      "p_align": 1,
+      "start_s": 14.732,
+      "success": true,
+      "word": "n"
+    },
+    {
+      "end_s": 15.001,
+      "p_align": 1,
+      "start_s": 14.841,
+      "success": true,
+      "word": "it"
+    },
+    {
+      "end_s": 17.817,
+      "p_align": 1,
+      "start_s": 17.257,
+      "success": true,
+      "word": "?\n\nMorning"
+    },
+    {
+      "end_s": 18.779,
+      "p_align": 1,
+      "start_s": 18.64,
+      "success": true,
+      "word": "? เช"
+    },
+    {
+      "end_s": 19.044,
+      "p_align": 1,
+      "start_s": 18.779,
+      "success": true,
+      "word": "้า"
+    },
+    {
+      "end_s": 19.573,
+      "p_align": 1,
+      "start_s": 19.474,
+      "success": true,
+      "word": "\nDev"
+    },
+    {
+      "end_s": 19.994,
+      "p_align": 1,
+      "start_s": 19.573,
+      "success": true,
+      "word": "our"
+    },
+    {
+      "end_s": 20.48,
+      "p_align": 1,
+      "start_s": 20.35,
+      "success": true,
+      "word": "? ฟ"
+    },
+    {
+      "end_s": 20.701,
+      "p_align": 1,
+      "start_s": 20.497,
+      "success": true,
+      "word": "าด"
+    },
+    {
+      "end_s": 21.552,
+      "p_align": 1,
+      "start_s": 21.126,
+      "success": true,
+      "word": "\nStir"
+    },
+    {
+      "end_s": 21.673,
+      "p_align": 1,
+      "start_s": 21.552,
+      "success": true,
+      "word": "-fr"
+    },
+    {
+      "end_s": 21.87,
+      "p_align": 1,
+      "start_s": 21.673,
+      "success": true,
+      "word": "y"
+    },
+    {
+      "end_s": 22.289,
+      "p_align": 1,
+      "start_s": 22.218,
+      "success": true,
+      "word": "? ผ"
+    },
+    {
+      "end_s": 22.369,
+      "p_align": 1,
+      "start_s": 22.289,
+      "success": true,
+      "word": "ัด"
+    },
+    {
+      "end_s": 22.774,
+      "p_align": 1,
+      "start_s": 22.69,
+      "success": true,
+      "word": "\nGo"
+    },
+    {
+      "end_s": 22.96,
+      "p_align": 1,
+      "start_s": 22.774,
+      "success": true,
+      "word": "ur"
+    },
+    {
+      "end_s": 23.061,
+      "p_align": 1,
+      "start_s": 22.981,
+      "success": true,
+      "word": "d"
+    },
+    {
+      "end_s": 23.68,
+      "p_align": 1,
+      "start_s": 23.556,
+      "success": true,
+      "word": "? ฟ"
+    },
+    {
+      "end_s": 23.904,
+      "p_align": 1,
+      "start_s": 23.695,
+      "success": true,
+      "word": "ัก"
+    },
+    {
+      "end_s": 24.838,
+      "p_align": 1,
+      "start_s": 24.278,
+      "success": true,
+      "word": "\nEvening"
+    },
+    {
+      "end_s": 25.282,
+      "p_align": 1,
+      "start_s": 25.042,
+      "success": true,
+      "word": "? เย็น"
+    },
+    {
+      "end_s": 25.88,
+      "p_align": 1,
+      "start_s": 25.802,
+      "success": true,
+      "word": "\nผ"
+    },
+    {
+      "end_s": 26.075,
+      "p_align": 1,
+      "start_s": 25.88,
+      "success": true,
+      "word": "ัด"
+    },
+    {
+      "end_s": 26.64,
+      "p_align": 1,
+      "start_s": 26.509,
+      "success": true,
+      "word": "... ฟ"
+    },
+    {
+      "end_s": 26.843,
+      "p_align": 1,
+      "start_s": 26.651,
+      "success": true,
+      "word": "ัก"
+    },
+    {
+      "end_s": 28.171,
+      "p_align": 1,
+      "start_s": 27.734,
+      "success": true,
+      "word": "... Easy"
+    },
+    {
+      "end_s": 29.682,
+      "p_align": 1,
+      "start_s": 29.444,
+      "success": true,
+      "word": "?\n\nSay"
+    },
+    {
+      "end_s": 29.842,
+      "p_align": 1,
+      "start_s": 29.682,
+      "success": true,
+      "word": " it"
+    },
+    {
+      "end_s": 30.354,
+      "p_align": 1,
+      "start_s": 29.965,
+      "success": true,
+      "word": " three"
+    },
+    {
+      "end_s": 30.754,
+      "p_align": 1,
+      "start_s": 30.354,
+      "success": true,
+      "word": " times"
+    },
+    {
+      "end_s": 31.134,
+      "p_align": 1,
+      "start_s": 30.814,
+      "success": true,
+      "word": " fast"
+    },
+    {
+      "end_s": 31.4,
+      "p_align": 1,
+      "start_s": 31.257,
+      "success": true,
+      "word": ". Go!\nเช"
+    },
+    {
+      "end_s": 31.607,
+      "p_align": 1,
+      "start_s": 31.4,
+      "success": true,
+      "word": "้า"
+    },
+    {
+      "end_s": 31.733,
+      "p_align": 1,
+      "start_s": 31.622,
+      "success": true,
+      "word": "ฟ"
+    },
+    {
+      "end_s": 31.915,
+      "p_align": 1,
+      "start_s": 31.755,
+      "success": true,
+      "word": "าด"
+    },
+    {
+      "end_s": 32.091,
+      "p_align": 1,
+      "start_s": 32.014,
+      "success": true,
+      "word": "ผ"
+    },
+    {
+      "end_s": 32.193,
+      "p_align": 1,
+      "start_s": 32.091,
+      "success": true,
+      "word": "ัด"
+    },
+    {
+      "end_s": 32.291,
+      "p_align": 1,
+      "start_s": 32.193,
+      "success": true,
+      "word": "ฟ"
+    },
+    {
+      "end_s": 32.443,
+      "p_align": 1,
+      "start_s": 32.291,
+      "success": true,
+      "word": "ัก"
+    },
+    {
+      "end_s": 33.44,
+      "p_align": 1,
+      "start_s": 33.14,
+      "success": true,
+      "word": "เย็น"
+    },
+    {
+      "end_s": 33.733,
+      "p_align": 1,
+      "start_s": 33.44,
+      "success": true,
+      "word": "ฟ"
+    },
+    {
+      "end_s": 35.688,
+      "p_align": 1,
+      "start_s": 35.368,
+      "success": true,
+      "word": "าด"
+    },
+    {
+      "end_s": 35.813,
+      "p_align": 1,
+      "start_s": 35.688,
+      "success": true,
+      "word": "ฟ"
+    },
+    {
+      "end_s": 36.029,
+      "p_align": 1,
+      "start_s": 35.831,
+      "success": true,
+      "word": "ัก"
+    },
+    {
+      "end_s": 39.123,
+      "p_align": 1,
+      "start_s": 39.043,
+      "success": true,
+      "word": "ผ"
+    },
+    {
+      "end_s": 39.568,
+      "p_align": 1,
+      "start_s": 39.134,
+      "success": true,
+      "word": "ัด"
+    },
+    {
+      "end_s": 43.6,
+      "p_align": 1,
+      "start_s": 43.168,
+      "success": true,
+      "word": "\nW"
+    },
+    {
+      "end_s": 45.573,
+      "p_align": 1,
+      "start_s": 45.402,
+      "success": true,
+      "word": "ok"
+    },
+    {
+      "end_s": 45.803,
+      "p_align": 1,
+      "start_s": 45.628,
+      "success": true,
+      "word": " is"
+    },
+    {
+      "end_s": 46.276,
+      "p_align": 1,
+      "start_s": 45.803,
+      "success": true,
+      "word": " smoking"
+    },
+    {
+      "end_s": 46.512,
+      "p_align": 1,
+      "start_s": 46.276,
+      "success": true,
+      "word": " hot"
+    },
+    {
+      "end_s": 46.657,
+      "p_align": 1,
+      "start_s": 46.512,
+      "success": true,
+      "word": " in"
+    },
+    {
+      "end_s": 46.778,
+      "p_align": 1,
+      "start_s": 46.657,
+      "success": true,
+      "word": " the"
+    },
+    {
+      "end_s": 46.941,
+      "p_align": 1,
+      "start_s": 46.778,
+      "success": true,
+      "word": " Bang"
+    },
+    {
+      "end_s": 46.977,
+      "p_align": 1,
+      "start_s": 46.941,
+      "success": true,
+      "word": "k"
+    },
+    {
+      "end_s": 47.098,
+      "p_align": 1,
+      "start_s": 46.977,
+      "success": true,
+      "word": "ok"
+    },
+    {
+      "end_s": 47.406,
+      "p_align": 1,
+      "start_s": 47.098,
+      "success": true,
+      "word": " street"
+    },
+    {
+      "end_s": 47.566,
+      "p_align": 1,
+      "start_s": 47.406,
+      "success": true,
+      "word": " at"
+    },
+    {
+      "end_s": 47.924,
+      "p_align": 1,
+      "start_s": 47.604,
+      "success": true,
+      "word": " noon"
+    },
+    {
+      "end_s": 48.126,
+      "p_align": 1,
+      "start_s": 47.986,
+      "success": true,
+      "word": "\nToss"
+    },
+    {
+      "end_s": 48.238,
+      "p_align": 1,
+      "start_s": 48.126,
+      "success": true,
+      "word": "ing"
+    },
+    {
+      "end_s": 48.495,
+      "p_align": 1,
+      "start_s": 48.238,
+      "success": true,
+      "word": " winter"
+    },
+    {
+      "end_s": 48.613,
+      "p_align": 1,
+      "start_s": 48.495,
+      "success": true,
+      "word": " g"
+    },
+    {
+      "end_s": 48.682,
+      "p_align": 1,
+      "start_s": 48.647,
+      "success": true,
+      "word": "ourd"
+    },
+    {
+      "end_s": 48.853,
+      "p_align": 1,
+      "start_s": 48.682,
+      "success": true,
+      "word": " to"
+    },
+    {
+      "end_s": 48.958,
+      "p_align": 1,
+      "start_s": 48.89,
+      "success": true,
+      "word": " a"
+    },
+    {
+      "end_s": 49.161,
+      "p_align": 1,
+      "start_s": 48.958,
+      "success": true,
+      "word": " heavy"
+    },
+    {
+      "end_s": 49.257,
+      "p_align": 1,
+      "start_s": 49.161,
+      "success": true,
+      "word": " gar"
+    },
+    {
+      "end_s": 49.361,
+      "p_align": 1,
+      "start_s": 49.257,
+      "success": true,
+      "word": "age"
+    },
+    {
+      "end_s": 49.553,
+      "p_align": 1,
+      "start_s": 49.361,
+      "success": true,
+      "word": " tune"
+    },
+    {
+      "end_s": 49.627,
+      "p_align": 1,
+      "start_s": 49.553,
+      "success": true,
+      "word": "\nPh"
+    },
+    {
+      "end_s": 49.753,
+      "p_align": 1,
+      "start_s": 49.627,
+      "success": true,
+      "word": "at"
+    },
+    {
+      "end_s": 49.816,
+      "p_align": 1,
+      "start_s": 49.753,
+      "success": true,
+      "word": " and"
+    },
+    {
+      "end_s": 50.016,
+      "p_align": 1,
+      "start_s": 49.816,
+      "success": true,
+      "word": " fak"
+    },
+    {
+      "end_s": 50.211,
+      "p_align": 1,
+      "start_s": 50.016,
+      "success": true,
+      "word": " swit"
+    },
+    {
+      "end_s": 50.248,
+      "p_align": 1,
+      "start_s": 50.211,
+      "success": true,
+      "word": "ch"
+    },
+    {
+      "end_s": 50.524,
+      "p_align": 1,
+      "start_s": 50.248,
+      "success": true,
+      "word": " places"
+    },
+    {
+      "end_s": 50.719,
+      "p_align": 1,
+      "start_s": 50.524,
+      "success": true,
+      "word": " every"
+    },
+    {
+      "end_s": 50.983,
+      "p_align": 1,
+      "start_s": 50.719,
+      "success": true,
+      "word": " time"
+    },
+    {
+      "end_s": 51.213,
+      "p_align": 1,
+      "start_s": 50.983,
+      "success": true,
+      "word": " you"
+    },
+    {
+      "end_s": 51.283,
+      "p_align": 1,
+      "start_s": 51.213,
+      "success": true,
+      "word": " eat"
+    },
+    {
+      "end_s": 51.507,
+      "p_align": 1,
+      "start_s": 51.283,
+      "success": true,
+      "word": "\nTried"
+    },
+    {
+      "end_s": 51.599,
+      "p_align": 1,
+      "start_s": 51.507,
+      "success": true,
+      "word": " it"
+    },
+    {
+      "end_s": 51.788,
+      "p_align": 1,
+      "start_s": 51.599,
+      "success": true,
+      "word": " three"
+    },
+    {
+      "end_s": 51.974,
+      "p_align": 1,
+      "start_s": 51.788,
+      "success": true,
+      "word": " times"
+    },
+    {
+      "end_s": 52.294,
+      "p_align": 1,
+      "start_s": 51.974,
+      "success": true,
+      "word": " fast"
+    },
+    {
+      "end_s": 52.4,
+      "p_align": 1,
+      "start_s": 52.313,
+      "success": true,
+      "word": " and"
+    },
+    {
+      "end_s": 52.498,
+      "p_align": 1,
+      "start_s": 52.4,
+      "success": true,
+      "word": " my"
+    },
+    {
+      "end_s": 52.665,
+      "p_align": 1,
+      "start_s": 52.498,
+      "success": true,
+      "word": " tongue"
+    },
+    {
+      "end_s": 52.897,
+      "p_align": 1,
+      "start_s": 52.665,
+      "success": true,
+      "word": " lost"
+    },
+    {
+      "end_s": 52.958,
+      "p_align": 1,
+      "start_s": 52.897,
+      "success": true,
+      "word": " the"
+    },
+    {
+      "end_s": 53.358,
+      "p_align": 1,
+      "start_s": 52.958,
+      "success": true,
+      "word": " fight"
+    },
+    {
+      "end_s": 54.506,
+      "p_align": 1,
+      "start_s": 54.366,
+      "success": true,
+      "word": "\n\nเช"
+    },
+    {
+      "end_s": 54.66,
+      "p_align": 1,
+      "start_s": 54.506,
+      "success": true,
+      "word": "้า"
+    },
+    {
+      "end_s": 54.773,
+      "p_align": 1,
+      "start_s": 54.66,
+      "success": true,
+      "word": "ฟ"
+    },
+    {
+      "end_s": 54.933,
+      "p_align": 1,
+      "start_s": 54.807,
+      "success": true,
+      "word": "ัก"
+    },
+    {
+      "end_s": 55.037,
+      "p_align": 1,
+      "start_s": 54.957,
+      "success": true,
+      "word": "ผ"
+    },
+    {
+      "end_s": 55.191,
+      "p_align": 1,
+      "start_s": 55.053,
+      "success": true,
+      "word": "ัด"
+    },
+    {
+      "end_s": 55.334,
+      "p_align": 1,
+      "start_s": 55.191,
+      "success": true,
+      "word": "ฟ"
+    },
+    {
+      "end_s": 55.527,
+      "p_align": 1,
+      "start_s": 55.363,
+      "success": true,
+      "word": "าด"
+    },
+    {
+      "end_s": 56.414,
+      "p_align": 1,
+      "start_s": 56.156,
+      "success": true,
+      "word": "?!\n\nไม่"
+    },
+    {
+      "end_s": 56.703,
+      "p_align": 1,
+      "start_s": 56.414,
+      "success": true,
+      "word": "ใช่"
+    },
+    {
+      "end_s": 57.296,
+      "p_align": 1,
+      "start_s": 57.162,
+      "success": true,
+      "word": "! เช"
+    },
+    {
+      "end_s": 57.46,
+      "p_align": 1,
+      "start_s": 57.296,
+      "success": true,
+      "word": "้า"
+    },
+    {
+      "end_s": 57.573,
+      "p_align": 1,
+      "start_s": 57.46,
+      "success": true,
+      "word": "ฟ"
+    },
+    {
+      "end_s": 57.814,
+      "p_align": 1,
+      "start_s": 57.6,
+      "success": true,
+      "word": "าด"
+    },
+    {
+      "end_s": 57.918,
+      "p_align": 1,
+      "start_s": 57.838,
+      "success": true,
+      "word": "ผ"
+    },
+    {
+      "end_s": 58.251,
+      "p_align": 1,
+      "start_s": 57.931,
+      "success": true,
+      "word": "ัด"
+    },
+    {
+      "end_s": 58.373,
+      "p_align": 1,
+      "start_s": 58.251,
+      "success": true,
+      "word": "ฟ"
+    },
+    {
+      "end_s": 58.535,
+      "p_align": 1,
+      "start_s": 58.397,
+      "success": true,
+      "word": "ัก"
+    },
+    {
+      "end_s": 58.662,
+      "p_align": 1,
+      "start_s": 58.662,
+      "success": true,
+      "word": "เ"
+    },
+    {
+      "end_s": 58.754,
+      "p_align": 1,
+      "start_s": 58.662,
+      "success": true,
+      "word": "ย"
+    },
+    {
+      "end_s": 59.014,
+      "p_align": 1,
+      "start_s": 58.754,
+      "success": true,
+      "word": "็น"
+    },
+    {
+      "end_s": 59.173,
+      "p_align": 1,
+      "start_s": 59.063,
+      "success": true,
+      "word": "ฟ"
+    },
+    {
+      "end_s": 59.413,
+      "p_align": 1,
+      "start_s": 59.183,
+      "success": true,
+      "word": "าด"
+    },
+    {
+      "end_s": 60.053,
+      "p_align": 1,
+      "start_s": 59.478,
+      "success": true,
+      "word": "ฟ"
+    },
+    {
+      "end_s": 60.709,
+      "p_align": 1,
+      "start_s": 60.079,
+      "success": true,
+      "word": "ัก"
+    },
+    {
+      "end_s": 61.956,
+      "p_align": 1,
+      "start_s": 61.774,
+      "success": true,
+      "word": "ผัด"
+    },
+    {
+      "end_s": 62.195,
+      "p_align": 1,
+      "start_s": 62.048,
+      "success": true,
+      "word": "!\n\nเช"
+    },
+    {
+      "end_s": 62.493,
+      "p_align": 1,
+      "start_s": 62.195,
+      "success": true,
+      "word": "้า"
+    },
+    {
+      "end_s": 62.613,
+      "p_align": 1,
+      "start_s": 62.493,
+      "success": true,
+      "word": "ฟ"
+    },
+    {
+      "end_s": 62.808,
+      "p_align": 1,
+      "start_s": 62.648,
+      "success": true,
+      "word": "าด"
+    },
+    {
+      "end_s": 63.013,
+      "p_align": 1,
+      "start_s": 62.878,
+      "success": true,
+      "word": "ผ"
+    },
+    {
+      "end_s": 63.086,
+      "p_align": 1,
+      "start_s": 63.086,
+      "success": true,
+      "word": "ัด"
+    },
+    {
+      "end_s": 63.173,
+      "p_align": 1,
+      "start_s": 63.086,
+      "success": true,
+      "word": "ฟ"
+    },
+    {
+      "end_s": 63.443,
+      "p_align": 1,
+      "start_s": 63.176,
+      "success": true,
+      "word": "ัก"
+    },
+    {
+      "end_s": 64.202,
+      "p_align": 1,
+      "start_s": 63.962,
+      "success": true,
+      "word": "เย็น"
+    },
+    {
+      "end_s": 66.213,
+      "p_align": 1,
+      "start_s": 66.075,
+      "success": true,
+      "word": "ฟ"
+    },
+    {
+      "end_s": 66.645,
+      "p_align": 1,
+      "start_s": 66.26,
+      "success": true,
+      "word": "าด"
+    },
+    {
+      "end_s": 66.773,
+      "p_align": 1,
+      "start_s": 66.645,
+      "success": true,
+      "word": "ฟ"
+    },
+    {
+      "end_s": 67.194,
+      "p_align": 1,
+      "start_s": 66.793,
+      "success": true,
+      "word": "ัก"
+    },
+    {
+      "end_s": 68.322,
+      "p_align": 1,
+      "start_s": 68.153,
+      "success": true,
+      "word": "ผ"
+    },
+    {
+      "end_s": 69.097,
+      "p_align": 1,
+      "start_s": 68.489,
+      "success": true,
+      "word": "ัด"
+    },
+    {
+      "end_s": 69.321,
+      "p_align": 1,
+      "start_s": 69.169,
+      "success": true,
+      "word": "\nเช"
+    },
+    {
+      "end_s": 69.602,
+      "p_align": 1,
+      "start_s": 69.321,
+      "success": true,
+      "word": "้า"
+    },
+    {
+      "end_s": 69.733,
+      "p_align": 1,
+      "start_s": 69.602,
+      "success": true,
+      "word": "ฟ"
+    },
+    {
+      "end_s": 69.922,
+      "p_align": 1,
+      "start_s": 69.779,
+      "success": true,
+      "word": "าด"
+    },
+    {
+      "end_s": 70.002,
+      "p_align": 1,
+      "start_s": 69.922,
+      "success": true,
+      "word": "ผ"
+    },
+    {
+      "end_s": 70.167,
+      "p_align": 1,
+      "start_s": 70.005,
+      "success": true,
+      "word": "ัด"
+    },
+    {
+      "end_s": 70.293,
+      "p_align": 1,
+      "start_s": 70.167,
+      "success": true,
+      "word": "ฟ"
+    },
+    {
+      "end_s": 70.714,
+      "p_align": 1,
+      "start_s": 70.322,
+      "success": true,
+      "word": "ัก"
+    },
+    {
+      "end_s": 71.246,
+      "p_align": 1,
+      "start_s": 71.006,
+      "success": true,
+      "word": "เย็น"
+    },
+    {
+      "end_s": 71.974,
+      "p_align": 1,
+      "start_s": 71.374,
+      "success": true,
+      "word": "ฟ"
+    },
+    {
+      "end_s": 72.29,
+      "p_align": 1,
+      "start_s": 72.025,
+      "success": true,
+      "word": "าด"
+    },
+    {
+      "end_s": 72.44,
+      "p_align": 1,
+      "start_s": 72.29,
+      "success": true,
+      "word": "ฟ"
+    },
+    {
+      "end_s": 73.195,
+      "p_align": 1,
+      "start_s": 72.771,
+      "success": true,
+      "word": "ัก"
+    },
+    {
+      "end_s": 73.628,
+      "p_align": 1,
+      "start_s": 73.195,
+      "success": true,
+      "word": "ผ"
+    },
+    {
+      "end_s": 74.053,
+      "p_align": 1,
+      "start_s": 73.628,
+      "success": true,
+      "word": "ัด"
+    },
+    {
+      "end_s": 74.494,
+      "p_align": 1,
+      "start_s": 74.069,
+      "success": true,
+      "word": "\nY"
+    },
+    {
+      "end_s": 75.269,
+      "p_align": 1,
+      "start_s": 74.494,
+      "success": true,
+      "word": "our"
+    },
+    {
+      "end_s": 75.88,
+      "p_align": 1,
+      "start_s": 75.519,
+      "success": true,
+      "word": " turn"
+    },
+    {
+      "end_s": 76.441,
+      "p_align": 1,
+      "start_s": 76.187,
+      "success": true,
+      "word": "! Say"
+    },
+    {
+      "end_s": 76.646,
+      "p_align": 1,
+      "start_s": 76.441,
+      "success": true,
+      "word": " it"
+    },
+    {
+      "end_s": 77.046,
+      "p_align": 1,
+      "start_s": 76.646,
+      "success": true,
+      "word": " three"
+    },
+    {
+      "end_s": 77.123,
+      "p_align": 1,
+      "start_s": 77.056,
+      "success": true,
+      "word": " times"
+    },
+    {
+      "end_s": 77.72,
+      "p_align": 1,
+      "start_s": 77.123,
+      "success": true,
+      "word": " fast!\n\n"
+    }
+  ]
+}

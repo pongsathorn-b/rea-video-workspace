@@ -1,0 +1,97 @@
+{
+  "source": "code (suno lyric alignment)",
+  "hook_lines": [
+    {
+      "t0": 0.324,
+      "t1": 3.458
+    },
+    {
+      "t0": 3.843,
+      "t1": 7.0
+    }
+  ],
+  "can_you_say": {
+    "t0": 7.405,
+    "t1": 9.55
+  },
+  "thai_is_easy": {
+    "t0": 13.839,
+    "t1": 15.001
+  },
+  "gloss_cards": [
+    {
+      "word_index": 0,
+      "q_t": 17.257,
+      "a_t": 18.64
+    },
+    {
+      "word_index": 1,
+      "q_t": 19.474,
+      "a_t": 20.35
+    },
+    {
+      "word_index": 2,
+      "q_t": 21.126,
+      "a_t": 22.218
+    },
+    {
+      "word_index": 3,
+      "q_t": 22.69,
+      "a_t": 23.556
+    },
+    {
+      "word_index": 4,
+      "q_t": 24.278,
+      "a_t": 25.042
+    }
+  ],
+  "trap_card": {
+    "t0": 25.802,
+    "pop_t": 26.509,
+    "easy_t": 27.734,
+    "t1": 28.171
+  },
+  "say_3x_go": {
+    "t0": 29.444,
+    "go_t": 31.257,
+    "t1": 31.4
+  },
+  "chant_lines": [
+    {
+      "t0": 31.257,
+      "t1": 39.568,
+      "label": "1x"
+    }
+  ],
+  "drop_lines": [
+    {
+      "t0": 43.168,
+      "t1": 47.924
+    },
+    {
+      "t0": 47.986,
+      "t1": 49.553
+    },
+    {
+      "t0": 49.553,
+      "t1": 51.283
+    },
+    {
+      "t0": 51.283,
+      "t1": 53.358
+    }
+  ],
+  "drop_sec": 43.168,
+  "fail_stutter": {
+    "t0": 54.366,
+    "t1": 55.527,
+    "note": "Chao fak phat... WAIT WHAT?!"
+  },
+  "hook_start_sec": 0.324,
+  "clip_end_sec": 77.72,
+  "outro_sec": 74.069,
+  "missing": [
+    "chant line",
+    "chant line"
+  ]
+}

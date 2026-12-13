@@ -110,7 +110,10 @@ function lightAt(n) {
   lampMats.forEach((m, i) => m.color.set(mix('#7a6a50', i % 3 ? '#ffd98a' : '#ff9ac8', clamp(n * 1.6 - 0.3))));
 }
 
-// ------------------------------------------------------------------ Bangkok soi backdrop
+// ------------------------------------------------------------------ Bangkok soi backdrop (hidden for custom-world themes like cool-duck)
+const soiGroup = grp(scene);
+soiGroup.visible = THEME !== 'cool-duck' && THEME !== 'giraffe-art';
+const KO = /[가-힣]/.test(S.line_th); // Korean episodes: spaced subtitles, Korean tagline
 const groundTex = canvasTex(256, 256, (g, w, h) => {
   g.fillStyle = '#8d7f96'; g.fillRect(0, 0, w, h); g.strokeStyle = '#7a6d84'; g.lineWidth = 3;
   for (let i = 0; i <= 4; i++) { g.beginPath(); g.moveTo(i * 64, 0); g.lineTo(i * 64, h); g.stroke(); g.beginPath(); g.moveTo(0, i * 64); g.lineTo(w, i * 64); g.stroke(); }
@@ -119,8 +122,8 @@ const roadTex = canvasTex(256, 64, (g, w, h) => {
   g.fillStyle = '#4e4660'; g.fillRect(0, 0, w, h); g.fillStyle = '#f2e6c8';
   for (let x = 0; x < w; x += 64) g.fillRect(x + 8, h / 2 - 3, 36, 6);
 }, [12, 1]);
-const ground = new THREE.Mesh(new THREE.PlaneGeometry(120, 120), tmat(groundTex)); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
-const road = new THREE.Mesh(new THREE.PlaneGeometry(120, 3.2), tmat(roadTex)); road.rotation.x = -Math.PI / 2; road.position.set(0, 0.01, -7.2); road.receiveShadow = true; scene.add(road);
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(120, 120), tmat(groundTex)); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; soiGroup.add(ground);
+const road = new THREE.Mesh(new THREE.PlaneGeometry(120, 3.2), tmat(roadTex)); road.rotation.x = -Math.PI / 2; road.position.set(0, 0.01, -7.2); road.receiveShadow = true; soiGroup.add(road);
 
 const SIGNS = [[SC.sign || 'ก.ไก่', SC.accent || '#ffd23f'], ['ข้าวมันไก่', '#ff8f6b'], ['ก๋วยเตี๋ยว', '#7fe0ff'], ['ร้านกาแฟ', '#ffb3d1'], ['ซ่อมรถ', '#b6ff8a'], ['ร้านตัดผม', '#ffd23f'], ['ขายส่ง', '#ff8f6b'], ['ชาเย็น', '#ffb3d1']];
 function facadeTex(seed, col, lit) {
@@ -135,23 +138,23 @@ function facadeTex(seed, col, lit) {
 for (let i = 0; i < 11; i++) {
   const x = -15 + i * 3.1, hh = 4.2 + (i * 37 % 5) * 0.55;
   const col = ['#d77a8f', '#7e6fb8', '#e1a35d', '#5f9fa6', '#c56b5a', '#8c7aa8'][i % 6];
-  box(3.0, hh, 2.6, tmat(facadeTex(40 + i, col, 0.55)), x, hh / 2, -10.6);
+  box(3.0, hh, 2.6, tmat(facadeTex(40 + i, col, 0.55)), x, hh / 2, -10.6, soiGroup);
   const [txt, sc] = SIGNS[i % SIGNS.length];
   const sg = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 0.55), tmat(textTex(txt, { w: 256, h: 64, bg: sc, size: 38 })));
-  sg.position.set(x, 1.65, -9.28); scene.add(sg);
-  box(2.9, 0.08, 0.9, '#efe2c8', x, 1.25, -8.9);
+  sg.position.set(x, 1.65, -9.28); soiGroup.add(sg);
+  box(2.9, 0.08, 0.9, '#efe2c8', x, 1.25, -8.9, soiGroup);
 }
 for (let i = 0; i < 7; i++) {
   const x = -24 + i * 8 + (i % 2) * 2, hh = 14 + (i * 53 % 7) * 2.2;
-  box(4.5, hh, 4, tmat(facadeTex(90 + i, ['#3f3363', '#4a3b70', '#35305a'][i % 3], 0.35)), x, hh / 2, -26, scene, false);
+  box(4.5, hh, 4, tmat(facadeTex(90 + i, ['#3f3363', '#4a3b70', '#35305a'][i % 3], 0.35)), x, hh / 2, -26, soiGroup, false);
 }
 const POLES = [-12, -5, 2, 9];
-for (const x of POLES) { box(0.22, 7.5, 0.22, '#7c7488', x, 3.75, -8.3); box(1.4, 0.12, 0.12, '#7c7488', x, 6.9, -8.3); }
+for (const x of POLES) { box(0.22, 7.5, 0.22, '#7c7488', x, 3.75, -8.3, soiGroup); box(1.4, 0.12, 0.12, '#7c7488', x, 6.9, -8.3, soiGroup); }
 const cableMat = new THREE.MeshBasicMaterial({ color: '#241c30' });
 for (let k = 0; k < 8; k++) for (let i = 0; i < POLES.length - 1; i++) {
   const a = new THREE.Vector3(POLES[i], 6.9 - k * 0.09, -8.3), b = new THREE.Vector3(POLES[i + 1], 6.85 - k * 0.1, -8.3);
   const m = a.clone().lerp(b, 0.5); m.y -= 0.5 + (k % 4) * 0.14;
-  scene.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(a, m, b), 14, 0.02, 4), cableMat));
+  soiGroup.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(a, m, b), 14, 0.02, 4), cableMat));
 }
 const clouds = [];
 const cr = rng(77);
@@ -162,15 +165,15 @@ for (let i = 0; i < 8; i++) {
   clouds.push(g);
 }
 // fairy lights strung behind the stage
-for (const x of [-4.6, 4.6]) box(0.16, 5.9, 0.16, '#7c7488', x, 2.95, -2.6);
+for (const x of [-4.6, 4.6]) box(0.16, 5.9, 0.16, '#7c7488', x, 2.95, -2.6, soiGroup);
 for (let i = 0; i <= 28; i++) {
   const x = -4.6 + (9.2 * i) / 28, y = 5.75 - 0.85 * (1 - (x / 4.6) ** 2);
   const m = new THREE.MeshBasicMaterial({ color: '#7a6a50' }); lampMats.push(m);
-  const b = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.12, 0.12), m); b.position.set(x, y - 0.08, -2.6); scene.add(b);
+  const b = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.12, 0.12), m); b.position.set(x, y - 0.08, -2.6); soiGroup.add(b);
 }
 
 // ------------------------------------------------------------------ DJ Gor Gai (resident host — in every clip, no neon sign above!)
-const DJX = (THEME === 'chase-ring' || THEME === 'clam-bear') ? 0 : 1.15;
+const DJX = (THEME === 'chase-ring' || THEME === 'clam-bear' || THEME === 'bear-pig' || THEME === 'giraffe-art') ? 0 : 1.15;
 const decks = makeDecks(scene); decks.root.position.set(DJX, 0, 0.48);
 const DJ = makeGorGai(scene); DJ.root.position.set(DJX, 0, -0.15);
 
@@ -236,7 +239,416 @@ function buildStallBase(signText, accentCol) {
   return stall;
 }
 
-if (THEME === 'clam-bear') {
+if (THEME === 'cool-duck') {
+  // BRAND-NEW 2-SET THAI CANAL WORLD (0..54.8s = Tropical Thai Canal / Floating Market; 54.8s..end = Neon Floating Parade Boat at x=40!)
+  const BX = 40; // Set 2 offset (Neon Parade Boat / เรือแห่คลองจ๊าบ)
+  const T_DROP = S.drop_t || 54.81, T_PINCH = (S.fail && S.fail[0]) || 92.66;
+
+  // Shimmering turquoise Thai canal water across BOTH sets
+  const waterTex = canvasTex(128, 128, (g, w, h) => {
+    g.fillStyle = '#1baec4'; g.fillRect(0, 0, w, h);
+    const r = rng(31);
+    for (let i = 0; i < 65; i++) {
+      g.fillStyle = i % 3 ? '#3bd4e6' : '#1390a8';
+      g.fillRect(Math.floor(r() * 16) * 8, Math.floor(r() * 32) * 4, 16 + Math.floor(r() * 16), 4);
+    }
+  }, [28, 20], true);
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(180, 120), tmat(waterTex));
+  water.rotation.x = -Math.PI / 2; water.position.set(20, 0, 0); water.receiveShadow = true; scene.add(water);
+
+  // Reusable Thai Palm Tree & Stilt House builders
+  function makePalm(x, z, sc = 1) {
+    const p = grp(scene, x, 0, z); p.scale.setScalar(sc);
+    for (let i = 0; i < 6; i++) box(0.28 - i * 0.02, 0.72, 0.28 - i * 0.02, i % 2 ? '#8d5b34' : '#7a4d2a', Math.sin(i * 0.25) * 0.25, 0.36 + i * 0.68, 0, p);
+    const top = grp(p, 0.22, 4.35, 0);
+    for (let a = 0; a < 6; a++) {
+      const f = grp(top, 0, 0, 0); f.rotation.y = a * Math.PI / 3;
+      box(1.55, 0.14, 0.38, a % 2 ? '#2fa84f' : '#3ec460', 0.78, -0.08, 0, f);
+      box(0.85, 0.12, 0.3, '#268a40', 1.65, -0.28, 0, f);
+    }
+    for (let c = 0; c < 3; c++) box(0.22, 0.22, 0.22, '#6b4222', Math.cos(c * 2.1) * 0.22, -0.18, Math.sin(c * 2.1) * 0.22, top);
+    return p;
+  }
+  function makeStiltHouse(x, z, wallCol, roofCol, signTxt) {
+    const h = grp(scene, x, 0, z);
+    // wooden stilts into canal
+    for (const sx of [-1.4, 1.4]) for (const sz of [-1.1, 1.1]) box(0.18, 1.6, 0.18, '#5a3a22', sx, 0.8, sz, h);
+    box(3.5, 0.16, 2.8, '#8a5a36', 0, 1.5, 0, h);
+    box(3.1, 2.3, 2.4, wallCol, 0, 2.7, 0, h);
+    // glowing warm Thai wooden shutter windows
+    for (const wx of [-0.75, 0.75]) {
+      box(0.7, 0.85, 0.08, '#ffe08a', wx, 2.8, 1.21, h, false);
+      box(0.76, 0.1, 0.12, '#4a2e1a', wx, 2.38, 1.23, h);
+      box(0.76, 0.1, 0.12, '#4a2e1a', wx, 3.24, 1.23, h);
+    }
+    // pitched Thai terracotta roof (stepped voxel tiers)
+    for (let t = 0; t < 4; t++) box(3.8 - t * 0.55, 0.36, 3.0 - t * 0.45, roofCol, 0, 4.02 + t * 0.34, 0, h);
+    box(0.16, 0.55, 0.16, '#ffd23f', 0, 5.45, 1.0, h); // roof finial (ช่อฟ้า)
+    if (signTxt) {
+      const sg = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 0.52), tmat(textTex(signTxt, { w: 256, h: 64, bg: '#fff5d6', fg: '#b8323a', border: '#e88b2e', size: 38 })));
+      sg.position.set(0, 1.9, 1.42); h.add(sg);
+    }
+    return h;
+  }
+
+  // SET 1 BACKDROP (x = 0): Canal banks, Thai stilt houses, Golden Wat Chedi, Palms, Pier, Longtail boat
+  box(42, 0.75, 12, '#45a852', 0, 0.3, -11.5); // far green bank
+  makeStiltHouse(-6.5, -7.8, '#b56e3f', '#c94932', 'ก๋วยเตี๋ยวเรือ');
+  makeStiltHouse(-2.0, -8.4, '#c48a4c', '#d95b38', 'ตลาดน้ำคลองจ๊าบ');
+  makeStiltHouse(3.2, -8.0, '#9e623c', '#b83c2c', 'กาแฟโบราณ');
+  makeStiltHouse(7.8, -7.8, '#c9884a', '#d45836', 'ส้มตำริมน้ำ');
+  // Golden Thai Wat Chedi (เจดีย์วัดริมน้ำ) gleaming behind the houses!
+  const chedi = grp(scene, 0.4, 0.5, -16.5);
+  box(3.8, 1.2, 3.8, '#fff7e6', 0, 0.6, 0, chedi, false);
+  for (let i = 0; i < 6; i++) { const w = 2.6 - i * 0.36; box(w, 0.85, w, i % 2 ? '#ffd23f' : '#ffb82e', 0, 1.6 + i * 0.82, 0, chedi, false); }
+  box(0.28, 2.2, 0.28, '#ffe76b', 0, 7.2, 0, chedi, false);
+  makePalm(-9.5, -6.5, 1.1); makePalm(-4.2, -6.8, 0.95); makePalm(5.5, -6.4, 1.15); makePalm(9.5, -6.8, 1.0);
+
+  // Wooden Pier (ท่าน้ำคลองจ๊าบ) on left-back where Duck struts & Village Girls cheer!
+  const pier = grp(scene, -2.2, 0, -1.5);
+  for (const px of [-1.7, 0, 1.7]) for (const pz of [-1.1, 1.1]) box(0.2, 1.1, 0.2, '#5c3c24', px, 0.45, pz, pier);
+  box(3.9, 0.18, 2.5, '#a87042', 0, 0.92, 0, pier);
+  const pierSign = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 0.54), tmat(textTex(SC.sign || 'คลองจ๊าบ', { w: 280, h: 68, bg: '#ffe86b', fg: '#2a1440', border: '#ff4fa3', size: 42 })));
+  pierSign.position.set(0, 0.58, 1.28); pier.add(pierSign);
+  // Thai longtail boat (เรือหางยาว) with 3-color ribbon bobbing on right-back
+  const ltBoat = grp(scene, 3.3, 0.15, -3.2); ltBoat.rotation.y = -0.35;
+  box(3.2, 0.42, 0.95, '#7a4826', 0, 0.15, 0, ltBoat);
+  box(2.7, 0.22, 0.72, '#a86b3a', 0, 0.3, 0, ltBoat);
+  box(0.28, 1.25, 0.28, '#7a4826', -1.65, 0.65, 0, ltBoat);
+  for (let i = 0; i < 3; i++) box(0.12, 0.65, 0.12, ['#ff4fa3', '#ffd23f', '#20c4b4'][i], -1.78, 0.92 - i * 0.12, (i - 1) * 0.14, ltBoat, false);
+  // Floating bamboo DJ raft for Set 1
+  const djRaft = grp(scene, 1.9, 0.08, -0.3);
+  for (let i = -3; i <= 3; i++) box(0.32, 0.18, 2.1, i % 2 ? '#c49652' : '#b38544', i * 0.34, 0.06, 0, djRaft);
+
+  // Floating lotus pads + pink lotus blooms on canal
+  const lotuses = [];
+  for (const [lx, lz, hasFlower] of [[-3.5, 2.2, 1], [-1.8, 3.2, 0], [2.6, 2.6, 1], [4.1, 1.1, 0], [-4.4, -0.2, 1], [BX - 4.2, 2.4, 1], [BX + 4.4, 2.2, 1]]) {
+    const lg = grp(scene, lx, 0.04, lz);
+    box(0.68, 0.05, 0.68, '#2cb058', 0, 0, 0, lg);
+    if (hasFlower) { box(0.24, 0.18, 0.24, '#ff77b7', 0, 0.11, 0, lg, false); box(0.12, 0.22, 0.12, '#ffe066', 0, 0.13, 0, lg, false); }
+    lotuses.push(lg);
+  }
+
+  // Cheering Village Girls on the Pier (สาวๆ บนท่าน้ำกรี๊ด!)
+  const girl1 = makeChar({ shirt: '#ff6fae', pants: '#ffd23f', hair: '#1d1424', skin: '#e0a97d' });
+  const girl2 = makeChar({ shirt: '#20c4b4', pants: '#ff7aa8', hair: '#2a1a18', skin: '#d49a6a' });
+  girl1.root.position.set(-2.9, 1.0, -1.7); girl1.root.scale.setScalar(0.86);
+  girl2.root.position.set(-1.5, 1.0, -1.9); girl2.root.scale.setScalar(0.84);
+  const hearts = [];
+  for (let i = 0; i < 6; i++) hearts.push(box(0.22, 0.22, 0.08, i % 2 ? '#ff4fa3' : '#ff85c0', 0, -9, 0, scene, false));
+
+  // HERO STAR: COOL DUCK (พี่เป็ดใส่แว่นดำโคตรจ๊าบ — NO PANTS, GOLD CHAIN, 6-PACK, BACKWARDS CAP, MIC!)
+  function makeCoolDuck() {
+    const root = grp(scene); const D = {};
+    // webbed orange feet + legs
+    D.legL = grp(root, -0.2, 0.56, 0); D.legR = grp(root, 0.2, 0.56, 0);
+    for (const L of [D.legL, D.legR]) {
+      box(0.14, 0.5, 0.14, '#ff8c24', 0, -0.25, 0, L);
+      box(0.32, 0.09, 0.44, '#ff8c24', 0, -0.51, 0.1, L);
+    }
+    D.hips = grp(root, 0, 0.56, 0);
+    // bare yellow-cream duck body ("ไม่ใส่กางเกง โชว์ซิกแพ็ก!")
+    box(0.88, 0.84, 0.62, '#ffe347', 0, 0.42, 0, D.hips);
+    box(0.62, 0.62, 0.05, '#fff4a8', 0, 0.42, 0.31, D.hips, false); // belly patch
+    // funny voxel 6-pack abs lines on belly!
+    for (const ax of [-0.14, 0.14]) for (const ay of [0.24, 0.42, 0.6]) box(0.18, 0.12, 0.04, '#f0c830', ax, ay, 0.34, D.hips, false);
+    // chunky gold swag chain + golden "$" medallion!
+    box(0.56, 0.08, 0.08, '#ffd23f', 0, 0.78, 0.31, D.hips, false);
+    box(0.08, 0.24, 0.08, '#ffd23f', -0.24, 0.68, 0.31, D.hips, false);
+    box(0.08, 0.24, 0.08, '#ffd23f', 0.24, 0.68, 0.31, D.hips, false);
+    box(0.24, 0.24, 0.08, '#ffb81c', 0, 0.56, 0.33, D.hips, false);
+    // cute wagging duck tail behind (target for crab pinch!)
+    D.tail = grp(D.hips, 0, 0.22, -0.34);
+    box(0.34, 0.24, 0.32, '#fff5b8', 0, 0.08, -0.14, D.tail);
+    box(0.2, 0.22, 0.22, '#ffe347', 0, 0.2, -0.24, D.tail);
+    // wings + handheld voxel rap mic in right wing!
+    D.armL = grp(D.hips, -0.52, 0.68, 0); D.armR = grp(D.hips, 0.52, 0.68, 0);
+    box(0.22, 0.64, 0.36, '#ffd230', 0, -0.28, 0, D.armL);
+    box(0.22, 0.64, 0.36, '#ffd230', 0, -0.28, 0, D.armR);
+    D.mic = grp(D.armR, 0.04, -0.56, 0.18);
+    box(0.08, 0.32, 0.08, '#2a2433', 0, 0, 0, D.mic);
+    box(0.18, 0.18, 0.18, '#ff4fa3', 0, 0.2, 0, D.mic, false); // neon pink mic ball!
+    // duck head + flat orange duck bill + OVERSIZED COOL BLACK & GOLD SHADES + RED BACKWARDS CAP!
+    D.head = grp(D.hips, 0, 0.84, 0);
+    box(0.74, 0.68, 0.72, '#ffe347', 0, 0.34, 0, D.head);
+    // animated duck bill (top + bottom opens on vocals!)
+    box(0.46, 0.12, 0.38, '#ff881c', 0, 0.25, 0.48, D.head);
+    D.jaw = grp(D.head, 0, 0.18, 0.32);
+    box(0.42, 0.09, 0.34, '#e86f12', 0, -0.02, 0.15, D.jaw);
+    // OVERSIZED COOL BLACK SHADES WITH GOLD RIMS & WHITE SHINE ("เป็ดใส่แว่นโคตรเท่โคตรจ๊าบ")
+    D.shades = grp(D.head, 0, 0.44, 0.38);
+    box(0.84, 0.24, 0.06, '#ffd23f', 0, 0, 0, D.shades, false); // gold frame
+    for (const sx of [-0.21, 0.21]) {
+      box(0.32, 0.18, 0.08, '#14111c', sx, 0, 0.015, D.shades, false); // pitch-black lens
+      box(0.09, 0.05, 0.04, '#ffffff', sx - 0.08, 0.04, 0.05, D.shades, false); // swagger glint
+    }
+    // Red backwards rap cap!
+    box(0.78, 0.18, 0.76, '#e83848', 0, 0.7, 0, D.head);
+    box(0.54, 0.07, 0.36, '#c42434', 0, 0.64, -0.48, D.head); // backwards brim
+    box(0.18, 0.1, 0.04, '#ffd23f', 0, 0.72, 0.39, D.head, false); // gold cap logo
+    D.root = root; D.root.scale.setScalar(1.22); return D;
+  }
+  const duck = makeCoolDuck();
+
+  // CANAL CREW: Pink Snapping Clam (หอย), Leaping Blue-Gold Fish (ปลา), Cheeky Red Crab (ปู!)
+  const clam = grp(scene);
+  box(0.85, 0.18, 0.78, '#ff85b8', 0, 0.06, 0, clam);
+  box(0.22, 0.22, 0.22, '#fffaf0', 0, 0.22, 0.06, clam);
+  const clamTop = grp(clam, 0, 0.14, -0.35);
+  box(0.88, 0.2, 0.8, '#ff4fa3', 0, 0.1, 0.35, clamTop);
+  for (const sx of [-0.18, 0.18]) { box(0.16, 0.16, 0.12, '#ffffff', sx, 0.24, 0.55, clamTop); box(0.08, 0.08, 0.04, '#1a1226', sx, 0.24, 0.62, clamTop, false); }
+
+  const fish = grp(scene);
+  box(0.85, 0.38, 0.26, '#38c8ff', 0, 0, 0, fish);
+  box(0.5, 0.26, 0.28, '#ffd23f', 0.05, 0, 0, fish);
+  box(0.32, 0.36, 0.1, '#ff8c24', -0.52, 0, 0, fish); // tail fin
+  box(0.12, 0.12, 0.29, '#ffffff', 0.28, 0.06, 0, fish, false);
+  box(0.06, 0.06, 0.31, '#1a1226', 0.3, 0.06, 0, fish, false);
+
+  const crab = grp(scene);
+  box(0.82, 0.34, 0.62, '#e8382c', 0, 0.22, 0, crab); // red shell
+  for (const sx of [-0.22, 0.22]) {
+    box(0.08, 0.22, 0.08, '#e8382c', sx, 0.45, 0.2, crab);
+    box(0.16, 0.16, 0.14, '#ffffff', sx, 0.56, 0.22, crab);
+    box(0.08, 0.08, 0.04, '#1a1226', sx, 0.56, 0.3, crab, false);
+  }
+  const clawL = grp(crab, -0.55, 0.28, 0.28), clawR = grp(crab, 0.55, 0.28, 0.28);
+  for (const C of [clawL, clawR]) {
+    box(0.34, 0.26, 0.42, '#ff4b3a', 0, 0.06, 0.18, C);
+    box(0.12, 0.12, 0.18, '#ffd23f', 0, 0.06, 0.42, C, false); // pincer tip
+  }
+  for (let l = -1; l <= 1; l++) for (const sx of [-0.48, 0.48]) box(0.28, 0.08, 0.08, '#c4241c', sx, 0.1, l * 0.2, crab);
+
+  // Water splash cubes around Duck when bathing!
+  const splashes = [];
+  for (let i = 0; i < 12; i++) splashes.push(box(0.18, 0.18, 0.18, i % 2 ? '#c4f8ff' : '#ffffff', 0, -9, 0, scene, false));
+  // Yellow feathers exploding when Crab pinches Duck at 92.66s!
+  const duckFeathers = [];
+  const dfr = rng(99);
+  for (let i = 0; i < 16; i++) duckFeathers.push({ m: box(0.18, 0.08, 0.05, i % 2 ? '#ffe347' : '#ffffff', 0, -9, 0, scene, false), vx: (dfr() - 0.5) * 4.5, vy: 2.2 + dfr() * 2.8, vz: (dfr() - 0.5) * 3.0 });
+
+  // SET 2 (x = 40): NEON FLOATING PARADE BOAT (เรือแห่คลองจ๊าบ / รถแห่ลอยน้ำ!)
+  const boat = grp(scene, BX, 0.12, 0);
+  box(7.8, 0.72, 4.4, '#24184a', 0, 0.28, 0, boat); // deep neon hull
+  box(8.1, 0.16, 4.6, '#ff4fa3', 0, 0.66, 0, boat, false); // hot pink neon deck trim
+  box(7.4, 0.12, 4.0, '#3a2b6e', 0, 0.76, 0, boat); // dance floor
+  // Raised upper stage for DJ Gor Gai
+  box(3.4, 0.7, 1.8, '#1a1238', 0, 1.05, -1.1, boat);
+  box(3.5, 0.1, 1.9, '#7ff2ff', 0, 1.42, -1.1, boat, false);
+  // Glowing Thai Parade Boat front sign ("รถแห่คลองจ๊าบ")
+  const bSign = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 0.72), tmat(textTex(SC.boat_sign || 'รถแห่คลองจ๊าบ', { w: 420, h: 72, bg: '#1a1038', fg: '#ffd23f', border: '#ff4fa3', size: 46 })));
+  bSign.position.set(0, 0.34, 2.24); boat.add(bSign);
+  // Pulsing Bass Speaker Towers left & right!
+  const speakers = [];
+  for (const sx of [-2.95, 2.95]) {
+    const sp = grp(boat, sx, 0.8, -0.6);
+    box(1.35, 2.9, 1.2, '#1d172c', 0, 1.45, 0, sp);
+    for (const sy of [0.75, 1.95]) {
+      const cone = box(0.95, 0.95, 0.12, '#352b4f', 0, sy, 0.62, sp);
+      box(0.45, 0.45, 0.16, '#ffd23f', 0, sy, 0.64, sp, false);
+      speakers.push(cone);
+    }
+    box(1.4, 0.12, 1.24, '#20c4b4', 0, 2.95, 0, sp, false);
+  }
+  // Thai temple-fair colorful flags (ธงราวงานวัด) strung overhead across the parade boat!
+  for (const sx of [-3.6, 3.6]) box(0.14, 4.6, 0.14, '#ffd23f', sx, 2.5, -1.2, boat);
+  const flagCols = ['#ff4fa3', '#ffd23f', '#20c4b4', '#ff6b3d', '#8de06a', '#7ff2ff'];
+  for (let i = 0; i <= 14; i++) {
+    const fx = -3.4 + (6.8 * i) / 14, fy = 4.65 - 0.55 * (1 - (fx / 3.4) ** 2);
+    box(0.32, 0.38, 0.05, flagCols[i % flagCols.length], fx, fy, -1.2, boat, false);
+  }
+  // Background palms & temples framing Set 2 canal
+  makePalm(BX - 8.5, -8.5, 1.2); makePalm(BX + 8.5, -8.5, 1.2);
+  makeStiltHouse(BX - 7.5, -10.5, '#9e623c', '#c94932', null);
+  makeStiltHouse(BX + 7.5, -10.5, '#b56e3f', '#d45836', null);
+  // Party fireworks bursts above Set 2
+  const fw = []; const fwr = rng(55);
+  for (let b = 0; b < 3; b++) for (let q = 0; q < 10; q++) {
+    fw.push({ m: box(0.18, 0.18, 0.18, flagCols[q % flagCols.length], 0, -9, 0, scene, false), b, dir: [fwr() - 0.5, fwr() * 0.8 + 0.25, fwr() - 0.5] });
+  }
+
+  // Pink/gold flash cut right on the 54.81s Drop (Set 1 -> Set 2)!
+  window.ytFlash = (t) => {
+    const d = Math.abs(t - T_DROP);
+    if (d < 0.28) return (1 - d / 0.28) * 0.92;
+    const d2 = Math.abs(t - T_PINCH);
+    if (d2 < 0.2) return (1 - d2 / 0.2) * 0.65;
+    return 0;
+  };
+
+  // Dynamic 6-beat Camera Choreography!
+  window.cdCam = (t) => {
+    if (COVER) return { p: [0.0, 2.45, 8.6], l: [0.1, 1.65, -0.3], fov: 44 };
+    if (t < 13.4) { // Beat 1: Tropical Thai canal wide dolly -> Cool Duck strutting on pier!
+      const u = clamp(t / 13.4);
+      return { p: [lerp(-1.2, 0.3, u), lerp(2.8, 2.2, u), lerp(10.0, 7.6, u)], l: [lerp(-0.5, 0.0, u), 1.6, -0.3], fov: 43 };
+    }
+    if (t < 26.0) { // Beat 2: Hook — Duck splashes in canal, clams/fish/crabs pop up!
+      const u = clamp((t - 13.4) / 12.6);
+      const a = lerp(-0.45, 0.55, u);
+      return { p: [Math.sin(a) * 7.8, 2.25, Math.cos(a) * 7.8], l: [0, 1.35, 0.3], fov: 42 };
+    }
+    if (t < 29.15) return { p: [-0.2, 1.9, 5.2], l: [-0.2, 1.55, 0.6], fov: 38 }; // Rap line 1: No pants, only shades!
+    if (t < 32.3) return { p: [-1.1, 1.85, 5.4], l: [-0.4, 1.35, 0.8], fov: 40 }; // Rap line 2: Staring at clam -> fish jumps!
+    if (t < 35.45) return { p: [1.3, 1.95, 5.8], l: [0.2, 1.25, 0.6], fov: 40 };  // Rap line 3: Crab sneaking behind!
+    if (t < 38.52) return { p: [-2.1, 2.2, 4.4], l: [-2.2, 1.9, -1.6], fov: 42 }; // Rap line 4: Pier girls screaming with hearts!
+    if (t < T_DROP) { // "GOR GAI ON THE DECKS!" rapid zoom into DJ Gor Gai before flash cut!
+      const u = clamp((t - 38.52) / Math.max(0.1, T_DROP - 38.52));
+      return { p: [1.9 + Math.sin(t * 28) * 0.08 * u, 2.1, lerp(5.6, 3.6, u)], l: [1.9, 1.65, -0.3], fov: 37 };
+    }
+    if (t < T_PINCH) { // SET 2 (x = 40): Neon Floating Parade Boat Party — wide hero orbit then Cool Duck + DJ Gor Gai side-by-side!
+      const dt = t - T_DROP;
+      const seg = Math.floor(dt / (BAR * 2)) % 4;
+      const u = (dt % (BAR * 2)) / (BAR * 2);
+      if (seg === 0) { const a = lerp(-0.48, 0.48, u); return { p: [BX + Math.sin(a) * 9.8, 2.8, Math.cos(a) * 9.8], l: [BX, 2.0, 0], fov: 44 }; }
+      if (seg === 1) return { p: [BX - 0.5 + lerp(-0.8, 0.8, u), 2.2, 7.6], l: [BX - 0.2, 1.85, 0.5], fov: 42 }; // Cool Duck + DJ Gor Gai side-by-side!
+      if (seg === 2) return { p: [BX + 0.9 + lerp(0.8, -0.8, u), 3.1, 6.8], l: [BX + 0.8, 2.35, -0.9], fov: 41 }; // DJ Gor Gai upper deck!
+      return { p: [BX + Math.sin(u * Math.PI) * 2.2, lerp(2.4, 3.7, u), lerp(10.6, 8.8, u)], l: [BX, 2.1, 0], fov: 45 }; // Grand festival crane!
+    }
+    // BEAT 6 PAYOFF (Crab Butt-Pinch — aim camera higher so Duck + Boat sit in lower 65%, ZERO subtitle overlap!)
+    const u = clamp((t - T_PINCH) / Math.max(0.1, S.duration - T_PINCH));
+    return { p: [BX - 0.5 + Math.sin(t * 36) * 0.1, 2.6, lerp(10.2, 10.9, u)], l: [BX - 0.25, 2.75, 0.3], fov: 45 };
+  };
+
+  // Master Animation Loop for Cool Duck 2-Set World
+  animHooks.push((t, bt, g) => {
+    const cov = typeof COVER !== 'undefined' && COVER;
+    const inSet2 = !cov && t >= T_DROP;
+    const pinched = !cov && t >= T_PINCH;
+    const bS = Math.sin(bt * Math.PI * 2), bA = Math.abs(bS);
+
+    // Animate canal water ripples & bobbing lotuses + longtail boat
+    waterTex.offset.set(t * 0.06, t * 0.03);
+    lotuses.forEach((lg, i) => { lg.position.y = 0.04 + Math.sin(t * 2.2 + i) * 0.03; lg.rotation.y = Math.sin(t + i) * 0.15; });
+    ltBoat.position.y = 0.14 + Math.sin(t * 2.0) * 0.06; ltBoat.rotation.z = Math.sin(t * 1.6) * 0.05;
+    boat.position.y = 0.12 + Math.sin(t * 2.4) * 0.06; boat.rotation.z = Math.sin(t * 1.8) * 0.025;
+    speakers.forEach((cone) => { cone.scale.set(1 + bA * 0.16 * g, 1 + bA * 0.16 * g, 1); });
+
+    // Relocate DJ Gor Gai + Decks cleanly between Set 1 raft and Set 2 Parade Boat upper stage (offset right so Duck never blocks DJ!)
+    if (inSet2) {
+      DJ.root.position.set(BX + 0.95, 1.48, -1.2); decks.root.position.set(BX + 0.95, 1.48, -0.58);
+    } else {
+      DJ.root.position.set(1.9, 0.22, -0.58); decks.root.position.set(1.9, 0.22, 0.06);
+    }
+    djRaft.position.y = 0.08 + Math.sin(t * 2.6) * 0.04;
+
+    // Cool Duck positioning, Sai-Yor dance, mouth lip-sync & Crab Pinch rocket jump!
+    const mouthOpen = cov ? 0.35 : venv(t);
+    duck.jaw.rotation.x = mouthOpen * 0.48;
+    duck.shades.position.y = 0.44 - (t > 1.5 && t < 4.5 ? 0.04 : 0);
+    duck.tail.rotation.y = Math.sin(bt * Math.PI * 4) * 0.45;
+    if (cov) {
+      duck.root.position.set(-0.95, 0.15, 0.85); duck.root.rotation.set(0, 0.28, 0);
+      duck.armR.rotation.x = -1.2; duck.armL.rotation.x = -0.35; duck.armL.rotation.z = -0.35;
+    } else if (!inSet2) {
+      // Set 1: struts on pier (0..13.4s) -> splashes & dances in canal water (13.4..41.68s)!
+      const inWater = t >= 13.4;
+      const diveU = clamp((t - 13.0) / 0.6);
+      const dx = inWater ? lerp(-1.2, -0.15, clamp((t - 13.4) / 2.0)) : lerp(-2.2, -1.2, clamp(t / 12.8));
+      const dy = inWater ? (0.02 + bA * 0.22 * g) : (1.02 + bA * 0.14 * g + Math.sin(diveU * Math.PI) * 0.6);
+      const dz = inWater ? 0.7 : lerp(-1.2, -0.4, clamp(t / 12.8));
+      duck.root.position.set(dx, dy, dz);
+      duck.root.rotation.y = (t >= 29.15 && t < 32.3) ? Math.sin(t * 8) * 0.5 : (0.18 + Math.sin(bt * Math.PI) * 0.18);
+      duck.hips.position.y = 0.56 - bA * 0.1 * g;
+      duck.armR.rotation.x = -1.25 - bA * 0.35; duck.armL.rotation.x = -0.5 + bS * 0.55;
+      duck.legL.rotation.x = bS * 0.45; duck.legR.rotation.x = -bS * 0.45;
+    } else if (!pinched) {
+      // Set 2: Offset slightly left on Parade Boat prow so DJ Gor Gai shines right beside him!
+      duck.root.position.set(BX - 0.95, 0.82 + bA * 0.26, 0.95);
+      duck.root.rotation.set(0, 0.18 + Math.sin(bt * Math.PI) * 0.28, Math.sin(bt * Math.PI * 2) * 0.08);
+      duck.hips.position.y = 0.56 - bA * 0.14;
+      duck.armR.rotation.x = -1.4 - bA * 0.45; duck.armL.rotation.x = -1.1 + bS * 0.7;
+      duck.legL.rotation.x = bS * 0.65; duck.legR.rotation.x = -bS * 0.65;
+    } else {
+      // PAYOFF: CRAB PINCHES DUCK'S BUTT — Duck hops up flapping wildly (shades stay cleanly below subtitle box!)
+      const pu = clamp((t - T_PINCH) / 2.6);
+      duck.root.position.set(BX - 0.9 + Math.sin(t * 24) * 0.15, 0.85 + Math.sin(Math.min(1, pu * 1.25) * Math.PI) * 0.52, 0.95);
+      duck.root.rotation.set(-0.22, 0.35 + Math.sin(t * 14) * 0.35, Math.sin(t * 18) * 0.2);
+      duck.armL.rotation.x = -2.8 + Math.sin(t * 32) * 0.5; duck.armR.rotation.x = -2.8 - Math.sin(t * 32) * 0.5;
+    }
+
+    // Splashes when bathing in Set 1 canal!
+    const splashOn = !cov && !inSet2 && t >= 13.4;
+    splashes.forEach((sp, i) => {
+      sp.visible = splashOn;
+      if (!splashOn) return;
+      const ph = ((t * 2.2 + i * 0.27) % 1);
+      const ang = i * 0.55 + t;
+      sp.position.set(duck.root.position.x + Math.cos(ang) * (0.45 + ph * 0.75), 0.08 + Math.sin(ph * Math.PI) * 0.65, duck.root.position.z + Math.sin(ang) * (0.45 + ph * 0.75));
+      sp.scale.setScalar(1 - ph * 0.6);
+    });
+
+    // Pink Clam (หอย), Leaping Fish (ปลา), Red Crab (ปู)
+    if (cov) {
+      clam.position.set(-2.35, 0.1, 1.35); clam.rotation.y = 0.45; clamTop.rotation.x = -0.6;
+      fish.position.set(0.5, 0.85, 1.9); fish.rotation.set(0, -0.3, 0.35);
+      crab.position.set(1.65, 0.1, 1.45); crab.rotation.y = -0.45; clawL.rotation.x = clawR.rotation.x = -0.5;
+    } else if (!inSet2) {
+      const clamPop = t >= 16.5 ? 1 : 0;
+      clam.position.set(-1.55, clamPop ? (0.06 + bA * 0.16) : -0.9, 1.45);
+      clam.rotation.y = 0.5 + Math.sin(bt * Math.PI) * 0.2;
+      clamTop.rotation.x = -0.15 - 0.65 * bA;
+      const fph = (t * 0.65) % 1;
+      const fishOn = t >= 17.0;
+      fish.visible = fishOn;
+      fish.position.set(lerp(-2.4, 2.2, fph), -0.35 + Math.sin(fph * Math.PI) * 1.9, 1.65);
+      fish.rotation.z = (0.5 - fph) * 1.3;
+      const crabSneak = clamp((t - 26.0) / 14.0);
+      crab.position.set(lerp(1.9, 0.55, crabSneak), 0.06 + bA * 0.1, lerp(1.5, 0.9, crabSneak));
+      crab.rotation.y = -0.7;
+      clawL.rotation.x = -0.3 - 0.55 * bA; clawR.rotation.x = -0.3 - 0.55 * Math.abs(Math.cos(bt * Math.PI * 2));
+    } else {
+      clam.position.set(BX - 2.3, 0.82 + bA * 0.22, 1.2); clam.rotation.y = 0.35; clamTop.rotation.x = -0.15 - 0.7 * bA;
+      fish.visible = true;
+      const fph = (t * 0.9) % 1;
+      fish.position.set(BX + lerp(-3.6, 3.6, fph), 0.4 + Math.sin(fph * Math.PI) * 2.4, 2.6);
+      fish.rotation.z = (0.5 - fph) * 1.4;
+      if (!pinched) {
+        crab.position.set(BX + 2.1, 0.82 + bA * 0.24, 1.2); crab.rotation.y = -0.45;
+        clawL.rotation.x = -0.6 - 0.5 * bA; clawR.rotation.x = -0.6 - 0.5 * bA;
+      } else {
+        // Crab visibly clamped onto Cool Duck's side/tail!
+        crab.position.set(duck.root.position.x + 0.65, duck.root.position.y + 0.25, duck.root.position.z - 0.1);
+        crab.rotation.set(0.2, -0.8, Math.sin(t * 28) * 0.25);
+        clawL.rotation.x = clawR.rotation.x = -0.9;
+      }
+    }
+
+    // Pier girls cheering + pixel hearts during verse!
+    for (const G of [girl1, girl2]) {
+      G.armL.rotation.x = -2.3 + bS * 0.5; G.armR.rotation.x = -2.3 - bS * 0.5;
+      G.hips.position.y = 0.82 + bA * 0.1 * g;
+    }
+    const heartsOn = !cov && !inSet2 && t >= 34.5 && t < 39.0;
+    hearts.forEach((h, i) => {
+      h.visible = heartsOn;
+      if (!heartsOn) return;
+      const ph = ((t * 0.9 + i * 0.18) % 1);
+      h.position.set(-2.2 + (i - 2.5) * 0.38, 2.3 + ph * 1.4, -1.6 + Math.sin(t * 4 + i) * 0.2);
+      h.rotation.y = t * 3 + i;
+    });
+
+    // Yellow duck feathers burst on Crab Pinch!
+    duckFeathers.forEach((f, i) => {
+      f.m.visible = pinched;
+      if (!pinched) return;
+      const dt = Math.max(0, t - T_PINCH - (i % 4) * 0.05);
+      f.m.position.set(BX + f.vx * dt, 1.8 + f.vy * dt - 2.4 * dt * dt, 0.8 + f.vz * dt);
+      f.m.rotation.set(dt * 8, dt * 6, dt * 4);
+    });
+
+    // Fireworks in Set 2 dusk sky (burst right after Drop flash cut!)
+    fw.forEach((sp) => {
+      const on = inSet2 && t >= T_DROP + 0.25;
+      if (!on) { sp.m.visible = false; return; }
+      const ph = ((t - T_DROP) / (BAR * 2) + sp.b / 3) % 1;
+      sp.m.visible = ph < 0.65;
+      const e = ph / 0.65;
+      sp.m.position.set(BX + (sp.b - 1) * 3.0 + sp.dir[0] * e * 3.2, 4.5 + sp.dir[1] * e * 2.4 - e * e * 0.9, -2.5 + sp.dir[2] * e * 2.0);
+      sp.m.scale.setScalar(1 - e * 0.65);
+    });
+  });
+} else if (THEME === 'clam-bear') {
   // Giant snapping voxel Clam (หอยยายมี) chasing a panicked voxel Bear (หมียายมอย) around DJ Gor Gai's booth!
   const R = 2.65;
   const ringTex = canvasTex(256, 256, (g) => {
@@ -382,6 +794,230 @@ if (THEME === 'clam-bear') {
       c.root.position.y = y; c.armL.rotation.x = aL2; c.armR.rotation.x = aR2;
     };
     granny(gMii, true); granny(gMoi, false);
+  });
+} else if (THEME === 'bear-pig') {
+  // หมีมีสองหู หมูมีสองหูเหมือนหมี: bear shows off its ears -> pig steals the look -> "หมูมีสองหมี" pops two tiny bears out of the pig's head
+  const addEars = (parent, col, inner, s = 1, x = 0.28, y = 0.74) => [-1, 1].map((sx) => {
+    const e = grp(parent, sx * x, y, 0); e.scale.setScalar(s);
+    box(0.24, 0.24, 0.14, col, 0, 0, 0, e); box(0.12, 0.12, 0.04, inner, 0, 0, 0.08, e, false);
+    return e;
+  });
+  const bear = makeChar({ skin: '#8a5232', shirt: '#8a5232', pants: '#74442a', shoes: '#4a2b19', hair: '#8a5232', headS: 0.74 });
+  const bearEars = addEars(bear.head, '#8a5232', '#e0ac80', 1.15);
+  box(0.34, 0.23, 0.18, '#e0ac80', 0, 0.23, 0.37, bear.head); box(0.13, 0.09, 0.06, '#1d1726', 0, 0.3, 0.47, bear.head, false);
+  box(0.46, 0.5, 0.04, '#e0ac80', 0, 0.38, 0.22, bear.hips, false);
+  const pig = makeChar({ skin: '#ff9ec0', shirt: '#ff9ec0', pants: '#f2809f', shoes: '#b8506e', hair: '#ff9ec0', headS: 0.74 });
+  box(0.34, 0.25, 0.14, '#f26c96', 0, 0.25, 0.38, pig.head);
+  for (const sx of [-0.08, 0.08]) box(0.06, 0.1, 0.03, '#7a2440', sx, 0.25, 0.46, pig.head, false);
+  const pigEars = [-1, 1].map((sx) => { const e = box(0.16, 0.2, 0.08, '#f26c96', sx * 0.36, 0.66, 0.06, pig.head); e.rotation.z = -sx * 0.7; return e; });
+  const fake = addEars(pig.head, '#8a5232', '#e0ac80', 1.15, 0.24, 0.8); // the stolen bear ears
+  // the two tiny bears of the fail line
+  const mini = [-1, 1].map((sx) => {
+    const m = grp(pig.head, sx * 0.3, 0.76, 0);
+    box(0.24, 0.24, 0.18, '#8a5232', 0, 0.12, 0, m); box(0.28, 0.24, 0.22, '#8a5232', 0, 0.36, 0, m);
+    addEars(m, '#8a5232', '#e0ac80', 0.45, 0.12, 0.5);
+    box(0.12, 0.08, 0.04, '#e0ac80', 0, 0.32, 0.12, m, false);
+    for (const ex of [-0.07, 0.07]) box(0.04, 0.05, 0.02, '#1d1726', ex, 0.42, 0.115, m, false);
+    return { g: m, sx, arms: [-1, 1].map((a) => { const h = grp(m, a * 0.14, 0.2, 0); box(0.08, 0.2, 0.08, '#8a5232', a * 0.03, -0.06, 0, h); return { h, a }; }) };
+  });
+  // ear confetti for the party
+  const er = rng(33), rain = [];
+  for (let i = 0; i < 26; i++) {
+    const e = grp(scene, 0, -9, 0); const pink = i % 2;
+    box(0.2, 0.2, 0.08, pink ? '#ff9ec0' : '#8a5232', 0, 0, 0, e, false); box(0.1, 0.1, 0.03, pink ? '#f26c96' : '#e0ac80', 0, 0, 0.05, e, false);
+    rain.push({ g: e, x: (er() - 0.5) * 6.4, z: -1.6 + er() * 3.2, ph: er(), sp: 0.22 + er() * 0.18 });
+  }
+
+  const card = (id) => S.cards.find((c) => c.id === id);
+  const TQ0 = card('G0') ? card('G0').t0 : 16, TSTEAL = card('G5') ? card('G5').t0 : 21.7;
+  const TB0 = (S.lines.find((l) => l.id === 'C0') || { t0: 28.4 }).t0, TD = S.drop_t ?? 56.3, TF = S.fail ? S.fail[0] : 64.1;
+  const sm = (x) => x * x * (3 - 2 * x);
+  window.bpCam = (t) => {
+    const sh = (S.shots || []).find((x) => t >= x.t0 && t < x.t1); if (!sh) return null;
+    const u = clamp((t - sh.t0) / Math.max(0.01, sh.t1 - sh.t0)), k = S.shots.indexOf(sh);
+    if (t >= TF - 0.2 && t < TF + 3.4) { const v = clamp((t - TF + 0.2) / 3.6); return { p: [lerp(0.5, 1.0, v), 2.2, lerp(8.2, 7.2, v)], l: [1.0, 2.6, 0.8], fov: 40 }; }
+    if (t >= TQ0 && t < TB0) {
+      const on = (id) => { const c = card(id); return c && t >= c.t0 && t < c.t1; };
+      if (on('G0') || on('G3')) return { p: [-0.5, 2.2, 8.0], l: [-0.95, 2.45, 0.8], fov: 40 };
+      if (on('G4') || (t >= TSTEAL && t < TSTEAL + 1.8)) return { p: [0.5, 2.2, 8.0], l: [0.95, 2.45, 0.8], fov: 40 };
+      return { p: [lerp(-0.4, 0.4, u), 2.35, 9.2], l: [0, 1.6, 0.4], fov: 40 };
+    }
+    if (sh.name === 'S10_drop_orbit') return { p: [Math.sin(lerp(-0.45, 0.45, u)) * 9.6, 3.1, Math.cos(lerp(-0.45, 0.45, u)) * 9.6], l: [0, 1.35, 0.4], fov: 42 };
+    const alt = k % 3;
+    if (alt === 0) return { p: [lerp(-0.6, 0.6, u), 2.3, lerp(9.6, 8.8, u)], l: [0, 1.55, 0.4], fov: 40 };
+    if (alt === 1) return { p: [lerp(1.8, 1.0, u), 1.6, lerp(9.0, 8.4, u)], l: [0, 1.6, 0.4], fov: 42 };
+    return { p: [lerp(-1.8, -1.0, u), 3.0, lerp(9.2, 8.6, u)], l: [0, 1.35, 0.4], fov: 40 };
+  };
+
+  animHooks.push((t, bt, g) => {
+    const bS = Math.sin(bt * Math.PI * 2), bA = Math.abs(bS);
+    const cardU = (id) => { const c = card(id); return c && t >= c.t0 && t < c.t1 ? (t - c.t0) / (c.t1 - c.t0) : -1; };
+    const hop = (u, h = 0.45) => (u < 0 ? 0 : Math.abs(Math.sin(u * Math.PI * 2)) * h);
+    const cov = COVER;
+    const stolen = cov || (t >= TSTEAL && t < TF), popped = !cov && t >= TF;
+    // bear: show-off stance, hands to ears
+    let bx = -1.35, bz = 0.85, byaw = 0.3, by = bA * 0.14 * g, baL = -2.5 + bS * 0.3, baR = -0.2 - bS * 0.3, bhz = 0, legs = bS * 0.4 * g;
+    let px = 1.35, pz = 0.85, pyaw = -0.3, py = bA * 0.14 * g, paL = -0.2 + bS * 0.3, paR = -0.2 - bS * 0.3, phz = 0, earS = 1.15;
+    if (t >= TQ0 - 0.3 && t < TB0) {
+      by = 0; py = 0; legs = 0; baL = baR = paL = paR = -0.15;
+      const g0 = cardU('G0'), g1 = cardU('G1'), g2 = cardU('G2'), g3 = cardU('G3'), g4 = cardU('G4');
+      if (g0 >= 0) { by = hop(g0); baL = baR = -2.7; }
+      if (g1 >= 0) { by = hop(g1, 0.3); baR = -1.55; }
+      if (g2 >= 0) { baL = baR = -2.9; }
+      if (g3 >= 0) { earS = 1.15 + 0.75 * Math.abs(Math.sin(g3 * Math.PI * 3)); baL = baR = -2.6; }
+      if (g4 >= 0) { py = hop(g4); paL = paR = -2.7; }
+      if (t >= TSTEAL + 0.4) { paL = paR = -2.5 + bS * 0.3; phz = Math.sin(t * 6) * 0.14; py = bA * 0.18; byaw = 1.0; baL = -1.5; bhz = -0.12; }
+    } else if (t >= TB0 && t < TD) {
+      // copycat: pig repeats the bear's moves half a beat late, then the bear gets cross
+      const move = (b) => { const s = Math.floor(b / 2) % 3, w = Math.sin(b * Math.PI * 2); return s === 0 ? [-2.6 + w * 0.5, -2.6 - w * 0.5, 0] : s === 1 ? [-1.5, -1.5, w * 0.22] : [-2.8, -0.2, -w * 0.18]; };
+      const cross = (S.lines.find((l) => l.id === 'C3') || { t0: 38.4 }).t0;
+      [baL, baR, bhz] = move(bt); [paL, paR, phz] = move(bt - 0.5);
+      if (t >= cross) {
+        const sway = Math.sin((t - cross) * 1.7) * 0.5 * sm(clamp(t - cross));
+        bx += sway; px += sway; byaw = 0.9; pyaw = 0.5; baL = -1.6 + bS * 0.3; baR = -1.6 - bS * 0.3; legs = bS * 0.9 * g;
+        earS = 1.15 + 0.2 * bA;
+      }
+    } else if (t >= TD) {
+      baL = -2.6 + bS * 0.7; baR = -2.6 - bS * 0.7; paL = -2.6 - bS * 0.7; paR = -2.6 + bS * 0.7;
+      bhz = bS * 0.16; phz = -bS * 0.16; byaw = 0.3 + Math.sin(bt * Math.PI) * 0.35; pyaw = -byaw; by = py = bA * 0.3 * g;
+      if (t >= TF && t < TF + 1.6) { baL = baR = -2.9; paL = paR = -2.0 + Math.sin(t * 22) * 0.5; by = Math.abs(Math.sin((t - TF) * 6)) * 0.35; py = 0; pyaw = 0; phz = Math.sin(t * 19) * 0.1; }
+    }
+    if (cov) { by = py = 0.05; baL = -2.6; baR = -0.4; paL = -0.4; paR = -2.6; byaw = 0.25; pyaw = -0.25; }
+    bear.root.position.set(bx, by, bz); bear.root.rotation.y = byaw; bear.armL.rotation.x = baL; bear.armR.rotation.x = baR; bear.head.rotation.z = bhz; bear.legL.rotation.x = legs; bear.legR.rotation.x = -legs;
+    pig.root.position.set(px, py, pz); pig.root.rotation.y = pyaw; pig.armL.rotation.x = paL; pig.armR.rotation.x = paR; pig.head.rotation.z = phz; pig.legL.rotation.x = -legs; pig.legR.rotation.x = legs;
+    bearEars.forEach((e) => e.scale.setScalar(earS));
+    const drop = sm(clamp((t - TSTEAL) / 0.45));
+    pigEars.forEach((e) => { e.visible = !popped; });
+    fake.forEach((e) => { e.visible = stolen; e.position.y = cov ? 0.8 : 0.8 + (1 - drop) * 2.2; e.scale.setScalar(1.15); });
+    mini.forEach((m) => {
+      m.g.visible = popped; if (!popped) return;
+      const pu = clamp((t - TF) / 0.45), s = pu * (1 + 0.35 * Math.sin(pu * Math.PI));
+      m.g.scale.setScalar(Math.max(0.01, s) * 1.15); m.g.position.y = 0.76 + Math.abs(Math.sin(bt * Math.PI + m.sx)) * 0.08;
+      m.arms.forEach(({ h, a }) => { h.rotation.z = a * (1.9 + Math.sin(t * 9 + a * m.sx) * 0.6); });
+    });
+    rain.forEach((r) => {
+      const on = !cov && t >= TD; r.g.visible = on; if (!on) return;
+      const y = 5.2 - (((t - TD) * r.sp + r.ph) % 1) * 5.2;
+      r.g.position.set(r.x, y, r.z); r.g.rotation.set(0, t * 2 + r.ph * 6, Math.sin(t * 3 + r.ph * 9) * 0.5);
+    });
+  });
+} else if (THEME === 'giraffe-art') {
+  // 내가 그린 기린 그림: a painting duel on the savanna; the badly drawn giraffe gets up, the live model ties its neck in a knot
+  const grass = canvasTex(256, 256, (g, w, h) => {
+    g.fillStyle = '#c9a24a'; g.fillRect(0, 0, w, h); const r = rng(8);
+    for (let i = 0; i < 900; i++) { g.fillStyle = ['#b58e3a', '#d9b65c', '#9da04a'][i % 3]; g.fillRect(Math.floor(r() * w), Math.floor(r() * h), 4, 6); }
+  }, [28, 28], true);
+  const gnd = new THREE.Mesh(new THREE.PlaneGeometry(140, 140), new THREE.MeshLambertMaterial({ map: grass })); gnd.rotation.x = -Math.PI / 2; gnd.receiveShadow = true; scene.add(gnd);
+  const acacia = (x, z, s) => { const a = grp(scene, x, 0, z); a.scale.setScalar(s);
+    box(0.35, 3.0, 0.35, '#7a4e2c', 0, 1.5, 0, a); const b = box(0.2, 1.4, 0.2, '#7a4e2c', 0.55, 2.9, 0, a); b.rotation.z = -0.8;
+    box(3.4, 0.45, 2.2, '#5f8f3a', 0.2, 3.55, 0, a); box(2.2, 0.4, 1.6, '#74a845', -0.2, 3.95, 0, a); };
+  [[-5.5, -9, 1.2], [5.2, -12, 1.5], [-9, -18, 1.8], [10, -22, 2], [1.5, -26, 1.6]].forEach(([x, z, s]) => acacia(x, z, s));
+  for (const [x, z, w, h, c] of [[-16, -42, 22, 6, '#b8737f'], [6, -46, 26, 9, '#9c6a8c'], [24, -40, 18, 5, '#c58a72']]) { box(w, h * 0.55, 3, c, x, h * 0.27, z, scene, false); box(w * 0.55, h * 0.45, 3, c, x, h * 0.75, z, scene, false); }
+  const tr = rng(41);
+  for (let i = 0; i < 70; i++) { const x = (tr() - 0.5) * 16, z = -7 + tr() * 12; if (Math.abs(x) < 2.4 && z > -1.5) continue; box(0.07, 0.18 + tr() * 0.2, 0.07, i % 2 ? '#8f9a3e' : '#b7913a', x, 0.12, z, scene, false); }
+
+  // ---- the two paintings
+  const giraffePic = (good) => canvasTex(256, 320, (g, w, h) => {
+    g.fillStyle = good ? '#9fd8f0' : '#f7f3e6'; g.fillRect(0, 0, w, h);
+    const px = (x, y, wd, ht, c) => { g.fillStyle = c; g.fillRect(x, y, wd, ht); };
+    if (good) { px(0, 262, w, 58, '#c9a24a'); px(178, 30, 40, 40, '#ffe066');
+      for (const x of [62, 90, 132, 160]) px(x, 205, 18, 70, '#e8a53a');
+      px(55, 160, 130, 58, '#ffc24a'); px(140, 60, 34, 112, '#ffc24a'); px(132, 34, 68, 40, '#ffc24a'); px(184, 52, 30, 22, '#ffe0a0');
+      px(142, 16, 7, 20, '#7a4a1e'); px(164, 16, 7, 20, '#7a4a1e'); px(160, 44, 9, 9, '#2a1a10');
+      for (const [x, y] of [[70, 170], [105, 188], [148, 170], [148, 135], [150, 98], [155, 72], [95, 165]]) px(x, y, 18, 16, '#8a5220');
+    } else {
+      g.strokeStyle = '#2a1c3a'; g.lineWidth = 8; g.lineCap = 'round';
+      const L = (pts, c) => { g.strokeStyle = c || '#2a1c3a'; g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke(); };
+      L([[60, 190], [150, 172], [172, 225], [72, 240], [60, 190]], '#e07a20'); L([[140, 175], [96, 130], [160, 100], [118, 62]], '#e07a20');
+      L([[118, 62], [180, 40], [196, 86], [126, 92], [118, 62]], '#e07a20');
+      for (const x of [78, 100, 130, 160]) L([[x, 234], [x + (x % 3) * 9 - 8, 292]]);
+      L([[146, 56], [148, 60]]); L([[170, 66], [184, 56]]); L([[140, 80], [170, 86], [182, 74]], '#c0303a');
+      g.fillStyle = '#c0303a'; g.font = '700 46px Kanit'; g.fillText('?', 26, 70);
+    }
+  }, [1, 1]);
+  const easel = (good, x) => {
+    const e = grp(scene, x, 0, 1.15); e.rotation.y = x < 0 ? 0.22 : -0.22;
+    for (const sx of [-0.4, 0.4]) { const l = box(0.07, 1.5, 0.07, '#8a5a30', sx, 0.7, 0, e); l.rotation.z = sx * 0.22; }
+    box(0.98, 1.2, 0.07, '#8a5a30', 0, 1.27, 0.02, e);
+    const pic = new THREE.Mesh(new THREE.PlaneGeometry(0.86, 1.08), tmat(giraffePic(good))); pic.position.set(0, 1.27, 0.065); e.add(pic);
+    return e;
+  };
+  const easelA = easel(true, -1.3), easelB = easel(false, 1.3);
+
+  // ---- the two painters
+  const painter = (shirt, beret, x) => { const c = makeChar({ shirt, pants: '#3a3250', hair: '#1d1424', skin: '#e8b890' });
+    box(0.72, 0.13, 0.66, beret, 0.04, 0.71, 0, c.head); box(0.1, 0.1, 0.1, beret, 0.04, 0.82, 0, c.head);
+    box(0.05, 0.05, 0.42, '#c8955a', 0, -0.02, 0.2, c.handR); box(0.09, 0.09, 0.1, beret, 0, -0.02, 0.44, c.handR);
+    c.root.position.set(x, 0, -0.25); c.root.rotation.y = x < 0 ? 0.3 : -0.3; return c; };
+  const me = painter('#ff6fae', '#e8423a', -1.75), you = painter('#20c4b4', '#3d5aa8', 1.75);
+
+  // ---- giraffes: the live model (neck is a chain, so it can tie a knot) and the wonky one from the bad painting
+  const giraffe = (s, col, spot) => {
+    const root = grp(scene); root.scale.setScalar(s);
+    box(1.3, 0.75, 0.7, col, 0, 1.25, 0, root);
+    for (const x of [-0.45, 0.45]) for (const z of [-0.2, 0.2]) { box(0.2, 0.9, 0.2, col, x, 0.45, z, root); box(0.22, 0.14, 0.22, spot, x, 0.07, z, root); }
+    for (const [x, y] of [[-0.35, 1.35], [0.15, 1.15], [0.42, 1.42]]) box(0.24, 0.2, 0.04, spot, x, y, 0.37, root, false);
+    const neck = []; for (let i = 0; i < 27; i++) { const n = grp(root, 0, 0, 0.008 * i); box(0.34, 0.34, 0.34, col, 0, 0, 0, n); if (i % 4 === 2) box(0.16, 0.16, 0.04, spot, 0, 0, 0.19, n, false); neck.push(n); }
+    const head = grp(root, 0, 0, 0.3);
+    box(0.66, 0.46, 0.5, col, 0.08, 0, 0, head); box(0.34, 0.28, 0.42, '#ffe0a0', 0.48, -0.08, 0, head);
+    for (const x of [-0.1, 0.18]) { box(0.08, 0.26, 0.08, spot, x, 0.34, 0, head); box(0.13, 0.11, 0.13, '#3a2210', x, 0.5, 0, head); }
+    for (const x of [-0.02, 0.26]) { box(0.15, 0.15, 0.03, '#ffffff', x, 0.05, 0.27, head, false); box(0.07, 0.09, 0.03, '#1d1726', x + 0.02, 0.04, 0.29, head, false); }
+    box(0.16, 0.22, 0.1, col, -0.3, 0.16, 0, head);
+    return { root, neck, head };
+  };
+  const model = giraffe(1.05, '#ffc24a', '#8a5220'), wonky = giraffe(0.5, '#ff9a3c', '#2a1c3a');
+  const straight = (u) => [0.45 + 0.35 * u, 1.55 + 2.0 * u];
+  const knot = (u) => { const a = -Math.PI / 2 + u * Math.PI * 2.4; return [0.5 + Math.cos(a) * 0.62 + 0.25 * u, 2.95 + Math.sin(a) * 0.62 + 0.35 * u]; };
+  const poseNeck = (G, k, sway) => {
+    G.neck.forEach((n, i) => { const u = i / 26, A = straight(u), B = knot(u); n.position.x = lerp(A[0], B[0], k) + sway * u * u; n.position.y = lerp(A[1], B[1], k); });
+    const last = G.neck[26].position; G.head.position.set(last.x + 0.08, last.y + 0.2, 0.3); G.head.rotation.z = k * -0.7 + sway * 0.5;
+  };
+
+  // paint confetti and dizzy stars
+  const cr = rng(63), paint = [], stars = [];
+  for (let i = 0; i < 30; i++) { const m = box(0.13, 0.13, 0.13, ['#ff4fa3', '#ffd23f', '#20c4b4', '#5a8dff'][i % 4], 0, -9, 0, scene, false); paint.push({ m, x: (cr() - 0.5) * 6.4, z: -1.8 + cr() * 3.4, ph: cr(), sp: 0.2 + cr() * 0.2 }); }
+  for (let i = 0; i < 5; i++) stars.push(box(0.15, 0.15, 0.06, new THREE.MeshBasicMaterial({ color: '#fff27a' }), 0, -9, 0, scene, false));
+
+  const card = (id) => S.cards.find((c) => c.id === id);
+  const TQ0 = card('G0') ? card('G0').t0 : 13, TB0 = (S.lines.find((l) => l.id === 'C0') || { t0: 28.9 }).t0;
+  const TD = S.drop_t ?? 57.5, TF = S.fail ? S.fail[0] : 66.2, TW = TB0 + 3.3; // the bad giraffe gets up on the second chant line
+  const sm = (x) => x * x * (3 - 2 * x);
+  window.bpCam = (t) => {
+    const sh = (S.shots || []).find((x) => t >= x.t0 && t < x.t1); if (!sh) return null;
+    const u = clamp((t - sh.t0) / Math.max(0.01, sh.t1 - sh.t0)), k = S.shots.indexOf(sh);
+    const on = (id) => { const c = card(id); return c && t >= c.t0 && t < c.t1; };
+    if (t >= TF - 0.2 && t < TF + 3.2) { const v = clamp((t - TF + 0.2) / 3.4); return { p: [lerp(1.3, 0.9, v), 2.5, lerp(10.2, 9.4, v)], l: [0.6, 3.55, -2.4], fov: 40 }; }
+    if (on('G0')) return { p: [-0.6, 2.2, 7.6], l: [-1.45, 2.2, 0.3], fov: 40 };
+    if (on('G1')) return { p: [0.6, 2.2, 7.6], l: [1.45, 2.2, 0.3], fov: 40 };
+    if (on('G2')) return { p: [0.2, 2.6, 8.2], l: [0.7, 3.55, -2.4], fov: 40 };
+    if (on('G3')) return { p: [0.6, 1.9, 6.6], l: [1.25, 2.0, 1.1], fov: 40 };
+    if (on('G4')) return { p: [-0.6, 1.9, 6.6], l: [-1.25, 2.0, 1.1], fov: 40 };
+    if (sh.name === 'S10_drop_orbit') { const a = lerp(-0.4, 0.4, u); return { p: [Math.sin(a) * 10.2, 3.0, Math.cos(a) * 10.2], l: [0, 2.6, -0.4], fov: 42 }; }
+    const alt = k % 3;
+    if (alt === 0) return { p: [lerp(-0.5, 0.5, u), 2.4, lerp(10.2, 9.4, u)], l: [0, 2.7, 0], fov: 40 };
+    if (alt === 1) return { p: [lerp(1.7, 1.0, u), 1.5, lerp(9.4, 8.8, u)], l: [0.1, 2.8, 0], fov: 42 };
+    return { p: [lerp(-1.7, -1.0, u), 3.3, lerp(9.8, 9.2, u)], l: [0, 2.4, 0], fov: 40 };
+  };
+
+  animHooks.push((t, bt, g) => {
+    const bS = Math.sin(bt * Math.PI * 2), bA = Math.abs(bS), cov = COVER;
+    const tied = !cov && t >= TF, party = !cov && t >= TD;
+    const k = tied ? sm(clamp((t - TF) / 0.6)) * (1 - sm(clamp((t - TF - 4.6) / 0.8))) : 0;
+    model.root.position.set(0, party ? bA * 0.18 * g : 0, -2.5);
+    poseNeck(model, k, (party ? 0.55 : 0.18) * Math.sin(bt * Math.PI));
+    let aL = -0.2 + bS * 0.2, aR = -1.2 - bS * 0.5, bL = -1.2 + bS * 0.5, bR = -0.2 - bS * 0.2, y = bA * 0.1 * g;
+    if (party) { aL = -2.6 + bS * 0.6; aR = -2.6 - bS * 0.6; bL = -2.6 - bS * 0.6; bR = -2.6 + bS * 0.6; y = bA * 0.28 * g; }
+    if (tied && t < TF + 2) { aL = aR = bL = bR = -2.9; y = Math.abs(Math.sin((t - TF) * 6)) * 0.3; }
+    me.root.position.y = y; you.root.position.y = y; me.armL.rotation.x = aL; me.armR.rotation.x = aR; you.armL.rotation.x = bL; you.armR.rotation.x = bR;
+    const up = cov ? 1 : sm(clamp((t - TW) / 0.9));
+    wonky.root.visible = up > 0.01;
+    const trip = !cov && t >= TW + 6 && t < TW + 9 ? Math.sin(clamp((t - TW - 6) / 3) * Math.PI) : 0;
+    wonky.root.position.set(lerp(1.3, 0.92, up), up * (0.02 + bA * 0.3 * g), lerp(1.15, 2.45, up)); wonky.root.rotation.set(0, -0.35 + Math.sin(bt * Math.PI / 2) * 0.3, trip * -1.2);
+    poseNeck(wonky, 0.22 + 0.12 * Math.sin(bt * Math.PI), Math.sin(bt * Math.PI * 2) * 0.35);
+    easelB.rotation.z = t >= TW && t < TW + 1.5 && !cov ? Math.sin((t - TW) * 22) * 0.08 * (1.5 - (t - TW)) : 0;
+    easelA.scale.setScalar(card('G4') && t >= card('G4').t0 && t < card('G4').t1 ? 1 + 0.12 * bA : 1);
+    paint.forEach((p) => { p.m.visible = party; if (!party) return; p.m.position.set(p.x, 5.6 - (((t - TD) * p.sp + p.ph) % 1) * 5.6, p.z); p.m.rotation.set(t * 3 + p.ph * 7, t * 2, 0); });
+    stars.forEach((s, i) => { s.visible = tied && k > 0.6; if (!s.visible) return; const a = t * 5 + i * 1.26; s.position.set(0.9 + Math.cos(a) * 0.65, 4.55 + Math.sin(a * 2) * 0.08, -2.2 + Math.sin(a) * 0.4); });
   });
 } else if (THEME === 'chase-ring') {
   const R = 2.65;
@@ -735,7 +1371,9 @@ function poseDJ(t) {
 }
 
 function cam(t) {
-  if (COVER) return { p: [0.0, 2.35, THEME === 'clam-bear' ? 11.4 : 9.6], l: [0.0, 2.05, 0.2], fov: 44 };
+  if (THEME === 'cool-duck' && window.cdCam) return window.cdCam(t);
+  if (COVER) return { p: [0.0, 2.35, THEME === 'clam-bear' ? 11.4 : THEME === 'bear-pig' ? 10.6 : THEME === 'giraffe-art' ? 10.8 : 9.6], l: [0.0, THEME === 'giraffe-art' ? 3.05 : 2.05, 0.2], fov: 44 };
+  if ((THEME === 'bear-pig' || THEME === 'giraffe-art') && window.bpCam) { const o = window.bpCam(t); if (o) return o; }
   if (THEME === 'clam-bear' && window.cbCam) { const o = window.cbCam(t); if (o) return o; }
   if (S.scene && S.scene.story === 'yam-taro' && window.ytCam) { const o = window.ytCam(t); if (o) return o; }
   if (S.scene && S.scene.story === 'silk-fire' && window.sfCam) { const o = window.sfCam(t); if (o) return o; }
@@ -818,7 +1456,7 @@ function drawLine(t, ln) {
   if (k <= 0 || endK <= 0) return;
   const hl = ln.syl ? activeWord(t, ln) : -1;
   const rom = ln.words
-    ? S.words.map((w, i) => ({ text: w.rom + SEP_ROM[i], color: i === hl ? COL.pink : COL.gold }))
+    ? S.words.map((w, i) => ({ text: w.rom + (w.rtail || '') + SEP_ROM[i], color: i === hl ? COL.pink : COL.gold }))
     : [{ text: ln.rom, color: ln.fail ? COL.pink : COL.gold }];
   const bt = (t - ORG) / BEAT, pulse = ln.cta ? Math.round(2 * Math.exp(-6 * (bt - Math.floor(bt)) * BEAT)) : 0;
   const romSize = (ln.size ?? 19) + pulse;
@@ -828,7 +1466,7 @@ function drawLine(t, ln) {
   if (ln.th) {
     const thSize = fitSize(ln.th, 22, maxW - 12);
     const th = ln.words
-      ? S.words.map((w, i) => ({ text: w.th, color: i === hl ? COL.gold : COL.white }))
+      ? S.words.map((w, i) => ({ text: w.th + (w.tail || '') + (KO || (THEME === 'bear-pig' && i === 3) ? ' ' : ''), color: i === hl ? COL.gold : COL.white }))
       : [{ text: ln.th, color: COL.white }];
     thBlock = { lines: layoutTokens(th, thSize, maxW), size: thSize, lh: Math.round(thSize * 1.42) };
   }
@@ -864,9 +1502,9 @@ function drawCard(t, c) {
 function drawCover() {
   lc.clearRect(0, 0, LW, LH);
   const cx = LW / 2, thSize = fitSize(S.line_th, 26, LW - 32);
-  const rows = [['Say it 3x fast?', 32, COL.gold], [S.line_th, thSize, COL.white]];
-  if (S.line2_th) rows.push([S.line2_th, fitSize(S.line2_th, 22, LW - 32), COL.light]);
-  rows.push(['Thai is easy, innit?', 18, COL.pink]);
+  const rows = THEME === 'cool-duck'
+    ? [['เป็ดแว่นดำ 152 BPM 🔥', 28, COL.gold], [S.line_th, thSize, COL.white], ['โคตรเท่ โคตรจ๊าบ 🦆🕶️', 22, COL.pink]]
+    : [['Say it 3x fast?', 32, COL.gold], [S.line_th, thSize, COL.white], ...(S.line2_th ? [[S.line2_th, fitSize(S.line2_th, 22, LW - 32), COL.light]] : []), [KO ? 'Korean is easy, innit?' : 'Thai is easy, innit?', 18, COL.pink]];
   let y = S.line2_th ? 96 : 112;
   for (const [text, size, color] of rows) {
     const w = measure(text, size), h = Math.round(size * 1.5);

@@ -1,0 +1,1925 @@
+{
+  "clip_id": "55949cbc-be01-4475-a650-fc113146fa91",
+  "account": "suno_mcp_oromo-getae",
+  "fetched_at": "2026-12-12T14:24:57+00:00",
+  "words": [
+    {
+      "end_s": 0.504,
+      "p_align": 1,
+      "start_s": 0.29,
+      "success": true,
+      "word": "내가"
+    },
+    {
+      "end_s": 0.771,
+      "p_align": 1,
+      "start_s": 0.691,
+      "success": true,
+      "word": " 그"
+    },
+    {
+      "end_s": 1.12,
+      "p_align": 1,
+      "start_s": 0.802,
+      "success": true,
+      "word": "린"
+    },
+    {
+      "end_s": 1.28,
+      "p_align": 1,
+      "start_s": 1.148,
+      "success": true,
+      "word": " 기"
+    },
+    {
+      "end_s": 1.458,
+      "p_align": 1,
+      "start_s": 1.327,
+      "success": true,
+      "word": "린"
+    },
+    {
+      "end_s": 1.736,
+      "p_align": 1,
+      "start_s": 1.568,
+      "success": true,
+      "word": " 그"
+    },
+    {
+      "end_s": 2,
+      "p_align": 1,
+      "start_s": 1.736,
+      "success": true,
+      "word": "림"
+    },
+    {
+      "end_s": 2.16,
+      "p_align": 1,
+      "start_s": 2.049,
+      "success": true,
+      "word": "은"
+    },
+    {
+      "end_s": 2.343,
+      "p_align": 1,
+      "start_s": 2.196,
+      "success": true,
+      "word": " 잘"
+    },
+    {
+      "end_s": 2.531,
+      "p_align": 1,
+      "start_s": 2.451,
+      "success": true,
+      "word": " 그"
+    },
+    {
+      "end_s": 2.65,
+      "p_align": 1,
+      "start_s": 2.57,
+      "success": true,
+      "word": "린"
+    },
+    {
+      "end_s": 2.8,
+      "p_align": 1,
+      "start_s": 2.68,
+      "success": true,
+      "word": " 기"
+    },
+    {
+      "end_s": 2.958,
+      "p_align": 1,
+      "start_s": 2.835,
+      "success": true,
+      "word": "린"
+    },
+    {
+      "end_s": 3.2,
+      "p_align": 1,
+      "start_s": 2.958,
+      "success": true,
+      "word": " 그림"
+    },
+    {
+      "end_s": 3.296,
+      "p_align": 1,
+      "start_s": 3.238,
+      "success": true,
+      "word": "이"
+    },
+    {
+      "end_s": 3.509,
+      "p_align": 1,
+      "start_s": 3.296,
+      "success": true,
+      "word": "고"
+    },
+    {
+      "end_s": 4.045,
+      "p_align": 1,
+      "start_s": 3.826,
+      "success": true,
+      "word": "\n네가"
+    },
+    {
+      "end_s": 4.289,
+      "p_align": 1,
+      "start_s": 4.209,
+      "success": true,
+      "word": " 그"
+    },
+    {
+      "end_s": 4.72,
+      "p_align": 1,
+      "start_s": 4.329,
+      "success": true,
+      "word": "린"
+    },
+    {
+      "end_s": 4.803,
+      "p_align": 1,
+      "start_s": 4.723,
+      "success": true,
+      "word": " 기"
+    },
+    {
+      "end_s": 5.04,
+      "p_align": 1,
+      "start_s": 4.835,
+      "success": true,
+      "word": "린"
+    },
+    {
+      "end_s": 5.265,
+      "p_align": 1,
+      "start_s": 5.155,
+      "success": true,
+      "word": " 그"
+    },
+    {
+      "end_s": 5.52,
+      "p_align": 1,
+      "start_s": 5.265,
+      "success": true,
+      "word": "림"
+    },
+    {
+      "end_s": 5.68,
+      "p_align": 1,
+      "start_s": 5.585,
+      "success": true,
+      "word": "은"
+    },
+    {
+      "end_s": 5.825,
+      "p_align": 1,
+      "start_s": 5.745,
+      "success": true,
+      "word": " 못"
+    },
+    {
+      "end_s": 6.08,
+      "p_align": 1,
+      "start_s": 5.959,
+      "success": true,
+      "word": " 그"
+    },
+    {
+      "end_s": 6.24,
+      "p_align": 1,
+      "start_s": 6.08,
+      "success": true,
+      "word": "린"
+    },
+    {
+      "end_s": 6.345,
+      "p_align": 1,
+      "start_s": 6.265,
+      "success": true,
+      "word": " 기"
+    },
+    {
+      "end_s": 6.48,
+      "p_align": 1,
+      "start_s": 6.364,
+      "success": true,
+      "word": "린"
+    },
+    {
+      "end_s": 6.72,
+      "p_align": 1,
+      "start_s": 6.493,
+      "success": true,
+      "word": " 그림"
+    },
+    {
+      "end_s": 6.88,
+      "p_align": 1,
+      "start_s": 6.775,
+      "success": true,
+      "word": "이"
+    },
+    {
+      "end_s": 7.096,
+      "p_align": 1,
+      "start_s": 6.883,
+      "success": true,
+      "word": "다"
+    },
+    {
+      "end_s": 7.557,
+      "p_align": 1,
+      "start_s": 7.329,
+      "success": true,
+      "word": "\nCan"
+    },
+    {
+      "end_s": 7.76,
+      "p_align": 1,
+      "start_s": 7.557,
+      "success": true,
+      "word": " you"
+    },
+    {
+      "end_s": 8.234,
+      "p_align": 1,
+      "start_s": 7.76,
+      "success": true,
+      "word": " say"
+    },
+    {
+      "end_s": 8.58,
+      "p_align": 1,
+      "start_s": 8.42,
+      "success": true,
+      "word": " it"
+    },
+    {
+      "end_s": 9.105,
+      "p_align": 1,
+      "start_s": 8.705,
+      "success": true,
+      "word": " three"
+    },
+    {
+      "end_s": 9.52,
+      "p_align": 1,
+      "start_s": 9.12,
+      "success": true,
+      "word": " times"
+    },
+    {
+      "end_s": 9.884,
+      "p_align": 1,
+      "start_s": 9.564,
+      "success": true,
+      "word": " fast"
+    },
+    {
+      "end_s": 11.564,
+      "p_align": 1,
+      "start_s": 11.484,
+      "success": true,
+      "word": "?\n\nK"
+    },
+    {
+      "end_s": 11.758,
+      "p_align": 1,
+      "start_s": 11.62,
+      "success": true,
+      "word": "ore"
+    },
+    {
+      "end_s": 11.92,
+      "p_align": 1,
+      "start_s": 11.758,
+      "success": true,
+      "word": "an"
+    },
+    {
+      "end_s": 12.15,
+      "p_align": 1,
+      "start_s": 11.956,
+      "success": true,
+      "word": " is"
+    },
+    {
+      "end_s": 12.47,
+      "p_align": 1,
+      "start_s": 12.15,
+      "success": true,
+      "word": " easy"
+    },
+    {
+      "end_s": 12.668,
+      "p_align": 1,
+      "start_s": 12.517,
+      "success": true,
+      "word": ", inn"
+    },
+    {
+      "end_s": 12.828,
+      "p_align": 1,
+      "start_s": 12.668,
+      "success": true,
+      "word": "it"
+    },
+    {
+      "end_s": 13.199,
+      "p_align": 1,
+      "start_s": 13.119,
+      "success": true,
+      "word": "?\n\nI"
+    },
+    {
+      "end_s": 13.916,
+      "p_align": 1,
+      "start_s": 13.651,
+      "success": true,
+      "word": "? 내가"
+    },
+    {
+      "end_s": 15.191,
+      "p_align": 1,
+      "start_s": 14.87,
+      "success": true,
+      "word": "\nDrew"
+    },
+    {
+      "end_s": 15.829,
+      "p_align": 1,
+      "start_s": 15.749,
+      "success": true,
+      "word": "? 그"
+    },
+    {
+      "end_s": 16.12,
+      "p_align": 1,
+      "start_s": 15.862,
+      "success": true,
+      "word": "린"
+    },
+    {
+      "end_s": 16.698,
+      "p_align": 1,
+      "start_s": 16.552,
+      "success": true,
+      "word": "\nGira"
+    },
+    {
+      "end_s": 16.771,
+      "p_align": 1,
+      "start_s": 16.698,
+      "success": true,
+      "word": "f"
+    },
+    {
+      "end_s": 16.868,
+      "p_align": 1,
+      "start_s": 16.771,
+      "success": true,
+      "word": "f"
+    },
+    {
+      "end_s": 17.13,
+      "p_align": 1,
+      "start_s": 16.868,
+      "success": true,
+      "word": "e"
+    },
+    {
+      "end_s": 17.581,
+      "p_align": 1,
+      "start_s": 17.501,
+      "success": true,
+      "word": "? 기"
+    },
+    {
+      "end_s": 17.927,
+      "p_align": 1,
+      "start_s": 17.738,
+      "success": true,
+      "word": "린"
+    },
+    {
+      "end_s": 18.955,
+      "p_align": 1,
+      "start_s": 18.395,
+      "success": true,
+      "word": "\nPicture"
+    },
+    {
+      "end_s": 19.356,
+      "p_align": 1,
+      "start_s": 19.276,
+      "success": true,
+      "word": "? 그"
+    },
+    {
+      "end_s": 19.692,
+      "p_align": 1,
+      "start_s": 19.424,
+      "success": true,
+      "word": "림"
+    },
+    {
+      "end_s": 20.464,
+      "p_align": 1,
+      "start_s": 20.144,
+      "success": true,
+      "word": "\nWell"
+    },
+    {
+      "end_s": 20.999,
+      "p_align": 1,
+      "start_s": 20.919,
+      "success": true,
+      "word": "? 잘"
+    },
+    {
+      "end_s": 22.413,
+      "p_align": 1,
+      "start_s": 22.281,
+      "success": true,
+      "word": "\n기"
+    },
+    {
+      "end_s": 22.591,
+      "p_align": 1,
+      "start_s": 22.464,
+      "success": true,
+      "word": "린"
+    },
+    {
+      "end_s": 23.049,
+      "p_align": 1,
+      "start_s": 22.698,
+      "success": true,
+      "word": "... 그림"
+    },
+    {
+      "end_s": 24.078,
+      "p_align": 1,
+      "start_s": 23.758,
+      "success": true,
+      "word": "... Easy"
+    },
+    {
+      "end_s": 27.077,
+      "p_align": 1,
+      "start_s": 26.884,
+      "success": true,
+      "word": "?\n\nSay"
+    },
+    {
+      "end_s": 27.237,
+      "p_align": 1,
+      "start_s": 27.077,
+      "success": true,
+      "word": " it"
+    },
+    {
+      "end_s": 27.703,
+      "p_align": 1,
+      "start_s": 27.303,
+      "success": true,
+      "word": " three"
+    },
+    {
+      "end_s": 28.157,
+      "p_align": 1,
+      "start_s": 27.789,
+      "success": true,
+      "word": " times"
+    },
+    {
+      "end_s": 28.477,
+      "p_align": 1,
+      "start_s": 28.157,
+      "success": true,
+      "word": " fast"
+    },
+    {
+      "end_s": 28.758,
+      "p_align": 1,
+      "start_s": 28.598,
+      "success": true,
+      "word": ". Go"
+    },
+    {
+      "end_s": 29.053,
+      "p_align": 1,
+      "start_s": 28.877,
+      "success": true,
+      "word": "!\n내"
+    },
+    {
+      "end_s": 29.147,
+      "p_align": 1,
+      "start_s": 29.134,
+      "success": true,
+      "word": "가"
+    },
+    {
+      "end_s": 29.227,
+      "p_align": 1,
+      "start_s": 29.147,
+      "success": true,
+      "word": " 그"
+    },
+    {
+      "end_s": 29.373,
+      "p_align": 1,
+      "start_s": 29.231,
+      "success": true,
+      "word": "린"
+    },
+    {
+      "end_s": 29.471,
+      "p_align": 1,
+      "start_s": 29.396,
+      "success": true,
+      "word": " 기"
+    },
+    {
+      "end_s": 29.613,
+      "p_align": 1,
+      "start_s": 29.471,
+      "success": true,
+      "word": "린"
+    },
+    {
+      "end_s": 29.947,
+      "p_align": 1,
+      "start_s": 29.657,
+      "success": true,
+      "word": " 그"
+    },
+    {
+      "end_s": 30.413,
+      "p_align": 1,
+      "start_s": 30.045,
+      "success": true,
+      "word": "림"
+    },
+    {
+      "end_s": 30.573,
+      "p_align": 1,
+      "start_s": 30.487,
+      "success": true,
+      "word": "은"
+    },
+    {
+      "end_s": 30.813,
+      "p_align": 1,
+      "start_s": 30.596,
+      "success": true,
+      "word": " 잘"
+    },
+    {
+      "end_s": 30.969,
+      "p_align": 1,
+      "start_s": 30.868,
+      "success": true,
+      "word": " 그"
+    },
+    {
+      "end_s": 31.134,
+      "p_align": 1,
+      "start_s": 30.969,
+      "success": true,
+      "word": "린"
+    },
+    {
+      "end_s": 31.238,
+      "p_align": 1,
+      "start_s": 31.177,
+      "success": true,
+      "word": " 기"
+    },
+    {
+      "end_s": 31.373,
+      "p_align": 1,
+      "start_s": 31.238,
+      "success": true,
+      "word": "린"
+    },
+    {
+      "end_s": 31.613,
+      "p_align": 1,
+      "start_s": 31.395,
+      "success": true,
+      "word": " 그림"
+    },
+    {
+      "end_s": 31.739,
+      "p_align": 1,
+      "start_s": 31.64,
+      "success": true,
+      "word": "이"
+    },
+    {
+      "end_s": 31.921,
+      "p_align": 1,
+      "start_s": 31.739,
+      "success": true,
+      "word": "고"
+    },
+    {
+      "end_s": 32.443,
+      "p_align": 1,
+      "start_s": 32.241,
+      "success": true,
+      "word": "\n네가"
+    },
+    {
+      "end_s": 32.73,
+      "p_align": 1,
+      "start_s": 32.609,
+      "success": true,
+      "word": " 그"
+    },
+    {
+      "end_s": 32.893,
+      "p_align": 1,
+      "start_s": 32.73,
+      "success": true,
+      "word": "린"
+    },
+    {
+      "end_s": 33.004,
+      "p_align": 1,
+      "start_s": 32.936,
+      "success": true,
+      "word": " 기"
+    },
+    {
+      "end_s": 33.133,
+      "p_align": 1,
+      "start_s": 33.004,
+      "success": true,
+      "word": "린"
+    },
+    {
+      "end_s": 33.533,
+      "p_align": 1,
+      "start_s": 33.188,
+      "success": true,
+      "word": " 그"
+    },
+    {
+      "end_s": 33.933,
+      "p_align": 1,
+      "start_s": 33.579,
+      "success": true,
+      "word": "림"
+    },
+    {
+      "end_s": 34.093,
+      "p_align": 1,
+      "start_s": 34.013,
+      "success": true,
+      "word": "은"
+    },
+    {
+      "end_s": 34.278,
+      "p_align": 1,
+      "start_s": 34.198,
+      "success": true,
+      "word": " 못"
+    },
+    {
+      "end_s": 34.475,
+      "p_align": 1,
+      "start_s": 34.395,
+      "success": true,
+      "word": " 그"
+    },
+    {
+      "end_s": 34.653,
+      "p_align": 1,
+      "start_s": 34.504,
+      "success": true,
+      "word": "린"
+    },
+    {
+      "end_s": 34.769,
+      "p_align": 1,
+      "start_s": 34.695,
+      "success": true,
+      "word": " 기"
+    },
+    {
+      "end_s": 34.893,
+      "p_align": 1,
+      "start_s": 34.769,
+      "success": true,
+      "word": "린"
+    },
+    {
+      "end_s": 35.134,
+      "p_align": 1,
+      "start_s": 34.933,
+      "success": true,
+      "word": " 그림"
+    },
+    {
+      "end_s": 35.373,
+      "p_align": 1,
+      "start_s": 35.163,
+      "success": true,
+      "word": "이"
+    },
+    {
+      "end_s": 35.456,
+      "p_align": 1,
+      "start_s": 35.376,
+      "success": true,
+      "word": "다"
+    },
+    {
+      "end_s": 36.029,
+      "p_align": 1,
+      "start_s": 35.82,
+      "success": true,
+      "word": "\n내가"
+    },
+    {
+      "end_s": 36.333,
+      "p_align": 1,
+      "start_s": 36.202,
+      "success": true,
+      "word": " 그"
+    },
+    {
+      "end_s": 36.427,
+      "p_align": 1,
+      "start_s": 36.347,
+      "success": true,
+      "word": "린"
+    },
+    {
+      "end_s": 36.573,
+      "p_align": 1,
+      "start_s": 36.467,
+      "success": true,
+      "word": " 기"
+    },
+    {
+      "end_s": 36.733,
+      "p_align": 1,
+      "start_s": 36.593,
+      "success": true,
+      "word": "린"
+    },
+    {
+      "end_s": 37.053,
+      "p_align": 1,
+      "start_s": 36.757,
+      "success": true,
+      "word": " 그"
+    },
+    {
+      "end_s": 37.533,
+      "p_align": 1,
+      "start_s": 37.104,
+      "success": true,
+      "word": "림"
+    },
+    {
+      "end_s": 37.693,
+      "p_align": 1,
+      "start_s": 37.6,
+      "success": true,
+      "word": "은"
+    },
+    {
+      "end_s": 37.934,
+      "p_align": 1,
+      "start_s": 37.713,
+      "success": true,
+      "word": " 잘"
+    },
+    {
+      "end_s": 38.093,
+      "p_align": 1,
+      "start_s": 37.98,
+      "success": true,
+      "word": " 그"
+    },
+    {
+      "end_s": 38.2,
+      "p_align": 1,
+      "start_s": 38.12,
+      "success": true,
+      "word": "린"
+    },
+    {
+      "end_s": 38.333,
+      "p_align": 1,
+      "start_s": 38.23,
+      "success": true,
+      "word": " 기"
+    },
+    {
+      "end_s": 38.489,
+      "p_align": 1,
+      "start_s": 38.358,
+      "success": true,
+      "word": "린"
+    },
+    {
+      "end_s": 38.733,
+      "p_align": 1,
+      "start_s": 38.489,
+      "success": true,
+      "word": " 그림"
+    },
+    {
+      "end_s": 38.864,
+      "p_align": 1,
+      "start_s": 38.756,
+      "success": true,
+      "word": "이"
+    },
+    {
+      "end_s": 39.033,
+      "p_align": 1,
+      "start_s": 38.864,
+      "success": true,
+      "word": "고"
+    },
+    {
+      "end_s": 39.562,
+      "p_align": 1,
+      "start_s": 39.366,
+      "success": true,
+      "word": "\n네가"
+    },
+    {
+      "end_s": 39.85,
+      "p_align": 1,
+      "start_s": 39.726,
+      "success": true,
+      "word": " 그"
+    },
+    {
+      "end_s": 40.013,
+      "p_align": 1,
+      "start_s": 39.85,
+      "success": true,
+      "word": "린"
+    },
+    {
+      "end_s": 40.118,
+      "p_align": 1,
+      "start_s": 40.055,
+      "success": true,
+      "word": " 기"
+    },
+    {
+      "end_s": 40.253,
+      "p_align": 1,
+      "start_s": 40.118,
+      "success": true,
+      "word": "린"
+    },
+    {
+      "end_s": 40.611,
+      "p_align": 1,
+      "start_s": 40.302,
+      "success": true,
+      "word": " 그"
+    },
+    {
+      "end_s": 41.053,
+      "p_align": 1,
+      "start_s": 40.682,
+      "success": true,
+      "word": "림"
+    },
+    {
+      "end_s": 41.211,
+      "p_align": 1,
+      "start_s": 41.131,
+      "success": true,
+      "word": "은"
+    },
+    {
+      "end_s": 41.391,
+      "p_align": 1,
+      "start_s": 41.311,
+      "success": true,
+      "word": " 못"
+    },
+    {
+      "end_s": 41.609,
+      "p_align": 1,
+      "start_s": 41.494,
+      "success": true,
+      "word": " 그"
+    },
+    {
+      "end_s": 41.773,
+      "p_align": 1,
+      "start_s": 41.609,
+      "success": true,
+      "word": "린"
+    },
+    {
+      "end_s": 41.88,
+      "p_align": 1,
+      "start_s": 41.815,
+      "success": true,
+      "word": " 기"
+    },
+    {
+      "end_s": 42.013,
+      "p_align": 1,
+      "start_s": 41.88,
+      "success": true,
+      "word": "린"
+    },
+    {
+      "end_s": 42.254,
+      "p_align": 1,
+      "start_s": 42.041,
+      "success": true,
+      "word": " 그림"
+    },
+    {
+      "end_s": 42.361,
+      "p_align": 1,
+      "start_s": 42.281,
+      "success": true,
+      "word": "이"
+    },
+    {
+      "end_s": 42.573,
+      "p_align": 1,
+      "start_s": 42.489,
+      "success": true,
+      "word": "다"
+    },
+    {
+      "end_s": 48.65,
+      "p_align": 1,
+      "start_s": 48.574,
+      "success": true,
+      "word": "\n네가"
+    },
+    {
+      "end_s": 48.73,
+      "p_align": 1,
+      "start_s": 48.65,
+      "success": true,
+      "word": " 그"
+    },
+    {
+      "end_s": 48.893,
+      "p_align": 1,
+      "start_s": 48.753,
+      "success": true,
+      "word": "린"
+    },
+    {
+      "end_s": 48.986,
+      "p_align": 1,
+      "start_s": 48.931,
+      "success": true,
+      "word": " 기"
+    },
+    {
+      "end_s": 49.133,
+      "p_align": 1,
+      "start_s": 48.986,
+      "success": true,
+      "word": "린"
+    },
+    {
+      "end_s": 49.373,
+      "p_align": 1,
+      "start_s": 49.177,
+      "success": true,
+      "word": " 그림"
+    },
+    {
+      "end_s": 49.466,
+      "p_align": 1,
+      "start_s": 49.411,
+      "success": true,
+      "word": "은 못 그"
+    },
+    {
+      "end_s": 49.613,
+      "p_align": 1,
+      "start_s": 49.466,
+      "success": true,
+      "word": "린"
+    },
+    {
+      "end_s": 50.014,
+      "p_align": 1,
+      "start_s": 49.631,
+      "success": true,
+      "word": " 기"
+    },
+    {
+      "end_s": 55.888,
+      "p_align": 1,
+      "start_s": 55.808,
+      "success": true,
+      "word": "린"
+    },
+    {
+      "end_s": 56.456,
+      "p_align": 1,
+      "start_s": 56.239,
+      "success": true,
+      "word": " 그"
+    },
+    {
+      "end_s": 56.742,
+      "p_align": 1,
+      "start_s": 56.662,
+      "success": true,
+      "word": "림"
+    },
+    {
+      "end_s": 57.053,
+      "p_align": 1,
+      "start_s": 56.932,
+      "success": true,
+      "word": "이"
+    },
+    {
+      "end_s": 57.292,
+      "p_align": 1,
+      "start_s": 57.09,
+      "success": true,
+      "word": "다"
+    },
+    {
+      "end_s": 57.642,
+      "p_align": 1,
+      "start_s": 57.55,
+      "success": true,
+      "word": "\n\n(Gor Gai on the decks!)\n\n\nI"
+    },
+    {
+      "end_s": 57.838,
+      "p_align": 1,
+      "start_s": 57.642,
+      "success": true,
+      "word": " drew"
+    },
+    {
+      "end_s": 57.908,
+      "p_align": 1,
+      "start_s": 57.838,
+      "success": true,
+      "word": " a"
+    },
+    {
+      "end_s": 57.983,
+      "p_align": 1,
+      "start_s": 57.908,
+      "success": true,
+      "word": " gi"
+    },
+    {
+      "end_s": 58.078,
+      "p_align": 1,
+      "start_s": 57.983,
+      "success": true,
+      "word": "ra"
+    },
+    {
+      "end_s": 58.294,
+      "p_align": 1,
+      "start_s": 58.078,
+      "success": true,
+      "word": "ffe"
+    },
+    {
+      "end_s": 58.375,
+      "p_align": 1,
+      "start_s": 58.294,
+      "success": true,
+      "word": " with"
+    },
+    {
+      "end_s": 58.461,
+      "p_align": 1,
+      "start_s": 58.375,
+      "success": true,
+      "word": " a"
+    },
+    {
+      "end_s": 58.659,
+      "p_align": 1,
+      "start_s": 58.461,
+      "success": true,
+      "word": " neck"
+    },
+    {
+      "end_s": 58.794,
+      "p_align": 1,
+      "start_s": 58.659,
+      "success": true,
+      "word": " to"
+    },
+    {
+      "end_s": 58.824,
+      "p_align": 1,
+      "start_s": 58.794,
+      "success": true,
+      "word": " the"
+    },
+    {
+      "end_s": 59.064,
+      "p_align": 1,
+      "start_s": 58.824,
+      "success": true,
+      "word": " sky"
+    },
+    {
+      "end_s": 59.457,
+      "p_align": 1,
+      "start_s": 59.315,
+      "success": true,
+      "word": "\nYou"
+    },
+    {
+      "end_s": 59.674,
+      "p_align": 1,
+      "start_s": 59.457,
+      "success": true,
+      "word": " drew"
+    },
+    {
+      "end_s": 59.674,
+      "p_align": 1,
+      "start_s": 59.674,
+      "success": true,
+      "word": " a"
+    },
+    {
+      "end_s": 59.822,
+      "p_align": 1,
+      "start_s": 59.674,
+      "success": true,
+      "word": " gira"
+    },
+    {
+      "end_s": 60.056,
+      "p_align": 1,
+      "start_s": 59.822,
+      "success": true,
+      "word": "ffe"
+    },
+    {
+      "end_s": 60.158,
+      "p_align": 1,
+      "start_s": 60.056,
+      "success": true,
+      "word": " with"
+    },
+    {
+      "end_s": 60.253,
+      "p_align": 1,
+      "start_s": 60.158,
+      "success": true,
+      "word": " a"
+    },
+    {
+      "end_s": 60.496,
+      "p_align": 1,
+      "start_s": 60.256,
+      "success": true,
+      "word": " won"
+    },
+    {
+      "end_s": 60.673,
+      "p_align": 1,
+      "start_s": 60.513,
+      "success": true,
+      "word": "ky"
+    },
+    {
+      "end_s": 60.985,
+      "p_align": 1,
+      "start_s": 60.745,
+      "success": true,
+      "word": " eye"
+    },
+    {
+      "end_s": 61.338,
+      "p_align": 1,
+      "start_s": 61.118,
+      "success": true,
+      "word": "\nMine"
+    },
+    {
+      "end_s": 61.465,
+      "p_align": 1,
+      "start_s": 61.338,
+      "success": true,
+      "word": " got"
+    },
+    {
+      "end_s": 61.467,
+      "p_align": 1,
+      "start_s": 61.465,
+      "success": true,
+      "word": " a"
+    },
+    {
+      "end_s": 61.543,
+      "p_align": 1,
+      "start_s": 61.467,
+      "success": true,
+      "word": " fr"
+    },
+    {
+      "end_s": 61.783,
+      "p_align": 1,
+      "start_s": 61.543,
+      "success": true,
+      "word": "ame"
+    },
+    {
+      "end_s": 61.899,
+      "p_align": 1,
+      "start_s": 61.785,
+      "success": true,
+      "word": " and"
+    },
+    {
+      "end_s": 61.934,
+      "p_align": 1,
+      "start_s": 61.899,
+      "success": true,
+      "word": " a"
+    },
+    {
+      "end_s": 62.204,
+      "p_align": 1,
+      "start_s": 61.934,
+      "success": true,
+      "word": " spot"
+    },
+    {
+      "end_s": 62.336,
+      "p_align": 1,
+      "start_s": 62.204,
+      "success": true,
+      "word": " on"
+    },
+    {
+      "end_s": 62.455,
+      "p_align": 1,
+      "start_s": 62.336,
+      "success": true,
+      "word": " the"
+    },
+    {
+      "end_s": 62.775,
+      "p_align": 1,
+      "start_s": 62.455,
+      "success": true,
+      "word": " wall"
+    },
+    {
+      "end_s": 63.152,
+      "p_align": 1,
+      "start_s": 62.857,
+      "success": true,
+      "word": "\nYours"
+    },
+    {
+      "end_s": 63.333,
+      "p_align": 1,
+      "start_s": 63.152,
+      "success": true,
+      "word": " got"
+    },
+    {
+      "end_s": 63.462,
+      "p_align": 1,
+      "start_s": 63.333,
+      "success": true,
+      "word": " up"
+    },
+    {
+      "end_s": 63.584,
+      "p_align": 1,
+      "start_s": 63.462,
+      "success": true,
+      "word": " and"
+    },
+    {
+      "end_s": 63.732,
+      "p_align": 1,
+      "start_s": 63.584,
+      "success": true,
+      "word": " it"
+    },
+    {
+      "end_s": 63.861,
+      "p_align": 1,
+      "start_s": 63.732,
+      "success": true,
+      "word": " tri"
+    },
+    {
+      "end_s": 63.995,
+      "p_align": 1,
+      "start_s": 63.861,
+      "success": true,
+      "word": "pped"
+    },
+    {
+      "end_s": 64.131,
+      "p_align": 1,
+      "start_s": 63.995,
+      "success": true,
+      "word": " on"
+    },
+    {
+      "end_s": 64.254,
+      "p_align": 1,
+      "start_s": 64.131,
+      "success": true,
+      "word": " a"
+    },
+    {
+      "end_s": 64.575,
+      "p_align": 1,
+      "start_s": 64.255,
+      "success": true,
+      "word": " ball"
+    },
+    {
+      "end_s": 66.247,
+      "p_align": 1,
+      "start_s": 66.167,
+      "success": true,
+      "word": "\n\n기"
+    },
+    {
+      "end_s": 66.493,
+      "p_align": 1,
+      "start_s": 66.337,
+      "success": true,
+      "word": "린"
+    },
+    {
+      "end_s": 66.653,
+      "p_align": 1,
+      "start_s": 66.496,
+      "success": true,
+      "word": " 린"
+    },
+    {
+      "end_s": 66.893,
+      "p_align": 1,
+      "start_s": 66.684,
+      "success": true,
+      "word": " 기"
+    },
+    {
+      "end_s": 66.966,
+      "p_align": 1,
+      "start_s": 66.917,
+      "success": true,
+      "word": "... 그"
+    },
+    {
+      "end_s": 67.259,
+      "p_align": 1,
+      "start_s": 66.966,
+      "success": true,
+      "word": "린"
+    },
+    {
+      "end_s": 68.387,
+      "p_align": 1,
+      "start_s": 68.307,
+      "success": true,
+      "word": "?!\n\n아"
+    },
+    {
+      "end_s": 68.639,
+      "p_align": 1,
+      "start_s": 68.539,
+      "success": true,
+      "word": "니"
+    },
+    {
+      "end_s": 68.781,
+      "p_align": 1,
+      "start_s": 68.639,
+      "success": true,
+      "word": "야"
+    },
+    {
+      "end_s": 69.398,
+      "p_align": 1,
+      "start_s": 69.125,
+      "success": true,
+      "word": "! 내가"
+    },
+    {
+      "end_s": 69.66,
+      "p_align": 1,
+      "start_s": 69.613,
+      "success": true,
+      "word": " 그"
+    },
+    {
+      "end_s": 69.78,
+      "p_align": 1,
+      "start_s": 69.66,
+      "success": true,
+      "word": "린 기"
+    },
+    {
+      "end_s": 69.933,
+      "p_align": 1,
+      "start_s": 69.78,
+      "success": true,
+      "word": "린"
+    },
+    {
+      "end_s": 70.093,
+      "p_align": 1,
+      "start_s": 69.982,
+      "success": true,
+      "word": " 그"
+    },
+    {
+      "end_s": 70.334,
+      "p_align": 1,
+      "start_s": 70.108,
+      "success": true,
+      "word": "림"
+    },
+    {
+      "end_s": 70.493,
+      "p_align": 1,
+      "start_s": 70.353,
+      "success": true,
+      "word": "은"
+    },
+    {
+      "end_s": 70.733,
+      "p_align": 1,
+      "start_s": 70.503,
+      "success": true,
+      "word": " 잘"
+    },
+    {
+      "end_s": 70.81,
+      "p_align": 1,
+      "start_s": 70.771,
+      "success": true,
+      "word": " 그"
+    },
+    {
+      "end_s": 70.974,
+      "p_align": 1,
+      "start_s": 70.81,
+      "success": true,
+      "word": "린"
+    },
+    {
+      "end_s": 71.08,
+      "p_align": 1,
+      "start_s": 71.019,
+      "success": true,
+      "word": " 기"
+    },
+    {
+      "end_s": 71.213,
+      "p_align": 1,
+      "start_s": 71.08,
+      "success": true,
+      "word": "린"
+    },
+    {
+      "end_s": 71.453,
+      "p_align": 1,
+      "start_s": 71.24,
+      "success": true,
+      "word": " 그림"
+    },
+    {
+      "end_s": 71.511,
+      "p_align": 1,
+      "start_s": 71.49,
+      "success": true,
+      "word": "이"
+    },
+    {
+      "end_s": 71.699,
+      "p_align": 1,
+      "start_s": 71.511,
+      "success": true,
+      "word": "고"
+    },
+    {
+      "end_s": 71.933,
+      "p_align": 1,
+      "start_s": 71.847,
+      "success": true,
+      "word": "! 네"
+    },
+    {
+      "end_s": 72.048,
+      "p_align": 1,
+      "start_s": 72.013,
+      "success": true,
+      "word": "가"
+    },
+    {
+      "end_s": 72.088,
+      "p_align": 1,
+      "start_s": 72.048,
+      "success": true,
+      "word": " 그"
+    },
+    {
+      "end_s": 72.254,
+      "p_align": 1,
+      "start_s": 72.088,
+      "success": true,
+      "word": "린"
+    },
+    {
+      "end_s": 72.35,
+      "p_align": 1,
+      "start_s": 72.296,
+      "success": true,
+      "word": " 기"
+    },
+    {
+      "end_s": 72.493,
+      "p_align": 1,
+      "start_s": 72.35,
+      "success": true,
+      "word": "린"
+    },
+    {
+      "end_s": 72.733,
+      "p_align": 1,
+      "start_s": 72.53,
+      "success": true,
+      "word": " 그림"
+    },
+    {
+      "end_s": 72.901,
+      "p_align": 1,
+      "start_s": 72.821,
+      "success": true,
+      "word": "은"
+    },
+    {
+      "end_s": 73.004,
+      "p_align": 1,
+      "start_s": 72.924,
+      "success": true,
+      "word": " 못"
+    },
+    {
+      "end_s": 73.198,
+      "p_align": 1,
+      "start_s": 73.11,
+      "success": true,
+      "word": " 그"
+    },
+    {
+      "end_s": 73.373,
+      "p_align": 1,
+      "start_s": 73.198,
+      "success": true,
+      "word": "린"
+    },
+    {
+      "end_s": 73.465,
+      "p_align": 1,
+      "start_s": 73.415,
+      "success": true,
+      "word": " 기"
+    },
+    {
+      "end_s": 73.614,
+      "p_align": 1,
+      "start_s": 73.465,
+      "success": true,
+      "word": "린"
+    },
+    {
+      "end_s": 73.853,
+      "p_align": 1,
+      "start_s": 73.633,
+      "success": true,
+      "word": " 그림"
+    },
+    {
+      "end_s": 74.013,
+      "p_align": 1,
+      "start_s": 73.89,
+      "success": true,
+      "word": "이"
+    },
+    {
+      "end_s": 74.158,
+      "p_align": 1,
+      "start_s": 74.016,
+      "success": true,
+      "word": "다"
+    },
+    {
+      "end_s": 75.132,
+      "p_align": 1,
+      "start_s": 74.972,
+      "success": true,
+      "word": "\n\n내가"
+    },
+    {
+      "end_s": 75.453,
+      "p_align": 1,
+      "start_s": 75.343,
+      "success": true,
+      "word": " 그"
+    },
+    {
+      "end_s": 75.544,
+      "p_align": 1,
+      "start_s": 75.464,
+      "success": true,
+      "word": "린"
+    },
+    {
+      "end_s": 75.694,
+      "p_align": 1,
+      "start_s": 75.584,
+      "success": true,
+      "word": " 기"
+    },
+    {
+      "end_s": 75.853,
+      "p_align": 1,
+      "start_s": 75.718,
+      "success": true,
+      "word": "린"
+    },
+    {
+      "end_s": 76.173,
+      "p_align": 1,
+      "start_s": 75.891,
+      "success": true,
+      "word": " 그"
+    },
+    {
+      "end_s": 76.654,
+      "p_align": 1,
+      "start_s": 76.232,
+      "success": true,
+      "word": "림"
+    },
+    {
+      "end_s": 76.813,
+      "p_align": 1,
+      "start_s": 76.729,
+      "success": true,
+      "word": "은"
+    },
+    {
+      "end_s": 77.053,
+      "p_align": 1,
+      "start_s": 76.846,
+      "success": true,
+      "word": " 잘"
+    },
+    {
+      "end_s": 77.213,
+      "p_align": 1,
+      "start_s": 77.108,
+      "success": true,
+      "word": " 그"
+    },
+    {
+      "end_s": 77.305,
+      "p_align": 1,
+      "start_s": 77.225,
+      "success": true,
+      "word": "린"
+    },
+    {
+      "end_s": 77.453,
+      "p_align": 1,
+      "start_s": 77.345,
+      "success": true,
+      "word": " 기"
+    },
+    {
+      "end_s": 77.613,
+      "p_align": 1,
+      "start_s": 77.467,
+      "success": true,
+      "word": "린"
+    },
+    {
+      "end_s": 77.853,
+      "p_align": 1,
+      "start_s": 77.613,
+      "success": true,
+      "word": " 그림"
+    },
+    {
+      "end_s": 77.974,
+      "p_align": 1,
+      "start_s": 77.898,
+      "success": true,
+      "word": "이"
+    },
+    {
+      "end_s": 78.167,
+      "p_align": 1,
+      "start_s": 77.974,
+      "success": true,
+      "word": "고"
+    },
+    {
+      "end_s": 78.651,
+      "p_align": 1,
+      "start_s": 78.491,
+      "success": true,
+      "word": "\n네가"
+    },
+    {
+      "end_s": 78.965,
+      "p_align": 1,
+      "start_s": 78.86,
+      "success": true,
+      "word": " 그"
+    },
+    {
+      "end_s": 79.133,
+      "p_align": 1,
+      "start_s": 78.965,
+      "success": true,
+      "word": "린"
+    },
+    {
+      "end_s": 79.235,
+      "p_align": 1,
+      "start_s": 79.173,
+      "success": true,
+      "word": " 기"
+    },
+    {
+      "end_s": 79.373,
+      "p_align": 1,
+      "start_s": 79.235,
+      "success": true,
+      "word": "린"
+    },
+    {
+      "end_s": 79.774,
+      "p_align": 1,
+      "start_s": 79.428,
+      "success": true,
+      "word": " 그"
+    },
+    {
+      "end_s": 80.174,
+      "p_align": 1,
+      "start_s": 79.816,
+      "success": true,
+      "word": "림"
+    },
+    {
+      "end_s": 80.413,
+      "p_align": 1,
+      "start_s": 80.262,
+      "success": true,
+      "word": "은"
+    },
+    {
+      "end_s": 80.515,
+      "p_align": 1,
+      "start_s": 80.435,
+      "success": true,
+      "word": " 못"
+    },
+    {
+      "end_s": 80.725,
+      "p_align": 1,
+      "start_s": 80.627,
+      "success": true,
+      "word": " 그"
+    },
+    {
+      "end_s": 80.894,
+      "p_align": 1,
+      "start_s": 80.725,
+      "success": true,
+      "word": "린"
+    },
+    {
+      "end_s": 80.995,
+      "p_align": 1,
+      "start_s": 80.934,
+      "success": true,
+      "word": " 기"
+    },
+    {
+      "end_s": 81.133,
+      "p_align": 1,
+      "start_s": 80.995,
+      "success": true,
+      "word": "린"
+    },
+    {
+      "end_s": 81.373,
+      "p_align": 1,
+      "start_s": 81.16,
+      "success": true,
+      "word": " 그림"
+    },
+    {
+      "end_s": 81.614,
+      "p_align": 1,
+      "start_s": 81.433,
+      "success": true,
+      "word": "이"
+    },
+    {
+      "end_s": 81.697,
+      "p_align": 1,
+      "start_s": 81.617,
+      "success": true,
+      "word": "다"
+    },
+    {
+      "end_s": 82.331,
+      "p_align": 1,
+      "start_s": 82.011,
+      "success": true,
+      "word": "\nYour"
+    },
+    {
+      "end_s": 82.732,
+      "p_align": 1,
+      "start_s": 82.412,
+      "success": true,
+      "word": " turn"
+    },
+    {
+      "end_s": 87.894,
+      "p_align": 1,
+      "start_s": 87.668,
+      "success": true,
+      "word": "! Say"
+    },
+    {
+      "end_s": 88.054,
+      "p_align": 1,
+      "start_s": 87.894,
+      "success": true,
+      "word": " it"
+    },
+    {
+      "end_s": 88.435,
+      "p_align": 1,
+      "start_s": 88.204,
+      "success": true,
+      "word": " three"
+    },
+    {
+      "end_s": 88.595,
+      "p_align": 1,
+      "start_s": 88.435,
+      "success": true,
+      "word": " times"
+    },
+    {
+      "end_s": 88.978,
+      "p_align": 1,
+      "start_s": 88.595,
+      "success": true,
+      "word": " f"
+    },
+    {
+      "end_s": 89.375,
+      "p_align": 1,
+      "start_s": 89.135,
+      "success": true,
+      "word": "ast!\n\n"
+    }
+  ]
+}

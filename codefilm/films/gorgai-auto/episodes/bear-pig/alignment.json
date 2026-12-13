@@ -1,0 +1,1827 @@
+{
+  "clip_id": "45b38c9f-1f9f-4e24-b24a-441b77287428",
+  "account": "suno_mcp_tig-torch",
+  "fetched_at": "2026-12-12T13:31:45+00:00",
+  "words": [
+    {
+      "end_s": 1.134,
+      "p_align": 1,
+      "start_s": 1.114,
+      "success": true,
+      "word": "ห"
+    },
+    {
+      "end_s": 1.353,
+      "p_align": 1,
+      "start_s": 1.134,
+      "success": true,
+      "word": "มี"
+    },
+    {
+      "end_s": 1.52,
+      "p_align": 1,
+      "start_s": 1.353,
+      "success": true,
+      "word": "มี"
+    },
+    {
+      "end_s": 1.679,
+      "p_align": 1,
+      "start_s": 1.525,
+      "success": true,
+      "word": "ส"
+    },
+    {
+      "end_s": 1.987,
+      "p_align": 1,
+      "start_s": 1.679,
+      "success": true,
+      "word": "อง"
+    },
+    {
+      "end_s": 2.07,
+      "p_align": 1,
+      "start_s": 1.987,
+      "success": true,
+      "word": "ห"
+    },
+    {
+      "end_s": 2.56,
+      "p_align": 1,
+      "start_s": 2.07,
+      "success": true,
+      "word": "ู"
+    },
+    {
+      "end_s": 2.654,
+      "p_align": 1,
+      "start_s": 2.639,
+      "success": true,
+      "word": " ห"
+    },
+    {
+      "end_s": 2.734,
+      "p_align": 1,
+      "start_s": 2.654,
+      "success": true,
+      "word": "ม"
+    },
+    {
+      "end_s": 2.88,
+      "p_align": 1,
+      "start_s": 2.757,
+      "success": true,
+      "word": "ู"
+    },
+    {
+      "end_s": 3.04,
+      "p_align": 1,
+      "start_s": 2.881,
+      "success": true,
+      "word": "มี"
+    },
+    {
+      "end_s": 3.13,
+      "p_align": 1,
+      "start_s": 3.05,
+      "success": true,
+      "word": "ส"
+    },
+    {
+      "end_s": 3.29,
+      "p_align": 1,
+      "start_s": 3.13,
+      "success": true,
+      "word": "อง"
+    },
+    {
+      "end_s": 3.347,
+      "p_align": 1,
+      "start_s": 3.294,
+      "success": true,
+      "word": "ห"
+    },
+    {
+      "end_s": 3.52,
+      "p_align": 1,
+      "start_s": 3.347,
+      "success": true,
+      "word": "ู"
+    },
+    {
+      "end_s": 3.76,
+      "p_align": 1,
+      "start_s": 3.551,
+      "success": true,
+      "word": "เหมือน"
+    },
+    {
+      "end_s": 3.777,
+      "p_align": 1,
+      "start_s": 3.76,
+      "success": true,
+      "word": "ห"
+    },
+    {
+      "end_s": 4.306,
+      "p_align": 1,
+      "start_s": 3.777,
+      "success": true,
+      "word": "มี"
+    },
+    {
+      "end_s": 4.572,
+      "p_align": 1,
+      "start_s": 4.56,
+      "success": true,
+      "word": "\nห"
+    },
+    {
+      "end_s": 4.869,
+      "p_align": 1,
+      "start_s": 4.572,
+      "success": true,
+      "word": "มี"
+    },
+    {
+      "end_s": 5.072,
+      "p_align": 1,
+      "start_s": 4.869,
+      "success": true,
+      "word": "ไม่"
+    },
+    {
+      "end_s": 5.51,
+      "p_align": 1,
+      "start_s": 5.072,
+      "success": true,
+      "word": "ใช่"
+    },
+    {
+      "end_s": 5.62,
+      "p_align": 1,
+      "start_s": 5.51,
+      "success": true,
+      "word": "หม"
+    },
+    {
+      "end_s": 6.32,
+      "p_align": 1,
+      "start_s": 5.62,
+      "success": true,
+      "word": "ู"
+    },
+    {
+      "end_s": 6.404,
+      "p_align": 1,
+      "start_s": 6.397,
+      "success": true,
+      "word": " ห"
+    },
+    {
+      "end_s": 6.484,
+      "p_align": 1,
+      "start_s": 6.404,
+      "success": true,
+      "word": "ม"
+    },
+    {
+      "end_s": 6.625,
+      "p_align": 1,
+      "start_s": 6.508,
+      "success": true,
+      "word": "ู"
+    },
+    {
+      "end_s": 6.834,
+      "p_align": 1,
+      "start_s": 6.625,
+      "success": true,
+      "word": "ไม่"
+    },
+    {
+      "end_s": 7.2,
+      "p_align": 1,
+      "start_s": 6.834,
+      "success": true,
+      "word": "ใช่"
+    },
+    {
+      "end_s": 7.253,
+      "p_align": 1,
+      "start_s": 7.253,
+      "success": true,
+      "word": "ห"
+    },
+    {
+      "end_s": 7.919,
+      "p_align": 1,
+      "start_s": 7.253,
+      "success": true,
+      "word": "มี"
+    },
+    {
+      "end_s": 9.548,
+      "p_align": 1,
+      "start_s": 9.393,
+      "success": true,
+      "word": "\nCan"
+    },
+    {
+      "end_s": 9.684,
+      "p_align": 1,
+      "start_s": 9.548,
+      "success": true,
+      "word": " you"
+    },
+    {
+      "end_s": 9.831,
+      "p_align": 1,
+      "start_s": 9.684,
+      "success": true,
+      "word": " say"
+    },
+    {
+      "end_s": 9.979,
+      "p_align": 1,
+      "start_s": 9.831,
+      "success": true,
+      "word": " it"
+    },
+    {
+      "end_s": 10.177,
+      "p_align": 1,
+      "start_s": 9.979,
+      "success": true,
+      "word": " three"
+    },
+    {
+      "end_s": 10.494,
+      "p_align": 1,
+      "start_s": 10.177,
+      "success": true,
+      "word": " times"
+    },
+    {
+      "end_s": 11.049,
+      "p_align": 1,
+      "start_s": 10.494,
+      "success": true,
+      "word": " fast"
+    },
+    {
+      "end_s": 13.041,
+      "p_align": 1,
+      "start_s": 12.968,
+      "success": true,
+      "word": "?\n\nTh"
+    },
+    {
+      "end_s": 13.201,
+      "p_align": 1,
+      "start_s": 13.041,
+      "success": true,
+      "word": "ai"
+    },
+    {
+      "end_s": 13.372,
+      "p_align": 1,
+      "start_s": 13.212,
+      "success": true,
+      "word": " is"
+    },
+    {
+      "end_s": 13.734,
+      "p_align": 1,
+      "start_s": 13.372,
+      "success": true,
+      "word": " easy"
+    },
+    {
+      "end_s": 13.845,
+      "p_align": 1,
+      "start_s": 13.754,
+      "success": true,
+      "word": ", in"
+    },
+    {
+      "end_s": 13.888,
+      "p_align": 1,
+      "start_s": 13.845,
+      "success": true,
+      "word": "n"
+    },
+    {
+      "end_s": 14.11,
+      "p_align": 1,
+      "start_s": 13.888,
+      "success": true,
+      "word": "it"
+    },
+    {
+      "end_s": 16.734,
+      "p_align": 1,
+      "start_s": 16.096,
+      "success": true,
+      "word": "?\n\nBear"
+    },
+    {
+      "end_s": 16.948,
+      "p_align": 1,
+      "start_s": 16.933,
+      "success": true,
+      "word": "? ห"
+    },
+    {
+      "end_s": 17.333,
+      "p_align": 1,
+      "start_s": 16.948,
+      "success": true,
+      "word": "มี"
+    },
+    {
+      "end_s": 17.604,
+      "p_align": 1,
+      "start_s": 17.364,
+      "success": true,
+      "word": "\nHas"
+    },
+    {
+      "end_s": 18.592,
+      "p_align": 1,
+      "start_s": 18.278,
+      "success": true,
+      "word": "? มี"
+    },
+    {
+      "end_s": 19.453,
+      "p_align": 1,
+      "start_s": 19.157,
+      "success": true,
+      "word": "\nTwo"
+    },
+    {
+      "end_s": 19.814,
+      "p_align": 1,
+      "start_s": 19.632,
+      "success": true,
+      "word": "? ส"
+    },
+    {
+      "end_s": 20.01,
+      "p_align": 1,
+      "start_s": 19.85,
+      "success": true,
+      "word": "อง"
+    },
+    {
+      "end_s": 20.438,
+      "p_align": 1,
+      "start_s": 20.118,
+      "success": true,
+      "word": "\nEars"
+    },
+    {
+      "end_s": 20.601,
+      "p_align": 1,
+      "start_s": 20.534,
+      "success": true,
+      "word": "? ห"
+    },
+    {
+      "end_s": 20.821,
+      "p_align": 1,
+      "start_s": 20.601,
+      "success": true,
+      "word": "ู"
+    },
+    {
+      "end_s": 21.219,
+      "p_align": 1,
+      "start_s": 20.979,
+      "success": true,
+      "word": "\nPig"
+    },
+    {
+      "end_s": 21.405,
+      "p_align": 1,
+      "start_s": 21.405,
+      "success": true,
+      "word": "? ห"
+    },
+    {
+      "end_s": 21.493,
+      "p_align": 1,
+      "start_s": 21.405,
+      "success": true,
+      "word": "ม"
+    },
+    {
+      "end_s": 21.784,
+      "p_align": 1,
+      "start_s": 21.503,
+      "success": true,
+      "word": "ู"
+    },
+    {
+      "end_s": 22.144,
+      "p_align": 1,
+      "start_s": 21.784,
+      "success": true,
+      "word": "\nLike"
+    },
+    {
+      "end_s": 22.692,
+      "p_align": 1,
+      "start_s": 22.298,
+      "success": true,
+      "word": "? เหมือน"
+    },
+    {
+      "end_s": 22.97,
+      "p_align": 1,
+      "start_s": 22.692,
+      "success": true,
+      "word": "\nห"
+    },
+    {
+      "end_s": 23.418,
+      "p_align": 1,
+      "start_s": 23.164,
+      "success": true,
+      "word": "มี"
+    },
+    {
+      "end_s": 23.648,
+      "p_align": 1,
+      "start_s": 23.648,
+      "success": true,
+      "word": "... ห"
+    },
+    {
+      "end_s": 23.733,
+      "p_align": 1,
+      "start_s": 23.648,
+      "success": true,
+      "word": "ม"
+    },
+    {
+      "end_s": 23.919,
+      "p_align": 1,
+      "start_s": 23.75,
+      "success": true,
+      "word": "ู"
+    },
+    {
+      "end_s": 24.828,
+      "p_align": 1,
+      "start_s": 24.107,
+      "success": true,
+      "word": "... Easy"
+    },
+    {
+      "end_s": 26.853,
+      "p_align": 1,
+      "start_s": 26.568,
+      "success": true,
+      "word": "?\n\nSay"
+    },
+    {
+      "end_s": 27.047,
+      "p_align": 1,
+      "start_s": 26.887,
+      "success": true,
+      "word": " it"
+    },
+    {
+      "end_s": 27.323,
+      "p_align": 1,
+      "start_s": 27.105,
+      "success": true,
+      "word": " three"
+    },
+    {
+      "end_s": 27.534,
+      "p_align": 1,
+      "start_s": 27.323,
+      "success": true,
+      "word": " times"
+    },
+    {
+      "end_s": 27.988,
+      "p_align": 1,
+      "start_s": 27.534,
+      "success": true,
+      "word": " fast"
+    },
+    {
+      "end_s": 28.263,
+      "p_align": 1,
+      "start_s": 27.988,
+      "success": true,
+      "word": ". Go"
+    },
+    {
+      "end_s": 28.469,
+      "p_align": 1,
+      "start_s": 28.453,
+      "success": true,
+      "word": "!\nห"
+    },
+    {
+      "end_s": 28.69,
+      "p_align": 1,
+      "start_s": 28.469,
+      "success": true,
+      "word": "มี"
+    },
+    {
+      "end_s": 28.972,
+      "p_align": 1,
+      "start_s": 28.69,
+      "success": true,
+      "word": "มี"
+    },
+    {
+      "end_s": 29.173,
+      "p_align": 1,
+      "start_s": 29.075,
+      "success": true,
+      "word": "ส"
+    },
+    {
+      "end_s": 29.303,
+      "p_align": 1,
+      "start_s": 29.196,
+      "success": true,
+      "word": "อง"
+    },
+    {
+      "end_s": 29.39,
+      "p_align": 1,
+      "start_s": 29.303,
+      "success": true,
+      "word": "ห"
+    },
+    {
+      "end_s": 29.707,
+      "p_align": 1,
+      "start_s": 29.39,
+      "success": true,
+      "word": "ู"
+    },
+    {
+      "end_s": 30.35,
+      "p_align": 1,
+      "start_s": 30.233,
+      "success": true,
+      "word": " หม"
+    },
+    {
+      "end_s": 30.37,
+      "p_align": 1,
+      "start_s": 30.35,
+      "success": true,
+      "word": "ู"
+    },
+    {
+      "end_s": 30.526,
+      "p_align": 1,
+      "start_s": 30.37,
+      "success": true,
+      "word": "มี"
+    },
+    {
+      "end_s": 30.613,
+      "p_align": 1,
+      "start_s": 30.526,
+      "success": true,
+      "word": "ส"
+    },
+    {
+      "end_s": 30.75,
+      "p_align": 1,
+      "start_s": 30.652,
+      "success": true,
+      "word": "อง"
+    },
+    {
+      "end_s": 30.853,
+      "p_align": 1,
+      "start_s": 30.75,
+      "success": true,
+      "word": "ห"
+    },
+    {
+      "end_s": 30.933,
+      "p_align": 1,
+      "start_s": 30.882,
+      "success": true,
+      "word": "ู"
+    },
+    {
+      "end_s": 31.056,
+      "p_align": 1,
+      "start_s": 30.937,
+      "success": true,
+      "word": "เหมือน"
+    },
+    {
+      "end_s": 31.108,
+      "p_align": 1,
+      "start_s": 31.056,
+      "success": true,
+      "word": "ห"
+    },
+    {
+      "end_s": 31.333,
+      "p_align": 1,
+      "start_s": 31.108,
+      "success": true,
+      "word": "มี"
+    },
+    {
+      "end_s": 31.566,
+      "p_align": 1,
+      "start_s": 31.395,
+      "success": true,
+      "word": "\nห"
+    },
+    {
+      "end_s": 31.733,
+      "p_align": 1,
+      "start_s": 31.566,
+      "success": true,
+      "word": "มี"
+    },
+    {
+      "end_s": 31.775,
+      "p_align": 1,
+      "start_s": 31.775,
+      "success": true,
+      "word": "ไม่"
+    },
+    {
+      "end_s": 32.025,
+      "p_align": 1,
+      "start_s": 31.775,
+      "success": true,
+      "word": "ใช่"
+    },
+    {
+      "end_s": 32.138,
+      "p_align": 1,
+      "start_s": 32.025,
+      "success": true,
+      "word": "หม"
+    },
+    {
+      "end_s": 32.318,
+      "p_align": 1,
+      "start_s": 32.138,
+      "success": true,
+      "word": "ู"
+    },
+    {
+      "end_s": 34.078,
+      "p_align": 1,
+      "start_s": 33.979,
+      "success": true,
+      "word": " หม"
+    },
+    {
+      "end_s": 34.202,
+      "p_align": 1,
+      "start_s": 34.078,
+      "success": true,
+      "word": "ู"
+    },
+    {
+      "end_s": 34.404,
+      "p_align": 1,
+      "start_s": 34.202,
+      "success": true,
+      "word": "ไม่"
+    },
+    {
+      "end_s": 34.613,
+      "p_align": 1,
+      "start_s": 34.404,
+      "success": true,
+      "word": "ใช่"
+    },
+    {
+      "end_s": 34.689,
+      "p_align": 1,
+      "start_s": 34.68,
+      "success": true,
+      "word": "ห"
+    },
+    {
+      "end_s": 34.97,
+      "p_align": 1,
+      "start_s": 34.689,
+      "success": true,
+      "word": "มี"
+    },
+    {
+      "end_s": 35.492,
+      "p_align": 1,
+      "start_s": 35.477,
+      "success": true,
+      "word": "\nห"
+    },
+    {
+      "end_s": 35.733,
+      "p_align": 1,
+      "start_s": 35.492,
+      "success": true,
+      "word": "มี"
+    },
+    {
+      "end_s": 36.121,
+      "p_align": 1,
+      "start_s": 35.735,
+      "success": true,
+      "word": "มี"
+    },
+    {
+      "end_s": 36.213,
+      "p_align": 1,
+      "start_s": 36.121,
+      "success": true,
+      "word": "ส"
+    },
+    {
+      "end_s": 36.421,
+      "p_align": 1,
+      "start_s": 36.232,
+      "success": true,
+      "word": "อง"
+    },
+    {
+      "end_s": 36.517,
+      "p_align": 1,
+      "start_s": 36.421,
+      "success": true,
+      "word": "ห"
+    },
+    {
+      "end_s": 36.745,
+      "p_align": 1,
+      "start_s": 36.517,
+      "success": true,
+      "word": "ู"
+    },
+    {
+      "end_s": 37.391,
+      "p_align": 1,
+      "start_s": 37.271,
+      "success": true,
+      "word": " หม"
+    },
+    {
+      "end_s": 37.413,
+      "p_align": 1,
+      "start_s": 37.391,
+      "success": true,
+      "word": "ู"
+    },
+    {
+      "end_s": 37.573,
+      "p_align": 1,
+      "start_s": 37.424,
+      "success": true,
+      "word": "มี"
+    },
+    {
+      "end_s": 37.663,
+      "p_align": 1,
+      "start_s": 37.583,
+      "success": true,
+      "word": "ส"
+    },
+    {
+      "end_s": 37.788,
+      "p_align": 1,
+      "start_s": 37.684,
+      "success": true,
+      "word": "อง"
+    },
+    {
+      "end_s": 37.893,
+      "p_align": 1,
+      "start_s": 37.788,
+      "success": true,
+      "word": "ห"
+    },
+    {
+      "end_s": 37.974,
+      "p_align": 1,
+      "start_s": 37.91,
+      "success": true,
+      "word": "ู"
+    },
+    {
+      "end_s": 38.204,
+      "p_align": 1,
+      "start_s": 37.984,
+      "success": true,
+      "word": "เหมือน"
+    },
+    {
+      "end_s": 38.206,
+      "p_align": 1,
+      "start_s": 38.204,
+      "success": true,
+      "word": "ห"
+    },
+    {
+      "end_s": 38.373,
+      "p_align": 1,
+      "start_s": 38.206,
+      "success": true,
+      "word": "มี"
+    },
+    {
+      "end_s": 38.607,
+      "p_align": 1,
+      "start_s": 38.434,
+      "success": true,
+      "word": "\nห"
+    },
+    {
+      "end_s": 38.773,
+      "p_align": 1,
+      "start_s": 38.607,
+      "success": true,
+      "word": "มี"
+    },
+    {
+      "end_s": 38.824,
+      "p_align": 1,
+      "start_s": 38.824,
+      "success": true,
+      "word": "ไม่"
+    },
+    {
+      "end_s": 39.069,
+      "p_align": 1,
+      "start_s": 38.824,
+      "success": true,
+      "word": "ใช่"
+    },
+    {
+      "end_s": 39.18,
+      "p_align": 1,
+      "start_s": 39.069,
+      "success": true,
+      "word": "หม"
+    },
+    {
+      "end_s": 39.487,
+      "p_align": 1,
+      "start_s": 39.18,
+      "success": true,
+      "word": "ู"
+    },
+    {
+      "end_s": 41.684,
+      "p_align": 1,
+      "start_s": 41.37,
+      "success": true,
+      "word": " ห"
+    },
+    {
+      "end_s": 41.974,
+      "p_align": 1,
+      "start_s": 41.77,
+      "success": true,
+      "word": "ม"
+    },
+    {
+      "end_s": 42.053,
+      "p_align": 1,
+      "start_s": 41.986,
+      "success": true,
+      "word": "ู"
+    },
+    {
+      "end_s": 42.214,
+      "p_align": 1,
+      "start_s": 42.098,
+      "success": true,
+      "word": "ไม่ใช่"
+    },
+    {
+      "end_s": 42.399,
+      "p_align": 1,
+      "start_s": 42.214,
+      "success": true,
+      "word": "ห"
+    },
+    {
+      "end_s": 56.309,
+      "p_align": 1,
+      "start_s": 56.242,
+      "success": true,
+      "word": "มี"
+    },
+    {
+      "end_s": 56.706,
+      "p_align": 1,
+      "start_s": 56.309,
+      "success": true,
+      "word": "\n\n(Gor Gai on the decks!)\n\n\nBe"
+    },
+    {
+      "end_s": 56.921,
+      "p_align": 1,
+      "start_s": 56.706,
+      "success": true,
+      "word": "ar"
+    },
+    {
+      "end_s": 57.035,
+      "p_align": 1,
+      "start_s": 56.921,
+      "success": true,
+      "word": " got"
+    },
+    {
+      "end_s": 57.205,
+      "p_align": 1,
+      "start_s": 57.035,
+      "success": true,
+      "word": " two"
+    },
+    {
+      "end_s": 57.371,
+      "p_align": 1,
+      "start_s": 57.205,
+      "success": true,
+      "word": " ears"
+    },
+    {
+      "end_s": 57.49,
+      "p_align": 1,
+      "start_s": 57.371,
+      "success": true,
+      "word": " and"
+    },
+    {
+      "end_s": 57.536,
+      "p_align": 1,
+      "start_s": 57.49,
+      "success": true,
+      "word": " he"
+    },
+    {
+      "end_s": 57.573,
+      "p_align": 1,
+      "start_s": 57.536,
+      "success": true,
+      "word": "'"
+    },
+    {
+      "end_s": 57.604,
+      "p_align": 1,
+      "start_s": 57.581,
+      "success": true,
+      "word": "s"
+    },
+    {
+      "end_s": 57.677,
+      "p_align": 1,
+      "start_s": 57.604,
+      "success": true,
+      "word": " pr"
+    },
+    {
+      "end_s": 57.879,
+      "p_align": 1,
+      "start_s": 57.677,
+      "success": true,
+      "word": "oud"
+    },
+    {
+      "end_s": 58.034,
+      "p_align": 1,
+      "start_s": 57.879,
+      "success": true,
+      "word": " of"
+    },
+    {
+      "end_s": 58.115,
+      "p_align": 1,
+      "start_s": 58.034,
+      "success": true,
+      "word": " the"
+    },
+    {
+      "end_s": 58.298,
+      "p_align": 1,
+      "start_s": 58.115,
+      "success": true,
+      "word": " pair"
+    },
+    {
+      "end_s": 58.451,
+      "p_align": 1,
+      "start_s": 58.298,
+      "success": true,
+      "word": "\nPig"
+    },
+    {
+      "end_s": 58.619,
+      "p_align": 1,
+      "start_s": 58.451,
+      "success": true,
+      "word": " stuck"
+    },
+    {
+      "end_s": 58.755,
+      "p_align": 1,
+      "start_s": 58.619,
+      "success": true,
+      "word": " on"
+    },
+    {
+      "end_s": 58.889,
+      "p_align": 1,
+      "start_s": 58.755,
+      "success": true,
+      "word": " two"
+    },
+    {
+      "end_s": 59.084,
+      "p_align": 1,
+      "start_s": 58.889,
+      "success": true,
+      "word": " more"
+    },
+    {
+      "end_s": 59.238,
+      "p_align": 1,
+      "start_s": 59.084,
+      "success": true,
+      "word": ", now"
+    },
+    {
+      "end_s": 59.266,
+      "p_align": 1,
+      "start_s": 59.238,
+      "success": true,
+      "word": " he"
+    },
+    {
+      "end_s": 59.334,
+      "p_align": 1,
+      "start_s": 59.266,
+      "success": true,
+      "word": "'"
+    },
+    {
+      "end_s": 59.338,
+      "p_align": 1,
+      "start_s": 59.334,
+      "success": true,
+      "word": "s"
+    },
+    {
+      "end_s": 59.545,
+      "p_align": 1,
+      "start_s": 59.338,
+      "success": true,
+      "word": " walkin"
+    },
+    {
+      "end_s": 59.654,
+      "p_align": 1,
+      "start_s": 59.545,
+      "success": true,
+      "word": "g"
+    },
+    {
+      "end_s": 59.778,
+      "p_align": 1,
+      "start_s": 59.655,
+      "success": true,
+      "word": " like"
+    },
+    {
+      "end_s": 59.858,
+      "p_align": 1,
+      "start_s": 59.778,
+      "success": true,
+      "word": " a"
+    },
+    {
+      "end_s": 60.026,
+      "p_align": 1,
+      "start_s": 59.867,
+      "success": true,
+      "word": " bear"
+    },
+    {
+      "end_s": 60.157,
+      "p_align": 1,
+      "start_s": 60.026,
+      "success": true,
+      "word": "\nBear"
+    },
+    {
+      "end_s": 60.276,
+      "p_align": 1,
+      "start_s": 60.157,
+      "success": true,
+      "word": " said"
+    },
+    {
+      "end_s": 60.404,
+      "p_align": 1,
+      "start_s": 60.276,
+      "success": true,
+      "word": " oi"
+    },
+    {
+      "end_s": 60.473,
+      "p_align": 1,
+      "start_s": 60.404,
+      "success": true,
+      "word": ", the"
+    },
+    {
+      "end_s": 60.506,
+      "p_align": 1,
+      "start_s": 60.473,
+      "success": true,
+      "word": "m "
+    },
+    {
+      "end_s": 60.626,
+      "p_align": 1,
+      "start_s": 60.506,
+      "success": true,
+      "word": "ears"
+    },
+    {
+      "end_s": 60.722,
+      "p_align": 1,
+      "start_s": 60.626,
+      "success": true,
+      "word": " are"
+    },
+    {
+      "end_s": 60.972,
+      "p_align": 1,
+      "start_s": 60.722,
+      "success": true,
+      "word": " mine"
+    },
+    {
+      "end_s": 61.131,
+      "p_align": 1,
+      "start_s": 60.972,
+      "success": true,
+      "word": ", take"
+    },
+    {
+      "end_s": 61.249,
+      "p_align": 1,
+      "start_s": 61.131,
+      "success": true,
+      "word": " them"
+    },
+    {
+      "end_s": 61.429,
+      "p_align": 1,
+      "start_s": 61.249,
+      "success": true,
+      "word": " off"
+    },
+    {
+      "end_s": 61.571,
+      "p_align": 1,
+      "start_s": 61.429,
+      "success": true,
+      "word": " your"
+    },
+    {
+      "end_s": 61.73,
+      "p_align": 1,
+      "start_s": 61.571,
+      "success": true,
+      "word": " head"
+    },
+    {
+      "end_s": 61.92,
+      "p_align": 1,
+      "start_s": 61.73,
+      "success": true,
+      "word": "\nTried"
+    },
+    {
+      "end_s": 61.994,
+      "p_align": 1,
+      "start_s": 61.92,
+      "success": true,
+      "word": " it"
+    },
+    {
+      "end_s": 62.189,
+      "p_align": 1,
+      "start_s": 61.994,
+      "success": true,
+      "word": " three"
+    },
+    {
+      "end_s": 62.363,
+      "p_align": 1,
+      "start_s": 62.189,
+      "success": true,
+      "word": " times"
+    },
+    {
+      "end_s": 62.681,
+      "p_align": 1,
+      "start_s": 62.363,
+      "success": true,
+      "word": " fast"
+    },
+    {
+      "end_s": 62.785,
+      "p_align": 1,
+      "start_s": 62.681,
+      "success": true,
+      "word": " and"
+    },
+    {
+      "end_s": 62.909,
+      "p_align": 1,
+      "start_s": 62.785,
+      "success": true,
+      "word": " my"
+    },
+    {
+      "end_s": 63.083,
+      "p_align": 1,
+      "start_s": 62.909,
+      "success": true,
+      "word": " tongue"
+    },
+    {
+      "end_s": 63.36,
+      "p_align": 1,
+      "start_s": 63.083,
+      "success": true,
+      "word": " fell"
+    },
+    {
+      "end_s": 63.68,
+      "p_align": 1,
+      "start_s": 63.36,
+      "success": true,
+      "word": " dead"
+    },
+    {
+      "end_s": 64.11,
+      "p_align": 1,
+      "start_s": 64.11,
+      "success": true,
+      "word": "\n\nห"
+    },
+    {
+      "end_s": 64.206,
+      "p_align": 1,
+      "start_s": 64.11,
+      "success": true,
+      "word": "ม"
+    },
+    {
+      "end_s": 64.365,
+      "p_align": 1,
+      "start_s": 64.206,
+      "success": true,
+      "word": "ู"
+    },
+    {
+      "end_s": 64.609,
+      "p_align": 1,
+      "start_s": 64.365,
+      "success": true,
+      "word": "มี"
+    },
+    {
+      "end_s": 64.773,
+      "p_align": 1,
+      "start_s": 64.609,
+      "success": true,
+      "word": "ส"
+    },
+    {
+      "end_s": 64.943,
+      "p_align": 1,
+      "start_s": 64.783,
+      "success": true,
+      "word": "อง"
+    },
+    {
+      "end_s": 64.996,
+      "p_align": 1,
+      "start_s": 64.996,
+      "success": true,
+      "word": "ห"
+    },
+    {
+      "end_s": 65.325,
+      "p_align": 1,
+      "start_s": 64.996,
+      "success": true,
+      "word": "มี"
+    },
+    {
+      "end_s": 65.774,
+      "p_align": 1,
+      "start_s": 65.645,
+      "success": true,
+      "word": "?!\n\nไม่"
+    },
+    {
+      "end_s": 66.076,
+      "p_align": 1,
+      "start_s": 65.774,
+      "success": true,
+      "word": "ใช่"
+    },
+    {
+      "end_s": 67.328,
+      "p_align": 1,
+      "start_s": 67.255,
+      "success": true,
+      "word": "! ห"
+    },
+    {
+      "end_s": 67.564,
+      "p_align": 1,
+      "start_s": 67.328,
+      "success": true,
+      "word": "มี"
+    },
+    {
+      "end_s": 67.853,
+      "p_align": 1,
+      "start_s": 67.564,
+      "success": true,
+      "word": "มี"
+    },
+    {
+      "end_s": 67.981,
+      "p_align": 1,
+      "start_s": 67.901,
+      "success": true,
+      "word": "ส"
+    },
+    {
+      "end_s": 68.139,
+      "p_align": 1,
+      "start_s": 67.984,
+      "success": true,
+      "word": "อง"
+    },
+    {
+      "end_s": 68.202,
+      "p_align": 1,
+      "start_s": 68.139,
+      "success": true,
+      "word": "ห"
+    },
+    {
+      "end_s": 68.373,
+      "p_align": 1,
+      "start_s": 68.202,
+      "success": true,
+      "word": "ู"
+    },
+    {
+      "end_s": 68.614,
+      "p_align": 1,
+      "start_s": 68.385,
+      "success": true,
+      "word": " ห"
+    },
+    {
+      "end_s": 68.853,
+      "p_align": 1,
+      "start_s": 68.631,
+      "success": true,
+      "word": "ม"
+    },
+    {
+      "end_s": 69.013,
+      "p_align": 1,
+      "start_s": 68.861,
+      "success": true,
+      "word": "ู"
+    },
+    {
+      "end_s": 69.245,
+      "p_align": 1,
+      "start_s": 69.048,
+      "success": true,
+      "word": "ม"
+    },
+    {
+      "end_s": 69.411,
+      "p_align": 1,
+      "start_s": 69.245,
+      "success": true,
+      "word": "ี"
+    },
+    {
+      "end_s": 69.493,
+      "p_align": 1,
+      "start_s": 69.411,
+      "success": true,
+      "word": "ส"
+    },
+    {
+      "end_s": 69.569,
+      "p_align": 1,
+      "start_s": 69.525,
+      "success": true,
+      "word": "อง"
+    },
+    {
+      "end_s": 69.65,
+      "p_align": 1,
+      "start_s": 69.569,
+      "success": true,
+      "word": "ห"
+    },
+    {
+      "end_s": 69.733,
+      "p_align": 1,
+      "start_s": 69.65,
+      "success": true,
+      "word": "ู"
+    },
+    {
+      "end_s": 69.959,
+      "p_align": 1,
+      "start_s": 69.755,
+      "success": true,
+      "word": "เหมือน"
+    },
+    {
+      "end_s": 69.98,
+      "p_align": 1,
+      "start_s": 69.959,
+      "success": true,
+      "word": "ห"
+    },
+    {
+      "end_s": 70.133,
+      "p_align": 1,
+      "start_s": 69.98,
+      "success": true,
+      "word": "มี"
+    },
+    {
+      "end_s": 70.349,
+      "p_align": 1,
+      "start_s": 70.153,
+      "success": true,
+      "word": "! หมี"
+    },
+    {
+      "end_s": 70.57,
+      "p_align": 1,
+      "start_s": 70.349,
+      "success": true,
+      "word": "ไม่"
+    },
+    {
+      "end_s": 70.848,
+      "p_align": 1,
+      "start_s": 70.57,
+      "success": true,
+      "word": "ใช่"
+    },
+    {
+      "end_s": 70.948,
+      "p_align": 1,
+      "start_s": 70.848,
+      "success": true,
+      "word": "หม"
+    },
+    {
+      "end_s": 71.893,
+      "p_align": 1,
+      "start_s": 70.948,
+      "success": true,
+      "word": "ู"
+    },
+    {
+      "end_s": 71.996,
+      "p_align": 1,
+      "start_s": 71.933,
+      "success": true,
+      "word": " หม"
+    },
+    {
+      "end_s": 72.123,
+      "p_align": 1,
+      "start_s": 71.996,
+      "success": true,
+      "word": "ู"
+    },
+    {
+      "end_s": 72.327,
+      "p_align": 1,
+      "start_s": 72.123,
+      "success": true,
+      "word": "ไม่"
+    },
+    {
+      "end_s": 72.534,
+      "p_align": 1,
+      "start_s": 72.327,
+      "success": true,
+      "word": "ใช่"
+    },
+    {
+      "end_s": 72.614,
+      "p_align": 1,
+      "start_s": 72.594,
+      "success": true,
+      "word": "ห"
+    },
+    {
+      "end_s": 72.935,
+      "p_align": 1,
+      "start_s": 72.614,
+      "success": true,
+      "word": "มี"
+    },
+    {
+      "end_s": 74.285,
+      "p_align": 1,
+      "start_s": 74.278,
+      "success": true,
+      "word": "\n\nห"
+    },
+    {
+      "end_s": 74.591,
+      "p_align": 1,
+      "start_s": 74.285,
+      "success": true,
+      "word": "มี"
+    },
+    {
+      "end_s": 74.933,
+      "p_align": 1,
+      "start_s": 74.591,
+      "success": true,
+      "word": "มี"
+    },
+    {
+      "end_s": 75.018,
+      "p_align": 1,
+      "start_s": 74.938,
+      "success": true,
+      "word": "ส"
+    },
+    {
+      "end_s": 75.178,
+      "p_align": 1,
+      "start_s": 75.018,
+      "success": true,
+      "word": "อง"
+    },
+    {
+      "end_s": 75.235,
+      "p_align": 1,
+      "start_s": 75.186,
+      "success": true,
+      "word": "ห"
+    },
+    {
+      "end_s": 75.493,
+      "p_align": 1,
+      "start_s": 75.235,
+      "success": true,
+      "word": "ู"
+    },
+    {
+      "end_s": 75.894,
+      "p_align": 1,
+      "start_s": 75.503,
+      "success": true,
+      "word": " ห"
+    },
+    {
+      "end_s": 76.133,
+      "p_align": 1,
+      "start_s": 75.906,
+      "success": true,
+      "word": "ม"
+    },
+    {
+      "end_s": 76.293,
+      "p_align": 1,
+      "start_s": 76.151,
+      "success": true,
+      "word": "ู"
+    },
+    {
+      "end_s": 76.452,
+      "p_align": 1,
+      "start_s": 76.293,
+      "success": true,
+      "word": "มี"
+    },
+    {
+      "end_s": 76.534,
+      "p_align": 1,
+      "start_s": 76.452,
+      "success": true,
+      "word": "ส"
+    },
+    {
+      "end_s": 76.616,
+      "p_align": 1,
+      "start_s": 76.567,
+      "success": true,
+      "word": "อง"
+    },
+    {
+      "end_s": 76.692,
+      "p_align": 1,
+      "start_s": 76.616,
+      "success": true,
+      "word": "ห"
+    },
+    {
+      "end_s": 76.773,
+      "p_align": 1,
+      "start_s": 76.692,
+      "success": true,
+      "word": "ู"
+    },
+    {
+      "end_s": 76.996,
+      "p_align": 1,
+      "start_s": 76.791,
+      "success": true,
+      "word": "เหมือน"
+    },
+    {
+      "end_s": 77.019,
+      "p_align": 1,
+      "start_s": 76.996,
+      "success": true,
+      "word": "ห"
+    },
+    {
+      "end_s": 77.099,
+      "p_align": 1,
+      "start_s": 77.019,
+      "success": true,
+      "word": "มี"
+    },
+    {
+      "end_s": 77.235,
+      "p_align": 1,
+      "start_s": 77.122,
+      "success": true,
+      "word": "\nห"
+    },
+    {
+      "end_s": 77.395,
+      "p_align": 1,
+      "start_s": 77.235,
+      "success": true,
+      "word": "มี"
+    },
+    {
+      "end_s": 77.607,
+      "p_align": 1,
+      "start_s": 77.395,
+      "success": true,
+      "word": "ไม่"
+    },
+    {
+      "end_s": 77.889,
+      "p_align": 1,
+      "start_s": 77.607,
+      "success": true,
+      "word": "ใช่"
+    },
+    {
+      "end_s": 77.99,
+      "p_align": 1,
+      "start_s": 77.889,
+      "success": true,
+      "word": "หม"
+    },
+    {
+      "end_s": 79.014,
+      "p_align": 1,
+      "start_s": 77.99,
+      "success": true,
+      "word": "ู"
+    },
+    {
+      "end_s": 79.132,
+      "p_align": 1,
+      "start_s": 79.03,
+      "success": true,
+      "word": " หม"
+    },
+    {
+      "end_s": 79.174,
+      "p_align": 1,
+      "start_s": 79.132,
+      "success": true,
+      "word": "ู"
+    },
+    {
+      "end_s": 79.377,
+      "p_align": 1,
+      "start_s": 79.178,
+      "success": true,
+      "word": "ไม่"
+    },
+    {
+      "end_s": 79.573,
+      "p_align": 1,
+      "start_s": 79.377,
+      "success": true,
+      "word": "ใช่"
+    },
+    {
+      "end_s": 79.649,
+      "p_align": 1,
+      "start_s": 79.638,
+      "success": true,
+      "word": "ห"
+    },
+    {
+      "end_s": 79.923,
+      "p_align": 1,
+      "start_s": 79.649,
+      "success": true,
+      "word": "มี"
+    },
+    {
+      "end_s": 80.313,
+      "p_align": 1,
+      "start_s": 80.149,
+      "success": true,
+      "word": "\nYour"
+    },
+    {
+      "end_s": 80.633,
+      "p_align": 1,
+      "start_s": 80.313,
+      "success": true,
+      "word": " turn"
+    },
+    {
+      "end_s": 81.251,
+      "p_align": 1,
+      "start_s": 80.926,
+      "success": true,
+      "word": "! Say"
+    },
+    {
+      "end_s": 81.411,
+      "p_align": 1,
+      "start_s": 81.251,
+      "success": true,
+      "word": " it"
+    },
+    {
+      "end_s": 82.501,
+      "p_align": 1,
+      "start_s": 82.177,
+      "success": true,
+      "word": " three"
+    },
+    {
+      "end_s": 82.889,
+      "p_align": 1,
+      "start_s": 82.501,
+      "success": true,
+      "word": " times"
+    },
+    {
+      "end_s": 83.384,
+      "p_align": 1,
+      "start_s": 82.889,
+      "success": true,
+      "word": " fast!\n\n"
+    }
+  ]
+}

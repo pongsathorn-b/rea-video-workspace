@@ -38,18 +38,27 @@ def resolve_redirect(url):
         return resp.geturl()
 
 
+def gh_env(repo):
+    """Environment for `gh` as the repo owner: the active account on this machine may not be able to push there."""
+    if "GH_TOKEN" in os.environ:
+        return None
+    r = subprocess.run(["gh", "auth", "token", "-u", repo.split("/")[0]], capture_output=True, text=True)
+    return {**os.environ, "GH_TOKEN": r.stdout.strip()} if r.returncode == 0 else None
+
+
 def ensure_release_urls(slug, mp4, cover, repo):
     """Upload MP4 and cover JPG to GitHub Release `gorgai-<slug>` and return direct HTTPS URLs."""
     tag = f"gorgai-{slug}"
-    check = subprocess.run(["gh", "release", "view", tag, "-R", repo], capture_output=True)
+    env = gh_env(repo)
+    check = subprocess.run(["gh", "release", "view", tag, "-R", repo], capture_output=True, env=env)
     if check.returncode != 0:
         subprocess.run([
             "gh", "release", "create", tag, mp4, cover,
             "-R", repo, "--prerelease", "--title", f"DJ Gor Gai · {slug}",
             "--notes", f"Automated DJ Gor Gai Reel release for {slug}",
-        ], check=True)
+        ], check=True, env=env)
     else:
-        subprocess.run(["gh", "release", "upload", tag, mp4, cover, "-R", repo, "--clobber"], check=True)
+        subprocess.run(["gh", "release", "upload", tag, mp4, cover, "-R", repo, "--clobber"], check=True, env=env)
     mp4_name = os.path.basename(mp4)
     cover_name = os.path.basename(cover)
     base = f"https://github.com/{repo}/releases/download/{tag}"

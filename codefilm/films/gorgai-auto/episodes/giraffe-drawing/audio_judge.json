@@ -1,0 +1,53 @@
+{
+  "slug": "giraffe-drawing",
+  "judged_at": "2026-12-12T14:24:54+00:00",
+  "judge": "code (dsp + suno alignment)",
+  "passed": true,
+  "winner": "/Users/pongsathorn/.gemini/antigravity/scratch/rea-video-gorgai/codefilm/films/gorgai-auto/episodes/giraffe-drawing/takes/55949cbc.mp3",
+  "takes": [
+    {
+      "file": "/Users/pongsathorn/.gemini/antigravity/scratch/rea-video-gorgai/codefilm/films/gorgai-auto/episodes/giraffe-drawing/takes/55949cbc.mp3",
+      "issues": [],
+      "duration": 104.81,
+      "max_silence": 0.0,
+      "estimated_bpm": 135.0,
+      "bar": 1.7778,
+      "origin": 0.64,
+      "vocal_activity": 0.984,
+      "drum_cover": 0.792,
+      "first_onset_sec": 0.18,
+      "clip_id": "55949cbc-be01-4475-a650-fc113146fa91",
+      "account": "suno_mcp_oromo-getae",
+      "lyrics": {
+        "words": 274,
+        "placed_ratio": 1.0,
+        "longest_line_run": 1.0,
+        "hook_exact_hits": 5,
+        "traps": {
+          "기린": {
+            "in_line": 2,
+            "sung": 25
+          },
+          "그림": {
+            "in_line": 2,
+            "sung": 24
+          },
+          "그린": {
+            "in_line": 2,
+            "sung": 24
+          }
+        },
+        "trap_words_distinct": true,
+        "first_vocal_sec": 0.29
+      },
+      "thai_clarity_score": 10,
+      "trap_words_distinct": true,
+      "intro_instrumental_sec": 0.29,
+      "hook_start_sec": 0.29,
+      "energy_groove_score": 9,
+      "recommended_end_sec": 77.09,
+      "composite_score": 11.65,
+      "gate_fails": []
+    }
+  ]
+}

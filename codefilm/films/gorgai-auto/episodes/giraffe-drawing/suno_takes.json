@@ -1,0 +1,83 @@
+{
+  "slug": "giraffe-drawing",
+  "takes": [
+    {
+      "id": "55949cbc-be01-4475-a650-fc113146fa91",
+      "created_at": "2026-12-12T14:19:03Z",
+      "source": "composio",
+      "account": "suno_mcp_oromo-getae",
+      "song_url": "https://suno.com/song/55949cbc-be01-4475-a650-fc113146fa91",
+      "status": "complete",
+      "duration": 104.8,
+      "model": "v6-mini",
+      "lyrics_chars": 888,
+      "alignment": {
+        "status": "complete",
+        "words": 274,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.29
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 135,
+        "key": "Bb minor",
+        "uk_garage": 0.0,
+        "singing": 0.96
+      },
+      "listen": {
+        "thai_clarity_score": 8,
+        "trap_words_distinct": true,
+        "energy_groove_score": 9,
+        "hook_start_sec": 0.29,
+        "issues": []
+      },
+      "intro_sec": 0.29,
+      "composite_score": 10.35,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-12T14:20:42+00:00"
+    },
+    {
+      "id": "62529ead-96e6-4352-9332-4bfb51879ed4",
+      "created_at": "2026-12-12T14:19:03Z",
+      "source": "composio",
+      "account": "suno_mcp_oromo-getae",
+      "song_url": "https://suno.com/song/62529ead-96e6-4352-9332-4bfb51879ed4",
+      "status": "complete",
+      "duration": 105.6,
+      "model": "v6-mini",
+      "lyrics_chars": 888,
+      "alignment": {
+        "status": "complete",
+        "words": 250,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.197
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 136,
+        "key": "Bb minor",
+        "uk_garage": 0.89,
+        "singing": 0.98
+      },
+      "listen": {
+        "thai_clarity_score": 6,
+        "trap_words_distinct": true,
+        "energy_groove_score": 8,
+        "hook_start_sec": 0.0,
+        "issues": [
+          "Rapid hook delivery slightly blends syllables",
+          "English substitutions in later passage"
+        ]
+      },
+      "intro_sec": 0.197,
+      "composite_score": 8.7,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-12T14:20:42+00:00"
+    }
+  ],
+  "best": "55949cbc-be01-4475-a650-fc113146fa91"
+}

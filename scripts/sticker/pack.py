@@ -73,12 +73,96 @@ class Up:
             y = self.m(x)
         return Image.fromarray((y[0].permute(1, 2, 0).clamp(0, 1).numpy() * 255).round().astype('uint8'))
 
-def process(piece_rgba, up, outline, box):
+def mali_ttf(weight=400):
+    """Mali (OFL, Thai handwriting) as a TTF for Pillow; converted once from the repo's woff2."""
+    from fontTools.ttLib import TTFont
+    dst = os.path.join(HERE, 'weights', f'Mali-{weight}.ttf')
+    if not os.path.exists(dst):
+        f = TTFont(os.path.join(HERE, '..', '..', 'codefilm', 'fonts', f'mali-thai-{weight}-normal.woff2')); f.flavor = None; f.save(dst)
+    return dst
+
+def strip_text(rgba, y_limit_frac=0.4, mode='soft'):
+    """Find the printed words of a sticker (dark, unsaturated blobs sitting above the body), return (rgba without them, info) or (rgba, None).
+    info = dict(box=(x0,y0,x1,y1), angle=degrees, color=(r,g,b))."""
+    a = np.array(rgba)
+    # modes: soft (default) faint pixels count and shapes grow 1 px; tight = solid pixels only, no growing (words that touch the head);
+    # classic = solid pixels, grow 2 px (decorations such as !! or smoke puffs next to the word)
+    solid = a[..., 3] > (90 if mode == 'soft' else 160)
+    lab, n = ndi.label(solid if mode == 'tight' else ndi.binary_dilation(solid, iterations={'soft': 1, 'classic': 2}[mode]), structure=np.ones((3, 3)))
+    if n < 2: return rgba, None
+    idx = range(1, n + 1); area = np.array(ndi.sum(solid, lab, idx)); body = int(np.argmax(area)) + 1
+    by0 = ndi.find_objects(lab)[body - 1][0].start
+    rgb = a[..., :3].astype(float); mx, mn = rgb.max(axis=2), rgb.min(axis=2)
+    dark = (mx < 215) & ((mx - mn) < 0.45 * np.maximum(mx, 1)) & solid
+    pick = np.zeros_like(solid)
+    for i, sl in zip(idx, ndi.find_objects(lab)):
+        if i == body: continue
+        m = (lab[sl] == i) & solid[sl]
+        h, w = sl[0].stop - sl[0].start, sl[1].stop - sl[1].start
+        if sl[0].stop > by0 + y_limit_frac * a.shape[0]: continue
+        if m.sum() > 300 and 0.6 < w / h < 1.6: continue          # a round dark thing (smoke puff, ball) is not a word
+        if dark[sl][m].mean() > 0.5: pick[sl] |= m
+    if pick.sum() < 40: return rgba, None
+    # text = the dark pixels of those blobs; ink halo around them is removed too
+    ys, xs = np.where(pick); box = (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)
+    ex = (box[0] - 8, box[1] - 8, box[2] + 8, box[3] + 8)       # stray marks/ghosts inside the word's area go too (not the body)
+    for i, sl in zip(idx, ndi.find_objects(lab)):
+        if i != body and sl[1].start >= ex[0] and sl[1].stop <= ex[2] and sl[0].start >= ex[1] and sl[0].stop <= ex[3]:
+            pick[sl] |= (lab[sl] == i) & (a[..., 3][sl] > 0)
+    pts = np.stack([xs, ys], 1).astype(float); c = np.cov((pts - pts.mean(0)).T)
+    ang = 0.5 * np.degrees(np.arctan2(2 * c[0, 1], c[0, 0] - c[1, 1])) if c[0, 0] > c[1, 1] else 0.0
+    col = tuple(int(v) for v in np.median(a[..., :3][pick & dark], axis=0)) if (pick & dark).sum() else (90, 75, 70)
+    keep = ndi.binary_dilation(lab == body, iterations=3)
+    clear = ndi.binary_dilation(pick, iterations=10) & ~keep    # also the glow/halo some generators put round words
+    sq = np.zeros_like(clear); sq[max(0, ex[1] - 18):ex[3] + 6, max(0, ex[0] - 6):ex[2] + 6] = True
+    clear |= sq & ~keep                                           # faint ghosts (alpha < 160) round the old words
+    a[..., 3] = np.where(clear, 0, a[..., 3])
+    return Image.fromarray(a, 'RGBA'), dict(box=box, angle=float(ang), color=col)
+
+def latin_ttf(weight=400):
+    from fontTools.ttLib import TTFont
+    dst = os.path.join(HERE, 'weights', f'Mali-latin-{weight}.ttf')
+    if not os.path.exists(dst):
+        f = TTFont(os.path.join(HERE, '..', '..', 'codefilm', 'fonts', f'mali-latin-{weight}-normal.woff2')); f.flavor = None; f.save(dst)
+    return dst
+
+def draw_text(canvas, info, text, scale):
+    """Draw `text` (Mali; Thai + Latin faces) into canvas where the old words were: same centre, tilt, colour and about the same width/height."""
+    from PIL import ImageDraw, ImageFont
+    x0, y0, x1, y1 = [v * scale for v in info['box']]; bw, bh = x1 - x0, y1 - y0
+    runs = []   # (is_thai, string)
+    for ch in text:
+        th = ord(ch) >= 0x0E00
+        if runs and runs[-1][0] == th: runs[-1][1] += ch
+        else: runs.append([th, ch])
+    def fonts(size):
+        return {True: ImageFont.truetype(mali_ttf(400), size, layout_engine=ImageFont.Layout.RAQM), False: ImageFont.truetype(latin_ttf(400), size)}
+    size = max(20, int(bh * 1.6))
+    for _ in range(14):  # shrink until it fits the old width
+        F = fonts(size); total = sum(F[t].getlength(r) for t, r in runs)
+        if total <= bw * 1.05 or size < 20: break
+        size = int(size * 0.92)
+    asc = max(F[t].getbbox(r)[3] for t, r in runs) - min(F[t].getbbox(r)[1] for t, r in runs)
+    top = min(F[t].getbbox(r)[1] for t, r in runs)
+    layer = Image.new('RGBA', (int(total) + 60, int(asc) + 60), (0, 0, 0, 0)); d = ImageDraw.Draw(layer); x = 30
+    for t, r in runs:
+        d.text((x, 30 - top), r, font=F[t], fill=info['color'] + (255,), stroke_width=max(1, size // 40), stroke_fill=info['color'] + (255,)); x += F[t].getlength(r)
+    layer = layer.rotate(-info['angle'], resample=Image.BICUBIC, expand=True)
+    canvas.alpha_composite(layer, (int((x0 + x1) / 2 - layer.width / 2), int((y0 + y1) / 2 - layer.height / 2)))
+
+def process(piece_rgba, up, outline, box, retext=None):
+    info = None
+    if retext:
+        retext, _, mode = retext.partition('@'); piece_rgba, info = strip_text(piece_rgba, mode=mode or 'soft')
+        if info is None: print('   (no text found to replace)')
     bg = Image.new('RGB', piece_rgba.size, 'white'); bg.paste(piece_rgba, mask=piece_rgba.split()[3])
     big = up(bg)
     al = piece_rgba.split()[3].resize(big.size, Image.BICUBIC).filter(ImageFilter.GaussianBlur(0.8))
     al = al.point(lambda v: 0 if v < 60 else (255 if v > 190 else int((v - 60) * 255 / 130)))   # crisp but anti-aliased edge
     rgba = big.convert('RGBA'); rgba.putalpha(al)
+    if info:
+        m = 40 * up.scale; wide = Image.new('RGBA', (rgba.width + 2 * m, rgba.height + 2 * m), (255, 255, 255, 0)); wide.alpha_composite(rgba, (m, m))
+        info = dict(info, box=tuple(v + m / up.scale for v in info['box'])); rgba = wide; draw_text(rgba, info, retext, up.scale)
     bb = rgba.getbbox()
     rgba = rgba.crop(bb)
     # white outline = dilated alpha painted white behind the art
@@ -116,6 +200,7 @@ def main():
     ap.add_argument('--box', default='370x320'); ap.add_argument('--main', type=int, default=1, help='which sticker becomes main.png / tab.png')
     ap.add_argument('--start', type=int, default=1, help='first number (for a 2nd sheet continue at 41...)')
     ap.add_argument('--only', help='comma list of numbers to (re)do')
+    ap.add_argument('--retext', help='fix wrong words: "24=เห้ย!;38=เมื่อไหร่จะเสร็จ..." (the old words are removed and the text is typeset in Mali)')
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     box = tuple(int(v) for v in a.box.split('x'))
@@ -123,6 +208,8 @@ def main():
     pieces = cell_pieces(al, a.cols, a.rows, grow=a.grow or max(4, im.width // 200))
     up = Up(a.scale, ai=not a.no_ai)
     only = {int(v) for v in a.only.split(',')} if a.only else None
+    retext = {int(k): v for k, v in (kv.split('=', 1) for kv in a.retext.split(';'))} if a.retext else {}
+    if retext and only is None: only = set(retext)
     rgba = np.array(im); files = []
     for r in range(a.rows):
         for c in range(a.cols):
@@ -134,7 +221,7 @@ def main():
             crop = rgba[y0:y1, x0:x1].copy(); crop[..., 3] = np.where(m[y0:y1, x0:x1], crop[..., 3], 0)
             f = os.path.join(a.out, f'{n:02d}.png'); files.append(f)
             if only is None or n in only:
-                out = process(Image.fromarray(crop, 'RGBA'), up, a.outline, box); out.save(f)
+                out = process(Image.fromarray(crop, 'RGBA'), up, a.outline, box, retext.get(n)); out.save(f)
                 print(f'{n:02d}: {im.width // a.cols}px cell -> {out.width}x{out.height}', flush=True)
     contact([f for f in files if os.path.exists(f)], a.cols, os.path.join(a.out, 'contact.png'))
     mf = os.path.join(a.out, f'{a.main:02d}.png')

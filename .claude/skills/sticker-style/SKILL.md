@@ -36,5 +36,6 @@ The user may generate the characters with an image generator (e.g. ChatGPT: one 
 -> transparent background, split per grid cell (small decorations follow the nearest big shape), Real-ESRGAN x4, white sticker outline,
 fit into 370x320 (even sizes), `NN.png`, `main.png` 240x240, `tab.png` 96x74, `contact.png` to check by eye. `--only 7,12` redoes single stickers, `--no-ai` = Lanczos baseline.
 - A 1536 px sheet of 8x5 gives ~190 px per sticker: AI upscaling makes lines crisp but cannot invent detail; ask the generator for 4x2 sheets (~380 px per sticker) when quality matters.
+- Generators misspell Thai (seen in a 40-sheet: เหย้ for เห้ย, เบื่อไหร่ for เมื่อไหร่, สูข for สุข, a malformed ๆ, a broken ง่): fix with `--retext "24=เห้ย!@classic;38=เมื่อไหร่จะเสร็จ..."` (finds the old words, removes them, typesets Mali in the same place, colour and tilt; modes `@tight`/`@classic` when words touch the head or sit beside decorations). Better: ask the generator for NO text and typeset everything from a phrase list.
 - Check each sticker for wrong Thai spelling / odd hands; the upscaler can add small artefacts on tiny mouths. Keep the generator's sheets and prompts in `refs/` (gitignored), not in git.
 - CLAUDE.md forbids AI image generation for video remakes; for stickers the user chose to allow it, note which tool made the art in the case README.

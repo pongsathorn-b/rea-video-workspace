@@ -49,3 +49,12 @@ For each clip: the normal flow in `.claude/skills/gorgai-auto/SKILL.md` with `--
 - Free plan caps scheduled posts per channel (about 10). Check `status` daily; a new Instagram clip goes to TikTok/YouTube only after the user says so.
 - bear-pig and giraffe-drawing have no mp4 in `media/`, so they are not queued.
 - TikTok through Composio's own TikTok connection cannot post publicly (unaudited app); Buffer is the route that works.
+
+### Instagram Reels through Buffer too (added 2026-12-13)
+
+- `buffer_post.py schedule <slug> instagram --at ISO` queues a Reel on claudw.island (type reel, share to feed, AI flag on, caption + hashtags from `ig.md`);
+  `schedule <slug> all --at ISO` queues Instagram, TikTok and YouTube together. Draft test passed (video attached, Reel type accepted); no Reel has been *published* through Buffer yet.
+- **Free plan cannot set the Instagram first comment** ("First comment requires a paid plan"), so the comment is not posted by this path. Post it by hand, or after the Reel is out via Composio `INSTAGRAM_POST_IG_MEDIA_COMMENTS` using the media id.
+- A clip goes through exactly ONE Instagram path: either our own queue (`schedule.py`, 18:00 trigger) or Buffer. Never both, or it posts twice.
+  The 8 old clips are already on Instagram: only TikTok and YouTube were queued for them.
+- Instagram only posts the user has approved, like every other channel.

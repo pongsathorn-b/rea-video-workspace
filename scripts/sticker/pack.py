@@ -14,6 +14,9 @@ from PIL import Image, ImageFilter
 from scipy import ndimage as ndi
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+# weights and converted fonts live in $STICKER_HOME/weights (set by run.sh; /opt/sticker on the cloud environment), else next to this script
+STICKER_HOME = os.environ.get('STICKER_HOME') or HERE
+WEIGHTS = os.path.join(STICKER_HOME, 'weights'); os.makedirs(WEIGHTS, exist_ok=True)
 
 def matte(im, white_thr=244):
     """RGBA with a real alpha channel, or RGB on white -> alpha by flood fill from the border."""
@@ -63,7 +66,7 @@ class Up:
             from spandrel import ModelLoader
             torch.set_num_threads(os.cpu_count() or 4)
             self.torch = torch
-            self.m = ModelLoader().load_from_file(os.path.join(HERE, 'weights', f'RealESRGAN_x{scale}.pth')).cpu().eval()
+            self.m = ModelLoader().load_from_file(os.path.join(WEIGHTS, f'RealESRGAN_x{scale}.pth')).cpu().eval()
     def __call__(self, rgb):  # PIL RGB -> PIL RGB, scale x
         if not self.ai:
             return rgb.resize((rgb.width * self.scale, rgb.height * self.scale), Image.LANCZOS)
@@ -76,7 +79,7 @@ class Up:
 def mali_ttf(weight=300):
     """Mali (OFL, Thai handwriting) as a TTF for Pillow; converted once from the repo's woff2."""
     from fontTools.ttLib import TTFont
-    dst = os.path.join(HERE, 'weights', f'Mali-{weight}.ttf')
+    dst = os.path.join(WEIGHTS, f'Mali-{weight}.ttf')
     if not os.path.exists(dst):
         f = TTFont(os.path.join(HERE, '..', '..', 'codefilm', 'fonts', f'mali-thai-{weight}-normal.woff2')); f.flavor = None; f.save(dst)
     return dst
@@ -121,7 +124,7 @@ def strip_text(rgba, y_limit_frac=0.4, mode='soft'):
 
 def latin_ttf(weight=300):
     from fontTools.ttLib import TTFont
-    dst = os.path.join(HERE, 'weights', f'Mali-latin-{weight}.ttf')
+    dst = os.path.join(WEIGHTS, f'Mali-latin-{weight}.ttf')
     if not os.path.exists(dst):
         f = TTFont(os.path.join(HERE, '..', '..', 'codefilm', 'fonts', f'mali-latin-{weight}-normal.woff2')); f.flavor = None; f.save(dst)
     return dst

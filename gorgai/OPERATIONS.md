@@ -37,7 +37,7 @@ For each clip: the normal flow in `.claude/skills/gorgai-auto/SKILL.md` with `--
 
 ## TikTok and YouTube Shorts through Buffer (added 2026-12-13)
 
-- Buffer (user's account, org "My organization", Free plan) holds three channels: claudw.island (Instagram), mintpaiyaaa (TikTok), King-ling (YouTube).
+- Buffer (user's account, org "My organization", Free plan) holds three channels: claudw.island (Instagram), mintpaiyaaa (TikTok), Catnap Jazz (YouTube; replaced King-ling on 2026-12-13).
   Composio has one Buffer connection (`buffer_try-gentle`, user's own Buffer OAuth app). Instagram still goes through our own queue (`schedule.py`), not Buffer.
 - Tool: `scripts/gorgai/buffer_post.py` (`draft`, `schedule <slug> <tiktok|youtube> --at ISO`, `list`, `status`, `cancel`). Ledger: `gorgai/buffer_queue.json`.
   It calls Buffer's GraphQL `createPost` through `COMPOSIO_PROXY_EXECUTE`, because the ready-made `BUFFER_CREATE_CONTENT_ITEM` tool returns "Internal server error" (its enums are snake_case, Buffer wants camelCase).
@@ -63,6 +63,6 @@ For each clip: the normal flow in `.claude/skills/gorgai-auto/SKILL.md` with `--
 
 - Buffer takes no cover image, only a frame: `buffer_post.py` sets `thumbnailOffset` = `drop_t` of the episode's `script.json` (the same frame as `media/<slug>-cover.jpg`),
   or 60% of the duration for old clips without `script.json` (soldier-cement-suno, bowl-flip, giant-chase). Instagram and TikTok only.
-- YouTube: Buffer cannot set a thumbnail. Composio `YOUTUBE_UPDATE_THUMBNAIL` (videoId + public jpg URL) answers 403 "channel not verified": King-ling needs phone verification at youtube.com/verify first.
+- YouTube: Buffer cannot set a thumbnail. Composio `YOUTUBE_UPDATE_THUMBNAIL` (videoId + public jpg URL) answers 403 "channel not verified": the YouTube channel needs phone verification at youtube.com/verify first.
   After that run it with the raw GitHub URL of `media/<slug>-cover.jpg` after each YouTube post.
 - Cover set through the app for tatee-palm on TikTok was NOT possible via API (post was already sent before this change).

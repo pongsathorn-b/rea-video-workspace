@@ -16,6 +16,7 @@ then to make a new video in the same style. There will be many cases, of many ki
   thumbnail text) is English. A new object goes in `objects.js` (try it in `slice-lab`) and `daily/catalogue.json` with a true fact.
 - Tongue-twister series (Suno song + voxel film + DJ Gor Gai in every clip): `.claude/skills/garage-episode/SKILL.md` (Suno setup and
   lyrics template in `suno.md` next to it), example `codefilm/films/soldier-cement-suno/`, the DJ in `codefilm/characters/` (`README.md` = bible).
+- Sticker / cute line-art style (LINE stickers, mascots, covers) made from code: `.claude/skills/sticker-style/SKILL.md`, kit in `codefilm/sticker/`, example `codefilm/films/sticker-lab/` (case 005).
 - `refs/<case-id>/` (downloaded reference) and `out/<case-id>/` (raw rea-video output) are gitignored. Never commit the creator's
   video or frames; keep text-only artifacts (review answers, summary) in the case folder.
 - `scripts/new-case.sh <slug> <url>` creates the next numbered case, downloads the video and runs `rea-video decompose`.

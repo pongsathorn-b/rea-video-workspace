@@ -1,0 +1,10 @@
+{
+  "id": "005-line-sticker-pastel-pets",
+  "title": "LINE sticker sheet: pastel pets, hand-drawn line",
+  "reference": { "url": "", "creator": "unknown (screenshot of a LINE sticker set sent by the user)", "platform": "LINE Stickers", "format": "still image 1500x664, 3 rows x 6 stickers (not a video)" },
+  "analysed": "2026-12-13",
+  "made_with": "Claude's visual review of the sheet (no rea-video: it is a still). Three pens found: warm grey-brown thin line, thin even black line, thick grey open line.",
+  "remake": { "film": "codefilm/films/sticker-lab", "video": "media/sticker-lab-sheet.png", "title": "Sticker kit: 18 stickers drawn only from code" },
+  "extra": [ { "title": "line-boil loop (mp4)", "path": "../../media/sticker-lab-boil.mp4" } ],
+  "status": "done"
+}

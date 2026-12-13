@@ -338,13 +338,16 @@
    "seed": 261154,
    "mode": "standard",
    "scale_fact": "Pallasite meteorites hide glowing space olivine gems!",
-   "status": "planned",
+   "status": "rendered",
    "planned_at": "2026-12-13T16:12:52+00:00",
    "why": [
     "category space drawn from food 10%, gems 29%, materials 24%, space 37% (learned)",
     "meteorite: never used, tag score +0.06",
     "standard escalating slice + scale fact"
-   ]
+   ],
+   "release": "ep-2026-12-14",
+   "rendered_at": "2026-12-13T16:53:36+00:00",
+   "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/49132543895"
   },
   {
    "date": "2026-12-15",
@@ -353,14 +356,17 @@
    "seed": 261155,
    "mode": "standard",
    "scale_fact": "43 quintillion possible combinations inside 1 cube!",
-   "status": "planned",
+   "status": "rendered",
    "planned_at": "2026-12-13T16:12:52+00:00",
    "why": [
     "\"space\" ran 2 days in a row: skipped today",
     "category materials drawn from food 16%, gems 46%, materials 38% (learned)",
     "rubiks_cube: never used, tag score -0.01",
     "standard escalating slice + scale fact"
-   ]
+   ],
+   "release": "ep-2026-12-15",
+   "rendered_at": "2026-12-13T16:53:36+00:00",
+   "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/49132543895"
   },
   {
    "date": "2026-12-16",
@@ -369,13 +375,16 @@
    "seed": 261156,
    "mode": "standard",
    "scale_fact": "One standard 12.4 kg gold bar is worth ~$1 Million!",
-   "status": "planned",
+   "status": "rendered",
    "planned_at": "2026-12-13T16:12:52+00:00",
    "why": [
     "category gems drawn from food 10%, gems 29%, materials 24%, space 37% (learned)",
     "gold_bar: never used, tag score +0.02",
     "standard escalating slice + scale fact"
-   ]
+   ],
+   "release": "ep-2026-12-16",
+   "rendered_at": "2026-12-13T16:53:36+00:00",
+   "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/49132543895"
   },
   {
    "date": "2026-12-17",
@@ -384,13 +393,16 @@
    "seed": 261157,
    "mode": "standard",
    "scale_fact": "5 savory layers turned into millions of micro-cubes!",
-   "status": "planned",
+   "status": "rendered",
    "planned_at": "2026-12-13T16:12:52+00:00",
    "why": [
     "category food drawn from food 10%, gems 29%, materials 24%, space 37% (learned)",
     "burger: never used, tag score +0.05",
     "standard escalating slice + scale fact"
-   ]
+   ],
+   "release": "ep-2026-12-17",
+   "rendered_at": "2026-12-13T16:53:36+00:00",
+   "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/49132543895"
   },
   {
    "date": "2026-12-18",
@@ -399,13 +411,16 @@
    "seed": 261158,
    "mode": "standard",
    "scale_fact": "One day on Venus is longer than its entire year!",
-   "status": "planned",
+   "status": "rendered",
    "planned_at": "2026-12-13T16:12:52+00:00",
    "why": [
     "category space drawn from food 10%, gems 29%, materials 24%, space 37% (learned)",
     "venus: never used, tag score +0.19",
     "standard escalating slice + scale fact"
-   ]
+   ],
+   "release": "ep-2026-12-18",
+   "rendered_at": "2026-12-13T16:53:36+00:00",
+   "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/49132543895"
   },
   {
    "date": "2026-12-19",
@@ -414,13 +429,16 @@
    "seed": 261159,
    "mode": "unbreakable",
    "scale_fact": "The legendary indestructible brick from the year 2000!",
-   "status": "planned",
+   "status": "rendered",
    "planned_at": "2026-12-13T16:12:52+00:00",
    "why": [
     "category materials drawn from food 10%, gems 29%, materials 24%, space 37% (learned)",
     "nokia: never used, tag score -0.03",
     "unbreakable object -> steel shatter + plasma blade mode"
-   ]
+   ],
+   "release": "ep-2026-12-19",
+   "rendered_at": "2026-12-13T16:53:36+00:00",
+   "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/49132543895"
   },
   {
    "date": "2026-12-20",
@@ -429,13 +447,16 @@
    "seed": 261160,
    "mode": "standard",
    "scale_fact": "The blue flame base burns at 1,400 °C!",
-   "status": "planned",
+   "status": "rendered",
    "planned_at": "2026-12-13T16:12:52+00:00",
    "why": [
     "category materials drawn from food 10%, gems 29%, materials 24%, space 37% (learned)",
     "candle: never used, tag score +0.00",
     "standard escalating slice + scale fact"
-   ]
+   ],
+   "release": "ep-2026-12-20",
+   "rendered_at": "2026-12-13T16:53:36+00:00",
+   "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/49132543895"
   }
  ]
 }

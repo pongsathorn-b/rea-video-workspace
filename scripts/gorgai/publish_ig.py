@@ -170,7 +170,15 @@ def publish_reel(slug, dry=False):
         return
 
     print(f"[1/4] Uploading {slug} assets to GitHub Release for clean HTTPS URLs ...")
-    video_url, cover_url = ensure_release_urls(slug, mp4, cover, ch["github_repo"])
+    try:
+        video_url, cover_url = ensure_release_urls(slug, mp4, cover, ch["github_repo"])
+    except subprocess.CalledProcessError:
+        # Cloud sessions may not create releases (HTTP 403). The media is committed on a pushed branch of the
+        # public repo, so Meta can fetch it from raw.githubusercontent.com instead.
+        branch = subprocess.run(["git", "rev-parse", "--abbrev-ref", "HEAD"], capture_output=True, text=True).stdout.strip()
+        base = f"https://raw.githubusercontent.com/{ch['github_repo']}/{branch}/media"
+        print(f"      release upload refused; using committed files on branch {branch}")
+        video_url, cover_url = f"{base}/{os.path.basename(mp4)}", f"{base}/{os.path.basename(cover)}"
 
     print(f"[2/4] Creating Instagram Reel container on @{uname} ...")
     create = composio_exec("INSTAGRAM_POST_IG_USER_MEDIA", {

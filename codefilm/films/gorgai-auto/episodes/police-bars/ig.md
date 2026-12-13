@@ -26,4 +26,9 @@ Your turn: say it 3 times fast and drop your attempt in the comments 👇
 #learnkorean #koreanlanguage #koreantonguetwister #한국어 #잰말놀이 #tonguetwister #ukgarage #2step #voxel #3danimation #languagelearning #thailand
 
 ## First comment (pin it)
-Say it 3x fast: whose bars are double, the police's or the prosecutors'? 🚓⛓️
+🇰🇷 → 🇬🇧 Translation:
+경찰청 철창살은 외철창살이고
+= The police agency's iron bars are single bars,
+검찰청 철창살은 쌍철창살이다
+= and the prosecutors' office's iron bars are double bars! 🚓⛓️
+Say it 3x fast and drop your try below 👇

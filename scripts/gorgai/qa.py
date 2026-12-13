@@ -114,6 +114,23 @@ Inspect strictly for visual defects and return ONLY valid JSON:
               int(vision.get("overall_score", 0)) >= cfg["min_vision_score"],
               f"{vision.get('overall_score')}/10 — {vision.get('notes', '')}")
 
+    # Text checks from script.json (viewers complain about missing translation and dead air)
+    sp = os.path.join(ep_dir, "script.json")
+    if os.path.exists(sp):
+        sj = json.load(open(sp, encoding="utf-8"))
+        sung = [l for l in sj.get("lines", []) if l.get("th") and not (l.get("fail") or l.get("cue") or l.get("cta"))]
+        miss = [l["id"] for l in sung if not l.get("en")]
+        check("every sung line shows its English translation", not miss, "missing: " + ", ".join(miss))
+        spans = sorted([(l["t0"], l["t1"]) for l in sj.get("lines", [])] + [(c["t0"], c["t1"]) for c in sj.get("cards", [])])
+        cur, dead = 0.0, []
+        for a, b in spans:
+            if a - cur >= 2.2:
+                dead.append(f"{cur:.1f}-{a:.1f}s")
+            cur = max(cur, b)
+        if sj.get("duration", 0) - cur >= 2.2:
+            dead.append(f"{cur:.1f}-{sj['duration']:.1f}s")
+        check("no text-free stretch >= 2.2 s", not dead, ", ".join(dead))
+
     ok = all(c["ok"] for c in checks)
     save_json(os.path.join(ep_dir, "qa.json"), {
         "slug": a.slug,

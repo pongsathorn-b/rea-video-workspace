@@ -625,17 +625,17 @@ def build_script(slug, song_path, map_path=None):
 
     for i, ch in enumerate(smap.get("chant_lines") or []):
         if ep.get("line2_th") and i % 2 == 1:
-            add_sub(ch["t0"], ch["t1"], f"C{i}", rom=ep["line2_rom"], th=ep["line2_th"], count=ch.get("label") or f"{i+1}x")
+            add_sub(ch["t0"], ch["t1"], f"C{i}", rom=ep["line2_rom"], th=ep["line2_th"], en=ep.get("line2_en"), count=ch.get("label") or f"{i+1}x")
         else:
-            add_thai(ch["t0"], ch["t1"], f"C{i}", count=ch.get("label") or f"{i+1}x")
+            add_thai(ch["t0"], ch["t1"], f"C{i}", en=ep["line_en"], count=ch.get("label") or f"{i+1}x")
 
     drop_t = float(smap.get("drop_sec") or (clip0 + duration * 0.62))
     drop_clip = max(4.0, min(duration - 6.0, c(drop_t)))
     for i, dl in enumerate(smap.get("drop_lines") or []):
         if ep.get("line2_th") and i % 2 == 1:
-            add_sub(dl["t0"], dl["t1"], f"D{i}", rom=ep["line2_rom"], th=ep["line2_th"])
+            add_sub(dl["t0"], dl["t1"], f"D{i}", rom=ep["line2_rom"], th=ep["line2_th"], en=ep.get("line2_en"))
         else:
-            add_thai(dl["t0"], dl["t1"], f"D{i}", count="DROP" if i == 0 else None)
+            add_thai(dl["t0"], dl["t1"], f"D{i}", en=ep["line_en"], count="DROP" if i == 0 else None)
 
     outro_t = max(duration - 3.6, min(duration - 1.8, c(float(smap.get("outro_sec") or (clip1 - 3.0)))))
     # Trim any line colliding with END

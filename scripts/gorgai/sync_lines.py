@@ -99,7 +99,7 @@ def main(slug):
         if zone == "H":
             hi += 1; lid = f"H{hi}"; extra = {"en": ep["line_en"] if k == "l1" else ep.get("line2_en")}
         else:
-            lid = f"C{ci}"; extra = {"count": f"{ci // 2 + 1}x"}; ci += 1
+            lid = f"C{ci}"; extra = {"count": f"{ci // 2 + 1}x", "en": ep["line_en"] if k == "l1" else ep.get("line2_en")}; ci += 1
         if k == "l1":
             d = dict(id=lid, t0=round(t0, 3), t1=t1, rom=ep["line_rom"], th=ep["line_th"], words=True, syl=sy, **extra)
         else:

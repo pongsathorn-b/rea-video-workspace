@@ -1,0 +1,88 @@
+{
+  "slug": "police-bars",
+  "takes": [
+    {
+      "id": "acfaf68a-c872-4a2e-bba6-0ba5549eee22",
+      "created_at": "2026-12-13T07:08:15Z",
+      "source": "composio",
+      "account": "suno_mcp_tig-torch",
+      "song_url": "https://suno.com/song/acfaf68a-c872-4a2e-bba6-0ba5549eee22",
+      "status": "complete",
+      "duration": 96.8,
+      "model": "v6-mini",
+      "lyrics_chars": 818,
+      "alignment": {
+        "status": "complete",
+        "words": 203,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.427
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 134.2,
+        "key": "Bb minor",
+        "uk_garage": 0.0,
+        "singing": 0.87
+      },
+      "listen": {
+        "thai_clarity_score": 7,
+        "trap_words_distinct": true,
+        "energy_groove_score": 9,
+        "hook_start_sec": 0.0,
+        "issues": [
+          "Rapid-fire delivery causes minor elisions",
+          "외 and 쌍 occasionally blend into the surrounding rhythm"
+        ]
+      },
+      "intro_sec": 0.427,
+      "composite_score": 9.7,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-13T07:11:28+00:00"
+    },
+    {
+      "id": "f5c5c737-a078-4fa6-a9c6-fb68723b070b",
+      "created_at": "2026-12-13T07:08:15Z",
+      "source": "composio",
+      "account": "suno_mcp_tig-torch",
+      "song_url": "https://suno.com/song/f5c5c737-a078-4fa6-a9c6-fb68723b070b",
+      "status": "complete",
+      "duration": 79.6,
+      "model": "v6-mini",
+      "lyrics_chars": 818,
+      "alignment": {
+        "status": "complete",
+        "words": 240,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.15
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 134.5,
+        "key": "Bb minor",
+        "uk_garage": 0.81,
+        "singing": 0.92
+      },
+      "listen": {
+        "thai_clarity_score": 6,
+        "trap_words_distinct": false,
+        "energy_groove_score": 8,
+        "hook_start_sec": 0.0,
+        "issues": [
+          "Rapid delivery slightly slurs syllables",
+          "경찰청 and 검찰청 are not consistently distinct",
+          "외 and 쌍 are sometimes hard to distinguish",
+          "Rhythmic compression in tongue-twister phrases"
+        ]
+      },
+      "intro_sec": 0.15,
+      "composite_score": 2.7,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-13T07:11:28+00:00"
+    }
+  ],
+  "best": "acfaf68a-c872-4a2e-bba6-0ba5549eee22"
+}

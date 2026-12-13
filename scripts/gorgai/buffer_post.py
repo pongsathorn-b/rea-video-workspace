@@ -79,8 +79,17 @@ def episode(slug):
     raise SystemExit(f"{slug} is not in gorgai/episodes.json")
 
 
+def yt_meta(slug):
+    """Optional hand-written SEO for YouTube: episodes/<slug>/yt.json = {title, description, tags}."""
+    f = ROOT / "codefilm" / "films" / "gorgai-auto" / "episodes" / slug / "yt.json"
+    return json.loads(f.read_text()) if f.exists() else None
+
+
 def caption(slug):
     """-> (title, hashtags, body). Uses the episode's ig.md when it exists, else a plain fallback from the ledger."""
+    if yt_meta(slug):
+        y = yt_meta(slug)
+        return y["title"], "", y["description"]
     ep = episode(slug)
     if ep.get("status") != "published":
         raise SystemExit(f"{slug} was not published on Instagram, so it is not eligible")
@@ -140,8 +149,8 @@ def build(slug, platform, due=None, draft=False):
         text = f"{title}\n{tags}"[:2200]
         meta = {"tiktok": {"isAiGenerated": True}}
     else:
-        text = f"{title}\n{body}\n\n{tags} #Shorts".strip()
-        yt_title = re.sub(r"\s+", " ", title)[:90]
+        text = body if yt_meta(slug) else f"{title}\n{body}\n\n{tags} #Shorts".strip()
+        yt_title = re.sub(r"\s+", " ", title)[:100]
         meta = {"youtube": {"type": "short", "title": yt_title, "privacy": "public", "categoryId": "27", "madeForKids": False, "isAiGenerated": True,
                             "notifySubscribers": False}}
     i = {"channelId": CHANNEL[platform], "text": text, "assets": asset, "metadata": meta, "aiAssisted": True, "needsApproval": False,

@@ -117,7 +117,8 @@
       "platform": "tiktok",
       "post_id": "6b1eb58c4e5641fbcccd01cd",
       "due_at": "2026-12-13T15:11:00.000Z",
-      "status": "sent-now"
+      "status": "sent-old-channel",
+      "note": "first post had no cover frame; user deletes it in the app and it is reposted"
     },
     {
       "slug": "tatee-palm",
@@ -239,6 +240,13 @@
       "due_at": "NOW",
       "status": "sent-now",
       "permalink": "https://www.youtube.com/watch?v=A-3s5FhY7t8"
+    },
+    {
+      "slug": "tatee-palm",
+      "platform": "tiktok",
+      "post_id": "6b1ebc512efac0defc2646d9",
+      "due_at": "NOW",
+      "status": "sent-now"
     }
   ]
 }

@@ -17,13 +17,13 @@ SONGS = {   # file, measured bpm, measured downbeat (s)
     "giant":   ("giant-chase/song.mp3", 134.82, 0.742),
     "taro":    ("gorgai-auto/episodes/taro-yam/song.mp3", 135.32, 0.85),
 }
-SEGS = [   # song, a, b (source bars), q = pickup bars before a, label
+SEGS = [   # song, a, b (source bars), q = pickup bars before a (refined by onset_q), label
     ("tatee", 0, 6, 0.512, "tatee hook x2 + can you say"),          # q = whole intro before bar 0 (song starts at 0 s)
+    ("soldier", 20, 26, 0.48, "soldier chant x3"),                  # the chant, not the drop: the drop is all "three times fast!" ad-libs
     ("clam", 0, 5, 0.229, "clam hook (2 lines)"),
     ("clam", 27, 33, 0.30, "clam chant x3"),
     ("taro", 20, 28, 0.18, "taro chant x3"),
     ("bowl", 18, 24, 0.04, "bowl rapid chant x6"),
-    ("soldier", 28, 34, 0.02, "soldier drop"),
     ("giant", 21, 28, 0.04, "giant: Gor Gai on the decks + drop"),
     ("tatee", 37, None, 0.20, "tatee finale: stumble, party, your turn"),
 ]

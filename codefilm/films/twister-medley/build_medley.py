@@ -37,25 +37,46 @@ def song(k):
         y = librosa.resample(y, orig_sr=SR, target_sr=int(round(SR / r)), res_type="soxr_hq")
         cache[k] = (y, O / r)                                 # downbeat moves with the speed change
     return cache[k]
+def onset_q(k, a, q):
+    """The pickups above come from subtitle times, which run early (clam's file opens with 0.36 s of silence and its first
+    word lands on the downbeat). Move the cut to where sound really starts: first frame in [a - q, a + 0.1] louder than
+    25 % of the segment's median level, minus 30 ms."""
+    y, O = song(k); m = y.mean(0); s0 = max(0.0, O + (a - q) * BM); s1 = O + (a + 0.1) * BM
+    w = m[int(s0 * SR): int(s1 * SR)]; ref = np.median(np.abs(m[int((O + a * BM) * SR): int((O + (a + 2) * BM) * SR)]))
+    fr = int(0.01 * SR); lv = np.array([np.sqrt(np.mean(w[i:i + fr] ** 2)) for i in range(0, max(1, len(w) - fr), fr)])
+    hit = np.argmax(lv > 0.25 * ref * 1.25) if (lv > 0.25 * ref * 1.25).any() else 0
+    t = s0 + hit * 0.01 - 0.03
+    return max(0.0, (O + a * BM - t) / BM)
+RISER = {1}   # joins (index of the incoming segment) that get a code-made noise riser over the bar before (tatee break -> clam)
+def riser(n):
+    t = np.arange(n) / SR; k = t / t[-1]; noise = np.random.default_rng(3).standard_normal(n)
+    sw = np.zeros(n); lp = 0.0; a = np.exp(-2 * np.pi * (300 + 7000 * k ** 2) / SR)   # one-pole low-pass opening up
+    for i in range(n): lp = a[i] * lp + (1 - a[i]) * noise[i]; sw[i] = noise[i] - lp     # high-passed rising hiss
+    return np.stack([sw, sw]) * (k ** 2.2) * 0.06
+SEGS = [(k, a, b, (q if i == 0 else onset_q(k, a, q)), lab) for i, (k, a, b, q, lab) in enumerate(SEGS)]
+for k, a, b, q, lab in SEGS: print(f"  pickup {q:5.3f} bars  {lab}")
 out, plan, pos = [], [], 0.0      # pos = medley bar where the current segment's bar a sits
-XF = int(0.02 * SR)
+XF = int(0.03 * SR)   # equal-power overlap at every join (outgoing runs XF past the cut)
 for i, (k, a, b, q, label) in enumerate(SEGS):
     y, O = song(k)
     s = O + (a - q) * BM if i else 0.0
     e = O + b * BM if b is not None else y.shape[1] / SR
     nq = SEGS[i + 1][3] if i + 1 < len(SEGS) else 0.0
-    if b is not None: e -= nq * BM                             # stop where the next pickup starts
+    if b is not None: e -= nq * BM; e += XF / SR               # stop where the next pickup starts (+ the overlap)
     seg = y[:, int(s * SR): int(e * SR)].copy()
     rms = np.sqrt(np.mean(seg ** 2)); seg *= 0.12 / max(rms, 1e-6)   # level-match the songs
-    if i: seg[:, :XF] *= np.linspace(0, 1, XF)
-    if b is not None: seg[:, -XF:] *= np.linspace(1, 0, XF)
+    if i: seg[:, :XF] *= np.sin(np.linspace(0, np.pi / 2, XF))
+    if b is not None: seg[:, -XF:] *= np.cos(np.linspace(0, np.pi / 2, XF))
     else: fo = int(2.0 * SR); seg[:, -fo:] *= np.linspace(1, 0, fo)
     m0 = (pos - q) * BM if i else 0.0
-    plan.append(dict(song=k, label=label, src_bars=[a, b], t0=round(m0, 3), t1=round(m0 + seg.shape[1] / SR, 3), bar_a_at=round(pos * BM, 3)))
-    out.append(seg)
+    plan.append(dict(song=k, label=label, src_bars=[a, b], t0=round(m0, 3), t1=round(m0 + seg.shape[1] / SR - (XF / SR if b is not None else 0), 3), bar_a_at=round(pos * BM, 3)))
+    out.append((int(round(m0 * SR)), seg))
     if b is not None: pos += b - a
     if i == 0: pos = (b - a) + 0.512                           # bar 0 of the medley grid = tatee bar 0 at 0.512 bars in
-mix = np.concatenate(out, axis=1)
+mix = np.zeros((2, max(o + g.shape[1] for o, g in out)))
+for o, g in out: mix[:, o:o + g.shape[1]] += g
+for j in RISER:
+    e = int(plan[j]["bar_a_at"] * SR); n = int(BM * SR); mix[:, e - n:e] += riser(n)
 mix /= max(1.0, np.abs(mix).max() / 0.95)
 raw = os.path.join(D, "medley_raw.wav"); sf.write(raw, mix.T, SR)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-af", "loudnorm=I=-14:TP=-1:LRA=11", "-ar", "48000", os.path.join(D, "medley.wav")], check=True)

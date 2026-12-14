@@ -1,297 +1,311 @@
 {
- "posts": [
-  {
-   "slug": "clam-bear",
-   "platform": "tiktok",
-   "post_id": "6b1eb4b74e5641fbccccb4a6",
-   "due_at": "2026-12-14T12:00:00.000Z",
-   "status": "cancelled"
-  },
-  {
-   "slug": "clam-bear",
-   "platform": "youtube",
-   "post_id": "6b1eb4b8cc218f1d97b0c858",
-   "due_at": "2026-12-14T12:00:00.000Z",
-   "status": "cancelled"
-  },
-  {
-   "slug": "bowl-flip",
-   "platform": "tiktok",
-   "post_id": "6b1eb4b92efac0defc23e6e0",
-   "due_at": "2026-12-15T12:00:00.000Z",
-   "status": "cancelled"
-  },
-  {
-   "slug": "bowl-flip",
-   "platform": "youtube",
-   "post_id": "6b1eb4bacc218f1d97b0c875",
-   "due_at": "2026-12-15T12:00:00.000Z",
-   "status": "cancelled"
-  },
-  {
-   "slug": "giant-chase",
-   "platform": "tiktok",
-   "post_id": "6b1eb4bccc218f1d97b0cb0e",
-   "due_at": "2026-12-16T12:00:00.000Z",
-   "status": "cancelled"
-  },
-  {
-   "slug": "giant-chase",
-   "platform": "youtube",
-   "post_id": "6b1eb4bebee0e9daaee9f951",
-   "due_at": "2026-12-16T12:00:00.000Z",
-   "status": "cancelled"
-  },
-  {
-   "slug": "soldier-cement-suno",
-   "platform": "tiktok",
-   "post_id": "6b1eb4bfcc218f1d97b0cb62",
-   "due_at": "2026-12-17T12:00:00.000Z",
-   "status": "cancelled"
-  },
-  {
-   "slug": "soldier-cement-suno",
-   "platform": "youtube",
-   "post_id": "6b1eb4c04e5641fbccccb61f",
-   "due_at": "2026-12-17T12:00:00.000Z",
-   "status": "cancelled"
-  },
-  {
-   "slug": "tatee-palm",
-   "platform": "tiktok",
-   "post_id": "6b1eb4c274fb1334095c24fa",
-   "due_at": "2026-12-18T12:00:00.000Z",
-   "status": "cancelled"
-  },
-  {
-   "slug": "tatee-palm",
-   "platform": "youtube",
-   "post_id": "6b1eb4c32efac0defc23e6fd",
-   "due_at": "2026-12-18T12:00:00.000Z",
-   "status": "cancelled"
-  },
-  {
-   "slug": "police-bars",
-   "platform": "tiktok",
-   "post_id": "6b1eb4c42efac0defc23e6fe",
-   "due_at": "2026-12-19T12:00:00.000Z",
-   "status": "cancelled"
-  },
-  {
-   "slug": "police-bars",
-   "platform": "youtube",
-   "post_id": "6b1eb4c5bee0e9daaee9fcba",
-   "due_at": "2026-12-19T12:00:00.000Z",
-   "status": "cancelled"
-  },
-  {
-   "slug": "taro-yam",
-   "platform": "tiktok",
-   "post_id": "6b1eb4c7cc218f1d97b0cb74",
-   "due_at": "2026-12-20T12:00:00.000Z",
-   "status": "cancelled"
-  },
-  {
-   "slug": "taro-yam",
-   "platform": "youtube",
-   "post_id": "6b1eb4c84e5641fbccccb62a",
-   "due_at": "2026-12-20T12:00:00.000Z",
-   "status": "cancelled"
-  },
-  {
-   "slug": "silk-burn",
-   "platform": "tiktok",
-   "post_id": "6b1eb4c9576400542885dbbb",
-   "due_at": "2026-12-21T12:00:00.000Z",
-   "status": "cancelled"
-  },
-  {
-   "slug": "silk-burn",
-   "platform": "youtube",
-   "post_id": "6b1eb4cb2efac0defc23e89f",
-   "due_at": "2026-12-21T12:00:00.000Z",
-   "status": "cancelled"
-  },
-  {
-   "slug": "tatee-palm",
-   "platform": "tiktok",
-   "post_id": "6b1eb58c4e5641fbcccd01cd",
-   "due_at": "2026-12-13T15:11:00.000Z",
-   "status": "sent-old-channel",
-   "note": "first post had no cover frame; user deletes it in the app and it is reposted"
-  },
-  {
-   "slug": "tatee-palm",
-   "platform": "youtube",
-   "post_id": "6b1eb59774fb1334095c5b21",
-   "due_at": "2026-12-13T15:11:00.000Z",
-   "status": "sent-old-channel",
-   "permalink": "https://www.youtube.com/watch?v=wm-iIb8BxVY"
-  },
-  {
-   "slug": "clam-bear",
-   "platform": "tiktok",
-   "post_id": "6b1eb6e974fb1334095cdca1",
-   "due_at": "2026-12-14T12:00:00.000Z",
-   "status": "cancelled"
-  },
-  {
-   "slug": "bowl-flip",
-   "platform": "tiktok",
-   "post_id": "6b1eb6ea2efac0defc24b90c",
-   "due_at": "2026-12-15T12:00:00.000Z",
-   "status": "scheduled"
-  },
-  {
-   "slug": "giant-chase",
-   "platform": "tiktok",
-   "post_id": "6b1eb6ef4e5641fbcccd7242",
-   "due_at": "2026-12-16T12:00:00.000Z",
-   "status": "scheduled"
-  },
-  {
-   "slug": "soldier-cement-suno",
-   "platform": "tiktok",
-   "post_id": "6b1eb6f15764005428868011",
-   "due_at": "2026-12-17T12:00:00.000Z",
-   "status": "scheduled"
-  },
-  {
-   "slug": "police-bars",
-   "platform": "tiktok",
-   "post_id": "6b1eb6f3cc218f1d97b17609",
-   "due_at": "2026-12-19T12:00:00.000Z",
-   "status": "scheduled"
-  },
-  {
-   "slug": "taro-yam",
-   "platform": "tiktok",
-   "post_id": "6b1eb6f5bee0e9daaeeae449",
-   "due_at": "2026-12-20T12:00:00.000Z",
-   "status": "scheduled"
-  },
-  {
-   "slug": "silk-burn",
-   "platform": "tiktok",
-   "post_id": "6b1eb6f74e5641fbcccd787a",
-   "due_at": "2026-12-21T12:00:00.000Z",
-   "status": "scheduled"
-  },
-  {
-   "slug": "clam-bear",
-   "platform": "youtube",
-   "post_id": "6b1eb9502efac0defc256362",
-   "due_at": "2026-12-14T12:00:00.000Z",
-   "status": "scheduled"
-  },
-  {
-   "slug": "bowl-flip",
-   "platform": "youtube",
-   "post_id": "6b1eb95257640054288736cf",
-   "due_at": "2026-12-15T12:00:00.000Z",
-   "status": "scheduled"
-  },
-  {
-   "slug": "giant-chase",
-   "platform": "youtube",
-   "post_id": "6b1eb953bee0e9daaeebc6d8",
-   "due_at": "2026-12-16T12:00:00.000Z",
-   "status": "scheduled"
-  },
-  {
-   "slug": "soldier-cement-suno",
-   "platform": "youtube",
-   "post_id": "6b1eb955bee0e9daaeebc6da",
-   "due_at": "2026-12-17T12:00:00.000Z",
-   "status": "scheduled"
-  },
-  {
-   "slug": "police-bars",
-   "platform": "youtube",
-   "post_id": "6b1eb956bee0e9daaeebc90e",
-   "due_at": "2026-12-19T12:00:00.000Z",
-   "status": "scheduled"
-  },
-  {
-   "slug": "taro-yam",
-   "platform": "youtube",
-   "post_id": "6b1eb9585764005428873aad",
-   "due_at": "2026-12-20T12:00:00.000Z",
-   "status": "scheduled"
-  },
-  {
-   "slug": "silk-burn",
-   "platform": "youtube",
-   "post_id": "6b1eb9595764005428873ab0",
-   "due_at": "2026-12-21T12:00:00.000Z",
-   "status": "scheduled"
-  },
-  {
-   "slug": "tatee-palm",
-   "platform": "youtube",
-   "post_id": "6b1eb964cc218f1d97b225ee",
-   "due_at": "2026-12-18T12:00:00.000Z",
-   "status": "cancelled"
-  },
-  {
-   "slug": "tatee-palm",
-   "platform": "youtube",
-   "post_id": "6b1ebaf22efac0defc25dc26",
-   "due_at": "NOW",
-   "status": "sent-now",
-   "permalink": "https://www.youtube.com/watch?v=A-3s5FhY7t8"
-  },
-  {
-   "slug": "tatee-palm",
-   "platform": "tiktok",
-   "post_id": "6b1ebc512efac0defc2646d9",
-   "due_at": "NOW",
-   "status": "sent-now"
-  },
-  {
-   "slug": "clam-bear",
-   "platform": "tiktok",
-   "post_id": "6b1ebe2b5764005428886cfe",
-   "due_at": "2026-12-14T12:00:00.000Z",
-   "status": "scheduled"
-  },
-  {
-   "slug": "tatee-palm-full",
-   "platform": "youtube",
-   "post_id": "6b1ec85cbee0e9daaef01b99",
-   "due_at": "NOW",
-   "status": "sent",
-   "permalink": "https://www.youtube.com/watch?v=xX-gkRMjM_Q"
-  },
-  {
-   "slug": "tatee-palm-full-long",
-   "platform": "youtube",
-   "post_id": "6b1ecc194e5641fbccd3decb",
-   "due_at": "2026-12-14T05:00:00.000Z",
-   "status": "cancelled"
-  },
-  {
-   "slug": "tatee-palm-full-long",
-   "platform": "youtube",
-   "post_id": "6b1fc05750fc0f2c8dc8668f",
-   "due_at": "2026-12-18T12:00:00.000Z",
-   "status": "cancelled"
-  },
-  {
-   "slug": "tatee-palm-full-long",
-   "platform": "youtube",
-   "post_id": "6b1fc6cfa7d3caaf47fd1fb1",
-   "due_at": "NOW",
-   "status": "cancelled"
-  },
-  {
-   "slug": "tatee-palm-full-long",
-   "platform": "youtube",
-   "post_id": "direct-composio",
-   "due_at": "2026-12-14T10:45:00Z",
-   "status": "sent-direct",
-   "permalink": null,
-   "note": "1st upload failed processing (\"Can't process file\") and vanished; 2nd upload (re-encoded bt709/L4.1/faststart) is PRIVATE, id unknown (YouTube quota exceeded): user checks Studio and sets Public"
-  }
- ]
+  "posts": [
+    {
+      "slug": "clam-bear",
+      "platform": "tiktok",
+      "post_id": "6b1eb4b74e5641fbccccb4a6",
+      "due_at": "2026-12-14T12:00:00.000Z",
+      "status": "cancelled"
+    },
+    {
+      "slug": "clam-bear",
+      "platform": "youtube",
+      "post_id": "6b1eb4b8cc218f1d97b0c858",
+      "due_at": "2026-12-14T12:00:00.000Z",
+      "status": "cancelled"
+    },
+    {
+      "slug": "bowl-flip",
+      "platform": "tiktok",
+      "post_id": "6b1eb4b92efac0defc23e6e0",
+      "due_at": "2026-12-15T12:00:00.000Z",
+      "status": "cancelled"
+    },
+    {
+      "slug": "bowl-flip",
+      "platform": "youtube",
+      "post_id": "6b1eb4bacc218f1d97b0c875",
+      "due_at": "2026-12-15T12:00:00.000Z",
+      "status": "cancelled"
+    },
+    {
+      "slug": "giant-chase",
+      "platform": "tiktok",
+      "post_id": "6b1eb4bccc218f1d97b0cb0e",
+      "due_at": "2026-12-16T12:00:00.000Z",
+      "status": "cancelled"
+    },
+    {
+      "slug": "giant-chase",
+      "platform": "youtube",
+      "post_id": "6b1eb4bebee0e9daaee9f951",
+      "due_at": "2026-12-16T12:00:00.000Z",
+      "status": "cancelled"
+    },
+    {
+      "slug": "soldier-cement-suno",
+      "platform": "tiktok",
+      "post_id": "6b1eb4bfcc218f1d97b0cb62",
+      "due_at": "2026-12-17T12:00:00.000Z",
+      "status": "cancelled"
+    },
+    {
+      "slug": "soldier-cement-suno",
+      "platform": "youtube",
+      "post_id": "6b1eb4c04e5641fbccccb61f",
+      "due_at": "2026-12-17T12:00:00.000Z",
+      "status": "cancelled"
+    },
+    {
+      "slug": "tatee-palm",
+      "platform": "tiktok",
+      "post_id": "6b1eb4c274fb1334095c24fa",
+      "due_at": "2026-12-18T12:00:00.000Z",
+      "status": "cancelled"
+    },
+    {
+      "slug": "tatee-palm",
+      "platform": "youtube",
+      "post_id": "6b1eb4c32efac0defc23e6fd",
+      "due_at": "2026-12-18T12:00:00.000Z",
+      "status": "cancelled"
+    },
+    {
+      "slug": "police-bars",
+      "platform": "tiktok",
+      "post_id": "6b1eb4c42efac0defc23e6fe",
+      "due_at": "2026-12-19T12:00:00.000Z",
+      "status": "cancelled"
+    },
+    {
+      "slug": "police-bars",
+      "platform": "youtube",
+      "post_id": "6b1eb4c5bee0e9daaee9fcba",
+      "due_at": "2026-12-19T12:00:00.000Z",
+      "status": "cancelled"
+    },
+    {
+      "slug": "taro-yam",
+      "platform": "tiktok",
+      "post_id": "6b1eb4c7cc218f1d97b0cb74",
+      "due_at": "2026-12-20T12:00:00.000Z",
+      "status": "cancelled"
+    },
+    {
+      "slug": "taro-yam",
+      "platform": "youtube",
+      "post_id": "6b1eb4c84e5641fbccccb62a",
+      "due_at": "2026-12-20T12:00:00.000Z",
+      "status": "cancelled"
+    },
+    {
+      "slug": "silk-burn",
+      "platform": "tiktok",
+      "post_id": "6b1eb4c9576400542885dbbb",
+      "due_at": "2026-12-21T12:00:00.000Z",
+      "status": "cancelled"
+    },
+    {
+      "slug": "silk-burn",
+      "platform": "youtube",
+      "post_id": "6b1eb4cb2efac0defc23e89f",
+      "due_at": "2026-12-21T12:00:00.000Z",
+      "status": "cancelled"
+    },
+    {
+      "slug": "tatee-palm",
+      "platform": "tiktok",
+      "post_id": "6b1eb58c4e5641fbcccd01cd",
+      "due_at": "2026-12-13T15:11:00.000Z",
+      "status": "sent-old-channel",
+      "note": "first post had no cover frame; user deletes it in the app and it is reposted"
+    },
+    {
+      "slug": "tatee-palm",
+      "platform": "youtube",
+      "post_id": "6b1eb59774fb1334095c5b21",
+      "due_at": "2026-12-13T15:11:00.000Z",
+      "status": "sent-old-channel",
+      "permalink": "https://www.youtube.com/watch?v=wm-iIb8BxVY"
+    },
+    {
+      "slug": "clam-bear",
+      "platform": "tiktok",
+      "post_id": "6b1eb6e974fb1334095cdca1",
+      "due_at": "2026-12-14T12:00:00.000Z",
+      "status": "cancelled"
+    },
+    {
+      "slug": "bowl-flip",
+      "platform": "tiktok",
+      "post_id": "6b1eb6ea2efac0defc24b90c",
+      "due_at": "2026-12-15T12:00:00.000Z",
+      "status": "scheduled"
+    },
+    {
+      "slug": "giant-chase",
+      "platform": "tiktok",
+      "post_id": "6b1eb6ef4e5641fbcccd7242",
+      "due_at": "2026-12-16T12:00:00.000Z",
+      "status": "scheduled"
+    },
+    {
+      "slug": "soldier-cement-suno",
+      "platform": "tiktok",
+      "post_id": "6b1eb6f15764005428868011",
+      "due_at": "2026-12-17T12:00:00.000Z",
+      "status": "scheduled"
+    },
+    {
+      "slug": "police-bars",
+      "platform": "tiktok",
+      "post_id": "6b1eb6f3cc218f1d97b17609",
+      "due_at": "2026-12-19T12:00:00.000Z",
+      "status": "scheduled"
+    },
+    {
+      "slug": "taro-yam",
+      "platform": "tiktok",
+      "post_id": "6b1eb6f5bee0e9daaeeae449",
+      "due_at": "2026-12-20T12:00:00.000Z",
+      "status": "scheduled"
+    },
+    {
+      "slug": "silk-burn",
+      "platform": "tiktok",
+      "post_id": "6b1eb6f74e5641fbcccd787a",
+      "due_at": "2026-12-21T12:00:00.000Z",
+      "status": "scheduled"
+    },
+    {
+      "slug": "clam-bear",
+      "platform": "youtube",
+      "post_id": "6b1eb9502efac0defc256362",
+      "due_at": "2026-12-14T12:00:00.000Z",
+      "status": "cancelled"
+    },
+    {
+      "slug": "bowl-flip",
+      "platform": "youtube",
+      "post_id": "6b1eb95257640054288736cf",
+      "due_at": "2026-12-15T12:00:00.000Z",
+      "status": "scheduled"
+    },
+    {
+      "slug": "giant-chase",
+      "platform": "youtube",
+      "post_id": "6b1eb953bee0e9daaeebc6d8",
+      "due_at": "2026-12-16T12:00:00.000Z",
+      "status": "scheduled"
+    },
+    {
+      "slug": "soldier-cement-suno",
+      "platform": "youtube",
+      "post_id": "6b1eb955bee0e9daaeebc6da",
+      "due_at": "2026-12-17T12:00:00.000Z",
+      "status": "scheduled"
+    },
+    {
+      "slug": "police-bars",
+      "platform": "youtube",
+      "post_id": "6b1eb956bee0e9daaeebc90e",
+      "due_at": "2026-12-19T12:00:00.000Z",
+      "status": "scheduled"
+    },
+    {
+      "slug": "taro-yam",
+      "platform": "youtube",
+      "post_id": "6b1eb9585764005428873aad",
+      "due_at": "2026-12-20T12:00:00.000Z",
+      "status": "scheduled"
+    },
+    {
+      "slug": "silk-burn",
+      "platform": "youtube",
+      "post_id": "6b1eb9595764005428873ab0",
+      "due_at": "2026-12-21T12:00:00.000Z",
+      "status": "scheduled"
+    },
+    {
+      "slug": "tatee-palm",
+      "platform": "youtube",
+      "post_id": "6b1eb964cc218f1d97b225ee",
+      "due_at": "2026-12-18T12:00:00.000Z",
+      "status": "cancelled"
+    },
+    {
+      "slug": "tatee-palm",
+      "platform": "youtube",
+      "post_id": "6b1ebaf22efac0defc25dc26",
+      "due_at": "NOW",
+      "status": "sent-now",
+      "permalink": "https://www.youtube.com/watch?v=A-3s5FhY7t8"
+    },
+    {
+      "slug": "tatee-palm",
+      "platform": "tiktok",
+      "post_id": "6b1ebc512efac0defc2646d9",
+      "due_at": "NOW",
+      "status": "sent-now"
+    },
+    {
+      "slug": "clam-bear",
+      "platform": "tiktok",
+      "post_id": "6b1ebe2b5764005428886cfe",
+      "due_at": "2026-12-14T12:00:00.000Z",
+      "status": "scheduled"
+    },
+    {
+      "slug": "tatee-palm-full",
+      "platform": "youtube",
+      "post_id": "6b1ec85cbee0e9daaef01b99",
+      "due_at": "NOW",
+      "status": "sent",
+      "permalink": "https://www.youtube.com/watch?v=xX-gkRMjM_Q"
+    },
+    {
+      "slug": "tatee-palm-full-long",
+      "platform": "youtube",
+      "post_id": "6b1ecc194e5641fbccd3decb",
+      "due_at": "2026-12-14T05:00:00.000Z",
+      "status": "cancelled"
+    },
+    {
+      "slug": "tatee-palm-full-long",
+      "platform": "youtube",
+      "post_id": "6b1fc05750fc0f2c8dc8668f",
+      "due_at": "2026-12-18T12:00:00.000Z",
+      "status": "cancelled"
+    },
+    {
+      "slug": "tatee-palm-full-long",
+      "platform": "youtube",
+      "post_id": "6b1fc6cfa7d3caaf47fd1fb1",
+      "due_at": "NOW",
+      "status": "cancelled"
+    },
+    {
+      "slug": "tatee-palm-full-long",
+      "platform": "youtube",
+      "post_id": "direct-composio",
+      "due_at": "2026-12-14T10:45:00Z",
+      "status": "cancelled",
+      "permalink": null,
+      "note": "both direct Composio uploads ended \"Upload failed: Can't process file\"; use Buffer instead"
+    },
+    {
+      "slug": "clam-bear",
+      "platform": "youtube",
+      "post_id": "6b1fcdcd0b459dc07eea7627",
+      "due_at": "2026-12-14T17:00:00.000Z",
+      "status": "scheduled"
+    },
+    {
+      "slug": "tatee-palm-full-long",
+      "platform": "youtube",
+      "post_id": "6b1fcdcf276a44646a6184a9",
+      "due_at": "2026-12-18T12:00:00.000Z",
+      "status": "scheduled"
+    }
+  ]
 }

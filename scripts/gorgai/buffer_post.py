@@ -219,7 +219,7 @@ def main():
         for p in sorted(led["posts"], key=lambda x: x["due_at"]):
             print(p["due_at"], p["platform"], p["slug"], p["status"], p["post_id"])
     elif a.cmd == "status":
-        for p in [x for x in led["posts"] if x["status"] not in ("cancelled", "sent-old-channel")]:
+        for p in [x for x in led["posts"] if x["status"] not in ("cancelled", "sent-old-channel", "sent-direct")]:
             d = gql("query($id: PostId!) { post(input: {id: $id}) { id status dueAt sentAt externalLink error { message } } }", {"id": p["post_id"]})
             print(p["platform"], p["slug"], json.dumps(d.get("post"), ensure_ascii=False))
     elif a.cmd == "draft":
@@ -232,7 +232,7 @@ def main():
                 subprocess.run([sys.executable, __file__, "schedule", a.slug, pl, "--at", a.at], check=True)
             return
         due = "NOW" if a.at == "now" else dt.datetime.fromisoformat(a.at).astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
-        if any(p["slug"] == a.slug and p["platform"] == a.platform and p["status"] not in ("cancelled", "sent-old-channel") for p in led["posts"]):
+        if any(p["slug"] == a.slug and p["platform"] == a.platform and p["status"] not in ("cancelled", "sent-old-channel", "sent-direct") for p in led["posts"]):
             raise SystemExit(f"{a.slug} is already queued for {a.platform}")
         p = create(a.slug, a.platform, due, False)
         led["posts"].append({"slug": a.slug, "platform": a.platform, "post_id": p["id"], "due_at": due, "status": "sent-now" if due == "NOW" else "scheduled"})

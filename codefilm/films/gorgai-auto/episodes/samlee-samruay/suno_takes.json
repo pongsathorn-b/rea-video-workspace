@@ -1,32 +1,11 @@
 {
   "slug": "samlee-samruay",
+  "created_by": "gemini-neon",
   "account": "suno_mcp_tig-torch",
-  "best": "0751f691-a607-438c-96fa-75bd829d21fb",
-  "takes": [
-    {
-      "id": "0751f691-a607-438c-96fa-75bd829d21fb",
-      "song_url": "https://suno.com/song/0751f691-a607-438c-96fa-75bd829d21fb",
-      "duration": 111.2,
-      "bpm": 134.8,
-      "key": "Bb minor",
-      "uk_garage": 0.96,
-      "thai_clarity_score": 9,
-      "trap_words_distinct": true,
-      "energy_groove_score": 9,
-      "first_vocal_sec": 0.166,
-      "pass": true
-    },
-    {
-      "id": "47579829-77cb-4232-8cb1-f2d559566e89",
-      "song_url": "https://suno.com/song/47579829-77cb-4232-8cb1-f2d559566e89",
-      "duration": 99.12,
-      "bpm": 135.0,
-      "key": "Bb minor",
-      "thai_clarity_score": 7,
-      "trap_words_distinct": false,
-      "energy_groove_score": 9,
-      "first_vocal_sec": 0.149,
-      "pass": false
-    }
-  ]
+  "best": "a152f345-abec-4fd8-be6e-1c24685b36cf",
+  "song_url": "https://suno.com/song/a152f345-abec-4fd8-be6e-1c24685b36cf",
+  "bpm": 144.6,
+  "key": "Bb minor",
+  "trimmed_duration_sec": 88.8,
+  "note": "Selected by user: Fast 145 BPM Speed UK Garage take; trimmed cleanly at 88.8s (<90s IG Reels limit)."
 }

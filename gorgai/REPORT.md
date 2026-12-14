@@ -124,3 +124,5 @@
 ### ขั้นที่ 4: อัปเดต Feedback Loop
 - หลังลงคลิปครบ 48 ชม. ดึง Insights (`views`, `shares`, `ig_reels_avg_watch_time`, `reels_skip_rate`) ผ่าน Composio Instagram และเทียบกับเกณฑ์เป้าหมาย (`Share Rate ≥ 10%`, `Avg Watch ≥ 18.5s`, `Skip ≤ 35%`) เพื่ออัปเดตรายงานนี้ต่อ
 
+
+- **ตอนล่าสุดที่ผลิตโดย `gemini-neon`:** `samlee-samruay` (`สำลีขายหอมสำรวยขายสีสำลีเล่นหวยสำรวยเล่นหวี`, Speed UK Garage `144.6 BPM`, 88.8s, ฉากใหม่ 100%: ตลาดนัดวัดไทย + ตุ๊กตุ๊ก → งานวัดชิงช้าสวรรค์หมุนได้ + ต้นตะเคียนขูดหวย + มุก FAIL `000000 หวยกิน!!`) — เรนเดอร์ผ่าน `.github/workflows/render-gorgai.yml` (16 runners) และตั้งคิวลง Buffer `2026-12-15 18:00 ICT`

@@ -1,0 +1,153 @@
+# Parallel GitHub Actions renderer for DJ Gor Gai (@itsgorgai) 3D voxel Reels.
+# Splits any gorgai-auto episode across N parallel runners (--part 0/N .. N-1/N),
+# joins segments, normalizes/muxes audio, runs Tech QA + contact sheet, and uploads
+# the finished MP4 + cover to GitHub Release `gorgai-<slug>` (ready for Buffer / IG).
+name: render-gorgai
+
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Episode slug under codefilm/films/gorgai-auto/episodes/"
+        required: true
+      parts:
+        description: "Number of parallel runner shards (default 16)"
+        default: "16"
+      crf:
+        description: "x264 CRF quality (default 20)"
+        default: "20"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render-gorgai-${{ inputs.slug }}
+  cancel-in-progress: true
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      parts: ${{ steps.p.outputs.parts }}
+    steps:
+      - id: p
+        run: |
+          echo "parts=$(python3 -c 'import json,sys; print(json.dumps(list(range(int(sys.argv[1])))))' "${{ inputs.parts || 16 }}")" >> "$GITHUB_OUTPUT"
+
+  render:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.plan.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: codefilm/package-lock.json
+      - name: Install ffmpeg, Node deps, Chromium
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          cd codefilm && npm ci --no-audit --no-fund && npx playwright install --with-deps chromium
+      - name: Render shard ${{ matrix.part }}
+        run: |
+          n=$(python3 -c 'import json,sys; print(len(json.loads(sys.argv[1])))' '${{ needs.plan.outputs.parts }}')
+          mkdir -p out/gorgai/${{ inputs.slug }}/parts
+          start=$(date +%s)
+          for attempt in 1 2 3; do
+            (cd codefilm && node engine/render.mjs films/gorgai-auto \
+              --query "ep=${{ inputs.slug }}" \
+              --prefix "${{ inputs.slug }}_p${{ matrix.part }}" \
+              --workers "$(nproc)" \
+              --crf "${{ inputs.crf || 20 }}" \
+              --part "${{ matrix.part }}/$n" \
+              --out "../out/gorgai/${{ inputs.slug }}/parts/part_${{ matrix.part }}.mp4") && break
+            [ "$attempt" = 3 ] && exit 1
+            echo "::warning::shard ${{ matrix.part }} attempt $attempt failed, resuming"
+          done
+          echo "part ${{ matrix.part }}/$n: $(( $(date +%s) - start ))s on $(nproc) CPUs" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gorgai-part-${{ inputs.slug }}-${{ matrix.part }}
+          path: out/gorgai/${{ inputs.slug }}/parts/part_${{ matrix.part }}.mp4
+          retention-days: 3
+          compression-level: 0
+
+  assemble:
+    needs: [plan, render]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install ffmpeg & Python deps
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          pip install -q pillow==11.0.0 numpy==2.1.3
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: gorgai-part-${{ inputs.slug }}-*
+          merge-multiple: true
+          path: out/gorgai/${{ inputs.slug }}/parts
+      - name: Join parts, normalize/mux audio, run Tech QA + contact sheet
+        run: |
+          set -euo pipefail
+          slug="${{ inputs.slug }}"
+          ep_dir="codefilm/films/gorgai-auto/episodes/$slug"
+          pdir="out/gorgai/$slug/parts"
+          mkdir -p media
+          n=$(python3 -c 'import json,sys; print(len(json.loads(sys.argv[1])))' '${{ needs.plan.outputs.parts }}')
+          for ((k = 0; k < n; k++)); do
+            [ -f "$pdir/part_$k.mp4" ] || { echo "Missing part_$k.mp4"; exit 1; }
+            echo "file '$(pwd)/$pdir/part_$k.mp4'"
+          done > "$pdir/list.txt"
+          ffmpeg -hide_banner -loglevel error -y -f concat -safe 0 -i "$pdir/list.txt" -c copy "out/gorgai/$slug/video.mp4"
+
+          dur=$(python3 -c "import json; print(json.load(open('$ep_dir/script.json'))['duration'])")
+          fade_st=$(python3 -c "print(f'{max(0.0, float($dur) - 0.38):.2f}')")
+          if [ -f "$ep_dir/audio.wav" ]; then
+            cp "$ep_dir/audio.wav" "out/gorgai/$slug/audio.wav"
+          else
+            ffmpeg -hide_banner -loglevel error -y -i "$ep_dir/song.mp3" \
+              -af "atrim=start=0:end=$dur,asetpts=PTS-STARTPTS,afade=t=out:st=$fade_st:d=0.38,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000" \
+              -c:a pcm_s16le -ac 2 "out/gorgai/$slug/audio.wav"
+          fi
+
+          ffmpeg -hide_banner -loglevel error -y -i "out/gorgai/$slug/video.mp4" -i "out/gorgai/$slug/audio.wav" \
+            -c:v copy -af apad -c:a aac -b:a 192k -shortest -movflags +faststart "media/$slug.mp4"
+
+          python3 scripts/gorgai/qa.py "$slug" --video "media/$slug.mp4" --cover "media/$slug-cover.jpg" --skip-vision | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Upload MP4, Cover & Contact Sheet to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          slug="${{ inputs.slug }}"
+          ep_dir="codefilm/films/gorgai-auto/episodes/$slug"
+          tag="gorgai-$slug"
+          created_by=$(python3 -c "import json; print(json.load(open('$ep_dir/script.json')).get('created_by', 'claude'))")
+          line_th=$(python3 -c "import json; print(json.load(open('$ep_dir/script.json')).get('line_th', '$slug'))")
+          notes="Rendered on GitHub Actions (${{ inputs.parts || 16 }} parallel runners). Created by: **$created_by**."
+          files=("media/$slug.mp4" "media/$slug-cover.jpg" "$ep_dir/contact.jpg" "$ep_dir/qa.json")
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "${files[@]}" --clobber
+            gh release edit "$tag" --notes "$notes"
+          else
+            gh release create "$tag" "${files[@]}" --title "Gor Gai · $line_th ($slug)" --notes "$notes" --target "${{ github.ref_name }}"
+          fi
+          gh release view "$tag" --json assets --jq '.assets[] | "\(.name): \(.url)"' | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gorgai-final-${{ inputs.slug }}
+          path: |
+            media/${{ inputs.slug }}.mp4
+            media/${{ inputs.slug }}-cover.jpg
+            codefilm/films/gorgai-auto/episodes/${{ inputs.slug }}/contact.jpg
+            codefilm/films/gorgai-auto/episodes/${{ inputs.slug }}/qa.json
+          retention-days: 14

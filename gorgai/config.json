@@ -19,7 +19,7 @@
     "require_distinct_trap": false,
     "min_vision_score": 8,
     "min_duration_sec": 30,
-    "max_duration_sec": 85,
+    "max_duration_sec": 90,
     "max_file_mb": 65,
     "crf": 20
   },

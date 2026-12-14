@@ -1,0 +1,95 @@
+{
+ "bpm": 135.5,
+ "bar": 1.77122,
+ "segments": [
+  {
+   "song": "tatee",
+   "label": "tatee hook x2 + can you say",
+   "src_bars": [
+    0,
+    6
+   ],
+   "t0": 0.0,
+   "t1": 11.129,
+   "bar_a_at": 0.0
+  },
+  {
+   "song": "clam",
+   "label": "clam hook (2 lines)",
+   "src_bars": [
+    0,
+    5
+   ],
+   "t0": 11.129,
+   "t1": 19.859,
+   "bar_a_at": 11.534
+  },
+  {
+   "song": "clam",
+   "label": "clam chant x3",
+   "src_bars": [
+    27,
+    33
+   ],
+   "t0": 19.859,
+   "t1": 30.699,
+   "bar_a_at": 20.39
+  },
+  {
+   "song": "taro",
+   "label": "taro chant x3",
+   "src_bars": [
+    20,
+    28
+   ],
+   "t0": 30.699,
+   "t1": 45.116,
+   "bar_a_at": 31.018
+  },
+  {
+   "song": "bowl",
+   "label": "bowl rapid chant x6",
+   "src_bars": [
+    18,
+    24
+   ],
+   "t0": 45.116,
+   "t1": 55.779,
+   "bar_a_at": 45.187
+  },
+  {
+   "song": "soldier",
+   "label": "soldier drop",
+   "src_bars": [
+    28,
+    34
+   ],
+   "t0": 55.779,
+   "t1": 66.371,
+   "bar_a_at": 55.815
+  },
+  {
+   "song": "giant",
+   "label": "giant: Gor Gai on the decks + drop",
+   "src_bars": [
+    21,
+    28
+   ],
+   "t0": 66.371,
+   "t1": 78.486,
+   "bar_a_at": 66.442
+  },
+  {
+   "song": "tatee",
+   "label": "tatee finale: stumble, party, your turn",
+   "src_bars": [
+    37,
+    null
+   ],
+   "t0": 78.486,
+   "t1": 114.748,
+   "bar_a_at": 78.84
+  }
+ ],
+ "duration": 114.748
+}

@@ -1,11 +1,11 @@
 ---
 name: gorgai-auto
-description: Fully automated end-to-end DJ Gor Gai Thai tongue-twister Reels factory: plans next episode, generates Suno takes via browser, judges audio with Gemini Audio, auto-times DSP beats & script, renders 3D voxel video + 3:4 cover, passes Dual Tech+Vision QA, and auto-publishes to Instagram @claudw.island.
+description: Fully automated end-to-end DJ Gor Gai Thai tongue-twister Reels factory: plans next episode, generates Suno takes via browser, judges audio with Gemini Audio, auto-times DSP beats & script, renders 3D voxel video + 3:4 cover, passes Dual Tech+Vision QA, and auto-publishes to Instagram @itsgorgai.
 ---
 
 # gorgai-auto: Full-Loop End-to-End DJ Gor Gai Automation
 
-Everything runs end-to-end with **zero manual human input** once Suno is signed in on the browser and Composio `instagram_deer-burgle` (`@claudw.island`) is active.
+Everything runs end-to-end with **zero manual human input** once Suno is signed in on the browser and Composio `instagram_deer-burgle` (`@itsgorgai`) is active.
 
 ## Full Loop Sequence
 
@@ -36,7 +36,7 @@ This single command automatically runs:
 2. **`auto_script.py`**: Pure-numpy/ffmpeg DSP (2s) measures BPM, bar origin, 30fps `venv`, vocal syllable onsets, and drum bars + Gemini Audio maps exact semantic timestamps -> writes `script.json`, `ig.md`, and `-14 LUFS` normalized `audio.wav`.
 3. **Render**: Renders 3:4 Instagram cover (`media/<slug>-cover.jpg`) and 1080x1920 30fps MP4 (`media/<slug>.mp4`, CRF 20) using `codefilm/films/gorgai-auto/index.html?ep=<slug>`.
 4. **`qa.py`**: Dual QA Gate — Tech QA (`ffprobe`/loudnorm/blackdetect/freezedetect/<=35MB) + **Gemini Vision QA** inspecting 12-frame `contact.jpg` + `cover.jpg` (`dj_gorgai_visible`, no severe text overlap, cover readable, no visual glitch, `overall_score >= 8`).
-5. **`publish_ig.py`**: Uploads assets to GitHub Release `gorgai-<slug>` for clean HTTPS URLs -> creates IG Reel container on `@claudw.island` (`media_type: REELS`, `cover_url`, `audio_name`, `share_to_feed: true`) -> polls until `FINISHED` -> publishes -> posts pinned-style trap question as first comment -> updates `gorgai/episodes.json`.
+5. **`publish_ig.py`**: Uploads assets to GitHub Release `gorgai-<slug>` for clean HTTPS URLs -> creates IG Reel container on `@itsgorgai` (`media_type: REELS`, `cover_url`, `audio_name`, `share_to_feed: true`) -> polls until `FINISHED` -> publishes -> posts pinned-style trap question as first comment -> updates `gorgai/episodes.json`.
 
 Pass `--dry-publish` to run everything through Dual QA and verify IG connection without posting publicly.
 The user wants to watch every clip before it goes out: always run with `--skip-publish`, send the MP4, and publish only after their yes. `--force-audio` lets a take through a low Gemini clarity score (the user's ear decides, e.g. clam-bear scored 6/10 and was approved). `gemini-api` shares a 5-hour quota: `ask-gemini --usage` before a run.

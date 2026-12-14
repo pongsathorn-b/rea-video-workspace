@@ -114,7 +114,7 @@ function lightAt(n) {
 
 // ------------------------------------------------------------------ Bangkok soi backdrop (hidden for custom-world themes like cool-duck)
 const soiGroup = grp(scene);
-soiGroup.visible = THEME !== 'cool-duck' && THEME !== 'giraffe-art' && THEME !== 'jail-bars' && THEME !== 'palm-fall' && THEME !== 'palm-saga';
+soiGroup.visible = THEME !== 'cool-duck' && THEME !== 'giraffe-art' && THEME !== 'jail-bars' && THEME !== 'palm-fall' && THEME !== 'palm-saga' && THEME !== 'monkey-longan';
 const KO = /[가-힣]/.test(S.line_th); // Korean episodes: spaced subtitles, Korean tagline
 const groundTex = canvasTex(256, 256, (g, w, h) => {
   g.fillStyle = '#8d7f96'; g.fillRect(0, 0, w, h); g.strokeStyle = '#7a6d84'; g.lineWidth = 3;
@@ -175,7 +175,7 @@ for (let i = 0; i <= 28; i++) {
 }
 
 // ------------------------------------------------------------------ DJ Gor Gai (resident host — in every clip, no neon sign above!)
-const DJX = (THEME === 'chase-ring' || THEME === 'clam-bear' || THEME === 'bear-pig' || THEME === 'giraffe-art' || THEME === 'jail-bars' || THEME === 'palm-fall' || THEME === 'palm-saga') ? 0 : 1.15;
+const DJX = (THEME === 'chase-ring' || THEME === 'clam-bear' || THEME === 'bear-pig' || THEME === 'giraffe-art' || THEME === 'jail-bars' || THEME === 'palm-fall' || THEME === 'palm-saga' || THEME === 'monkey-longan') ? 0 : 1.15;
 const decks = makeDecks(scene); decks.root.position.set(DJX, 0, 0.48);
 const DJ = makeGorGai(scene); DJ.root.position.set(DJX, 0, -0.15);
 
@@ -1797,6 +1797,290 @@ if (THEME === 'cool-duck') {
     fw.forEach((p) => { const bs = nb - ((((nb - p.s) % 3) + 3) % 3), age = (t - ORG) - bs * BEAT, on = fwOn && age >= 0 && age < 0.85; p.m.visible = on; if (!on) return; const cx0 = (hsh(bs) - 0.5) * 9, cy0 = 5.2 + hsh(bs + 7) * 3.6, cz0 = -2.5 - hsh(bs + 3) * 4; p.m.position.set(cx0 + Math.cos(p.a) * age * 3.1, cy0 + Math.sin(p.a) * age * 3.1 - 1.4 * age * age, cz0); p.m.scale.setScalar(1 - age / 0.85 + 0.1); });
     confetti.forEach((c) => { const on = !cov && t >= FIN; c.m.visible = on; if (!on) return; const k = ((t - FIN) * 1.5 + hsh(c.i + 9) * 11) % 11; c.m.position.set((hsh(c.i) - 0.5) * 10 + Math.sin(t * 2 + c.i) * 0.5, 10 - k, (hsh(c.i + 3) - 0.5) * 6 + 1); c.m.rotation.set(t * 6 + c.i, t * 4, t * 3); });
   });
+} else if (THEME === 'monkey-longan') {
+  // ลิงใหญ่ยกลำไยเล็กลิงเล็กยกลำไยใหญ่: a longan orchard on a hill farm, no city. Every sung line plays the joke once, locked to its syllables:
+  //   ลิงใหญ่ 0-1 the BIG monkey jumps in beating his chest   ยก 2 he lifts...   ลำไยเล็ก 3-5 ...a TINY longan (it pops up spinning, sparkle)
+  //   ลิงเล็ก 6-7 the SMALL monkey backflips in   ยก 8 he heaves...   ลำไยใหญ่ 9-11 ...a GIANT longan, wobbles, it squashes him flat and rolls off.
+  // The giant longan grows every time. Cards: each named thing does its bit on the pop. Trap card: the two monkeys swap sizes.
+  // FASTER/GO: everyone runs round the booth. Chant: more monkeys join. Build: a mega longan grows while the monkeys stack up to hold it.
+  // Drop: it bursts into a longan rain party; the verse throws longans at the DJ; the fail: small monkey lifts the big monkey (sizes swapped).
+  const sm = (x) => x * x * (3 - 2 * x), TAU = Math.PI * 2, rr = rng(57);
+  const FUR = '#8a5a34', FUR2 = '#6e4426', FACE = '#e9b48a', LON = '#b07a3a', LON2 = '#d8aa6a';
+  const glowM = (c, o) => new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: o, depthWrite: false, fog: false });
+  box(150, 7, 1, glowM('#ffb07a', 0.45), 0, 3.5, -68, scene, false);
+
+  // ---- ground: orchard grass with a packed-earth yard for the stage
+  const grass = canvasTex(256, 256, (g, w, h) => {
+    const r = rng(4); g.fillStyle = '#7fb24e'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 900; i++) { g.fillStyle = ['#6fa244', '#8cc05a', '#77ab4a', '#93c463'][i % 4]; g.fillRect(r() * w, r() * h, 3, 5); }
+  }, [26, 26], true);
+  const gnd = new THREE.Mesh(new THREE.PlaneGeometry(150, 150), new THREE.MeshLambertMaterial({ map: grass })); gnd.rotation.x = -Math.PI / 2; gnd.receiveShadow = true; scene.add(gnd);
+  box(8.2, 0.05, 4.6, '#c9a26a', 0, 0.02, 0.6, scene, false); box(7.0, 0.05, 3.6, '#bb935c', 0, 0.04, 0.6, scene, false);
+  for (const [x, z, w, h, c] of [[-38, -58, 50, 12, '#5f8a52'], [0, -64, 60, 16, '#557d4a'], [40, -60, 46, 11, '#5f8a52'], [-12, -50, 30, 7, '#6d9a5a'], [24, -48, 26, 6, '#6d9a5a']]) box(w, h, 8, c, x, h / 2, z, scene, false);
+
+  // ---- longan trees: trunk, dark round canopy, hanging brown fruit clusters
+  const trees = [];
+  const tree = (x, z, s) => {
+    const g = grp(scene, x, 0, z), ph = rr() * 6;
+    box(0.36 * s, 1.5 * s, 0.36 * s, '#6b4a30', 0, 0.75 * s, 0, g, s > 0.9); box(0.2 * s, 0.7 * s, 0.2 * s, '#6b4a30', 0.3 * s, 1.5 * s, 0, g, false).rotation.z = -0.6;
+    const top = grp(g, 0, 1.6 * s, 0);
+    for (const [cx, cy, cz, w] of [[0, 0.7, 0, 2.2], [0.7, 0.5, 0.3, 1.4], [-0.7, 0.45, -0.2, 1.5], [0.1, 1.3, 0.1, 1.5], [0, 0.45, 0.7, 1.3]]) box(w * s, w * 0.72 * s, w * s, cx > 0 ? '#3f7a34' : '#356c2c', cx * s, cy * s, cz * s, top, s > 0.9);
+    const fr = [];
+    for (let i = 0; i < 7; i++) { const a = rr() * TAU, f = grp(top, Math.cos(a) * 1.0 * s, -0.05 * s, Math.sin(a) * 1.0 * s); for (let k = 0; k < 4; k++) box(0.13 * s, 0.13 * s, 0.13 * s, k % 2 ? LON : '#9a6a32', (k % 2 - 0.5) * 0.12 * s, -k * 0.09 * s, ((k >> 1) - 0.5) * 0.1 * s, f, false); fr.push(f); }
+    trees.push({ g, top, fr, ph }); return g;
+  };
+  for (let i = 0; i < 22; i++) { const side = i % 2 ? 1 : -1, x = side * (4.2 + rr() * 12), z = -2.5 - rr() * 20; tree(x, z, 0.8 + rr() * 0.4); }
+  tree(-3.3, -2.2, 1.15); tree(3.4, -2.6, 1.1);
+
+  // ---- fruit stall with the sign and baskets of longans
+  const stall = grp(scene, -4.6, 0, -0.6); stall.rotation.y = 0.35;
+  box(2.2, 0.9, 1.0, '#a8743e', 0, 0.45, 0, stall); box(2.4, 0.08, 1.15, '#e8dcc8', 0, 0.93, 0, stall);
+  for (const x of [-1.05, 1.05]) box(0.08, 2.3, 0.08, '#8a6a44', x, 1.15, -0.4, stall);
+  box(2.6, 0.12, 1.4, '#d0563a', 0, 2.3, -0.2, stall); box(2.64, 0.06, 1.44, '#fff3e0', 0, 2.22, -0.2, stall);
+  const ss = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 0.48), tmat(textTex(S.scene?.sign || 'ลำไยสด', { w: 320, h: 84, bg: '#f8f2e4', fg: '#b8323a', border: S.scene?.accent || '#c98a3a', size: 46 }))); ss.position.set(0, 0.46, 0.51); stall.add(ss);
+  for (const x of [-0.7, 0, 0.7]) { box(0.55, 0.22, 0.45, '#c9a24a', x, 1.08, 0, stall); for (let k = 0; k < 6; k++) box(0.12, 0.12, 0.12, k % 2 ? LON : '#9a6a32', x + (k % 3 - 1) * 0.14, 1.24 + (k > 2 ? 0.08 : 0), (k % 2 - 0.5) * 0.14, stall, false); }
+  const bulbs = []; for (let i = 0; i <= 20; i++) { const x = -3.9 + (7.8 * i) / 20, m = new THREE.MeshBasicMaterial({ color: '#7a6a50' }); lampMats.push(m); bulbs.push(m); box(0.14, 0.14, 0.14, m, x, 3.5 - 0.5 * (1 - (x / 3.9) ** 2), -1.9, scene, false); }
+  for (const x of [-3.9, 3.9]) box(0.12, 3.6, 0.12, '#8a6a44', x, 1.8, -1.9, scene);
+
+  // ---- longan: a rounded voxel ball (three crossed boxes), lighter speckles, green stem
+  const makeLongan = (parent, R, shadow = true) => {
+    const g = grp(parent), m = new THREE.MeshLambertMaterial({ color: LON, emissive: '#000000' });
+    box(2 * R, 1.4 * R, 1.4 * R, m, 0, 0, 0, g, shadow); box(1.4 * R, 2 * R, 1.4 * R, m, 0, 0, 0, g, shadow); box(1.4 * R, 1.4 * R, 2 * R, m, 0, 0, 0, g, shadow);
+    for (const [x, y, z] of [[0.5, 0.4, 1], [-0.6, -0.2, 1], [1, 0.1, -0.3], [-0.2, 0.6, -1], [0.3, -0.7, 0.6]]) box(0.22 * R, 0.22 * R, 0.06 * R, LON2, x * R * 0.72, y * R * 0.72, z * R * 0.72 * (Math.abs(z) === 1 ? 1.39 : 1), g, false);
+    box(0.16 * R, 0.4 * R, 0.16 * R, '#5a8a32', 0, 1.1 * R, 0, g, false);
+    g.userData.m = m; return g;
+  };
+
+  // ---- monkeys (s = size; big ~2.1 m, small ~0.7 m). Body group squashes; arms hang from the shoulders.
+  const makeMonkey = (s, fur = FUR) => {
+    const root = grp(scene), body = grp(root), P = { root, body, s };
+    P.legL = grp(body, -0.16 * s, 0.45 * s, 0); P.legR = grp(body, 0.16 * s, 0.45 * s, 0);
+    for (const L of [P.legL, P.legR]) { box(0.2 * s, 0.45 * s, 0.22 * s, fur, 0, -0.225 * s, 0, L); box(0.24 * s, 0.08 * s, 0.3 * s, FACE, 0, -0.43 * s, 0.04 * s, L); }
+    P.hips = grp(body, 0, 0.45 * s, 0);
+    box(0.62 * s, 0.62 * s, 0.46 * s, fur, 0, 0.31 * s, 0, P.hips); box(0.4 * s, 0.42 * s, 0.03 * s, FACE, 0, 0.26 * s, 0.235 * s, P.hips, false);
+    P.armL = grp(P.hips, -0.4 * s, 0.56 * s, 0); P.armR = grp(P.hips, 0.4 * s, 0.56 * s, 0);
+    for (const A of [P.armL, P.armR]) { box(0.17 * s, 0.62 * s, 0.18 * s, fur, 0, -0.31 * s, 0, A); box(0.2 * s, 0.16 * s, 0.2 * s, FACE, 0, -0.66 * s, 0, A); }
+    P.head = grp(P.hips, 0, 0.62 * s, 0);
+    box(0.58 * s, 0.5 * s, 0.48 * s, fur, 0, 0.25 * s, 0, P.head); box(0.64 * s, 0.1 * s, 0.4 * s, FUR2, 0, 0.5 * s, -0.04 * s, P.head);
+    box(0.4 * s, 0.3 * s, 0.06 * s, FACE, 0, 0.2 * s, 0.24 * s, P.head, false);
+    for (const sx of [-1, 1]) box(0.14 * s, 0.17 * s, 0.07 * s, FACE, sx * 0.34 * s, 0.28 * s, 0, P.head);
+    P.eyes = [-0.09, 0.09].map((x) => { const e = grp(P.head, x * s, 0.31 * s, 0.275 * s); box(0.1 * s, 0.1 * s, 0.02 * s, '#ffffff', 0, 0, 0, e, false); e.userData.p = box(0.05 * s, 0.06 * s, 0.02 * s, '#1d1726', 0, -0.005 * s, 0.012 * s, e, false); return e; });
+    P.mouth = box(0.16 * s, 0.05 * s, 0.03 * s, '#5a1f2a', 0, 0.12 * s, 0.28 * s, P.head, false);
+    P.tail = []; let par = grp(P.hips, 0, 0.12 * s, -0.24 * s);
+    for (let i = 0; i < 6; i++) { const g = grp(par, 0, 0, i ? -0.16 * s : 0); box(0.08 * s, 0.08 * s, 0.18 * s, fur, 0, 0, -0.08 * s, g, false); P.tail.push(g); par = g; }
+    P.top = 1.62 * s; return P;
+  };
+  const pose = (P, o, t) => {
+    P.root.position.set(o.x, o.y, o.z); P.root.rotation.set(o.rx || 0, o.ry || 0, o.rz || 0);
+    const k = o.k ?? 1; P.root.scale.setScalar(k); P.body.scale.set(1 + (1 - (o.sq ?? 1)) * 0.6, o.sq ?? 1, 1 + (1 - (o.sq ?? 1)) * 0.6);
+    P.armL.rotation.set(o.aL ?? 0, 0, o.aLz ?? 0.15); P.armR.rotation.set(o.aR ?? 0, 0, o.aRz ?? -0.15);
+    P.legL.rotation.x = o.lL ?? 0; P.legR.rotation.x = o.lR ?? 0;
+    P.head.rotation.set(o.hx ?? 0, o.hy ?? 0, o.hz ?? 0);
+    P.mouth.scale.set(o.mw ?? 1, o.m ?? 1, 1);
+    const ey = o.eyes ?? 1; P.eyes.forEach((e) => { e.scale.set(ey, ey, 1); e.userData.p.position.x = Math.sin(t * 9) * 0.02 * P.s * (o.dizzy ? 1 : 0); });
+    P.tail.forEach((g, i) => { g.rotation.x = 0.35 + Math.sin(t * 5 + i * 0.8) * 0.18 * (o.tailK ?? 1); });
+  };
+
+  const BIG = makeMonkey(1.3), SMALL = makeMonkey(0.45, '#9a6a40');
+  const crowd = []; for (let i = 0; i < 6; i++) crowd.push({ P: makeMonkey(0.34 + (i % 3) * 0.04, i % 2 ? '#7a4e2c' : '#a06e44'), L: null, ph: rr() * 6, i });
+  crowd.forEach((c) => { c.L = makeLongan(c.P.hips, 0.09, false); c.L.position.set(0, 1.25 * c.P.s, 0); });
+  const TINY = makeLongan(scene, 0.1), GIANT = makeLongan(scene, 0.5), MEGA = makeLongan(scene, 0.5);
+  const BX = -1.05, BZ = 1.35, SX = 1.0, SZ = 1.55, GX = 1.65;   // big monkey left, small monkey + giant longan right
+
+  // ---- effects: sparkles, impact stars, dust puffs, longan rain, thrown longans, dizzy stars, drop ring
+  const basic = (c) => new THREE.MeshBasicMaterial({ color: c });
+  const spark = []; for (let i = 0; i < 8; i++) spark.push({ m: box(0.07, 0.07, 0.03, basic(i % 2 ? '#fff6a0' : '#ffffff'), 0, -9, 0, scene, false), a: (i / 8) * TAU });
+  const stars = []; for (let i = 0; i < 12; i++) stars.push({ m: box(0.15, 0.15, 0.05, basic(i % 2 ? '#ffe066' : '#ffffff'), 0, -9, 0, scene, false), a: (i / 12) * TAU });
+  const puffs = []; for (let i = 0; i < 10; i++) puffs.push({ m: box(0.28, 0.28, 0.28, '#f1e4cc', 0, -9, 0, scene, false), a: (i / 10) * TAU, h: rr() });
+  const rain = []; for (let i = 0; i < 70; i++) { const g = makeLongan(scene, 0.07 + rr() * 0.05, false); g.visible = false; rain.push({ g, x: (rr() - 0.5) * 8, z: -1.5 + rr() * 4.2, ph: rr(), sp: 0.7 + rr() * 0.6, a: rr() * TAU, v: 2 + rr() * 4 }); }
+  const throws = []; for (let i = 0; i < 6; i++) { const g = makeLongan(scene, 0.11, false); g.visible = false; throws.push(g); }
+  const dizzy = []; for (let i = 0; i < 5; i++) dizzy.push(box(0.12, 0.12, 0.04, basic('#ffe066'), 0, -9, 0, scene, false));
+  const ring = new THREE.Mesh(new THREE.RingGeometry(0.9, 1.1, 48), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.8, side: THREE.DoubleSide, depthWrite: false }));
+  ring.rotation.x = -Math.PI / 2; ring.position.set(0, 0.07, 0.6); ring.visible = false; scene.add(ring);
+
+  // ---- timing
+  const TD = S.drop_t ?? 62.7, TF = S.fail ? S.fail[0] : 73.1, TFE = S.fail ? S.fail[1] : 76.4;
+  const lineT = (id, d) => { const l = S.lines.find((x) => x.id === id); return l ? l.t0 : d; };
+  const T_FAST = lineT('Q0', 32.0), T_RUN1 = lineT('C0', 35.6), T_DJ = lineT('DJ', TD - 1.8), T_END = lineT('END', S.duration - 1.6);
+  const T_TRAP = (S.cards.find((c) => c.id === 'G_TRAP') || { t0: -9, t1: -9 });
+  const T_THROW = lineT('D2', TD + 6.4), T_THROW1 = lineT('D3', T_THROW + 1.7);
+  const sylLines = S.lines.filter((l) => l.syl);
+  const lastSung = Math.max(...sylLines.filter((l) => l.t1 < TD).map((l) => l.t1));   // end of the chant: the build-up starts here
+  const TT0 = T_DJ - 3.6;                                                                // tension push-in before the DJ shout
+  const SPACE = 0.13;
+  const ctxAt = (t) => {
+    const c = S.cards.find((x) => /^G\d+$/.test(x.id) && t >= x.t0 && t < x.t1);
+    if (c) { const w = S.words[Number(c.id.slice(1))] || S.words[0], wi = S.words.indexOf(w), s0 = w.syl[0]; const sy = Array.from({ length: 12 }, (_, i) => c.pop + (i - s0) * SPACE); return { sy, te: Math.max(c.t1, sy[11] + 0.5), ci: 1, card: wi }; }
+    const ln = sylLines.find((l) => t >= l.t0 - 0.08 && t < l.t1);
+    if (ln) return { sy: ln.syl, te: ln.t1, ci: sylLines.indexOf(ln) };
+    if (t >= lastSung && t < TT0) {   // build-up: the joke keeps looping every 2 bars, the giant longan bigger each time
+      const L = 2 * BAR, k = Math.floor((t - lastSung) / L), a = lastSung + k * L;
+      return { sy: Array.from({ length: 12 }, (_, i) => a + 0.1 + (i + 0.5) * (L - 0.45) / 12.5), te: a + L, ci: sylLines.length + k };
+    }
+    return null;
+  };
+  const buildK = (t) => (t > TT0 && t < TD ? sm(clamp((t - TT0) / Math.max(0.5, T_DJ - TT0))) : 0);
+
+  // ---- the joke, one pass: returns poses for both monkeys and the two longans
+  const idleB = (t, bt) => ({ x: BX, y: 0, z: BZ, ry: 0.25, aL: Math.sin(bt * Math.PI) * 0.2, aR: -Math.sin(bt * Math.PI) * 0.2, lL: 0, lR: 0, hz: Math.sin(bt * Math.PI) * 0.08 });
+  const idleS = (t, bt) => ({ x: SX, y: Math.abs(Math.sin(bt * Math.PI)) * 0.08, z: SZ, ry: -0.3, aL: -0.4 + Math.sin(bt * Math.PI * 2) * 0.4, aR: -0.4 - Math.sin(bt * Math.PI * 2) * 0.4, hz: -Math.sin(bt * Math.PI) * 0.1 });
+  const story = (t, bt) => {
+    const B = idleB(t, bt), Sm = idleS(t, bt), o = { B, Sm, tiny: null, gR: 1, giant: [GX, 0.5, SZ - 0.1, 0, 0], star: -9, poof: -9, sparkle: -9, shake: 0, dizzy: false };
+    o.tiny = [BX + 0.55, 0.07, BZ + 0.35, 0];
+    const cx = ctxAt(t); if (!cx) return o;
+    const { sy, te, ci } = cx, grow = 1 + 0.12 * Math.min(ci, 5); o.gR = grow;
+    const R = 0.5 * grow; o.giant = [GX, R, SZ - 0.1, 0, 0];
+    // big monkey: chest beat + jump on ลิงใหญ่ (0-1)
+    if (t >= sy[0] - 0.05 && t < sy[2]) { const u = clamp((t - sy[0]) / Math.max(0.05, sy[2] - sy[0])); B.y = 0.45 * Math.sin(Math.PI * u); B.aL = -1.35 + Math.sin(t * 38) * 0.45; B.aR = -1.35 - Math.sin(t * 38) * 0.45; B.aLz = 0.5; B.aRz = -0.5; B.m = 2.5; B.ry = 0.1; B.lL = -0.5 * Math.sin(Math.PI * u); B.lR = -0.5 * Math.sin(Math.PI * u); }
+    // ยก (2): arms overhead with the tiny longan; ลำไยเล็ก (3-5): it pops up spinning and lands back, sparkle
+    if (t >= sy[2] && t < sy[6] + 0.3) {
+      const u = sm(clamp((t - sy[2]) / 0.16)); B.aL = -3.0 * u; B.aR = -3.0 * u; B.aLz = 0.25; B.aRz = -0.25; B.m = 1.6; B.hx = -0.25 * u; B.sq = 1 - 0.06 * Math.sin(t * 30) * u;
+      const hy = 1.3 * 1.62 + 0.3, toss = t >= sy[3] && t < sy[5] ? Math.sin(Math.PI * clamp((t - sy[3]) / Math.max(0.1, sy[5] - sy[3]))) : 0;
+      o.tiny = [BX, lerp(0.07, hy, u) + toss * 0.9, BZ, t * 14 * (toss > 0 ? 1 : 0)]; o.sparkle = t - sy[5];
+    }
+    // ลิงเล็ก (6-7): the small monkey backflips in
+    if (t >= sy[6] - 0.05 && t < sy[8]) { const u = clamp((t - sy[6]) / Math.max(0.05, sy[8] - sy[6])); Sm.y = 0.7 * Math.sin(Math.PI * u); Sm.rx = -TAU * (1 + (ci % 2)) * sm(u); Sm.aL = -2.8; Sm.aR = -2.8; Sm.m = 2.6; B.hy = 0.6; }
+    // ยก (8): heaves the GIANT longan overhead, legs wobbling, squashed
+    if (t >= sy[8] && t < sy[11]) {
+      const u = sm(clamp((t - sy[8]) / 0.2)), wob = Math.sin(t * 34);
+      Sm.aL = -3.0; Sm.aR = -3.0; Sm.sq = 1 - 0.28 * u; Sm.lL = wob * 0.4; Sm.lR = -wob * 0.4; Sm.x = SX + wob * 0.04; Sm.m = 3; Sm.eyes = 1.5;
+      const top = 0.45 * 1.62 * (1 - 0.28 * u) + 0.32;
+      o.giant = [lerp(GX, SX, u) + Math.sin(t * 12) * 0.1 * u, lerp(R, top + R, u), SZ, Math.sin(t * 12) * 0.25 * u, 0];
+      B.hy = 0.7; B.m = 2.2; B.eyes = 1.4;
+    }
+    // ใหญ่ (11): it comes down on him: pancake, star burst, it rolls off to the right and back
+    if (t >= sy[11]) {
+      const d = t - sy[11], u = clamp(d / Math.max(0.2, te - sy[11]));
+      const fall = clamp(d / 0.14); Sm.sq = d < 0.14 ? lerp(0.72, 0.2, fall) : lerp(0.2, 1, sm(clamp((u - 0.45) / 0.55))); Sm.aL = -1.6; Sm.aR = 1.0; Sm.aLz = 1.3; Sm.aRz = -1.3; Sm.eyes = 1.4; Sm.dizzy = true; Sm.m = 0.6;
+      o.dizzy = u > 0.4;
+      const roll = sm(clamp((d - 0.12) / Math.max(0.2, (te - sy[11]) * 0.8)));
+      o.giant = [SX + Math.sin(Math.PI * roll) * 1.3 + (GX - SX) * roll, R + Math.abs(Math.sin(roll * Math.PI * 3)) * 0.35 * (1 - roll), SZ - 0.1 * roll, 0, -roll * TAU * 1.5];
+      o.star = d; o.poof = d; o.shake = Math.exp(-d * 8) * 0.18 * (1 + 0.15 * Math.min(ci, 4)); B.m = 3; B.aL = -2.6; B.aR = -0.2; B.hz = 0.3;
+    }
+    return o;
+  };
+
+  // ---- camera: keyframes cut to whichever joke is playing (big monkey -> small monkey -> squash wide)
+  const cyc = (cx, t) => {
+    const { sy, te, ci } = cx, vv = ci % 3, sh = cx.shake || 0;
+    const gz = (Math.min(ci, 5) * 0.12) * 2.6;   // pull back as the giant longan grows
+    const K = [
+      [sy[0] - 0.1, [-0.7, 2.2, 7.4], [BX + 0.2, 1.45, BZ], 40], [sy[2], [-0.8, 2.5, 7.2], [BX, 2.25, BZ], 40], [sy[6] - 0.06, [-0.9, 2.9, 7.0], [BX, 2.75, BZ], 40],
+      [sy[6] + 0.02, [0.7, 1.5, 6.6], [SX - 0.1, 0.95, SZ], 38], [sy[8], [0.9, 1.8, 6.8 + gz * 0.5], [SX, 1.3, SZ], 40], [sy[11], [0.6, 2.3, 7.8 + gz], [SX - 0.1, 1.3 + gz * 0.15, SZ], 42],
+      [te, [0, 2.5, 9.4], [0, 1.45, 0.8], 44],
+    ];
+    let a = K[0], b = K[K.length - 1]; if (t <= K[0][0]) b = K[0]; else if (t >= b[0]) a = b; else for (let i = 0; i < K.length - 1; i++) if (t < K[i + 1][0]) { a = K[i]; b = K[i + 1]; break; }
+    const u = a === b ? 1 : sm(clamp((t - a[0]) / Math.max(0.01, b[0] - a[0])));
+    const dx = vv === 1 ? 0.4 : vv === 2 ? -0.3 : 0, dy = vv === 2 ? 0.3 : 0;
+    return { p: [lerp(a[1][0], b[1][0], u) + dx + Math.sin(t * 90) * sh, lerp(a[1][1], b[1][1], u) + dy + Math.cos(t * 83) * sh, lerp(a[1][2], b[1][2], u)], l: [lerp(a[2][0], b[2][0], u), lerp(a[2][1], b[2][1], u), lerp(a[2][2], b[2][2], u)], fov: lerp(a[3], b[3], u) };
+  };
+  const WIDE = (t) => ({ p: [Math.sin(t * 0.4) * 0.6, 2.5, 9.8], l: [0, 1.45, 0.6], fov: 44 });
+  window.bpCam = (t) => {
+    if (t >= T_END - 0.05) { const v = sm(clamp((t - T_END) / 1.4)); return { p: [0, lerp(2.2, 2.7, v), lerp(7.6, 9.6, v)], l: [0, 1.4, 0.6], fov: 44 }; }
+    if (S.fail && t >= TF - 0.1 && t < TFE) { const v = clamp((t - TF) / 2.6); return { p: [lerp(0.3, 0.6, v) + Math.sin(t * 50) * 0.03, 2.1, lerp(8.0, 6.8, v)], l: [0.5, 1.55, 0.6], fov: 42 }; }
+    if (t >= TD) {
+      const tt = t - TD, punch = Math.max(0, 1 - (((t - ORG) / BEAT) % 1) * 4);
+      if (t >= T_THROW - 0.2 && t < T_THROW1 + 0.6) { const v = clamp((t - T_THROW) / 1.6); return { p: [lerp(1.6, 0.9, v), 2.3, lerp(5.6, 4.6, v)], l: [0, 1.9, 0], fov: 40 }; }
+      const a = Math.sin(tt * 0.6) * 0.95; return { p: [Math.sin(a) * 9.0, 2.6 + 0.4 * Math.sin(tt * 0.9), Math.cos(a) * 9.0], l: [0, 1.6, 0.2], fov: 46 - 3 * punch };
+    }
+    if (t >= T_DJ - 0.05) { const v = sm(clamp((t - T_DJ) / 1.2)); return { p: [Math.sin(t * 60) * 0.04, lerp(2.4, 2.2, v), lerp(6.0, 4.4, v)], l: [0, lerp(1.9, 2.0, v), 0], fov: 38 }; }
+    if (t >= TT0) { const b = buildK(t), sh = 0.02 + 0.08 * b; return { p: [Math.sin(t * 47) * sh, lerp(2.4, 2.9, b) + Math.sin(t * 53) * sh, lerp(9.0, 7.0, b)], l: [0.4, lerp(1.5, 2.4, b), 0.8], fov: lerp(44, 40, b) }; }
+    if (t >= T_TRAP.t0 && t < T_TRAP.t1) { const v = clamp((t - T_TRAP.t0) / (T_TRAP.t1 - T_TRAP.t0)); return { p: [lerp(-0.6, 0.6, v), 2.0, 7.0], l: [0, 1.2, BZ], fov: 42 }; }
+    if (t >= T_FAST - 0.05 && t < T_RUN1 - 0.1) { const k = clamp((t - T_FAST) / (T_RUN1 - T_FAST)), sh = 0.02 + 0.06 * k; return { p: [Math.sin(t * 0.9) * 0.8 + Math.sin(t * 61) * sh, 3.2 + Math.cos(t * 57) * sh, lerp(10.8, 9.2, k)], l: [0, 1.0, 0.4], fov: 46 }; }
+    const cx = ctxAt(t); if (cx) { const o = story(t, 0); cx.shake = o.shake; return cyc(cx, t); }
+    return WIDE(t);
+  };
+
+  animHooks.push((t, bt) => {
+    const cov = COVER, bS = Math.sin(bt * Math.PI * 2), bA = Math.abs(bS), party = !cov && t >= TD, bk = cov ? 0 : buildK(t);
+    const failK = !cov && S.fail && t >= TF && t < TFE ? 1 : 0, endK = !cov && t >= T_END;
+    trees.forEach((tr) => { tr.top.rotation.z = Math.sin(t * 1.3 + tr.ph) * (0.02 + 0.06 * bk) + (party ? 0.05 * bS : 0); tr.top.scale.y = 1 + (party ? 0.04 * bA : 0); tr.fr.forEach((f, i) => { f.rotation.z = Math.sin(t * 3 + i + tr.ph) * (0.15 + 0.4 * bk); }); });
+    let o = cov ? null : story(t, bt);
+    if (cov) {
+      o = { B: { x: BX + 0.15, y: 0, z: BZ, ry: 0.3, aL: -3.0, aR: -3.0, aLz: 0.25, aRz: -0.25, m: 2.4, hx: -0.2 }, Sm: { x: SX - 0.1, y: 0, z: SZ, ry: -0.2, sq: 0.55, aL: -3.0, aR: -3.0, lL: 0.3, lR: -0.3, m: 3, eyes: 1.5 },
+        tiny: [BX + 0.15, 1.3 * 1.62 + 0.32, BZ, 0.4], gR: 1.5, giant: [SX - 0.1, 0.45 * 1.62 * 0.55 + 0.32 + 0.75, SZ, 0.2, 0], star: -9, poof: -9, sparkle: 0.1, shake: 0 };
+    }
+    const B = o.B, Sm = o.Sm;
+    // Q&A trap card: the two monkeys swap sizes, spinning
+    if (!cov && t >= T_TRAP.t0 && t < T_TRAP.t1) {
+      const u = clamp((t - T_TRAP.t0) / (T_TRAP.t1 - T_TRAP.t0)), sw = sm(clamp(u / 0.25)) * (1 - sm(clamp((u - 0.82) / 0.18)));
+      B.k = lerp(1, 0.35, sw); Sm.k = lerp(1, 2.9, sw); B.ry = t * 9 * (sw > 0.05 && sw < 0.95 ? 1 : 0); Sm.ry = -t * 9 * (sw > 0.05 && sw < 0.95 ? 1 : 0); B.m = 3; Sm.m = 3; B.eyes = 1.5; Sm.eyes = 1.5;
+      o.giant[1] = o.gR * 0.5; o.giant[0] = GX + 0.5;
+    }
+    // FASTER / GO: everyone runs round the booth, faster and faster
+    if (!cov && t >= T_FAST && t < T_RUN1 - 0.05) {
+      const k = (t - T_FAST), ph = k * (1.4 + k * 0.32);
+      const at = (off, rx, rz) => [Math.sin(ph + off) * rx, Math.cos(ph + off) * rz + 0.2];
+      const [bx, bz] = at(0, 1.75, 1.35), [sx, sz] = at(Math.PI * 0.6, 1.75, 1.35), [gx, gz] = at(Math.PI * 1.2, 1.75, 1.35);
+      Object.assign(B, { x: bx, z: bz, y: Math.abs(Math.sin(t * 16)) * 0.15, ry: ph + Math.PI / 2, aL: Math.sin(t * 22) * 1.2, aR: -Math.sin(t * 22) * 1.2, lL: Math.sin(t * 22) * 0.9, lR: -Math.sin(t * 22) * 0.9, m: 2.5 });
+      Object.assign(Sm, { x: sx, z: sz, y: Math.abs(Math.sin(t * 20)) * 0.12, ry: ph + Math.PI / 2, aL: -2.8, aR: -2.8, lL: Math.sin(t * 28) * 1.1, lR: -Math.sin(t * 28) * 1.1, m: 3 });
+      o.giant = [gx, 0.5, gz, 0, -ph * 2.2]; o.tiny = [bx, 1.3 * 1.62 + 0.3, bz, t * 10];
+      B.aL = -3; B.aR = -3;
+    }
+    // build-up tension: the MEGA longan swells between them, both push it up, everything shakes
+    const megaK = !cov && t >= TT0 && t < TD ? sm(clamp((t - TT0) / (T_DJ - TT0 + 1.5))) : 0;
+    if (megaK > 0) {
+      const sh = Math.sin(t * 70) * 0.05 * megaK;
+      Object.assign(B, { x: -0.95 + sh, z: 1.5, y: 0, ry: 0.5, aL: -3.0, aR: -3.0, aLz: -0.2, aRz: -0.6, sq: 1 - 0.08 * Math.abs(Math.sin(t * 30)), m: 3, eyes: 1.4 });
+      Object.assign(Sm, { x: 0.85 - sh, z: 1.6, y: 0.0, ry: -0.5, aL: -3.0, aR: -3.0, sq: 0.8, lL: Math.sin(t * 40) * 0.4, lR: -Math.sin(t * 40) * 0.4, m: 3, eyes: 1.6 });
+      o.tiny = [-0.95, 2.4, 1.5, t * 8]; o.giant = [GX + 0.6, 0.5, SZ - 0.4, 0, 0];
+    }
+    // drop: party bounce; verse throws; fail: small monkey lifts the big monkey; end: point at the viewer
+    if (party && !failK && !endK) {
+      Object.assign(B, { x: BX + Math.sin(t * 1.3) * 0.3, z: BZ, y: bA * 0.35, ry: Math.sin(t * 2) * 0.6, aL: -2.8 + bS * 0.5, aR: -2.8 - bS * 0.5, aLz: 0.4, aRz: -0.4, m: 2.4 });
+      Object.assign(Sm, { x: SX + Math.cos(t * 1.5) * 0.3, z: SZ, y: bA * 0.3, ry: -Math.sin(t * 2) * 0.6, rx: (Math.floor(bt) % 4 === 0) ? -TAU * (bt % 1) : 0, aL: -2.8, aR: -2.8, m: 2.6 });
+      o.giant = [GX + 0.3, 0.5 + bA * 0.4, SZ - 0.6, 0, t * 3]; o.tiny = [BX, 1.3 * 1.62 + 0.3 + bA * 0.35, BZ, t * 12];
+      if (t >= T_THROW - 0.2 && t < T_THROW1 + 0.8) { B.aR = -2.2 + Math.sin(t * 18) * 0.9; Sm.aR = -2.2 + Math.cos(t * 18) * 0.9; B.ry = -0.4; Sm.ry = 0.4; }
+    }
+    if (failK) {
+      const u = clamp((t - TF) / 0.4), wob = Math.sin(t * 26);
+      Object.assign(Sm, { x: 1.05 + wob * 0.05, z: 1.6, y: 0, ry: -0.2, aL: -3.0, aR: -3.0, sq: 0.62, lL: wob * 0.45, lR: -wob * 0.45, m: 3, eyes: 1.6 });
+      Object.assign(B, { x: 1.05 + wob * 0.05, z: 1.6, y: lerp(0, 0.45 * 1.62 * 0.62 + 0.42, sm(u)), rz: Math.PI / 2 + wob * 0.15, ry: 0, aL: -1.2 + wob * 0.6, aR: -1.2 - wob * 0.6, lL: wob * 0.8, lR: -wob * 0.8, m: 3, eyes: 1.5, dizzy: true, k: 0.62 });
+      o.giant = [1.05, 0.45 * 1.62 * 0.62 + 0.42 + 0.85 + 0.5 * 0.7, 1.6, wob * 0.3, 0]; o.gR = 0.7; o.tiny = [-0.6, 0.07, 1.9, 0]; o.dizzy = true;
+    }
+    if (endK) {
+      Object.assign(B, { x: BX + 0.2, z: BZ, y: 0, ry: 0.2, aL: -1.55, aR: -0.1, m: 2.2, k: 1 }); Object.assign(Sm, { x: SX - 0.2, z: SZ, y: bA * 0.15, ry: -0.2, aL: -0.1, aR: -1.55, m: 2.4 });
+      o.giant = [GX, 0.5, SZ - 0.1, 0, 0]; o.gR = 1; o.tiny = [BX + 0.2, 1.3 * 1.62 * 0.5, BZ + 0.6, t * 6];
+    }
+    pose(BIG, B, t); pose(SMALL, Sm, t);
+    // longans
+    TINY.position.set(o.tiny[0], o.tiny[1], o.tiny[2]); TINY.rotation.set(o.tiny[3], o.tiny[3] * 0.7, 0); TINY.scale.setScalar(1 + (party ? 0.2 * bA : 0));
+    const gs = (megaK > 0 ? 1 : o.gR); GIANT.position.set(o.giant[0], o.giant[1] * (megaK > 0 ? 1 : 1), o.giant[2]); GIANT.rotation.set(o.giant[3], 0, o.giant[4]); GIANT.scale.setScalar(gs);
+    MEGA.visible = megaK > 0 || (!cov && t >= T_DJ && t < TD + 0.05);
+    if (MEGA.visible) { const k = Math.max(megaK, t >= T_DJ ? 1 : 0), R = 0.5 * lerp(0.6, 2.6, k), up = t >= T_DJ ? sm(clamp((t - T_DJ) / 0.5)) * 4.5 : 0; MEGA.scale.setScalar(lerp(0.6, 2.6, k) * (1 + 0.04 * Math.sin(t * 40) * k)); MEGA.position.set(-0.05, Math.max(R, 1.62 * 1.3 * 0.92 + R * 0.75) + up, 1.4); MEGA.rotation.set(Math.sin(t * 5) * 0.1 * k, t * 0.6, Math.sin(t * 7) * 0.08 * k); MEGA.userData.m.emissive.set(new THREE.Color('#ff7030').multiplyScalar(0.35 * k * Math.abs(Math.sin(t * 12)))); }
+    // crowd monkeys: one more joins per chant line, all of them hop at the party and stack under the mega longan
+    const nCrowd = cov ? 2 : party ? 6 : megaK > 0 ? 6 : t >= T_RUN1 ? Math.min(6, 2 * (sylLines.filter((l) => l.id.startsWith('C') && t >= l.t0).length)) + (t > lastSung ? 2 : 0) : 0;
+    crowd.forEach((c, i) => {
+      const on = i < nCrowd; c.P.root.visible = on; if (!on) return;
+      const side = i % 2 ? 1 : -1, x = side * (2.5 + Math.floor(i / 2) * 0.55), z = 0.5 - Math.floor(i / 2) * 0.55, hop = Math.abs(Math.sin((bt + c.ph) * Math.PI));
+      const st = { x, z, y: hop * (party ? 0.4 : 0.18), ry: -side * 0.5, aL: -3.0, aR: -3.0, m: 2, lL: Math.sin(t * 20 + c.ph) * 0.5, lR: -Math.sin(t * 20 + c.ph) * 0.5 };
+      if (megaK > 0) { st.x = lerp(x, side * (0.5 + Math.floor(i / 2) * 0.35), megaK); st.z = lerp(z, 1.0 - Math.floor(i / 2) * 0.15, megaK); st.y = 0; st.ry = 0; }
+      if (party) st.rx = (Math.floor(bt + i) % 3 === 0) ? -TAU * (bt % 1) : 0;
+      pose(c.P, st, t); c.L.visible = !party;
+    });
+    // effects
+    const cx = cov ? null : ctxAt(t);
+    spark.forEach((s, i) => { const d = cov ? 0.1 : o.sparkle; s.m.visible = d >= 0 && d < 0.5; if (!s.m.visible) return; const r = 0.12 + d * 1.2; s.m.position.set(o.tiny[0] + Math.cos(s.a + d * 4) * r, o.tiny[1] + Math.sin(s.a + d * 4) * r, o.tiny[2] + 0.2); s.m.rotation.z = d * 9; s.m.scale.setScalar(1.2 - d * 1.6); });
+    stars.forEach((s) => { const d = o.star; s.m.visible = d >= 0 && d < 0.45; if (!s.m.visible) return; const r = 0.3 + d * 3 * (cx ? 1 + 0.2 * Math.min(cx.ci, 4) : 1); s.m.position.set(SX + Math.cos(s.a) * r, 0.5 + Math.abs(Math.sin(s.a)) * r * 0.9, SZ + 0.3); s.m.scale.setScalar(1.2 - d * 2); s.m.rotation.z = d * 8; });
+    puffs.forEach((p) => { const d = o.poof; p.m.visible = d >= 0 && d < 0.6; if (!p.m.visible) return; p.m.position.set(SX + Math.cos(p.a) * d * 1.6, 0.15 + d * 0.8 * (0.4 + p.h), SZ + Math.sin(p.a) * d * 0.8); p.m.scale.setScalar(0.4 + d * 2 * (1 - d / 0.8)); });
+    const dz = o.dizzy || failK; dizzy.forEach((d, i) => { d.visible = !!dz; if (!dz) return; const a = t * 6 + i * (TAU / 5), c = failK ? [B.x, B.y + 0.9, B.z] : [Sm.x, 0.55, Sm.z]; d.position.set(c[0] + Math.cos(a) * 0.4, c[1] + Math.sin(t * 5 + i) * 0.05, c[2] + Math.sin(a) * 0.4); d.rotation.z = t * 4; });
+    rain.forEach((r) => {   // the mega longan bursts at the drop: everything flies out, then it keeps raining longans
+      r.g.visible = party; if (!party) return; const tt = t - TD;
+      if (tt < 1.6) { const k = tt / 1.6; r.g.position.set(-0.05 + Math.cos(r.a) * r.v * k * 1.2, 6.6 + r.v * k * 0.8 - 6.5 * k * k * 1.6, 1.4 + Math.sin(r.a) * r.v * k * 0.7); }
+      else { const k = ((tt * r.sp * 0.35) + r.ph) % 1; r.g.position.set(r.x + Math.sin(t + r.ph * 9) * 0.2, 7.5 - k * 7.6, r.z); }
+      r.g.rotation.set(t * 3 + r.ph * 9, t * 2, 0);
+    });
+    throws.forEach((g, i) => {   // "now they're throwing it at me": longans arc from the monkeys and bonk the DJ
+      const s0 = T_THROW + i * 0.38, d = t - s0, on = !cov && d >= 0 && d < 0.55; g.visible = on; if (!on) return;
+      const from = i % 2 ? [SX, 1.0, SZ] : [BX, 2.4, BZ], to = [Math.sin(i) * 0.15, 2.25, -0.05], k = d / 0.45;
+      if (k <= 1) g.position.set(lerp(from[0], to[0], k), lerp(from[1], to[1], k) + Math.sin(Math.PI * k) * 0.9, lerp(from[2], to[2], k));
+      else { const b = (k - 1) / 0.22; g.position.set(to[0] + (i % 2 ? 0.6 : -0.6) * b, to[1] + 0.5 * b - 1.2 * b * b, to[2] + 0.5 * b); }
+      g.rotation.set(t * 12, t * 9, 0);
+    });
+    if (!cov && t >= T_THROW && t < T_THROW1 + 0.9) { const k = ((t - T_THROW) % 0.38) / 0.38, hit = k > 0.17 && k < 0.45 ? 1 : 0; DJ.head.rotation.z += 0.25 * hit * Math.sin(t * 40); DJ.head.position.y -= 0.04 * hit; }
+    ring.visible = party && t < TD + 1.4; if (ring.visible) { const r = (t - TD) * 5 + 0.3; ring.scale.setScalar(r); ring.material.opacity = 0.8 * (1 - (t - TD) / 1.4); }
+    bulbs.forEach((m, i) => { if (party) m.color.set(((i + Math.floor(bt * 2)) % 3) ? '#ffd98a' : '#ff6fae'); });
+  });
 } else if (THEME === 'chase-ring') {
   const R = 2.65;
   const ringTex = canvasTex(256, 256, (g) => {
@@ -2150,8 +2434,8 @@ function poseDJ(t) {
 
 function cam(t) {
   if (THEME === 'cool-duck' && window.cdCam) return window.cdCam(t);
-  if (COVER) return { p: [0.0, 2.35, THEME === 'clam-bear' ? 11.4 : THEME === 'bear-pig' ? 10.6 : THEME === 'giraffe-art' ? 10.8 : THEME === 'jail-bars' ? 11.2 : THEME === 'palm-fall' || THEME === 'palm-saga' ? 11.4 : 9.6], l: [0.0, THEME === 'giraffe-art' ? 3.05 : THEME === 'jail-bars' ? 2.7 : THEME === 'palm-fall' || THEME === 'palm-saga' ? 3.1 : 2.05, 0.2], fov: 44 };
-  if ((THEME === 'bear-pig' || THEME === 'giraffe-art' || THEME === 'jail-bars' || THEME === 'palm-fall' || THEME === 'palm-saga') && window.bpCam) { const o = window.bpCam(t); if (o) return o; }
+  if (COVER) return { p: [0.0, 2.35, THEME === 'clam-bear' ? 11.4 : THEME === 'bear-pig' ? 10.6 : THEME === 'giraffe-art' ? 10.8 : THEME === 'jail-bars' ? 11.2 : THEME === 'palm-fall' || THEME === 'palm-saga' ? 11.4 : THEME === 'monkey-longan' ? 8.6 : 9.6], l: [0.0, THEME === 'giraffe-art' ? 3.05 : THEME === 'jail-bars' ? 2.7 : THEME === 'palm-fall' || THEME === 'palm-saga' ? 3.1 : THEME === 'monkey-longan' ? 1.75 : 2.05, 0.2], fov: 44 };
+  if ((THEME === 'bear-pig' || THEME === 'giraffe-art' || THEME === 'jail-bars' || THEME === 'palm-fall' || THEME === 'palm-saga' || THEME === 'monkey-longan') && window.bpCam) { const o = window.bpCam(t); if (o) return o; }
   if (THEME === 'clam-bear' && window.cbCam) { const o = window.cbCam(t); if (o) return o; }
   if (S.scene && S.scene.story === 'yam-taro' && window.ytCam) { const o = window.ytCam(t); if (o) return o; }
   if (S.scene && S.scene.story === 'silk-fire' && window.sfCam) { const o = window.sfCam(t); if (o) return o; }

@@ -634,6 +634,45 @@
       "checked_at": "2026-12-14T14:07:21+00:00"
     },
     {
+      "id": "c5b74f67-3998-4632-a9b4-84af08b1f789",
+      "account": "suno_mcp_teem-gad",
+      "song_url": "https://suno.com/song/c5b74f67-3998-4632-a9b4-84af08b1f789",
+      "status": "complete",
+      "duration": 138,
+      "model": "v6-mini",
+      "lyrics_chars": 1214,
+      "alignment": {
+        "status": "complete",
+        "words": 201,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 1.711
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 142.6,
+        "key": "D minor",
+        "uk_garage": 0.0,
+        "singing": 0.95
+      },
+      "listen": {
+        "thai_clarity_score": 6,
+        "trap_words_distinct": false,
+        "energy_groove_score": 8,
+        "hook_start_sec": 0.0,
+        "issues": [
+          "At about 0:36, the first ยก is omitted in the hook repetition.",
+          "At about 0:44 and in repetitions around 1:21–1:32, the second ยก is omitted.",
+          "Pronunciation is stylized and non-native, though the Thai remains recognizable."
+        ]
+      },
+      "intro_sec": 1.711,
+      "composite_score": 2.7,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-14T14:28:37+00:00"
+    },
+    {
       "id": "4efdaa22-27bd-4b9c-bbf0-8c1a52c4f2bc",
       "created_at": "2026-12-14T13:51:43Z",
       "source": "composio",

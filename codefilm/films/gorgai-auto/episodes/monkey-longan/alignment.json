@@ -1,0 +1,1414 @@
+{
+  "clip_id": "c5b74f67-3998-4632-a9b4-84af08b1f789",
+  "account": "suno_mcp_teem-gad",
+  "fetched_at": "2026-12-14T14:28:50+00:00",
+  "words": [
+    {
+      "end_s": 1.764,
+      "p_align": 1,
+      "start_s": 1.711,
+      "success": true,
+      "word": "ล"
+    },
+    {
+      "end_s": 2.065,
+      "p_align": 1,
+      "start_s": 1.764,
+      "success": true,
+      "word": "ิง"
+    },
+    {
+      "end_s": 2.394,
+      "p_align": 1,
+      "start_s": 2.065,
+      "success": true,
+      "word": "ใหญ่"
+    },
+    {
+      "end_s": 2.56,
+      "p_align": 1,
+      "start_s": 2.394,
+      "success": true,
+      "word": "ย"
+    },
+    {
+      "end_s": 2.716,
+      "p_align": 1,
+      "start_s": 2.572,
+      "success": true,
+      "word": "ก"
+    },
+    {
+      "end_s": 2.88,
+      "p_align": 1,
+      "start_s": 2.716,
+      "success": true,
+      "word": "ล"
+    },
+    {
+      "end_s": 2.953,
+      "p_align": 1,
+      "start_s": 2.908,
+      "success": true,
+      "word": "ำไ"
+    },
+    {
+      "end_s": 3.255,
+      "p_align": 1,
+      "start_s": 2.953,
+      "success": true,
+      "word": "ย"
+    },
+    {
+      "end_s": 3.349,
+      "p_align": 1,
+      "start_s": 3.255,
+      "success": true,
+      "word": "เล"
+    },
+    {
+      "end_s": 3.52,
+      "p_align": 1,
+      "start_s": 3.349,
+      "success": true,
+      "word": "็ก"
+    },
+    {
+      "end_s": 3.61,
+      "p_align": 1,
+      "start_s": 3.536,
+      "success": true,
+      "word": "ล"
+    },
+    {
+      "end_s": 3.733,
+      "p_align": 1,
+      "start_s": 3.61,
+      "success": true,
+      "word": "ิง"
+    },
+    {
+      "end_s": 3.842,
+      "p_align": 1,
+      "start_s": 3.733,
+      "success": true,
+      "word": "เล"
+    },
+    {
+      "end_s": 3.922,
+      "p_align": 1,
+      "start_s": 3.842,
+      "success": true,
+      "word": "็ก"
+    },
+    {
+      "end_s": 4.005,
+      "p_align": 1,
+      "start_s": 3.942,
+      "success": true,
+      "word": "ย"
+    },
+    {
+      "end_s": 4.165,
+      "p_align": 1,
+      "start_s": 4.005,
+      "success": true,
+      "word": "กล"
+    },
+    {
+      "end_s": 4.217,
+      "p_align": 1,
+      "start_s": 4.18,
+      "success": true,
+      "word": "ำไ"
+    },
+    {
+      "end_s": 4.541,
+      "p_align": 1,
+      "start_s": 4.217,
+      "success": true,
+      "word": "ย"
+    },
+    {
+      "end_s": 4.96,
+      "p_align": 1,
+      "start_s": 4.541,
+      "success": true,
+      "word": "ใหญ่"
+    },
+    {
+      "end_s": 5.039,
+      "p_align": 1,
+      "start_s": 4.99,
+      "success": true,
+      "word": "\nล"
+    },
+    {
+      "end_s": 5.421,
+      "p_align": 1,
+      "start_s": 5.039,
+      "success": true,
+      "word": "ิง"
+    },
+    {
+      "end_s": 5.748,
+      "p_align": 1,
+      "start_s": 5.421,
+      "success": true,
+      "word": "ใหญ่"
+    },
+    {
+      "end_s": 5.92,
+      "p_align": 1,
+      "start_s": 5.748,
+      "success": true,
+      "word": "ย"
+    },
+    {
+      "end_s": 6.064,
+      "p_align": 1,
+      "start_s": 5.937,
+      "success": true,
+      "word": "ก"
+    },
+    {
+      "end_s": 6.16,
+      "p_align": 1,
+      "start_s": 6.064,
+      "success": true,
+      "word": "ล"
+    },
+    {
+      "end_s": 6.237,
+      "p_align": 1,
+      "start_s": 6.17,
+      "success": true,
+      "word": "ำไ"
+    },
+    {
+      "end_s": 6.48,
+      "p_align": 1,
+      "start_s": 6.237,
+      "success": true,
+      "word": "ย"
+    },
+    {
+      "end_s": 6.627,
+      "p_align": 1,
+      "start_s": 6.498,
+      "success": true,
+      "word": "เ"
+    },
+    {
+      "end_s": 6.711,
+      "p_align": 1,
+      "start_s": 6.627,
+      "success": true,
+      "word": "ล"
+    },
+    {
+      "end_s": 6.88,
+      "p_align": 1,
+      "start_s": 6.711,
+      "success": true,
+      "word": "็ก"
+    },
+    {
+      "end_s": 6.974,
+      "p_align": 1,
+      "start_s": 6.894,
+      "success": true,
+      "word": "ล"
+    },
+    {
+      "end_s": 7.05,
+      "p_align": 1,
+      "start_s": 6.976,
+      "success": true,
+      "word": "ิง"
+    },
+    {
+      "end_s": 7.197,
+      "p_align": 1,
+      "start_s": 7.05,
+      "success": true,
+      "word": "เล"
+    },
+    {
+      "end_s": 7.28,
+      "p_align": 1,
+      "start_s": 7.197,
+      "success": true,
+      "word": "็ก"
+    },
+    {
+      "end_s": 7.355,
+      "p_align": 1,
+      "start_s": 7.308,
+      "success": true,
+      "word": "ย"
+    },
+    {
+      "end_s": 7.52,
+      "p_align": 1,
+      "start_s": 7.355,
+      "success": true,
+      "word": "กล"
+    },
+    {
+      "end_s": 7.578,
+      "p_align": 1,
+      "start_s": 7.538,
+      "success": true,
+      "word": "ำไ"
+    },
+    {
+      "end_s": 7.902,
+      "p_align": 1,
+      "start_s": 7.578,
+      "success": true,
+      "word": "ย"
+    },
+    {
+      "end_s": 8.24,
+      "p_align": 1,
+      "start_s": 7.902,
+      "success": true,
+      "word": "ใหญ่"
+    },
+    {
+      "end_s": 8.351,
+      "p_align": 1,
+      "start_s": 8.271,
+      "success": true,
+      "word": "\nY"
+    },
+    {
+      "end_s": 8.511,
+      "p_align": 1,
+      "start_s": 8.431,
+      "success": true,
+      "word": "O"
+    },
+    {
+      "end_s": 10.637,
+      "p_align": 1,
+      "start_s": 10.452,
+      "success": true,
+      "word": "UR "
+    },
+    {
+      "end_s": 10.805,
+      "p_align": 1,
+      "start_s": 10.637,
+      "success": true,
+      "word": "TURN!"
+    },
+    {
+      "end_s": 11.12,
+      "p_align": 1,
+      "start_s": 10.805,
+      "success": true,
+      "word": " Say"
+    },
+    {
+      "end_s": 11.298,
+      "p_align": 1,
+      "start_s": 11.138,
+      "success": true,
+      "word": " it"
+    },
+    {
+      "end_s": 11.656,
+      "p_align": 1,
+      "start_s": 11.342,
+      "success": true,
+      "word": " three"
+    },
+    {
+      "end_s": 12.018,
+      "p_align": 1,
+      "start_s": 11.656,
+      "success": true,
+      "word": " times"
+    },
+    {
+      "end_s": 12.431,
+      "p_align": 1,
+      "start_s": 12.018,
+      "success": true,
+      "word": " fast"
+    },
+    {
+      "end_s": 16.432,
+      "p_align": 1,
+      "start_s": 16.352,
+      "success": true,
+      "word": "! (O"
+    },
+    {
+      "end_s": 16.8,
+      "p_align": 1,
+      "start_s": 16.677,
+      "success": true,
+      "word": "I "
+    },
+    {
+      "end_s": 17.2,
+      "p_align": 1,
+      "start_s": 16.839,
+      "success": true,
+      "word": "O"
+    },
+    {
+      "end_s": 17.36,
+      "p_align": 1,
+      "start_s": 17.241,
+      "success": true,
+      "word": "I "
+    },
+    {
+      "end_s": 17.452,
+      "p_align": 1,
+      "start_s": 17.372,
+      "success": true,
+      "word": "O"
+    },
+    {
+      "end_s": 19.112,
+      "p_align": 1,
+      "start_s": 19.032,
+      "success": true,
+      "word": "I"
+    },
+    {
+      "end_s": 19.62,
+      "p_align": 1,
+      "start_s": 19.19,
+      "success": true,
+      "word": "!)\nล"
+    },
+    {
+      "end_s": 20.173,
+      "p_align": 1,
+      "start_s": 19.948,
+      "success": true,
+      "word": "ิ"
+    },
+    {
+      "end_s": 20.471,
+      "p_align": 1,
+      "start_s": 20.196,
+      "success": true,
+      "word": "ง"
+    },
+    {
+      "end_s": 21.396,
+      "p_align": 1,
+      "start_s": 20.96,
+      "success": true,
+      "word": "ให"
+    },
+    {
+      "end_s": 21.773,
+      "p_align": 1,
+      "start_s": 21.442,
+      "success": true,
+      "word": "ญ"
+    },
+    {
+      "end_s": 22.573,
+      "p_align": 1,
+      "start_s": 22.151,
+      "success": true,
+      "word": "่"
+    },
+    {
+      "end_s": 22.733,
+      "p_align": 1,
+      "start_s": 22.575,
+      "success": true,
+      "word": "ย"
+    },
+    {
+      "end_s": 22.978,
+      "p_align": 1,
+      "start_s": 22.739,
+      "success": true,
+      "word": "ก"
+    },
+    {
+      "end_s": 23.235,
+      "p_align": 1,
+      "start_s": 23.18,
+      "success": true,
+      "word": "ล"
+    },
+    {
+      "end_s": 23.395,
+      "p_align": 1,
+      "start_s": 23.235,
+      "success": true,
+      "word": "ำไ"
+    },
+    {
+      "end_s": 23.68,
+      "p_align": 1,
+      "start_s": 23.405,
+      "success": true,
+      "word": "ย"
+    },
+    {
+      "end_s": 23.754,
+      "p_align": 1,
+      "start_s": 23.68,
+      "success": true,
+      "word": "เล"
+    },
+    {
+      "end_s": 23.919,
+      "p_align": 1,
+      "start_s": 23.754,
+      "success": true,
+      "word": "็"
+    },
+    {
+      "end_s": 24.396,
+      "p_align": 1,
+      "start_s": 24.07,
+      "success": true,
+      "word": "ก"
+    },
+    {
+      "end_s": 24.838,
+      "p_align": 1,
+      "start_s": 24.396,
+      "success": true,
+      "word": "ล"
+    },
+    {
+      "end_s": 25.113,
+      "p_align": 1,
+      "start_s": 25.068,
+      "success": true,
+      "word": "ิ"
+    },
+    {
+      "end_s": 25.294,
+      "p_align": 1,
+      "start_s": 25.113,
+      "success": true,
+      "word": "ง"
+    },
+    {
+      "end_s": 25.427,
+      "p_align": 1,
+      "start_s": 25.3,
+      "success": true,
+      "word": "เล"
+    },
+    {
+      "end_s": 25.589,
+      "p_align": 1,
+      "start_s": 25.427,
+      "success": true,
+      "word": "็"
+    },
+    {
+      "end_s": 25.841,
+      "p_align": 1,
+      "start_s": 25.761,
+      "success": true,
+      "word": "ก"
+    },
+    {
+      "end_s": 26.174,
+      "p_align": 1,
+      "start_s": 26.011,
+      "success": true,
+      "word": "ย"
+    },
+    {
+      "end_s": 26.35,
+      "p_align": 1,
+      "start_s": 26.176,
+      "success": true,
+      "word": "ก"
+    },
+    {
+      "end_s": 26.509,
+      "p_align": 1,
+      "start_s": 26.44,
+      "success": true,
+      "word": "ล"
+    },
+    {
+      "end_s": 26.669,
+      "p_align": 1,
+      "start_s": 26.509,
+      "success": true,
+      "word": "ำไ"
+    },
+    {
+      "end_s": 26.974,
+      "p_align": 1,
+      "start_s": 26.682,
+      "success": true,
+      "word": "ย"
+    },
+    {
+      "end_s": 27.228,
+      "p_align": 1,
+      "start_s": 26.981,
+      "success": true,
+      "word": "ใหญ่"
+    },
+    {
+      "end_s": 28.014,
+      "p_align": 1,
+      "start_s": 27.714,
+      "success": true,
+      "word": "\nY"
+    },
+    {
+      "end_s": 28.245,
+      "p_align": 1,
+      "start_s": 28.179,
+      "success": true,
+      "word": "OUR"
+    },
+    {
+      "end_s": 28.482,
+      "p_align": 1,
+      "start_s": 28.245,
+      "success": true,
+      "word": " T"
+    },
+    {
+      "end_s": 29.091,
+      "p_align": 1,
+      "start_s": 28.579,
+      "success": true,
+      "word": "UR"
+    },
+    {
+      "end_s": 32.876,
+      "p_align": 1,
+      "start_s": 32.276,
+      "success": true,
+      "word": "N"
+    },
+    {
+      "end_s": 34.174,
+      "p_align": 1,
+      "start_s": 33.892,
+      "success": true,
+      "word": "! Say"
+    },
+    {
+      "end_s": 34.35,
+      "p_align": 1,
+      "start_s": 34.19,
+      "success": true,
+      "word": " it"
+    },
+    {
+      "end_s": 34.547,
+      "p_align": 1,
+      "start_s": 34.359,
+      "success": true,
+      "word": " three"
+    },
+    {
+      "end_s": 34.786,
+      "p_align": 1,
+      "start_s": 34.547,
+      "success": true,
+      "word": " times"
+    },
+    {
+      "end_s": 35.051,
+      "p_align": 1,
+      "start_s": 34.786,
+      "success": true,
+      "word": " fast"
+    },
+    {
+      "end_s": 35.274,
+      "p_align": 1,
+      "start_s": 35.051,
+      "success": true,
+      "word": "! (O"
+    },
+    {
+      "end_s": 35.453,
+      "p_align": 1,
+      "start_s": 35.274,
+      "success": true,
+      "word": "I "
+    },
+    {
+      "end_s": 35.651,
+      "p_align": 1,
+      "start_s": 35.48,
+      "success": true,
+      "word": "O"
+    },
+    {
+      "end_s": 36.253,
+      "p_align": 1,
+      "start_s": 36.061,
+      "success": true,
+      "word": "I"
+    },
+    {
+      "end_s": 36.538,
+      "p_align": 1,
+      "start_s": 36.325,
+      "success": true,
+      "word": " O"
+    },
+    {
+      "end_s": 37.837,
+      "p_align": 1,
+      "start_s": 36.538,
+      "success": true,
+      "word": "I"
+    },
+    {
+      "end_s": 38.467,
+      "p_align": 1,
+      "start_s": 37.837,
+      "success": true,
+      "word": "!)\n\nBi"
+    },
+    {
+      "end_s": 39.313,
+      "p_align": 1,
+      "start_s": 39.022,
+      "success": true,
+      "word": "g"
+    },
+    {
+      "end_s": 49.478,
+      "p_align": 1,
+      "start_s": 49.159,
+      "success": true,
+      "word": " mo"
+    },
+    {
+      "end_s": 65.839,
+      "p_align": 1,
+      "start_s": 65.759,
+      "success": true,
+      "word": "n"
+    },
+    {
+      "end_s": 66.033,
+      "p_align": 1,
+      "start_s": 65.953,
+      "success": true,
+      "word": "k"
+    },
+    {
+      "end_s": 66.121,
+      "p_align": 1,
+      "start_s": 66.041,
+      "success": true,
+      "word": "e"
+    },
+    {
+      "end_s": 66.19,
+      "p_align": 1,
+      "start_s": 66.145,
+      "success": true,
+      "word": "y"
+    },
+    {
+      "end_s": 66.307,
+      "p_align": 1,
+      "start_s": 66.19,
+      "success": true,
+      "word": " lifts"
+    },
+    {
+      "end_s": 66.614,
+      "p_align": 1,
+      "start_s": 66.307,
+      "success": true,
+      "word": " a lon"
+    },
+    {
+      "end_s": 66.673,
+      "p_align": 1,
+      "start_s": 66.614,
+      "success": true,
+      "word": "gan"
+    },
+    {
+      "end_s": 66.749,
+      "p_align": 1,
+      "start_s": 66.673,
+      "success": true,
+      "word": " t"
+    },
+    {
+      "end_s": 66.894,
+      "p_align": 1,
+      "start_s": 66.749,
+      "success": true,
+      "word": "i"
+    },
+    {
+      "end_s": 67.066,
+      "p_align": 1,
+      "start_s": 66.906,
+      "success": true,
+      "word": "ny"
+    },
+    {
+      "end_s": 67.158,
+      "p_align": 1,
+      "start_s": 67.108,
+      "success": true,
+      "word": " as"
+    },
+    {
+      "end_s": 67.238,
+      "p_align": 1,
+      "start_s": 67.158,
+      "success": true,
+      "word": " a"
+    },
+    {
+      "end_s": 67.322,
+      "p_align": 1,
+      "start_s": 67.242,
+      "success": true,
+      "word": " p"
+    },
+    {
+      "end_s": 67.421,
+      "p_align": 1,
+      "start_s": 67.341,
+      "success": true,
+      "word": "e"
+    },
+    {
+      "end_s": 67.46,
+      "p_align": 1,
+      "start_s": 67.437,
+      "success": true,
+      "word": "a"
+    },
+    {
+      "end_s": 67.628,
+      "p_align": 1,
+      "start_s": 67.46,
+      "success": true,
+      "word": "\nLittle"
+    },
+    {
+      "end_s": 67.705,
+      "p_align": 1,
+      "start_s": 67.628,
+      "success": true,
+      "word": " mon"
+    },
+    {
+      "end_s": 67.812,
+      "p_align": 1,
+      "start_s": 67.705,
+      "success": true,
+      "word": "ke"
+    },
+    {
+      "end_s": 67.927,
+      "p_align": 1,
+      "start_s": 67.812,
+      "success": true,
+      "word": "y"
+    },
+    {
+      "end_s": 67.985,
+      "p_align": 1,
+      "start_s": 67.927,
+      "success": true,
+      "word": " lift"
+    },
+    {
+      "end_s": 68.072,
+      "p_align": 1,
+      "start_s": 67.985,
+      "success": true,
+      "word": "s a"
+    },
+    {
+      "end_s": 68.254,
+      "p_align": 1,
+      "start_s": 68.072,
+      "success": true,
+      "word": " lo"
+    },
+    {
+      "end_s": 68.331,
+      "p_align": 1,
+      "start_s": 68.285,
+      "success": true,
+      "word": "ng"
+    },
+    {
+      "end_s": 68.564,
+      "p_align": 1,
+      "start_s": 68.331,
+      "success": true,
+      "word": "an"
+    },
+    {
+      "end_s": 68.768,
+      "p_align": 1,
+      "start_s": 68.564,
+      "success": true,
+      "word": " bigger"
+    },
+    {
+      "end_s": 68.844,
+      "p_align": 1,
+      "start_s": 68.768,
+      "success": true,
+      "word": " than"
+    },
+    {
+      "end_s": 68.944,
+      "p_align": 1,
+      "start_s": 68.844,
+      "success": true,
+      "word": " a"
+    },
+    {
+      "end_s": 69.08,
+      "p_align": 1,
+      "start_s": 68.944,
+      "success": true,
+      "word": " tree"
+    },
+    {
+      "end_s": 69.24,
+      "p_align": 1,
+      "start_s": 69.08,
+      "success": true,
+      "word": "\nSw"
+    },
+    {
+      "end_s": 69.344,
+      "p_align": 1,
+      "start_s": 69.243,
+      "success": true,
+      "word": "ap"
+    },
+    {
+      "end_s": 69.344,
+      "p_align": 1,
+      "start_s": 69.344,
+      "success": true,
+      "word": " 'em"
+    },
+    {
+      "end_s": 69.476,
+      "p_align": 1,
+      "start_s": 69.344,
+      "success": true,
+      "word": " round"
+    },
+    {
+      "end_s": 69.607,
+      "p_align": 1,
+      "start_s": 69.476,
+      "success": true,
+      "word": ", sw"
+    },
+    {
+      "end_s": 69.731,
+      "p_align": 1,
+      "start_s": 69.607,
+      "success": true,
+      "word": "ap"
+    },
+    {
+      "end_s": 69.745,
+      "p_align": 1,
+      "start_s": 69.731,
+      "success": true,
+      "word": " 'em"
+    },
+    {
+      "end_s": 70.054,
+      "p_align": 1,
+      "start_s": 69.745,
+      "success": true,
+      "word": " round"
+    },
+    {
+      "end_s": 70.119,
+      "p_align": 1,
+      "start_s": 70.054,
+      "success": true,
+      "word": ", now"
+    },
+    {
+      "end_s": 70.174,
+      "p_align": 1,
+      "start_s": 70.119,
+      "success": true,
+      "word": " they"
+    },
+    {
+      "end_s": 70.203,
+      "p_align": 1,
+      "start_s": 70.174,
+      "success": true,
+      "word": "'re"
+    },
+    {
+      "end_s": 70.324,
+      "p_align": 1,
+      "start_s": 70.203,
+      "success": true,
+      "word": " throw"
+    },
+    {
+      "end_s": 70.411,
+      "p_align": 1,
+      "start_s": 70.324,
+      "success": true,
+      "word": "ing"
+    },
+    {
+      "end_s": 70.541,
+      "p_align": 1,
+      "start_s": 70.411,
+      "success": true,
+      "word": " it"
+    },
+    {
+      "end_s": 70.654,
+      "p_align": 1,
+      "start_s": 70.541,
+      "success": true,
+      "word": " at"
+    },
+    {
+      "end_s": 70.814,
+      "p_align": 1,
+      "start_s": 70.654,
+      "success": true,
+      "word": " me"
+    },
+    {
+      "end_s": 70.987,
+      "p_align": 1,
+      "start_s": 70.833,
+      "success": true,
+      "word": "\nSaid"
+    },
+    {
+      "end_s": 71.102,
+      "p_align": 1,
+      "start_s": 70.987,
+      "success": true,
+      "word": " it"
+    },
+    {
+      "end_s": 71.286,
+      "p_align": 1,
+      "start_s": 71.102,
+      "success": true,
+      "word": " three"
+    },
+    {
+      "end_s": 71.423,
+      "p_align": 1,
+      "start_s": 71.286,
+      "success": true,
+      "word": " times"
+    },
+    {
+      "end_s": 71.685,
+      "p_align": 1,
+      "start_s": 71.423,
+      "success": true,
+      "word": " fast"
+    },
+    {
+      "end_s": 71.802,
+      "p_align": 1,
+      "start_s": 71.685,
+      "success": true,
+      "word": " and"
+    },
+    {
+      "end_s": 71.936,
+      "p_align": 1,
+      "start_s": 71.802,
+      "success": true,
+      "word": " my"
+    },
+    {
+      "end_s": 72.084,
+      "p_align": 1,
+      "start_s": 71.936,
+      "success": true,
+      "word": " tongue"
+    },
+    {
+      "end_s": 72.244,
+      "p_align": 1,
+      "start_s": 72.084,
+      "success": true,
+      "word": " lost"
+    },
+    {
+      "end_s": 72.361,
+      "p_align": 1,
+      "start_s": 72.244,
+      "success": true,
+      "word": " the"
+    },
+    {
+      "end_s": 72.761,
+      "p_align": 1,
+      "start_s": 72.361,
+      "success": true,
+      "word": " fight"
+    },
+    {
+      "end_s": 73.448,
+      "p_align": 1,
+      "start_s": 73.387,
+      "success": true,
+      "word": "\n\nล"
+    },
+    {
+      "end_s": 73.693,
+      "p_align": 1,
+      "start_s": 73.448,
+      "success": true,
+      "word": "ิง"
+    },
+    {
+      "end_s": 73.758,
+      "p_align": 1,
+      "start_s": 73.693,
+      "success": true,
+      "word": "เล"
+    },
+    {
+      "end_s": 73.933,
+      "p_align": 1,
+      "start_s": 73.758,
+      "success": true,
+      "word": "็ก"
+    },
+    {
+      "end_s": 74.05,
+      "p_align": 1,
+      "start_s": 74.004,
+      "success": true,
+      "word": "ย"
+    },
+    {
+      "end_s": 74.199,
+      "p_align": 1,
+      "start_s": 74.05,
+      "success": true,
+      "word": "กล"
+    },
+    {
+      "end_s": 74.219,
+      "p_align": 1,
+      "start_s": 74.199,
+      "success": true,
+      "word": "ำไ"
+    },
+    {
+      "end_s": 74.483,
+      "p_align": 1,
+      "start_s": 74.219,
+      "success": true,
+      "word": "ย"
+    },
+    {
+      "end_s": 74.551,
+      "p_align": 1,
+      "start_s": 74.483,
+      "success": true,
+      "word": "เล"
+    },
+    {
+      "end_s": 74.808,
+      "p_align": 1,
+      "start_s": 74.551,
+      "success": true,
+      "word": "็ก"
+    },
+    {
+      "end_s": 75.196,
+      "p_align": 1,
+      "start_s": 75.128,
+      "success": true,
+      "word": " ล"
+    },
+    {
+      "end_s": 75.444,
+      "p_align": 1,
+      "start_s": 75.196,
+      "success": true,
+      "word": "ิง"
+    },
+    {
+      "end_s": 75.739,
+      "p_align": 1,
+      "start_s": 75.444,
+      "success": true,
+      "word": "ใหญ่"
+    },
+    {
+      "end_s": 75.919,
+      "p_align": 1,
+      "start_s": 75.739,
+      "success": true,
+      "word": "ย"
+    },
+    {
+      "end_s": 76.077,
+      "p_align": 1,
+      "start_s": 75.919,
+      "success": true,
+      "word": "ก"
+    },
+    {
+      "end_s": 76.334,
+      "p_align": 1,
+      "start_s": 76.077,
+      "success": true,
+      "word": "... ใหญ่"
+    },
+    {
+      "end_s": 76.625,
+      "p_align": 1,
+      "start_s": 76.337,
+      "success": true,
+      "word": "ใหญ่"
+    },
+    {
+      "end_s": 77.346,
+      "p_align": 1,
+      "start_s": 77.109,
+      "success": true,
+      "word": "?!\n\nไม่"
+    },
+    {
+      "end_s": 77.686,
+      "p_align": 1,
+      "start_s": 77.346,
+      "success": true,
+      "word": "ใช่"
+    },
+    {
+      "end_s": 78.399,
+      "p_align": 1,
+      "start_s": 78.345,
+      "success": true,
+      "word": "! ล"
+    },
+    {
+      "end_s": 78.573,
+      "p_align": 1,
+      "start_s": 78.399,
+      "success": true,
+      "word": "ิง"
+    },
+    {
+      "end_s": 78.635,
+      "p_align": 1,
+      "start_s": 78.614,
+      "success": true,
+      "word": "ใหญ่"
+    },
+    {
+      "end_s": 78.813,
+      "p_align": 1,
+      "start_s": 78.635,
+      "success": true,
+      "word": "ย"
+    },
+    {
+      "end_s": 78.974,
+      "p_align": 1,
+      "start_s": 78.858,
+      "success": true,
+      "word": "ก"
+    },
+    {
+      "end_s": 79.036,
+      "p_align": 1,
+      "start_s": 78.994,
+      "success": true,
+      "word": "ลำไ"
+    },
+    {
+      "end_s": 79.133,
+      "p_align": 1,
+      "start_s": 79.036,
+      "success": true,
+      "word": "ย"
+    },
+    {
+      "end_s": 79.242,
+      "p_align": 1,
+      "start_s": 79.162,
+      "success": true,
+      "word": "เ"
+    },
+    {
+      "end_s": 79.275,
+      "p_align": 1,
+      "start_s": 79.273,
+      "success": true,
+      "word": "ล"
+    },
+    {
+      "end_s": 79.378,
+      "p_align": 1,
+      "start_s": 79.275,
+      "success": true,
+      "word": "็กล"
+    },
+    {
+      "end_s": 79.458,
+      "p_align": 1,
+      "start_s": 79.378,
+      "success": true,
+      "word": "ิง"
+    },
+    {
+      "end_s": 79.629,
+      "p_align": 1,
+      "start_s": 79.478,
+      "success": true,
+      "word": "เล"
+    },
+    {
+      "end_s": 80.333,
+      "p_align": 1,
+      "start_s": 79.629,
+      "success": true,
+      "word": "็ก"
+    },
+    {
+      "end_s": 80.604,
+      "p_align": 1,
+      "start_s": 80.333,
+      "success": true,
+      "word": "ย"
+    },
+    {
+      "end_s": 81.053,
+      "p_align": 1,
+      "start_s": 80.801,
+      "success": true,
+      "word": "กล"
+    },
+    {
+      "end_s": 81.126,
+      "p_align": 1,
+      "start_s": 81.091,
+      "success": true,
+      "word": "ำไ"
+    },
+    {
+      "end_s": 82.068,
+      "p_align": 1,
+      "start_s": 81.126,
+      "success": true,
+      "word": "ย"
+    },
+    {
+      "end_s": 83.772,
+      "p_align": 1,
+      "start_s": 82.068,
+      "success": true,
+      "word": "ใหญ่"
+    },
+    {
+      "end_s": 90.856,
+      "p_align": 1,
+      "start_s": 90.662,
+      "success": true,
+      "word": "!\nYOUR"
+    },
+    {
+      "end_s": 91.285,
+      "p_align": 1,
+      "start_s": 90.856,
+      "success": true,
+      "word": " TURN"
+    },
+    {
+      "end_s": 92.314,
+      "p_align": 1,
+      "start_s": 92.065,
+      "success": true,
+      "word": "! Say"
+    },
+    {
+      "end_s": 92.666,
+      "p_align": 1,
+      "start_s": 92.314,
+      "success": true,
+      "word": " it"
+    },
+    {
+      "end_s": 93.185,
+      "p_align": 1,
+      "start_s": 92.87,
+      "success": true,
+      "word": " three"
+    },
+    {
+      "end_s": 93.483,
+      "p_align": 1,
+      "start_s": 93.185,
+      "success": true,
+      "word": " times"
+    },
+    {
+      "end_s": 93.68,
+      "p_align": 1,
+      "start_s": 93.483,
+      "success": true,
+      "word": " fast"
+    },
+    {
+      "end_s": 94.189,
+      "p_align": 1,
+      "start_s": 93.68,
+      "success": true,
+      "word": "! (OI"
+    },
+    {
+      "end_s": 122.759,
+      "p_align": 1,
+      "start_s": 121.727,
+      "success": true,
+      "word": " OI"
+    },
+    {
+      "end_s": 138.008,
+      "p_align": 1,
+      "start_s": 137.848,
+      "success": true,
+      "word": " OI!)\n\n"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "slug": "monkey-longan",
+  "judged_at": "2026-12-14T14:28:49+00:00",
+  "judge": "code (dsp + suno alignment)",
+  "passed": true,
+  "winner": "/home/user/rea-video-workspace/codefilm/films/gorgai-auto/episodes/monkey-longan/takes/c5b74f67.mp3",
+  "takes": [
+    {
+      "file": "/home/user/rea-video-workspace/codefilm/films/gorgai-auto/episodes/monkey-longan/takes/c5b74f67.mp3",
+      "issues": [],
+      "duration": 138.05,
+      "max_silence": 0.0,
+      "estimated_bpm": 141.6,
+      "bar": 1.6949,
+      "origin": 0.0,
+      "vocal_activity": 0.996,
+      "drum_cover": 1.0,
+      "first_onset_sec": 0.37,
+      "clip_id": "c5b74f67-3998-4632-a9b4-84af08b1f789",
+      "account": "suno_mcp_teem-gad",
+      "lyrics": {
+        "words": 201,
+        "placed_ratio": 1.0,
+        "longest_line_run": 1.0,
+        "hook_exact_hits": 4,
+        "traps": {
+          "ใหญ่": {
+            "in_line": 2,
+            "sung": 11
+          },
+          "เล็ก": {
+            "in_line": 2,
+            "sung": 10
+          },
+          "ลำไย": {
+            "in_line": 2,
+            "sung": 9
+          }
+        },
+        "trap_words_distinct": true,
+        "first_vocal_sec": 1.71
+      },
+      "thai_clarity_score": 10,
+      "trap_words_distinct": true,
+      "intro_instrumental_sec": 1.71,
+      "hook_start_sec": 1.71,
+      "energy_groove_score": 10,
+      "recommended_end_sec": 79.66,
+      "composite_score": 12.0,
+      "gate_fails": []
+    }
+  ]
+}

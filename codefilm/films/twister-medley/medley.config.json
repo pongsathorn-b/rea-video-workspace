@@ -1,0 +1,23 @@
+{
+ "note": "6 most-viewed IG songs. bpm/downbeat from `medley.py measure`. Segments approved by the user 2026-12-14 (v3: soldier chant instead of its 'three times fast' drop).",
+ "target_bpm": 135.5,
+ "songs": {
+  "tatee":   {"file": "../gorgai-auto/episodes/tatee-palm-full/song.mp3", "bpm": 136.0, "downbeat": 0.904, "script": "../gorgai-auto/episodes/tatee-palm-full/script.json"},
+  "clam":    {"file": "../gorgai-auto/episodes/clam-bear/song.mp3", "bpm": 135.76, "downbeat": 0.405, "script": "../gorgai-auto/episodes/clam-bear/script.json"},
+  "bowl":    {"file": "../bowl-flip/song.mp3", "bpm": 135.0, "downbeat": 0.244, "script": "../bowl-flip/script.json"},
+  "soldier": {"file": "../soldier-cement-suno/song.mp3", "bpm": 135.18, "downbeat": 0.843, "script": "../soldier-cement-suno/script.json"},
+  "giant":   {"file": "../giant-chase/song.mp3", "bpm": 134.82, "downbeat": 0.742, "script": "../giant-chase/script.json"},
+  "taro":    {"file": "../gorgai-auto/episodes/taro-yam/song.mp3", "bpm": 135.32, "downbeat": 0.85, "script": "../gorgai-auto/episodes/taro-yam/script.json"}
+ },
+ "segments": [
+  ["tatee", 0, 6, 0.512, "tatee hook x2 + can you say"],
+  ["soldier", 20, 26, 0.48, "soldier chant x3"],
+  ["clam", 0, 5, 0.229, "clam hook (2 lines)"],
+  ["clam", 27, 33, 0.30, "clam chant x3"],
+  ["taro", 20, 28, 0.18, "taro chant x3"],
+  ["bowl", 18, 24, 0.04, "bowl rapid chant x6"],
+  ["giant", 21, 28, 0.04, "giant: Gor Gai on the decks + drop"],
+  ["tatee", 37, null, 0.20, "tatee finale: stumble, party, your turn"]
+ ],
+ "riser_joins": [1]
+}

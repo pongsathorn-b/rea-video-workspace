@@ -2,6 +2,80 @@
   "slug": "monkey-longan",
   "takes": [
     {
+      "id": "e75c9cdc-461a-4cb3-8c98-7e52d6715a03",
+      "created_at": "2026-12-14T13:51:41Z",
+      "source": "composio",
+      "account": "suno_mcp_teem-gad",
+      "song_url": "https://suno.com/song/e75c9cdc-461a-4cb3-8c98-7e52d6715a03",
+      "status": "complete",
+      "duration": 124.96,
+      "model": "v6-mini",
+      "lyrics_chars": 1211,
+      "alignment": {
+        "status": "complete",
+        "words": 264,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.415
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 145.1,
+        "key": "G minor",
+        "uk_garage": 0.0,
+        "singing": 0.94
+      },
+      "listen": {
+        "thai_clarity_score": 8,
+        "trap_words_distinct": true,
+        "energy_groove_score": 9,
+        "hook_start_sec": 0.0,
+        "issues": []
+      },
+      "intro_sec": 0.415,
+      "composite_score": 10.35,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-14T13:53:46+00:00"
+    },
+    {
+      "id": "4efdaa22-27bd-4b9c-bbf0-8c1a52c4f2bc",
+      "created_at": "2026-12-14T13:51:43Z",
+      "source": "composio",
+      "account": "suno_mcp_teem-gad",
+      "song_url": "https://suno.com/song/4efdaa22-27bd-4b9c-bbf0-8c1a52c4f2bc",
+      "status": "complete",
+      "duration": 128.4,
+      "model": "v6-mini",
+      "lyrics_chars": 1211,
+      "alignment": {
+        "status": "complete",
+        "words": 261,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.408
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 143,
+        "key": "F minor",
+        "uk_garage": 0.0,
+        "singing": 0.91
+      },
+      "listen": {
+        "thai_clarity_score": 8,
+        "trap_words_distinct": true,
+        "energy_groove_score": 9,
+        "hook_start_sec": 0.0,
+        "issues": []
+      },
+      "intro_sec": 0.408,
+      "composite_score": 10.35,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-14T13:53:46+00:00"
+    },
+    {
       "id": "b81ca33b-1945-4e77-b8bf-004cfbe98398",
       "created_at": "2026-12-14T13:48:16Z",
       "source": "composio",
@@ -78,7 +152,90 @@
         "intro 3.1s before first vocal (rule: hook on the first second)"
       ],
       "checked_at": "2026-12-14T13:49:24+00:00"
+    },
+    {
+      "id": "3fbc8020-d0ec-4b60-8320-5d8d8f4bd653",
+      "created_at": "2026-12-14T13:51:43Z",
+      "source": "composio",
+      "account": "suno_mcp_teem-gad",
+      "song_url": "https://suno.com/song/3fbc8020-d0ec-4b60-8320-5d8d8f4bd653",
+      "status": "complete",
+      "duration": 135.2,
+      "model": "v6-mini",
+      "lyrics_chars": 1211,
+      "alignment": {
+        "status": "complete",
+        "words": 269,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.399
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 143.8,
+        "key": "G minor",
+        "uk_garage": 0.0,
+        "singing": 0.94
+      },
+      "listen": {
+        "thai_clarity_score": 7,
+        "trap_words_distinct": false,
+        "energy_groove_score": 10,
+        "hook_start_sec": 0.0,
+        "issues": [
+          "First ยก (yok) appears skipped in each heard repetition",
+          "ใหญ่ and เล็ก blend somewhat in the rapid delivery",
+          "ลำไย is heard, but its syllables are stylized and not fully crisp"
+        ]
+      },
+      "intro_sec": 0.399,
+      "composite_score": 4.05,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-14T13:53:46+00:00"
+    },
+    {
+      "id": "8d0b0de7-ee94-44c3-96e8-dba1e8ae2109",
+      "created_at": "2026-12-14T13:51:41Z",
+      "source": "composio",
+      "account": "suno_mcp_teem-gad",
+      "song_url": "https://suno.com/song/8d0b0de7-ee94-44c3-96e8-dba1e8ae2109",
+      "status": "complete",
+      "duration": 124,
+      "model": "v6-mini",
+      "lyrics_chars": 1211,
+      "alignment": {
+        "status": "complete",
+        "words": 296,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 1.132
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 143,
+        "key": "F minor",
+        "uk_garage": 0.0,
+        "singing": 0.94
+      },
+      "listen": {
+        "thai_clarity_score": 3,
+        "trap_words_distinct": false,
+        "energy_groove_score": 8,
+        "hook_start_sec": 0.0,
+        "issues": [
+          "ใหญ่ and เล็ก swapped or omitted",
+          "fast processed delivery blurs trap words"
+        ]
+      },
+      "intro_sec": 1.132,
+      "composite_score": 0.75,
+      "fails": [
+        "thai clarity 3 < 5"
+      ],
+      "pass": false,
+      "warnings": [],
+      "checked_at": "2026-12-14T13:53:46+00:00"
     }
   ],
-  "best": "b81ca33b-1945-4e77-b8bf-004cfbe98398"
+  "best": "e75c9cdc-461a-4cb3-8c98-7e52d6715a03"
 }

@@ -315,6 +315,85 @@
       "checked_at": "2026-12-14T14:04:23+00:00"
     },
     {
+      "id": "4cbe139f-eb95-4bf1-8f08-b91582510bf2",
+      "created_at": "2026-12-14T14:15:25Z",
+      "source": "composio",
+      "account": "suno_mcp_oromo-getae",
+      "song_url": "https://suno.com/song/4cbe139f-eb95-4bf1-8f08-b91582510bf2",
+      "status": "complete",
+      "duration": 138,
+      "model": "v6-mini",
+      "lyrics_chars": 1238,
+      "alignment": {
+        "status": "complete",
+        "words": 287,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 1.044
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 135,
+        "key": "F minor",
+        "uk_garage": 0.0,
+        "singing": 0.93
+      },
+      "listen": {
+        "thai_clarity_score": 7,
+        "trap_words_distinct": false,
+        "energy_groove_score": 8,
+        "hook_start_sec": 1.0,
+        "issues": [
+          "Both reported hook repetitions omit the two required ยก (yok) syllables, leaving the 12-syllable line incomplete."
+        ]
+      },
+      "intro_sec": 1.044,
+      "composite_score": 3.35,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-14T14:17:35+00:00"
+    },
+    {
+      "id": "69b2c854-ed58-4699-ae17-bf9734b308e3",
+      "created_at": "2026-12-14T14:15:28Z",
+      "source": "composio",
+      "account": "suno_mcp_oromo-getae",
+      "song_url": "https://suno.com/song/69b2c854-ed58-4699-ae17-bf9734b308e3",
+      "status": "complete",
+      "duration": 147.6,
+      "model": "v6-mini",
+      "lyrics_chars": 1238,
+      "alignment": {
+        "status": "complete",
+        "words": 350,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.424
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 136.2,
+        "key": "F minor",
+        "uk_garage": 0.0,
+        "singing": 0.93
+      },
+      "listen": {
+        "thai_clarity_score": 7,
+        "trap_words_distinct": false,
+        "energy_groove_score": 8,
+        "hook_start_sec": 0.0,
+        "issues": [
+          "ยก is repeatedly replaced by a different syllable (reported as กล่ำ); hook wording is therefore wrong.",
+          "Some blending around เล็ก and the longan syllable in fast delivery."
+        ]
+      },
+      "intro_sec": 0.424,
+      "composite_score": 3.35,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-14T14:17:35+00:00"
+    },
+    {
       "id": "160805bf-a0ea-4e80-859c-63117be676c3",
       "account": "suno_mcp_teem-gad",
       "song_url": "https://suno.com/song/160805bf-a0ea-4e80-859c-63117be676c3",
@@ -437,6 +516,47 @@
       "checked_at": "2026-12-14T14:04:23+00:00"
     },
     {
+      "id": "6b6f1066-3482-4c03-8363-ffab1f727fc8",
+      "created_at": "2026-12-14T14:15:28Z",
+      "source": "composio",
+      "account": "suno_mcp_oromo-getae",
+      "song_url": "https://suno.com/song/6b6f1066-3482-4c03-8363-ffab1f727fc8",
+      "status": "complete",
+      "duration": 152,
+      "model": "v6-mini",
+      "lyrics_chars": 1238,
+      "alignment": {
+        "status": "complete",
+        "words": 381,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 1.026
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 136.4,
+        "key": "F minor",
+        "uk_garage": 0.0,
+        "singing": 0.95
+      },
+      "listen": {
+        "thai_clarity_score": 5,
+        "trap_words_distinct": false,
+        "energy_groove_score": 8,
+        "hook_start_sec": 0.0,
+        "issues": [
+          "Repeated hook differs from the requested Thai line and word order.",
+          "ลำไย is replaced or blurred as กล่ำใหญ่, so it is not clearly distinct.",
+          "Exact 12-syllable count in every repetition could not be confirmed."
+        ]
+      },
+      "intro_sec": 1.026,
+      "composite_score": 2.05,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-14T14:17:35+00:00"
+    },
+    {
       "id": "8d0b0de7-ee94-44c3-96e8-dba1e8ae2109",
       "created_at": "2026-12-14T13:51:41Z",
       "source": "composio",
@@ -477,6 +597,50 @@
       "pass": false,
       "warnings": [],
       "checked_at": "2026-12-14T13:53:46+00:00"
+    },
+    {
+      "id": "c870344a-31fa-4598-852a-780a83167f2b",
+      "created_at": "2026-12-14T14:15:25Z",
+      "source": "composio",
+      "account": "suno_mcp_oromo-getae",
+      "song_url": "https://suno.com/song/c870344a-31fa-4598-852a-780a83167f2b",
+      "status": "complete",
+      "duration": 152,
+      "model": "v6-mini",
+      "lyrics_chars": 1238,
+      "alignment": {
+        "status": "complete",
+        "words": 310,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.559
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 136.1,
+        "key": "F minor",
+        "uk_garage": 0.0,
+        "singing": 0.96
+      },
+      "listen": {
+        "thai_clarity_score": 3,
+        "trap_words_distinct": false,
+        "energy_groove_score": 8,
+        "hook_start_sec": 0.0,
+        "issues": [
+          "Hook repetitions replace ยก with a different-sounding word.",
+          "Some repetitions omit or swallow syllables, including ลิง เล็ก and ลำไย.",
+          "The hurried delivery blurs distinctions among ใหญ่, เล็ก, and ลำไย.",
+          "A brief pause before an ad-lib interrupts the hook flow."
+        ]
+      },
+      "intro_sec": 0.559,
+      "composite_score": 0.75,
+      "fails": [
+        "thai clarity 3 < 5"
+      ],
+      "pass": false,
+      "warnings": [],
+      "checked_at": "2026-12-14T14:17:35+00:00"
     }
   ],
   "best": "47e9996e-bf6d-42c3-b7c0-77cd12b065e5"

@@ -115,7 +115,8 @@ def judge_question(ep):
     lang = lang_of(ep)["name"]
     return f"""This is a {lang} tongue-twister UK garage song for a Reels channel.
 {lang} hook line: {ep['line_th']} ({ep['line_rom']}). Trap words that must sound clearly distinct: {ep['trap']['th']} ({ep['trap']['rom']}).
-Expected word glosses: {words}. A playful London accent is expected; penalize only if the {lang} is unintelligible, skipped or replaced with English.
+Expected word glosses: {words}.
+The hook has exactly {len(ep['syllables'])} syllables: {' '.join(ep['syllables'])}. Count them in every repetition you hear; a skipped or swallowed syllable is a wrong word (list it in issues and set trap_words_distinct false if it is ever dropped). A playful London accent is expected; penalize only if the {lang} is unintelligible, skipped or replaced with English.
 Listen to the first 90 seconds. End with a JSON block with: thai_clarity_score (int 1-10, 5+ recognizable {lang}, 8+ crystal-clear native {lang}),
 trap_words_distinct (bool), energy_groove_score (int 1-10, UK 2-step bounce and vocal charisma), hook_start_sec (float, when the {lang} hook is first sung),
 issues (list of short strings: pronunciation glitches, wrong or skipped words, awkward pauses)."""

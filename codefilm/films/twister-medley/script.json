@@ -703,6 +703,16 @@
    "en": "Tatee falls off the palm, a stump jabs his bum, he dies under the palm!",
    "size": 22,
    "cta": true
+  },
+  {
+   "id": "OUTRO",
+   "song": "tatee",
+   "t0": 108.365,
+   "t1": 114.748,
+   "rom": "Which dance will you do?",
+   "th": "เต้นท่าไหนได้บ้างเมนต์มาเลย",
+   "en": "Pick one, film it, tag @itsgorgai",
+   "cta": true
   }
  ]
 }

@@ -44,6 +44,9 @@ lines.sort(key=lambda l: l["t0"])
 for x, y in zip(lines, lines[1:]):
     if x["t1"] > y["t0"]: x["t1"] = round(max(x["t0"] + 0.2, y["t0"] - 0.03), 3)
 lines = [l for l in lines if l["t1"] - l["t0"] > 0.25]
+if med["duration"] - lines[-1]["t1"] >= 2.2:   # outro: no text-free tail (QA rule)
+    lines.append(dict(id="OUTRO", song=lines[-1]["song"], t0=round(lines[-1]["t1"] + 0.05, 3), t1=round(med["duration"], 3),
+                      rom="Which dance will you do?", th="เต้นท่าไหนได้บ้างเมนต์มาเลย", en="Pick one, film it, tag @itsgorgai", cta=True))
 out = dict(bpm=T, bar=BAR, origin=round(med["segments"][0]["bar_a_at"] % BAR, 3), fps=30, width=1920, height=1080,
            duration=med["duration"], segments=segs, lines=lines)
 json.dump(out, open(os.path.join(D, "script.json"), "w"), ensure_ascii=False, indent=1)

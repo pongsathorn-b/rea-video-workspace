@@ -1,6 +1,6 @@
 # DJ Gor Gai channel: operations handbook (for any Claude session)
 
-Channel: Instagram `@claudw.island` (Creator account, Composio connection `instagram_deer-burgle`). One Reel a day at **18:00 Asia/Bangkok**.
+Channel: Instagram `@itsgorgai` (was `@claudw.island`, renamed 2026-12; same ig_user_id 29146100821689288) (Creator account, Composio connection `instagram_deer-burgle`). One Reel a day at **18:00 Asia/Bangkok**.
 Dev branch for everything: `claude/nifty-bell-uu3e7b` (the media must stay pushed on it, see "Hosting"). The user writes Thai: answer in Thai.
 
 ## The user's rules (never break)

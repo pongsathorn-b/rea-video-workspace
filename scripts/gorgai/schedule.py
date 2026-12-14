@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Post queue for @claudw.island: make clips ahead, approve them, let the agreed slot publish them.
+"""Post queue for @itsgorgai (formerly @claudw.island): make clips ahead, approve them, let the agreed slot publish them.
 
 Instagram's API has no "publish later" for Reels (the Composio tool rejects scheduled_publish_time), so the schedule is ours:
 `gorgai/schedule.json` holds the queue, a recurring scheduled task of the Claude session fires at the slot and runs `due`.

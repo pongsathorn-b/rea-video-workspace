@@ -290,7 +290,8 @@
    "post_id": "direct-composio",
    "due_at": "2026-12-14T10:45:00Z",
    "status": "sent-direct",
-   "permalink": "https://www.youtube.com/watch?v=834PSxsBENM"
+   "permalink": null,
+   "note": "1st upload failed processing (\"Can't process file\") and vanished; 2nd upload (re-encoded bt709/L4.1/faststart) is PRIVATE, id unknown (YouTube quota exceeded): user checks Studio and sets Public"
   }
  ]
 }

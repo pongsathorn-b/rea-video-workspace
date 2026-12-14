@@ -2,6 +2,43 @@
   "slug": "monkey-longan",
   "takes": [
     {
+      "id": "47e9996e-bf6d-42c3-b7c0-77cd12b065e5",
+      "created_at": "2026-12-14T14:05:18Z",
+      "source": "composio",
+      "account": "suno_mcp_teem-gad",
+      "song_url": "https://suno.com/song/47e9996e-bf6d-42c3-b7c0-77cd12b065e5",
+      "status": "complete",
+      "duration": 126.48,
+      "model": "v6-mini",
+      "lyrics_chars": 1254,
+      "alignment": {
+        "status": "complete",
+        "words": 232,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.39
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 136.1,
+        "key": "F minor",
+        "uk_garage": 0.0,
+        "singing": 0.97
+      },
+      "listen": {
+        "thai_clarity_score": 9,
+        "trap_words_distinct": true,
+        "energy_groove_score": 9,
+        "hook_start_sec": 0.0,
+        "issues": []
+      },
+      "intro_sec": 0.39,
+      "composite_score": 11.0,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-14T14:07:21+00:00"
+    },
+    {
       "id": "b81ca33b-1945-4e77-b8bf-004cfbe98398",
       "created_at": "2026-12-14T13:48:16Z",
       "source": "composio",
@@ -41,6 +78,43 @@
       "checked_at": "2026-12-14T13:49:24+00:00"
     },
     {
+      "id": "71d72808-6cbc-46fa-b6e6-48dddbdede42",
+      "created_at": "2026-12-14T14:05:14Z",
+      "source": "composio",
+      "account": "suno_mcp_teem-gad",
+      "song_url": "https://suno.com/song/71d72808-6cbc-46fa-b6e6-48dddbdede42",
+      "status": "complete",
+      "duration": 146.36,
+      "model": "v6-mini",
+      "lyrics_chars": 1254,
+      "alignment": {
+        "status": "complete",
+        "words": 288,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.153
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 135.7,
+        "key": "F minor",
+        "uk_garage": 0.0,
+        "singing": 0.91
+      },
+      "listen": {
+        "thai_clarity_score": 7,
+        "trap_words_distinct": true,
+        "energy_groove_score": 9,
+        "hook_start_sec": 0.15,
+        "issues": []
+      },
+      "intro_sec": 0.153,
+      "composite_score": 9.7,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-14T14:07:21+00:00"
+    },
+    {
       "id": "c95ee450-284c-4a8c-a7a5-63ed3ebbaa55",
       "created_at": "2026-12-14T13:48:16Z",
       "source": "composio",
@@ -78,6 +152,46 @@
         "intro 3.1s before first vocal (rule: hook on the first second)"
       ],
       "checked_at": "2026-12-14T13:49:24+00:00"
+    },
+    {
+      "id": "b6dddb7d-fefa-4f46-8aed-c0b5abc2718d",
+      "created_at": "2026-12-14T14:05:14Z",
+      "source": "composio",
+      "account": "suno_mcp_teem-gad",
+      "song_url": "https://suno.com/song/b6dddb7d-fefa-4f46-8aed-c0b5abc2718d",
+      "status": "complete",
+      "duration": 131.6,
+      "model": "v6-mini",
+      "lyrics_chars": 1254,
+      "alignment": {
+        "status": "complete",
+        "words": 237,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.395
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 136,
+        "key": "D minor",
+        "uk_garage": 0.0,
+        "singing": 0.95
+      },
+      "listen": {
+        "thai_clarity_score": 7,
+        "trap_words_distinct": true,
+        "energy_groove_score": 8,
+        "hook_start_sec": 0.0,
+        "issues": [
+          "Later hook around 0:28–0:36 varies the expected wording.",
+          "ลำไย is slightly swallowed in some fast repetitions around 0:45–0:56."
+        ]
+      },
+      "intro_sec": 0.395,
+      "composite_score": 9.35,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-14T14:07:21+00:00"
     },
     {
       "id": "3fbc8020-d0ec-4b60-8320-5d8d8f4bd653",
@@ -239,6 +353,48 @@
       "checked_at": "2026-12-14T14:04:23+00:00"
     },
     {
+      "id": "61f93750-5eb3-45d3-9609-c9018caeaa8a",
+      "created_at": "2026-12-14T14:05:18Z",
+      "source": "composio",
+      "account": "suno_mcp_teem-gad",
+      "song_url": "https://suno.com/song/61f93750-5eb3-45d3-9609-c9018caeaa8a",
+      "status": "complete",
+      "duration": 152.8,
+      "model": "v6-mini",
+      "lyrics_chars": 1254,
+      "alignment": {
+        "status": "complete",
+        "words": 254,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.394
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 135.1,
+        "key": "Bb minor",
+        "uk_garage": 0.0,
+        "singing": 0.92
+      },
+      "listen": {
+        "thai_clarity_score": 6,
+        "trap_words_distinct": false,
+        "energy_groove_score": 9,
+        "hook_start_sec": 1.0,
+        "issues": [
+          "At about 0:04, the sequence drops/changes syllables and adds 'ling' filler.",
+          "At about 0:07, extra 'ling' syllables disrupt the required 12-syllable count.",
+          "At about 0:10, 'yok' is replaced by a sound like 'len' and an extra 'yok' is added.",
+          "Fast repetitions are sometimes swallowed or altered, so the hook is not consistently delivered as 12 distinct syllables."
+        ]
+      },
+      "intro_sec": 0.394,
+      "composite_score": 3.05,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-14T14:07:21+00:00"
+    },
+    {
       "id": "4efdaa22-27bd-4b9c-bbf0-8c1a52c4f2bc",
       "created_at": "2026-12-14T13:51:43Z",
       "source": "composio",
@@ -323,5 +479,5 @@
       "checked_at": "2026-12-14T13:53:46+00:00"
     }
   ],
-  "best": "b81ca33b-1945-4e77-b8bf-004cfbe98398"
+  "best": "47e9996e-bf6d-42c3-b7c0-77cd12b065e5"
 }

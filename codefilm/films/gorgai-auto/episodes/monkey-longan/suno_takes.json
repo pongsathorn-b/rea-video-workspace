@@ -2,80 +2,6 @@
   "slug": "monkey-longan",
   "takes": [
     {
-      "id": "e75c9cdc-461a-4cb3-8c98-7e52d6715a03",
-      "created_at": "2026-12-14T13:51:41Z",
-      "source": "composio",
-      "account": "suno_mcp_teem-gad",
-      "song_url": "https://suno.com/song/e75c9cdc-461a-4cb3-8c98-7e52d6715a03",
-      "status": "complete",
-      "duration": 124.96,
-      "model": "v6-mini",
-      "lyrics_chars": 1211,
-      "alignment": {
-        "status": "complete",
-        "words": 264,
-        "placed_ratio": 1.0,
-        "first_vocal_sec": 0.415
-      },
-      "analysis": {
-        "status": "complete",
-        "bpm": 145.1,
-        "key": "G minor",
-        "uk_garage": 0.0,
-        "singing": 0.94
-      },
-      "listen": {
-        "thai_clarity_score": 8,
-        "trap_words_distinct": true,
-        "energy_groove_score": 9,
-        "hook_start_sec": 0.0,
-        "issues": []
-      },
-      "intro_sec": 0.415,
-      "composite_score": 10.35,
-      "fails": [],
-      "pass": true,
-      "warnings": [],
-      "checked_at": "2026-12-14T13:53:46+00:00"
-    },
-    {
-      "id": "4efdaa22-27bd-4b9c-bbf0-8c1a52c4f2bc",
-      "created_at": "2026-12-14T13:51:43Z",
-      "source": "composio",
-      "account": "suno_mcp_teem-gad",
-      "song_url": "https://suno.com/song/4efdaa22-27bd-4b9c-bbf0-8c1a52c4f2bc",
-      "status": "complete",
-      "duration": 128.4,
-      "model": "v6-mini",
-      "lyrics_chars": 1211,
-      "alignment": {
-        "status": "complete",
-        "words": 261,
-        "placed_ratio": 1.0,
-        "first_vocal_sec": 0.408
-      },
-      "analysis": {
-        "status": "complete",
-        "bpm": 143,
-        "key": "F minor",
-        "uk_garage": 0.0,
-        "singing": 0.91
-      },
-      "listen": {
-        "thai_clarity_score": 8,
-        "trap_words_distinct": true,
-        "energy_groove_score": 9,
-        "hook_start_sec": 0.0,
-        "issues": []
-      },
-      "intro_sec": 0.408,
-      "composite_score": 10.35,
-      "fails": [],
-      "pass": true,
-      "warnings": [],
-      "checked_at": "2026-12-14T13:53:46+00:00"
-    },
-    {
       "id": "b81ca33b-1945-4e77-b8bf-004cfbe98398",
       "created_at": "2026-12-14T13:48:16Z",
       "source": "composio",
@@ -195,6 +121,166 @@
       "checked_at": "2026-12-14T13:53:46+00:00"
     },
     {
+      "id": "e75c9cdc-461a-4cb3-8c98-7e52d6715a03",
+      "created_at": "2026-12-14T13:51:41Z",
+      "source": "composio",
+      "account": "suno_mcp_teem-gad",
+      "song_url": "https://suno.com/song/e75c9cdc-461a-4cb3-8c98-7e52d6715a03",
+      "status": "complete",
+      "duration": 124.96,
+      "model": "v6-mini",
+      "lyrics_chars": 1211,
+      "alignment": {
+        "status": "complete",
+        "words": 264,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.415
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 145.1,
+        "key": "G minor",
+        "uk_garage": 0.0,
+        "singing": 0.94
+      },
+      "listen": {
+        "thai_clarity_score": 7,
+        "trap_words_distinct": false,
+        "energy_groove_score": 9,
+        "hook_start_sec": 0.0,
+        "issues": [
+          "Several hook repetitions add extra ใหญ่ syllables at the end, exceeding 12 syllables.",
+          "Around 1:12, syllables are reordered or muddled; the expected sequence is not preserved.",
+          "Around 1:14, an extra เล็ก is inserted.",
+          "English call-outs occur between Thai hook passages."
+        ]
+      },
+      "intro_sec": 0.415,
+      "composite_score": 3.7,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-14T14:04:23+00:00"
+    },
+    {
+      "id": "35b044da-5ade-4f70-bf29-8137acde7e99",
+      "account": "suno_mcp_teem-gad",
+      "song_url": "https://suno.com/song/35b044da-5ade-4f70-bf29-8137acde7e99",
+      "status": "complete",
+      "duration": 127.6,
+      "model": "v6-mini",
+      "lyrics_chars": 1238,
+      "alignment": {
+        "status": "complete",
+        "words": 247,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.413
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 142.5,
+        "key": "D minor",
+        "uk_garage": 0.0,
+        "singing": 0.94
+      },
+      "listen": {
+        "thai_clarity_score": 7,
+        "trap_words_distinct": false,
+        "energy_groove_score": 9,
+        "hook_start_sec": 0.0,
+        "issues": [
+          "Around 0:47–0:51, an extra ใหญ่ breaks the 12-syllable hook.",
+          "ลำไย is occasionally rushed, with the ม sound blurred."
+        ]
+      },
+      "intro_sec": 0.413,
+      "composite_score": 3.7,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-14T14:04:23+00:00"
+    },
+    {
+      "id": "160805bf-a0ea-4e80-859c-63117be676c3",
+      "account": "suno_mcp_teem-gad",
+      "song_url": "https://suno.com/song/160805bf-a0ea-4e80-859c-63117be676c3",
+      "status": "complete",
+      "duration": 139.56,
+      "model": "v6-mini",
+      "lyrics_chars": 1238,
+      "alignment": {
+        "status": "complete",
+        "words": 312,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.383
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 141,
+        "key": "F minor",
+        "uk_garage": 0.0,
+        "singing": 0.94
+      },
+      "listen": {
+        "thai_clarity_score": 6,
+        "trap_words_distinct": false,
+        "energy_groove_score": 9,
+        "hook_start_sec": 0.0,
+        "issues": [
+          "ลำไย heard as กลม in the reported hook transcription",
+          "Hook syllable count/wording not consistently verified; likely swallowed or blended syllables"
+        ]
+      },
+      "intro_sec": 0.383,
+      "composite_score": 3.05,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-14T14:04:23+00:00"
+    },
+    {
+      "id": "4efdaa22-27bd-4b9c-bbf0-8c1a52c4f2bc",
+      "created_at": "2026-12-14T13:51:43Z",
+      "source": "composio",
+      "account": "suno_mcp_teem-gad",
+      "song_url": "https://suno.com/song/4efdaa22-27bd-4b9c-bbf0-8c1a52c4f2bc",
+      "status": "complete",
+      "duration": 128.4,
+      "model": "v6-mini",
+      "lyrics_chars": 1211,
+      "alignment": {
+        "status": "complete",
+        "words": 261,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.408
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 143,
+        "key": "F minor",
+        "uk_garage": 0.0,
+        "singing": 0.91
+      },
+      "listen": {
+        "thai_clarity_score": 6,
+        "trap_words_distinct": false,
+        "energy_groove_score": 8,
+        "hook_start_sec": 0.0,
+        "issues": [
+          "Repeatedly skips ยก in the hook.",
+          "Reorders ลำไย and เล็ก in recognized repetitions.",
+          "Later words in the hook are reordered.",
+          "Fast, processed vocal sometimes blurs articulation."
+        ]
+      },
+      "intro_sec": 0.408,
+      "composite_score": 2.7,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-14T14:04:23+00:00"
+    },
+    {
       "id": "8d0b0de7-ee94-44c3-96e8-dba1e8ae2109",
       "created_at": "2026-12-14T13:51:41Z",
       "source": "composio",
@@ -237,5 +323,5 @@
       "checked_at": "2026-12-14T13:53:46+00:00"
     }
   ],
-  "best": "e75c9cdc-461a-4cb3-8c98-7e52d6715a03"
+  "best": "b81ca33b-1945-4e77-b8bf-004cfbe98398"
 }

@@ -231,7 +231,13 @@ def create(body, acc, key):
             print(f"  plan refused a feature: sending without {drop}")
             body.pop(drop)
         try:
-            return call("SUNO_MCP_AUDIO_CREATE", {**body, "idempotency_key": f"{key}-{len(body)}"}, acc, tries=1)
+            for wait in (15, 30, 60, 0):   # rate_limited ("songs are starting too quickly", seen 2026-12-14): wait, same key
+                try:
+                    return call("SUNO_MCP_AUDIO_CREATE", {**body, "idempotency_key": f"{key}-{len(body)}"}, acc, tries=1)
+                except RuntimeError as e:
+                    if "rate_limited" not in str(e) or not wait:
+                        raise
+                    print(f"  rate limited, retrying in {wait}s"); time.sleep(wait)
         except RuntimeError as e:
             if "feature_not_on_plan" not in str(e):
                 raise

@@ -7,6 +7,13 @@ description: Fully automated end-to-end DJ Gor Gai Thai tongue-twister Reels fac
 
 Everything runs end-to-end with **zero manual human input** once Suno is signed in on the browser and Composio `instagram_deer-burgle` (`@itsgorgai`) is active.
 
+## Episode Selection & Slapstick Playbook (Read Before Adding New Episodes!)
+Always read `gorgai/REPORT.md` (Section 6) before picking or adding new episodes:
+- **Never invent fake tongue-twisters**: always web-search real famous Thai tongue-twisters/spoonerisms and check `gorgai/viewer_comments.json` for viewer requests first.
+- **3-Gate Viral Filter**: (1) Innocent PG-13 Thai text whose syllables blur/spoonerize into cheeky/naughty sounds at 135 BPM (drives 10–13% DM-Share rate), (2) 1-second Thai nostalgia recognition (`Skip < 35%`), (3) No non-Thai languages or non-challenge songs on `@itsgorgai` (audience is 94%+ Thailand).
+- **2-Set Physical Slapstick 3D Choreography**: every episode needs oversized props, a Set 1 -> Set 2 (`x = 40`) neon drop warp, and a multi-prop disaster payoff on `T_FAIL`.
+- **Posting window**: publish between `11:30–12:30` or `16:00–18:30` ICT (avoid after `21:00` ICT).
+
 ## Full Loop Sequence
 
 ### 1. Sync Instagram Metrics & Pick Next Episode

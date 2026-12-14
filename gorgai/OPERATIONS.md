@@ -73,3 +73,8 @@ For each clip: the normal flow in `.claude/skills/gorgai-auto/SKILL.md` with `--
 - **Works but flaky (user confirmed the cover was set on tatee-palm, 2026-12-13).** On tatee-palm (A-3s5FhY7t8) one call answered `successful: true` with thumbnail URLs, but repeating it answered "quota exceeded" or "channel not verified" for the same account.
   The `--account` value does not seem to pin the account reliably (the three Composio YouTube accounts are: Moneycraft Podcast, and two others that hit the YouTube quota).
   So: if a call fails with quota/not-verified, call again a few times; the sandbox cannot fetch i.ytimg.com, so ask the user to confirm in YouTube Studio; last resort is setting it by hand there.
+
+### YouTube daily cap on Buffer (2026-12-15)
+
+- Buffer's cap is 2 YouTube posts per **calendar day in Bangkok time**, counting sent and scheduled posts (not a rolling 24 h): a post at 00:00 counts for that day.
+  On 2026-12-15 the medley (`twister-medley`, 16:9, `yt.json` type `regularVideo`) took the 07:00 slot, so the bowl-flip Short moved from 12-15 to 12-18 19:00.

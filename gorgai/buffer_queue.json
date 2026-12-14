@@ -189,7 +189,7 @@
       "platform": "youtube",
       "post_id": "6b1eb95257640054288736cf",
       "due_at": "2026-12-15T12:00:00.000Z",
-      "status": "scheduled"
+      "status": "cancelled"
     },
     {
       "slug": "giant-chase",
@@ -327,6 +327,20 @@
       "post_id": "6b1fce6f87cff5d002723af5",
       "due_at": "2026-12-14T15:40:00.000Z",
       "status": "cancelled"
+    },
+    {
+      "slug": "bowl-flip",
+      "platform": "youtube",
+      "post_id": "6b20413f22b5db086d413d31",
+      "due_at": "2026-12-18T12:00:00.000Z",
+      "status": "scheduled"
+    },
+    {
+      "slug": "twister-medley",
+      "platform": "youtube",
+      "post_id": "6b20414022b5db086d413d33",
+      "due_at": "2026-12-15T00:00:00.000Z",
+      "status": "scheduled"
     }
   ]
 }

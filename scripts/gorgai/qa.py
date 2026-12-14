@@ -58,8 +58,9 @@ def main():
 
     check("video 1080x1920 h264", v.get("codec_name") == "h264" and v.get("width") == 1080 and v.get("height") == 1920,
           f"{v.get('codec_name')} {v.get('width')}x{v.get('height')}")
-    check(f"duration {cfg['min_duration_sec']}-{cfg['max_duration_sec']}s",
-          cfg["min_duration_sec"] <= dur <= cfg["max_duration_sec"], f"{dur:.2f}s")
+    max_dur = cfg["max_duration_sec"] if not ep.get("medley") else 180  # a medley is longer than one episode; Reels via the API take up to 15 min
+    check(f"duration {cfg['min_duration_sec']}-{max_dur}s",
+          cfg["min_duration_sec"] <= dur <= max_dur, f"{dur:.2f}s")
     check("audio aac stereo 48k",
           au.get("codec_name") == "aac" and au.get("channels") == 2 and au.get("sample_rate") == "48000",
           f"{au.get('codec_name')} {au.get('channels')}ch {au.get('sample_rate')}")

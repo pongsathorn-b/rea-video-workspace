@@ -27,7 +27,7 @@ const { clamp, lerp, ease, rng } = CF;
 const S = await (await fetch('script.json')).json();
 await document.fonts.load('600 40px Kanit');
 const params = new URLSearchParams(location.search), COVER = params.has('cover');
-const W = 1920, H = 1080, BAR = S.bar, BEAT = BAR / 4, ORG = S.origin, TAU = Math.PI * 2;
+const VERT = params.has('v'), W = VERT ? 1080 : 1920, H = VERT ? 1920 : 1080, BAR = S.bar, BEAT = BAR / 4, ORG = S.origin, TAU = Math.PI * 2;
 const sm = (x) => x * x * (3 - 2 * x);
 const SEG = S.segments, INTRO = 2 * BAR;
 const segAt = (t) => { let i = 0; for (let k = 0; k < SEG.length; k++) if (t >= SEG[k].t0 - 0.001) i = k; return i; };
@@ -35,7 +35,7 @@ const segAt = (t) => { let i = 0; for (let k = 0; k < SEG.length; k++) if (t >= 
 // ---------------------------------------------------------------- renderer
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(1); renderer.setSize(W, H); renderer.outputColorSpace = THREE.SRGBColorSpace;
-document.getElementById('wrap').prepend(renderer.domElement);
+{ const wr = document.getElementById('wrap'), uc = document.getElementById('ui'); wr.style.width = W + 'px'; wr.style.height = H + 'px'; uc.width = W; uc.height = H; wr.prepend(renderer.domElement); }
 const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(40, W / H, 0.1, 400);
 const MATS = new Map();
 const mat = (c) => { if (!MATS.has(c)) MATS.set(c, new THREE.MeshLambertMaterial({ color: c })); return MATS.get(c); };
@@ -352,7 +352,7 @@ function animate(t) {
   const W0 = (k) => WORLD[k];
   if (COVER) {
     const cv = [['gBig', -6.0, -1.6], ['bear', -4.2, -0.4], ['mii', -2.75, 0.1], ['tatee', -1.25, 0.4], ['clam', 1.3, 0.3], ['bowlG', 2.7, 0.1], ['taro', 4.1, -0.2], ['sol1', 5.5, -0.6], ['gSmall', 6.7, 0]];
-    cv.forEach(([n, x, z], k) => { C[n].root.visible = true; apply(C[n], dance('party', k * 0.37 + 0.5, t), SPOT[7].x + x, 0, SPOT[7].z + z); });
+    (VERT ? [['gBig', -2.7, -2.6], ['bear', -2.1, -0.6], ['tatee', -1.0, 1.0], ['clam', 1.1, 1.0], ['bowlG', 2.2, -0.5], ['gSmall', 2.8, -2.2]] : cv).forEach(([n, x, z], k) => { C[n].root.visible = true; apply(C[n], dance('party', k * 0.37 + 0.5, t), SPOT[7].x + x, 0, SPOT[7].z + z); });
     cart.position.set(SPOT[7].x + 0.05, 0, SPOT[7].z - 3.0); cart.rotation.y = 0;
   } else if (intro < 0) {   // the dance: the line + the locals copy this song's move
     const { pos } = formation(i);
@@ -452,7 +452,7 @@ function danceShot(t, i) {
   }
 }
 function cam(t, intro) {
-  if (COVER) return { p: [SPOT[7].x + 0.3, 1.9, SPOT[7].z + 11.5], l: [SPOT[7].x + 0.3, 2.9, SPOT[7].z - 1], fov: 44 };
+  if (COVER) return VERT ? { p: [SPOT[7].x + 0.1, 1.7, SPOT[7].z + 9.8], l: [SPOT[7].x + 0.1, 2.9, SPOT[7].z - 1], fov: 44 } : { p: [SPOT[7].x + 0.3, 1.9, SPOT[7].z + 11.5], l: [SPOT[7].x + 0.3, 2.9, SPOT[7].z - 1], fov: 44 };
   const i = segAt(t);
   if (intro >= 0) {
     const s0 = introStart(intro), u = clamp((t - s0) / (introEnd(intro) - s0)), e = sm(u), w = WORLD[WORLDS[intro]], sp = SPOT[intro];
@@ -474,23 +474,23 @@ function txt(s, x, y, size, color, align = 'center') { ui.font = `600 ${size}px 
 const TITLES = { tatee: 'ตาตี่ตกต้นตาล', soldier: 'ทหารถือปืน', clam: 'ยายมีเลี้ยงหอย', taro: 'กินมันติดเหงือก', bowl: 'ชามเขียวคว่ำเช้า', giant: 'ยักษ์ใหญ่ไล่ยักษ์เล็ก' };
 function drawUI(t) {
   ui.clearRect(0, 0, W, H);
-  if (COVER) { txt('THAI TONGUE TWISTER MEDLEY', W / 2, 150, 92, '#ffd23f'); txt('6 เพลงลิ้นพัน เต้นตามได้ทุกเพลง', W / 2, 250, 64, '#ffffff'); return; }
+  if (COVER) { if (VERT) { txt('THAI TONGUE', W / 2, 430, 120, '#ffd23f'); txt('TWISTER MEDLEY', W / 2, 560, 120, '#ffd23f'); txt('6 เพลงลิ้นพัน เต้นตามได้ทุกเพลง', W / 2, 670, 62, '#ffffff'); } else { txt('THAI TONGUE TWISTER MEDLEY', W / 2, 150, 92, '#ffd23f'); txt('6 เพลงลิ้นพัน เต้นตามได้ทุกเพลง', W / 2, 250, 64, '#ffffff'); } return; }
   const l = S.lines.find((x) => t >= x.t0 && t < x.t1), i = segAt(t), sg = SEG[i];
   // song chip (top-left) for 2.5 s at every song change
-  const ts = sg.t0; if (t - ts < 3 && !sg.finale && (i === 0 || SEG[i - 1].song !== sg.song)) { const a = clamp((t - ts) / 0.2) * clamp((ts + 3 - t) / 0.3); ui.globalAlpha = a; ui.fillStyle = 'rgba(24,14,48,0.8)'; ui.fillRect(40, 40, 560, 90); txt('♪ ' + TITLES[sg.song], 70, 104, 48, '#ffd23f', 'left'); ui.globalAlpha = 1; }
+  const ts = sg.t0; if (t - ts < 3 && !sg.finale && (i === 0 || SEG[i - 1].song !== sg.song)) { const a = clamp((t - ts) / 0.2) * clamp((ts + 3 - t) / 0.3); ui.globalAlpha = a; ui.fillStyle = 'rgba(24,14,48,0.8)'; const cy = VERT ? 230 : 40; ui.fillRect(40, cy, 560, 90); txt('♪ ' + TITLES[sg.song], 70, cy + 64, 48, '#ffd23f', 'left'); ui.globalAlpha = 1; }
   if (inIntro(t) < 0) {   // dance chip: move name + 8-count dots so viewers can dance along
-    const dn = danceAt(t), lab = DANCE_LABEL[dn], n = ((Math.floor((t - ORG) / BEAT) % 8) + 8) % 8, x1 = W - 40, w = 470;
-    ui.fillStyle = 'rgba(24,14,48,0.78)'; ui.fillRect(x1 - w, 40, w, 128);
-    { let sz = 38; const str = lab[0] + '  ' + lab[1]; ui.font = `600 ${sz}px Kanit`; while (ui.measureText(str).width > w - 40) { sz -= 2; ui.font = `600 ${sz}px Kanit`; } txt(str, x1 - w / 2, 96, sz, '#ffd23f'); }
-    for (let d = 0; d < 8; d++) { const cx = x1 - w + 50 + d * 53, on = d === n; ui.fillStyle = on ? '#ff6fae' : d < n ? '#ffe7a3' : 'rgba(255,255,255,0.25)'; ui.beginPath(); ui.arc(cx, 136, on ? 15 : 10, 0, TAU); ui.fill(); if (on) txt(String(d + 1), cx, 146, 26, '#ffffff'); }
+    const dn = danceAt(t), lab = DANCE_LABEL[dn], n = ((Math.floor((t - ORG) / BEAT) % 8) + 8) % 8, x1 = VERT ? 40 + 470 : W - 40, w = 470, dy = VERT ? 340 : 0;
+    ui.fillStyle = 'rgba(24,14,48,0.78)'; ui.fillRect(x1 - w, 40 + dy, w, 128);
+    { let sz = 38; const str = lab[0] + '  ' + lab[1]; ui.font = `600 ${sz}px Kanit`; while (ui.measureText(str).width > w - 40) { sz -= 2; ui.font = `600 ${sz}px Kanit`; } txt(str, x1 - w / 2, 96 + dy, sz, '#ffd23f'); }
+    for (let d = 0; d < 8; d++) { const cx = x1 - w + 50 + d * 53, on = d === n; ui.fillStyle = on ? '#ff6fae' : d < n ? '#ffe7a3' : 'rgba(255,255,255,0.25)'; ui.beginPath(); ui.arc(cx, 136 + dy, on ? 15 : 10, 0, TAU); ui.fill(); if (on) txt(String(d + 1), cx, 146 + dy, 26, '#ffffff'); }
   }
   if (!l) return;
   const k = clamp((t - l.t0) / 0.1) * clamp((l.t1 - t) / 0.1); ui.globalAlpha = k;
-  const y0 = H - 250; ui.fillStyle = 'rgba(24,14,48,0.72)';
+  const y0 = VERT ? 1290 : H - 250, MW = VERT ? W - 70 : W - 160; ui.fillStyle = 'rgba(24,14,48,0.72)';
   const rows = []; rows.push([l.rom, l.cta ? 56 : 44, l.fail ? '#ff6fae' : '#ffd23f']); if (l.en) rows.push([l.en, 36, '#ffe7a3']);
-  let y = y0; for (const [s, sz, c] of rows) { ui.font = `600 ${sz}px Kanit`; let size = sz; while (ui.measureText(s).width > W - 160 && size > 24) { size -= 2; ui.font = `600 ${size}px Kanit`; } const w = ui.measureText(s).width; ui.fillRect(W / 2 - w / 2 - 24, y - size, w + 48, size * 1.35); txt(s, W / 2, y + size * 0.05, size, c); y += size * 1.35 + 4; }
+  let y = y0; for (const [s, sz, c] of rows) { ui.font = `600 ${sz}px Kanit`; let size = sz; while (ui.measureText(s).width > MW && size > 24) { size -= 2; ui.font = `600 ${size}px Kanit`; } const w = ui.measureText(s).width; ui.fillRect(W / 2 - w / 2 - 24, y - size, w + 48, size * 1.35); txt(s, W / 2, y + size * 0.05, size, c); y += size * 1.35 + 4; }
   if (l.th) {
-    let size = 64; ui.font = `600 ${size}px Kanit`; while (ui.measureText(l.th).width > W - 160) { size -= 2; ui.font = `600 ${size}px Kanit`; }
+    let size = 64; ui.font = `600 ${size}px Kanit`; while (ui.measureText(l.th).width > MW) { size -= 2; ui.font = `600 ${size}px Kanit`; }
     const w = ui.measureText(l.th).width, x0 = W / 2 - w / 2; ui.fillStyle = 'rgba(24,14,48,0.8)'; ui.fillRect(x0 - 24, y - 4, w + 48, size * 1.45);
     const ty = y + size * 1.02; txt(l.th, W / 2, ty, size, '#ffffff');
     if (l.syl) { let cs = -1; l.syl.forEach((x, j) => { if (t >= x - 0.03) cs = j; }); const frac = cs < 0 ? 0 : Math.min(1, (cs + 1) / l.syl.length); if (frac > 0) { ui.save(); ui.beginPath(); ui.rect(x0 - 4, y - 4, w * frac + 4, size * 1.5); ui.clip(); ui.font = `600 ${size}px Kanit`; ui.textAlign = 'center'; ui.fillStyle = '#ffd23f'; ui.fillText(l.th, W / 2, ty); ui.restore(); } }
@@ -505,6 +505,7 @@ function seek(t) {
   hemi.color.set(L.hemi[0]); hemi.groundColor.set(L.hemi[1]); hemi.intensity = L.hemi[2]; sun.color.set(L.sun[0]); sun.intensity = L.sun[1];
   const c = cam(t, intro), fx = c.l[0], fz = c.l[2];
   sun.position.set(fx - 7, 14, fz + 9); sun.target.position.set(fx, 0, fz - 1); sun.target.updateMatrixWorld();
+  if (VERT) { const k = 1.1; c.p = c.p.map((v, j) => c.l[j] + (v - c.l[j]) * k); c.p[1] = Math.max(0.35, c.p[1]); c.fov = Math.min(75, c.fov * 1.4); }
   camera.position.set(...c.p); camera.fov = c.fov; camera.updateProjectionMatrix(); camera.lookAt(...c.l);
   renderer.render(scene, camera); drawUI(t);
 }

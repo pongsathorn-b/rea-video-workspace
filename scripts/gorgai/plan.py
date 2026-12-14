@@ -84,7 +84,7 @@ def pick_next():
     led = ledger()
     done = {e["slug"] for e in led["episodes"] if e.get("status") in ("published", "ready", "rendered")}
     for ep in catalogue()["episodes"]:
-        if ep["slug"] not in done:
+        if ep["slug"] not in done and not ep.get("medley"):
             return ep
     raise SystemExit("All catalogue episodes have been used! Add more to gorgai/catalogue.json.")
 

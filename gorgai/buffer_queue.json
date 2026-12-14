@@ -268,6 +268,13 @@
       "platform": "youtube",
       "post_id": "6b1ecc194e5641fbccd3decb",
       "due_at": "2026-12-14T05:00:00.000Z",
+      "status": "cancelled"
+    },
+    {
+      "slug": "tatee-palm-full-long",
+      "platform": "youtube",
+      "post_id": "6b1fc05750fc0f2c8dc8668f",
+      "due_at": "2026-12-18T12:00:00.000Z",
       "status": "scheduled"
     }
   ]

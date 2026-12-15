@@ -39,7 +39,8 @@ The point of the daily run is not only to post: each clip must be better than th
    duration, subs gained, shares; lags 1-2 days) and, from 3 days old, the retention curve.
 2. `python3 scripts/gridiron/analyze.py` -> `gridiron/insights.md`: every episode compared at the same age (score = log2 views / channel
    median), hook hold (% still watching at 3 s), the narration line that loses viewers fastest, feature values vs median, experiment state.
-3. Read `insights.md`, `gridiron/learnings.md`, `gridiron/experiments.json`, then update `learnings.md` in your own words:
+3. Read `insights.md`, `gridiron/learnings.md`, `gridiron/experiments.json` and `gridiron/review_gemini.md` (Gemini's weekly review,
+   written by GitHub Actions on Mondays: a second opinion; correct it in learnings.md where the numbers say otherwise), then update `learnings.md` in your own words:
    - a clip with low hook hold: what was its first line/visual; a steep drop line: what was said/shown there (too slow? jargon? no picture change?);
    - a clip that beat the median (score >= +1): what is different about it (formula, hook, title, pace) -> a rule to test or reuse;
    - an experiment marked READY TO DECIDE: write the verdict (rule in experiments.json note), set status done + winner, start the next queued one.

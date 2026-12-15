@@ -17,7 +17,11 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]; FILM = ROOT / 'codefilm/film
 sys.path.insert(0, str(FILM / 'tools'))
 UA = {'User-Agent': 'codefilm-shorts/1.0 (educational short videos; low volume)'}
 SCENES = {'tv', 'scoreboard', 'bignum', 'rule', 'object', 'play', 'footage', 'photo', 'timeline', 'quote', 'versus', 'city', 'switchboard'}
-ICONS = set('cleat helmet jersey trophy ball flag whistle phone money clock camera house car hospital gavel mic jar tractor tv'.split())
+def _icons():  # the engine's icon set (Claude adds icons to scenes.js; read them so Gemini can use them too)
+    js = (pathlib.Path(__file__).resolve().parents[2] / 'codefilm/films/gridiron/scenes.js').read_text()
+    blk = js[js.index('const ICON = {'):]; blk = blk[:blk.index('\n  };')]
+    return set(re.findall(r'^    (\w+): ', blk, re.M))
+ICONS = _icons()
 FX = {'stamp', 'flash', 'shake', 'touchdown', 'money', 'static'}
 SFX = {'static', 'whoosh', 'boom', 'slam', 'crowd', 'crash', 'whistle', 'ding', 'scratch', 'riser', 'tick', 'ring', 'drop'}
 MOODS = {'tension', 'mystery', 'wholesome', 'funny', 'hype'}
@@ -147,7 +151,7 @@ def pick_topic(force=None):
         if t: return dict(t, query=t['lead'])
         return {'id': force, 'lead': force, 'formula': '', 'query': force}
     news = None
-    if not force:
+    if os.environ.get('GEMINI_SEARCH') == '1':
         try:  # needs a key with Search grounding quota (free keys answer 429): then this week's news can win
             r = G.ask(f"Today is {dt.date.today()}. Find ONE weird, funny or surprising NFL story from the last 7 days that fits one of these "
                       "formulas: banned, fined, strange rule, celebration, money, unbelievable record. It must be confirmed by 2 outlets. "
@@ -156,12 +160,21 @@ def pick_topic(force=None):
         except Exception as e:
             log('no Search grounding (', str(e)[:80], ') -> evergreen idea from topics.json')
     if news: return {'id': 'news', 'lead': news['story'], 'formula': 'news', 'query': news.get('wikipedia_query') or news['story'], 'news_urls': news['urls'][:4]}
+    arm = experiment_arm() or {}
+    if not (arm.get('name') == 'topic source' and arm.get('arm') == 'evergreen'):
+        try:  # free: RSS feeds of big outlets, story confirmed by 2 of them, their article texts become the sources
+            import news as N
+            st = N.pick_story(G.ask, used, log=log)
+            if st: return st
+        except Exception as e:
+            log('news feeds failed:', str(e)[:120])
     if len(ideas) < 8: ideas += refill_topics(T, used)
     ins = (GD / 'insights.md').read_text()[:3000] if (GD / 'insights.md').exists() else ''
     r = G.ask('You run a YouTube Shorts channel of weird true NFL stories. Pick the best next topic from this list for views: a clear, '
               'surprising, easy-to-explain story (the audience does not know football), a formula that scores well in the insights, '
               'not similar to anything already published.\n\nIDEAS:\n' + json.dumps(ideas, indent=1) + '\n\nALREADY PUBLISHED:\n' +
-              '\n'.join(sorted(used)) + '\n\nINSIGHTS:\n' + ins +
+              '\n'.join(sorted(used)) + '\n\nINSIGHTS:\n' + ins + '\n\nWEEKLY REVIEW:\n' +
+              ((GD / 'review_gemini.md').read_text()[:2000] if (GD / 'review_gemini.md').exists() else '(none)') +
               '\n\nReturn JSON {"id": "<idea id>", "wikipedia_query": "<search words for the Wikipedia article of this story>", "why": "..."}')
     t = next((x for x in ideas if x['id'] == r.get('id')), ideas[0])
     t = dict(t); t['query'] = t.get('wikipedia_title') or r.get('wikipedia_query') or t['lead']; log('topic:', t['id'], '-', r.get('why', '')[:140])
@@ -218,9 +231,10 @@ def check_facts(facts, srcs):
     return bad
 
 
-def write_episode(topic, srcs, arm, fix=None, prev=None):
+def write_episode(topic, srcs, arm, fix=None, prev=None, variant=''):
     srctext = '\n\n'.join(f"=== SOURCE {s['name']}: {s['url']} ===\n{s['text']}" for s in srcs)
     learn = (GD / 'learnings.md').read_text()[:6000] if (GD / 'learnings.md').exists() else ''
+    if (GD / 'review_gemini.md').exists(): learn += '\n\nLATEST WEEKLY REVIEW OF OUR NUMBERS (apply the writer tips):\n' + (GD / 'review_gemini.md').read_text()[:3000]
     prompt = f"""You write one YouTube Short for "Gridiron Oddities": weird TRUE NFL stories for people who do not know football.
 Write ONLY from the SOURCE texts below. Every number, date, name and claim must be in them. No invented quotes. If a detail
 is not in the sources, leave it out.
@@ -230,6 +244,7 @@ EXPERIMENT ARM for today: {json.dumps(arm)}  (follow it: e.g. hook_form claim vs
 
 HOW TO WRITE IT (the channel's own rules; ignore the shell commands, you only write JSON):
 {skill_section()}
+Engine vocabulary (use only these): scene types {sorted(SCENES)}; object icons {sorted(ICONS)}; fx {sorted(FX)}; sfx {sorted(SFX)}; moods {sorted(MOODS)}.
 
 LEARNINGS SO FAR:
 {learn}
@@ -253,6 +268,7 @@ Return JSON:
            "source_type": "evergreen|news", "ending": "loop|question", "lesson_applied": "..."}},
   "facts": [{{"claim": "...", "source": "wikipedia|ref", "quote": "<exact words copied from that source, 6-25 words>"}}],
   "media_wishes": [{{"asset": "p1", "line": "<line id>", "query": "...", "alt_queries": ["<broader query>", "<broadest: a name or a place>"], "must_show": "..."}}]}}"""
+    if variant: prompt += '\n\n' + variant
     if fix: prompt += f'\n\nYOUR PREVIOUS ANSWER:\n{json.dumps(prev)[:12000]}\n\nFIX THESE PROBLEMS and return the whole JSON again:\n- ' + '\n- '.join(fix)
     return G.ask(prompt, temperature=0.6 if not fix else 0.3)
 
@@ -367,7 +383,7 @@ def main():
     ap.add_argument('--sources', help='JSON [{name, url, text}] prepared in advance (skips Wikipedia); needs --topic')
     a = ap.parse_args()
     topic = pick_topic(a.topic)
-    try: srcs = json.load(open(a.sources)) if a.sources else gather(topic['query'])
+    try: srcs = json.load(open(a.sources)) if a.sources else (topic.get('srcs') or gather(topic['query']))
     except BaseException: mark_failed(topic, a); raise
     try: make(topic, srcs, a)
     except BaseException: mark_failed(topic, a); raise
@@ -382,11 +398,18 @@ def mark_failed(topic, a):
     json.dump(T, open(GD / 'topics.json', 'w'), indent=1, ensure_ascii=False)
 
 
-def make(topic, srcs, a):
-    log('sources:', [f"{s['name']} {s['url'][:70]} ({len(s['text'])} chars)" for s in srcs])
-    arm = experiment_arm(); out, errs = None, None
+VARIANTS = ['',
+            'Write a DIFFERENT version from the obvious one: open with the single most shocking detail or number of the story '
+            '(not the setup), and use a different visual plan (other scene types, a real photo where it helps).']
+
+
+def draft(topic, srcs, arm, variant):
+    """One script that passes every automatic check (format, quoted facts, photo ids), or None after 3 tries."""
+    out, errs = None, None
     for attempt in range(3):
-        out = write_episode(topic, srcs, arm, errs, out)
+        try: out = write_episode(topic, srcs, arm, errs, out, variant)
+        except Exception as e:
+            log('  draft failed:', str(e)[:120]); return None
         S, M = out.get('script', {}), out.get('meta', {})
         fc = [{'claim': 'meta.first_comment: ' + str(M.get('first_comment', '')), 'quote': M.get('first_comment_quote', '')}]
         want = {sc.get('asset') for L in S.get('lines', []) for sc in (L.get('scenes') or [L.get('scene') or {}]) if sc.get('type') in ('photo', 'footage')}
@@ -394,9 +417,78 @@ def make(topic, srcs, a):
         idx = [f'photo scene asset "{x}" has no media_wish with the same "asset" id' for x in sorted(want - wish, key=str)]
         idx += [f'media_wish "{x}" is used by no photo scene' for x in sorted(wish - want, key=str)]
         errs = idx + validate(S, M) + [f'fact not found in the sources (quote must be copied exactly): {c}' for c in check_facts(out.get('facts', []) + fc, srcs)]
-        if not errs: break
-        log(f'  attempt {attempt + 1}: {len(errs)} problems:', errs[:6])
-    if errs: raise SystemExit('Gemini could not write a valid script: ' + '; '.join(errs[:8]))
+        if not errs: return out
+        log(f'  draft{" B" if variant else " A"} attempt {attempt + 1}: {len(errs)} problems:', errs[:6])
+    return None
+
+
+def judge(drafts):
+    """Two valid drafts -> the one a viewer is more likely to watch to the end (the channel's rules and the latest review)."""
+    tips = (GD / 'review_gemini.md').read_text()[:3000] if (GD / 'review_gemini.md').exists() else ''
+    show = [{'title': d['meta'].get('title'), 'lines': [L.get('text') for L in d['script']['lines']],
+             'scenes': [(L.get('scenes') or [L.get('scene') or {}])[0].get('type') for L in d['script']['lines']]} for d in drafts]
+    try:
+        r = G.ask('You are the editor of a YouTube Shorts channel of weird true NFL stories for people who do not know football. Which draft '
+                  'gets more viewers to watch to the end and subscribe? Judge: the first line (would you stop scrolling?), clarity for a '
+                  'non-fan, a payoff/number early, no slow setup, a picture change every line, the title (curiosity, <= 60 chars), the '
+                  'ending (loops back to the hook or asks a question).\nTIPS FROM THE NUMBERS:\n' + tips + '\n\nDRAFTS:\n' +
+                  json.dumps(show, indent=1) + '\n\nReturn JSON {"best": <index>, "why": "..."}', temperature=0.1)
+        i = r.get('best', 0); i = i if isinstance(i, int) and 0 <= i < len(drafts) else 0
+        log(f'  judge: draft {"AB"[i]} ({str(r.get("why", ""))[:140]})'); return drafts[i]
+    except Exception as e:
+        log('  judge failed:', str(e)[:100]); return drafts[0]
+
+
+def new_claims(old, new, srcs):
+    """Numbers and Names in the new narration that are neither in the old narration nor in the sources (a rewrite must not add facts)."""
+    known = ' '.join(L.get('text', '') for L in old['lines']) + ' ' + ' '.join(x['text'] for x in srcs)
+    kn = {norm(w) for w in known.split()}
+    out = set()
+    for L in new.get('lines', []):
+        ws = L.get('text', '').split()
+        for i, w in enumerate(ws):
+            starts = i == 0 or ws[i - 1][-1:] in '.!?:'   # a capital at a sentence start is not a name
+            if (re.search(r'\d', w) or (w[:1].isupper() and not starts)) and norm(w) and norm(w) not in kn: out.add(norm(w))
+    return sorted(out)
+
+
+def critique(ep, S, M, srcs):
+    """Look at the stills like a viewer; if the clip is weak, rewrite it once (same facts, same photos) and keep the rewrite only if
+    it still passes every check. -> the script to use."""
+    sheet = EPD / ep / 'out/stills_sheet.jpg'
+    if not sheet.exists(): return S
+    tips = (GD / 'review_gemini.md').read_text()[:2500] if (GD / 'review_gemini.md').exists() else ''
+    try:
+        r = G.ask('This sheet shows one still per shot of a vertical YouTube Short (left to right, in order), the script is below. '
+                  'Rate it 1-10 as a viewer who does not know football, then list concrete fixes: a first frame that does not explain itself, '
+                  'two shots in a row that look the same, on-screen text that is cut off or too small, a key number/name never shown on '
+                  'screen, a slow or confusing line, a weak last line. Fixes must not add facts.\nTIPS FROM THE NUMBERS:\n' + tips +
+                  '\nSCRIPT:\n' + json.dumps(S)[:9000] + '\n\nReturn JSON {"score": <1-10>, "fixes": ["..."]}', images=[sheet], temperature=0.1)
+    except Exception as e:
+        log('  critique failed:', str(e)[:100]); return S
+    fixes = [str(f) for f in r.get('fixes', [])][:6]; log(f'  critique: {r.get("score")}/10', fixes[:3])
+    if not fixes or (isinstance(r.get('score'), (int, float)) and r['score'] >= 8): return S
+    keep = {json.dumps(sc, sort_keys=True) for L in S['lines'] for sc in (L.get('scenes') or [L.get('scene') or {}]) if sc.get('type') in ('photo', 'footage')}
+    try:
+        r2 = G.ask('Improve this YouTube Short script with these fixes. Keep the story and the facts; do NOT add any new fact, number or name. '
+                   'Keep every photo/footage scene object exactly as it is (same fields). Return the whole script JSON.\nFIXES:\n- ' +
+                   '\n- '.join(fixes) + '\nSCRIPT:\n' + json.dumps(S), temperature=0.3)
+    except Exception as e:
+        log('  rewrite failed:', str(e)[:100]); return S
+    S2 = r2.get('script', r2)
+    got = {json.dumps(sc, sort_keys=True) for L in S2.get('lines', []) for sc in (L.get('scenes') or [L.get('scene') or {}]) if sc.get('type') in ('photo', 'footage')}
+    errs = [e for e in validate(S2, M) if not e.startswith('meta.')] + ([f'new facts: {new_claims(S, S2, srcs)}'] if new_claims(S, S2, srcs) else []) + (['photo scenes changed'] if got != keep else [])
+    if errs: log('  rewrite rejected:', errs[:4]); return S
+    log('  rewrite kept'); return S2
+
+
+def make(topic, srcs, a):
+    log('sources:', [f"{s['name']} {s['url'][:70]} ({len(s['text'])} chars)" for s in srcs])
+    arm = experiment_arm()
+    drafts = [d for d in (draft(topic, srcs, arm, v) for v in VARIANTS) if d]
+    if not drafts: raise SystemExit('Gemini could not write a valid script')
+    out = judge(drafts) if len(drafts) > 1 else drafts[0]
+    S, M = out['script'], out['meta']
     ep = next_id(out.get('slug') or topic['id']); d = EPD / ep; d.mkdir(parents=True); log('episode', ep)
     (d / 'out').mkdir(exist_ok=True); json.dump(out, open(d / 'out/gemini_answer.json', 'w'), indent=1, ensure_ascii=False)
     M['experiment'] = M.get('experiment') or ({'id': arm['id'], 'arm': arm['arm']} if arm else None); M['made_by'] = 'gemini'
@@ -406,7 +498,7 @@ def make(topic, srcs, a):
     for f in out.get('facts', []):
         s = next((x for x in srcs if x['name'] == f.get('source')), srcs[0])
         src_lines.append(f"- {f['claim']}\n  > \"{f['quote']}\"\n  {s['url']}")
-    src_lines += ['', 'Sources fetched:'] + [f"- {s['url']}" for s in srcs] + [f'- {u}' for u in topic.get('news_urls', [])]
+    src_lines += ['', 'Sources fetched:'] + [f"- {s['url']}" for s in srcs] + [f'- {u}' for u in topic.get('news_urls', []) if u not in {x['url'] for x in srcs}]
     src_lines += ['', 'Cited by the Wikipedia article (not fetched):'] + [f'- {u}' for u in srcs[0].get('cited', [])]
     (d / 'sources.md').write_text('\n'.join(src_lines) + '\n')
     if not a.no_media and out.get('media_wishes'): pick_media(ep, S, out['media_wishes'])
@@ -418,8 +510,15 @@ def make(topic, srcs, a):
         err = (b.stdout + b.stderr)[-1500:]; log('  build error:', err[-300:])
         out2 = G.ask('This script.json fails to build. Fix it (keep the story, the facts and every photo scene) and return the whole '
                      'script JSON.\nERROR:\n' + err + '\nSCRIPT:\n' + json.dumps(S), temperature=0.2)
-        S = out2.get('script', out2); save_script(ep, S)
+        S2 = out2.get('script', out2); nc = new_claims(S, S2, srcs)
+        if nc: log('  build fix added facts, ignored:', nc[:5]); continue
+        S = S2; save_script(ep, S)
     else: raise SystemExit('build --stills keeps failing')
+    S2 = critique(ep, S, M, srcs)
+    if S2 is not S:
+        save_script(ep, S2); b = stills(ep)
+        if b.returncode == 0 or 'media fit: FAIL' in b.stdout: S = S2
+        else: log('  rewrite does not build -> keep the first version'); save_script(ep, S); stills(ep)
     log('media:', review_media(ep, S) if (d / 'media.json').exists() else 'drawn only')
     if not (d / 'media_review.json').exists(): (d / 'media.json').unlink(missing_ok=True)
     elif (d / 'media.json').exists():  # dropped photos must not stay in media.json (credits)

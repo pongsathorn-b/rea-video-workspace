@@ -1,8 +1,9 @@
 # Gridiron Oddities (YouTube Shorts): publish one episode a day without depending on a Claude session.
 #
-#   daily 19:47 UTC (02:47 Bangkok)   read stats -> publish the next queued episode (if none was uploaded in the last 20 h)
+#   daily 19:47 UTC (02:47 Bangkok)   read stats (Mondays: Gemini's weekly review) -> publish the next queued episode (if none was uploaded in the last 20 h)
 #                                     -> queue empty? Gemini makes one (gemini_episode.py) and it is published
-#   Actions tab -> gridiron -> Run workflow   the same by hand (make=1 forces a Gemini episode into the queue, publish=0 skips upload)
+#   Actions tab -> gridiron -> Run workflow   the same by hand (make=1 forces a Gemini episode into the queue, publish=0 skips upload,
+#                                             review=1 runs the weekly review now)
 #
 # Claude's daily session (17:17 UTC) fills the queue first; this job is the safety net and the publisher.
 # The channel's files live on the branch below, not on main: the job checks it out and commits the ledger back to it.
@@ -24,6 +25,9 @@ on:
       topic:
         description: "Optional topic for Gemini (id from gridiron/topics.json or free text)"
         default: ""
+      review:
+        description: "1 = run Gemini's weekly review now (it runs by itself on Mondays)"
+        default: "0"
 
 permissions:
   contents: write
@@ -65,6 +69,16 @@ jobs:
         run: |
           python3 scripts/gridiron/stats.py
           python3 scripts/gridiron/analyze.py
+      - name: Weekly review by Gemini (Mondays)
+        if: always()
+        continue-on-error: true
+        env:
+          REVIEW: ${{ inputs.review }}
+        run: |
+          if [ "$(date -u +%u)" = 1 ] || [ "$REVIEW" = "1" ]; then python3 -u scripts/gridiron/gemini_review.py; else echo "not Monday"; fi
+      - name: News feeds (log only)
+        continue-on-error: true
+        run: python3 scripts/gridiron/news.py | head -40
       - name: Gemini makes an episode when the queue is empty
         id: make
         env:

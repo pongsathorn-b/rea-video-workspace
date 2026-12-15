@@ -57,4 +57,5 @@ Consistency matters more than any single clip: the channel posts once a day from
 Claude's daily run makes the best clip and keeps a buffer of up to 3; GitHub Actions (`.github/workflows/gridiron.yml`) publishes
 when no Claude run did, and when the queue is empty Gemini makes an episode with the same rules, fact check (every fact quotes a
 fetched source) and picture review. Gemini clips are tagged `made_by: gemini`; compare them to Claude's in insights.md and fix
-the Gemini prompt where they lose. The free Gemini key has no Google Search, so Gemini only does evergreen topics, never news.
+the Gemini prompt where they lose. Without Google Search, Gemini finds news in free RSS feeds (2 outlets must report it; their
+article texts are the sources), reviews the numbers every Monday (review_gemini.md), and writes two drafts + a stills critique.

@@ -27,21 +27,27 @@ If `gridiron/episodes.json` has an episode with status "rendered" and no `episod
 and the connection is now active: rebuild it (`codefilm/films/gridiron/build.sh <ep>`, renders are deterministic), upload it, and count it
 as today's episode (one upload per day; the next run makes the next one).
 
-## 1. Numbers first (2 min)
+## 1. Feedback loop first: learn from what is already published (10 min)
 
-`python3 scripts/gridiron/stats.py` -> episodes.json (runs in the Composio workbench: outside it, big tool answers come back as a cut
-"data_preview"). It also lists every channel video: the channel must show only Gridiron Oddities episodes. The owner's 34 old kids-animation
-videos were set to private on 2026-12-15 (`gridiron/hidden_videos.json`, restorable); if it reports a STRAY public video not in the
-ledger, tell the owner (do not hide or delete it yourself: it may be theirs on purpose). On Mondays (or if the last weekly entry in REPORT.md is > 7 days old) write the weekly
-review in `gridiron/REPORT.md`: views per formula, median, top/bottom 3 with their hooks, subs gained, and what changes this week
-(re-weight formulas; a breakout >= 5x median earns a new-angle retelling in 3 weeks). If a video shows `made_for_kids: true`, tell the owner
-(Studio > Settings > Channel > Advanced > not made for kids).
+The point of the daily run is not only to post: each clip must be better than the last because of what the numbers said.
+1. `python3 scripts/gridiron/stats.py`: age-stamped views/likes/comments for every episode, YouTube Analytics (avg view %, avg view
+   duration, subs gained, shares; lags 1-2 days) and, from 3 days old, the retention curve.
+2. `python3 scripts/gridiron/analyze.py` -> `gridiron/insights.md`: every episode compared at the same age (score = log2 views / channel
+   median), hook hold (% still watching at 3 s), the narration line that loses viewers fastest, feature values vs median, experiment state.
+3. Read `insights.md`, `gridiron/learnings.md`, `gridiron/experiments.json`, then update `learnings.md` in your own words:
+   - a clip with low hook hold: what was its first line/visual; a steep drop line: what was said/shown there (too slow? jargon? no picture change?);
+   - a clip that beat the median (score >= +1): what is different about it (formula, hook, title, pace) -> a rule to test or reuse;
+   - an experiment marked READY TO DECIDE: write the verdict (rule in experiments.json note), set status done + winner, start the next queued one.
+   Only claim what the numbers show; with < 3 comparable episodes, write observations, not rules.
+4. Decide today's levers from it: the formula that scores best (or least tested), the arm of the running experiment with the fewest
+   episodes, and one concrete fix for the last clip's worst line (e.g. cut that beat shorter, change the picture, put the number earlier).
+5. Mondays: a weekly entry in `gridiron/REPORT.md` (views and subs for the week, best/worst episode with why, what changed in learnings).
 
 ## 2. Pick today's topic (10 min)
 
 1. News check, 2-3 WebSearch queries (standard mode) for the last 7 days: "NFL fined", "NFL rule controversy", "NFL viral moment", "NFL weird".
    A fresh story wins if it fits a strong formula (banned / fined / rule / celebration / money / unbelievable) and is confirmed by 2 outlets.
-2. Otherwise take the highest-weighted `idea` in `gridiron/topics.json` whose formula is doing best in REPORT.md, not used in 60 days
+2. Otherwise take the highest-weighted `idea` in `gridiron/topics.json` whose formula scores best in insights.md (or is least tested), not used in 60 days
    (check `episodes.json`). Add any good leads found while searching to topics.json.
 3. Avoid: injury/tragedy bait, gambling promotion, mocking real people, anything you cannot confirm.
 
@@ -54,7 +60,9 @@ Episode id: `epNNN-<slug>` (next number in episodes.json, hyphens only).
 ## 4. Script (`episodes/<ep>/script.json`), 24-35 s spoken
 
 Copy the shape of `episodes/ep001-stickum/script.json`. 7-10 lines:
-- `hook` (<= 2.8 s): the payoff as a claim, the title's idea ("This NFL player was so good, they banned his glue."). Its scene shows the object.
+- Apply learnings.md best practice, today's experiment arm, and the fix decided in step 1.4. Record in meta.json:
+  `experiment` {id, arm}, `hook_form` claim|question, `source_type` news|evergreen, `ending` loop|question, `lesson_applied` (one line).
+- `hook` (<= 2.8 s): the payoff as a claim (or a question, if that is today's arm), the title's idea ("This NFL player was so good, they banned his glue."). Its scene shows the object.
 - setup -> escalation (numbers!) -> twist/consequence -> a last line that flows back into the hook when the video loops ("All because...").
 - Numbers as digits in `text` and as words in `say` ("13" / "thirteen"). `hot` lists key words (numbers are hot automatically).
 - One scene per line, or `scenes` with `"from": "<word>"` to cut inside a long line: cut every 1.5-3 s (QA warns > 4.2 s).
@@ -81,7 +89,7 @@ captions, labels not clipped, every scene says what the narration says. Fix and 
 
 Like ep001: title <= 60 chars, curiosity + superlative, no hashtags in the title; description = 1-2 sentences, a question, subscribe line,
 credits from `credits.txt` if any, `#shorts #nfl #football` + 1-2 tags; tags list; categoryId "17"; `first_comment` = an extra true fact;
-`topic_formula`; `hook`.
+`topic_formula`; `hook`; plus the step-4 fields (experiment, hook_form, source_type, ending, lesson_applied).
 
 ## 7. Publish
 
@@ -92,6 +100,6 @@ Upload status is public; every video must stay `selfDeclaredMadeForKids: false` 
 ## 8. Log + commit
 
 Add/update the entry in `gridiron/episodes.json` (id, date, title, topic, formula, mood, media, duration, status, video_id); mark the topic
-`done` in topics.json. Commit `episodes/<ep>/` (script, sources, meta, timeline, voice_timing, credits, upload.json; out/ and assets/ are
-gitignored) + gridiron/*.json + REPORT.md, push to the working branch. Final message to the owner (Thai, 3 lines): what was posted (link),
-yesterday's numbers, anything they must do.
+`done` in topics.json. Commit learnings.md, insights.md, experiments.json too: they are the memory of the next run. Commit `episodes/<ep>/` (script, sources, meta, timeline, voice_timing, credits, upload.json; out/ and assets/ are
+gitignored) + gridiron/*.json + REPORT.md, push to the working branch. Final message to the owner (Thai, 3-4 lines): what was posted (link), how
+yesterday's clips did (views, avg %), what you learned and changed today because of it.

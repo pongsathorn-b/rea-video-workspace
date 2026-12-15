@@ -46,6 +46,6 @@ Everything here comes from measured data; change it when our own numbers say oth
 
 ## Feedback loop
 
-- Daily: read views/likes/comments of every episode (scripts/gridiron/stats.py) into episodes.json.
-- Weekly (Mondays): REPORT.md: views per formula, median, best/worst hooks, retention if available; re-weight formulas in topics.json
-  (more of what is >= 2x median, less of what is < 0.5x).
+stats.py (age-stamped views + Analytics + retention curve) -> analyze.py (insights.md: same-age scores, hook hold, worst line, features,
+experiments) -> learnings.md (Claude's rules with evidence) -> today's episode applies them and runs one experiment arm. Details in the
+gridiron-daily skill. Early on (few episodes, few views) trust avg view % and hook hold more than raw views.

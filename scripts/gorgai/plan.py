@@ -103,7 +103,7 @@ def main():
         for ep in catalogue()["episodes"]:
             st = by_slug.get(ep["slug"], {}).get("status", "queued")
             views = by_slug.get(ep["slug"], {}).get("stats", {}).get("views", "-")
-            print(f"{ep['slug']:<22} {st:<10} {ep['theme']:<13} views={str(views):<7} {ep['line_th']}")
+            print(f"{ep['slug']:<22} {st:<10} {ep.get('theme', '-'):<13} views={str(views):<7} {ep['line_th']}")
         return
 
     ep = find_cat(a.slug) if a.slug else pick_next()

@@ -114,6 +114,31 @@ def examples():
 
 
 # ---------------------------------------------------------------- 1. topic
+def refill_topics(T, used, n=12):
+    """The bank is running out: Gemini proposes famous evergreen stories that have their own Wikipedia article
+    (a made-up story then fails at gather/check_facts, so nothing unverified can be published)."""
+    known = '\n'.join(f"- {t['lead']}" for t in T['topics'])
+    try:
+        r = G.ask(f'''List {n} NEW weird, funny or surprising TRUE NFL stories for a YouTube Shorts channel (the audience does not know
+football). Each must be well documented and have its OWN English Wikipedia article (a famous game, play, rule, incident,
+trade or record). Formulas: banned, fined, rule, celebration, money, unbelievable. Avoid injuries, deaths, crimes against
+people, gambling, and anything already in this list:
+{known}
+Return JSON {{"topics": [{{"id": "<kebab-case-id>", "lead": "<one-line story with the year>", "formula": "...", "wikipedia_title": "..."}}]}}''',
+                  temperature=0.7)
+    except Exception as e:
+        log('topic refill failed:', str(e)[:120]); return []
+    have = {t['id'] for t in T['topics']}; new = []
+    for t in r.get('topics', []):
+        tid = re.sub(r'[^a-z0-9]+', '-', str(t.get('id', '')).lower()).strip('-')[:40]
+        if tid and tid not in have and t.get('lead'):
+            new.append({'id': tid, 'lead': t['lead'], 'formula': t.get('formula', ''), 'status': 'idea', 'by': 'gemini',
+                        'wikipedia_title': t.get('wikipedia_title', '')}); have.add(tid)
+    T['topics'] += new; json.dump(T, open(GD / 'topics.json', 'w'), indent=1, ensure_ascii=False)
+    log(f'topic bank refilled: +{len(new)}')
+    return new
+
+
 def pick_topic(force=None):
     T = json.load(open(GD / 'topics.json')); L = ledger(); used = {e.get('topic', '') + ' ' + e.get('title', '') for e in L['episodes']}
     ideas = [t for t in T['topics'] if t.get('status') == 'idea' and not t.get('claimed')]
@@ -131,6 +156,7 @@ def pick_topic(force=None):
         except Exception as e:
             log('no Search grounding (', str(e)[:80], ') -> evergreen idea from topics.json')
     if news: return {'id': 'news', 'lead': news['story'], 'formula': 'news', 'query': news.get('wikipedia_query') or news['story'], 'news_urls': news['urls'][:4]}
+    if len(ideas) < 8: ideas += refill_topics(T, used)
     ins = (GD / 'insights.md').read_text()[:3000] if (GD / 'insights.md').exists() else ''
     r = G.ask('You run a YouTube Shorts channel of weird true NFL stories. Pick the best next topic from this list for views: a clear, '
               'surprising, easy-to-explain story (the audience does not know football), a formula that scores well in the insights, '
@@ -138,7 +164,7 @@ def pick_topic(force=None):
               '\n'.join(sorted(used)) + '\n\nINSIGHTS:\n' + ins +
               '\n\nReturn JSON {"id": "<idea id>", "wikipedia_query": "<search words for the Wikipedia article of this story>", "why": "..."}')
     t = next((x for x in ideas if x['id'] == r.get('id')), ideas[0])
-    t = dict(t); t['query'] = r.get('wikipedia_query') or t['lead']; log('topic:', t['id'], '-', r.get('why', '')[:140])
+    t = dict(t); t['query'] = t.get('wikipedia_title') or r.get('wikipedia_query') or t['lead']; log('topic:', t['id'], '-', r.get('why', '')[:140])
     return t
 
 
@@ -341,7 +367,22 @@ def main():
     ap.add_argument('--sources', help='JSON [{name, url, text}] prepared in advance (skips Wikipedia); needs --topic')
     a = ap.parse_args()
     topic = pick_topic(a.topic)
-    srcs = json.load(open(a.sources)) if a.sources else gather(topic['query'])
+    try: srcs = json.load(open(a.sources)) if a.sources else gather(topic['query'])
+    except BaseException: mark_failed(topic, a); raise
+    try: make(topic, srcs, a)
+    except BaseException: mark_failed(topic, a); raise
+
+
+def mark_failed(topic, a):
+    """A topic Gemini could not source or verify is not tried again every day."""
+    if a.no_queue: return
+    T = json.load(open(GD / 'topics.json'))
+    for t in T['topics']:
+        if t['id'] == topic.get('id') and t.get('status') == 'idea': t['status'] = 'gemini_failed'
+    json.dump(T, open(GD / 'topics.json', 'w'), indent=1, ensure_ascii=False)
+
+
+def make(topic, srcs, a):
     log('sources:', [f"{s['name']} {s['url'][:70]} ({len(s['text'])} chars)" for s in srcs])
     arm = experiment_arm(); out, errs = None, None
     for attempt in range(3):

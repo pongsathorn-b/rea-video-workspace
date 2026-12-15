@@ -10,6 +10,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 ap = argparse.ArgumentParser(); ap.add_argument('ep'); ap.add_argument('--privacy', default='public'); ap.add_argument('--account'); a = ap.parse_args()
 EP = ROOT / 'codefilm/films/gridiron/episodes' / a.ep; CH = json.load(open(ROOT / 'gridiron/channel.json'))
 account = a.account or CH.get('composio_account'); assert account, 'set gridiron/channel.json composio_account first'
+assert CH.get('channel_id'), 'channel not verified yet: run scripts/gridiron/channel_setup.py first'
 if (EP / 'upload.json').exists(): raise SystemExit(f'already uploaded: {(EP / "upload.json").read_text()}')
 meta = json.load(open(EP / 'meta.json')); C.init()
 s3key = C.stage(EP / 'out' / 'episode.mp4'); print('s3key', s3key)
@@ -17,6 +18,7 @@ r = C.run('YOUTUBE_MULTIPART_UPLOAD_VIDEO', {'title': meta['title'], 'descriptio
           'categoryId': meta.get('categoryId', '17'), 'privacyStatus': a.privacy,
           'videoFile': {'name': f'{a.ep}.mp4', 'mimetype': 'video/mp4', 's3key': s3key}}, account)
 out = json.dumps(r); print(out[:2000])
+if 'quotaExceeded' in out: print('QUOTA: YouTube API quota exhausted, retry after midnight Pacific'); sys.exit(2)
 m = re.search(r'"id":\s*"([\w-]{11})"', out)
 if not m: raise SystemExit('upload failed (no video id)')
 vid = m.group(1)

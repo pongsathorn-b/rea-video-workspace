@@ -6,8 +6,24 @@
  "country": "US",
  "language": "en",
  "categoryId": "17",
- "composio_account": null,
+ "composio_account": "youtube_uvular-corey",
  "channel_id": null,
- "branding": {"avatar": "gridiron/branding/avatar.png", "banner": "gridiron/branding/banner.png", "source": "gridiron/branding/brand.cjs"},
- "old_channel": "บางส้มโอ สตูดิโอ (@bangsomo.studio), Thai kids animation; the owner clears the old videos"
+ "branding": {
+  "avatar": "gridiron/branding/avatar.png",
+  "banner": "gridiron/branding/banner.png",
+  "source": "gridiron/branding/brand.cjs"
+ },
+ "old_channel": "บางส้มโอ สตูดิโอ (@bangsomo.studio), Thai kids animation; the owner clears the old videos",
+ "composio_alias": "gridiron-oddities",
+ "expect_channel": {
+  "titles": [
+   "บางส้มโอ สตูดิโอ",
+   "Gridiron Oddities"
+  ],
+  "handles": [
+   "@bangsomo.studio",
+   "@gridironoddities"
+  ]
+ },
+ "channel_setup_done": false
 }

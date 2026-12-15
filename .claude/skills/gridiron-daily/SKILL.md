@@ -13,8 +13,12 @@ Reply to the owner in Thai; everything published (script, title, description, co
 
 `bash scripts/gridiron/setup.sh` (Piper + voice + ffmpeg + playwright). Composio: the environment proxy injects the key for
 `connect.composio.dev`; use `scripts/gridiron/composio.py` (never write a key anywhere). Account: `gridiron/channel.json` `composio_account`.
-If `composio_account` is null or the connection is not ACTIVE (`python3 scripts/gridiron/composio.py COMPOSIO_MANAGE_CONNECTIONS '{"toolkits":["youtube"],"action":"list"}'`),
-still make the episode, commit it with status "rendered", and tell the owner one line: the connection needs a click (give the fresh link).
+Then `python3 scripts/gridiron/channel_setup.py`: it checks that `composio_account` really is our channel (saves `channel_id`) and, the first
+time, uploads the banner and sets description/keywords. Exit 3 = wrong channel: upload nothing, tell the owner. Exit 2 = YouTube API quota
+exhausted (resets at midnight Pacific): still make the episode, commit it as "rendered" (it is uploaded first next run), tell the owner one line.
+If the connection is missing or not ACTIVE (list it with `'{"toolkits":[{"name":"youtube","action":"list"}]}'`; toolkits are objects, a bare
+string means "add" and creates a new pending link), make the episode anyway and give the owner a fresh link (`"action":"add"`).
+Composio's API quota is the bottleneck: keep YouTube calls few (no repeated reads, one stats batch a day). Upload costs ~1600 of 10,000 units.
 
 ## 0b. Backlog first
 

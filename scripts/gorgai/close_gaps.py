@@ -3,14 +3,14 @@
 
 Suno likes an instrumental drop (samlee-samruay: 14.6 s with no voice at 41.8-56.4 s) and a long
 instrumental tail. This cuts whole bars out of every vocal-free stretch longer than --max-gap,
-on the song's own bar grid, so the groove never skips (the medley technique), and keeps --keep
-bars of music in the gap. The tail after the last sung word is cut to --tail bars.
+on the song's own bar grid, so the groove never skips (the medley technique); what is left of a gap
+is shorter than one bar plus --keep bars. The tail after the last sung word is cut to --tail bars.
 
 It rewrites episodes/<slug>/song.mp3 (the original is kept as song_full.mp3) and shifts the
 word timings in alignment.json to match, so auto_script.py times the film to the edited song.
 Run it after judge_song.py and before auto_script.py (run_episode.py does).
 
-  python3 scripts/gorgai/close_gaps.py <slug> [--max-gap 3.6] [--keep 1] [--tail 1] [--dry-run]
+  python3 scripts/gorgai/close_gaps.py <slug> [--max-gap 2.5] [--keep 0] [--tail 1] [--dry-run]
 """
 import argparse, json, os, shutil, subprocess, sys
 
@@ -53,8 +53,7 @@ def plan_cuts(spans, total, bar, origin, max_gap, keep, tail):
         k = np.ceil((g0 + 0.25 * bar - origin) / bar)
         a = origin + k * bar
         n = int(np.floor((g1 - 0.15 - a) / bar)) - keep  # whole bars that fit before the next word, minus kept bars
-        n -= n % 2  # whole 2-bar phrases, so the 4-bar phrasing of the song survives the cut
-        if n >= 2:
+        if n >= 1:
             cuts.append((a, a + n * bar))
     k = np.ceil((last_end + 0.1 - origin) / bar) + tail
     end = min(total, origin + k * bar + 0.4)
@@ -102,8 +101,8 @@ def shift(t, cuts):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("slug")
-    ap.add_argument("--max-gap", type=float, default=3.6, help="longest allowed vocal-free stretch, s (2 bars at 135)")
-    ap.add_argument("--keep", type=int, default=1, help="bars of music kept inside a closed gap")
+    ap.add_argument("--max-gap", type=float, default=2.5, help="longest allowed vocal-free stretch, s")
+    ap.add_argument("--keep", type=int, default=0, help="bars of music kept inside a closed gap")
     ap.add_argument("--tail", type=int, default=1, help="bars kept after the last sung word")
     ap.add_argument("--bpm", type=float, help="tempo hint (default: suno_takes.json bpm, else 135)")
     ap.add_argument("--dry-run", action="store_true")

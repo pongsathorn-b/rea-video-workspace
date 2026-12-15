@@ -68,10 +68,10 @@ The user wants to watch every clip before it goes out: always run with `--skip-p
 
 ## The singer never stops (user rule, 2026-12-15)
 The user: "there are stretches where the singer doesn't sing; it shouldn't be like that" (samlee-samruay had 14.6 s of instrumental drop, 41.8-56.4 s).
-- `scripts/gorgai/close_gaps.py <slug>` cuts every vocal-free stretch longer than 3.6 s down on the song's bar grid (whole 2-bar phrases,
-  1 bar kept, the medley technique, so no seam is heard), cuts the tail to 1 bar after the last word, and shifts `alignment.json` to match.
+- `scripts/gorgai/close_gaps.py <slug>` cuts every vocal-free stretch longer than 2.5 s down on the song's bar grid (whole bars, less than
+  one bar of music left, the medley technique, so no seam is heard; the user also rejected a 4.6 s phin solo at 24-28 s), cuts the tail to 1 bar after the last word, and shifts `alignment.json` to match.
   Originals are kept as `song_full.mp3` / `alignment_full.json`; reruns always cut from them. `run_episode.py` runs it after the judge.
-- `qa.py` fails a clip when Suno's word timings show no sung word for more than 5 s inside the clip.
+- `qa.py` fails a clip when Suno's word timings show no sung word for more than 3 s inside the clip.
 - In the Suno lyrics prefer vocal tags over the drop ("[Drop, chant the hook over the beat]"), but trust the cut, not the tag.
 
 ## Subtitle sync (viewers complain when text is early, late or missing)

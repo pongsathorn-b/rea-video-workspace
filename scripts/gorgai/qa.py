@@ -132,7 +132,7 @@ Inspect strictly for visual defects and return ONLY valid JSON:
             dead.append(f"{cur:.1f}-{sj['duration']:.1f}s")
         check("no text-free stretch >= 2.2 s", not dead, ", ".join(dead))
 
-        # The singer never stops (user, 2026-12-15): no stretch with no sung word longer than 5 s inside the clip.
+        # The singer never stops (user, 2026-12-15): no stretch with no sung word longer than 3 s inside the clip.
         # close_gaps.py cuts Suno's instrumental drops/tails down on the bar grid before the film is timed.
         alp = os.path.join(ep_dir, "alignment.json")
         if os.path.exists(alp) and not ep.get("medley"):
@@ -142,10 +142,10 @@ Inspect strictly for visual defects and return ONLY valid JSON:
                         if w.get("success") and w.get("start_s") is not None and c0 <= float(w["start_s"]) < c1)
             cur, quiet = c0, []
             for w0, w1 in ws + [(c1, c1)]:
-                if w0 - cur > 5.0:
+                if w0 - cur > 3.0:
                     quiet.append(f"{cur - c0:.1f}-{w0 - c0:.1f}s")
                 cur = max(cur, w1)
-            check("singer never stops > 5 s (run close_gaps.py)", not quiet, ", ".join(quiet))
+            check("singer never stops > 3 s (run close_gaps.py)", not quiet, ", ".join(quiet))
 
     ok = all(c["ok"] for c in checks)
     save_json(os.path.join(ep_dir, "qa.json"), {

@@ -1,10 +1,11 @@
-"""Minimal MCP-over-HTTP client for Composio (connect.composio.dev). The cloud environment proxy injects the real API key;
-the header below is a dummy. Never put a real key in this repo.
+"""Minimal MCP-over-HTTP client for Composio (connect.composio.dev). In a Claude cloud session the environment proxy injects the
+real API key (the header below is a dummy); in GitHub Actions it comes from the COMPOSIO_API_KEY secret (env). Never put a real key in this repo.
   python3 -I scripts/gridiron/composio.py list
   python3 -I scripts/gridiron/composio.py COMPOSIO_MULTI_EXECUTE_TOOL '{...}'"""
-import json, sys, urllib.request
+import json, os, sys, urllib.request
 URL = 'https://connect.composio.dev/mcp'
-H = {'Content-Type': 'application/json', 'Accept': 'application/json, text/event-stream', 'x-consumer-api-key': 'ck_dummy_replaced_by_proxy'}
+H = {'Content-Type': 'application/json', 'Accept': 'application/json, text/event-stream',
+     'x-consumer-api-key': os.environ.get('COMPOSIO_API_KEY', '').strip() or 'ck_dummy_replaced_by_proxy'}
 SID = None
 def rpc(method, params=None, id=1):
     global SID

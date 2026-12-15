@@ -24,7 +24,7 @@ Sources (Openverse anonymous allows only a few searches a day from this IP, so i
              rate-limits this machine's IP without a token; see gridiron/README.md).
 Licences that need credit (CC BY, BY-SA) go into credits.txt and the description; build.sh/qa.py check that.
 """
-import json, sys, re, time, pathlib, urllib.request, urllib.parse, io, http.cookiejar, html, subprocess, tempfile
+import json, os, sys, re, time, pathlib, urllib.request, urllib.parse, io, http.cookiejar, html, subprocess, tempfile
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -49,10 +49,18 @@ def wm_thumb(orig, w):
     return f"https://thumb.wikimedia.org{path.replace('/commons/', '/commons/thumb/', 1)}/{step}px-{name}" + ('.jpg' if name.lower().endswith(('.tif', '.tiff')) else '')
 
 
+def hdrs(url):
+    """User-Agent, plus the Wikimedia token when one is in the env (GitHub Actions secret WIKIMEDIA_TOKEN; in a Claude
+    session the proxy adds it for commons.wikimedia.org and the env is empty)."""
+    h = dict(UA); tok = os.environ.get('WIKIMEDIA_TOKEN', '').strip()
+    if tok and urllib.parse.urlparse(url).hostname.endswith('wikimedia.org'): h['Authorization'] = 'Bearer ' + tok
+    return h
+
+
 def get(url, tries=4, binary=False, timeout=60):
     for i in range(tries):
         try:
-            with OPENER.open(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
+            with OPENER.open(urllib.request.Request(url, headers=hdrs(url)), timeout=timeout) as r:
                 b = r.read()
             return b if binary else json.loads(b)
         except Exception as e:

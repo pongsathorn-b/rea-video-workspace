@@ -1,0 +1,526 @@
+{
+ "sr": 22050,
+ "duration": 29.395,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Why did the NFL ban snowplows?",
+   "start": 0.12,
+   "end": 1.92,
+   "words": [
+    {
+     "w": "Why",
+     "start": 0.12,
+     "end": 0.345
+    },
+    {
+     "w": "did",
+     "start": 0.345,
+     "end": 0.57
+    },
+    {
+     "w": "the",
+     "start": 0.57,
+     "end": 0.795
+    },
+    {
+     "w": "NFL",
+     "start": 0.795,
+     "end": 1.02
+    },
+    {
+     "w": "ban",
+     "start": 1.02,
+     "end": 1.245
+    },
+    {
+     "w": "snowplows?",
+     "start": 1.245,
+     "end": 1.92
+    }
+   ]
+  },
+  {
+   "id": "when",
+   "text": "December 1982. Patriots versus Dolphins, in a blizzard.",
+   "start": 2.14,
+   "end": 5.924,
+   "words": [
+    {
+     "w": "December",
+     "start": 2.14,
+     "end": 2.658
+    },
+    {
+     "w": "1982.",
+     "start": 2.658,
+     "end": 3.176
+    },
+    {
+     "w": "Patriots",
+     "start": 3.176,
+     "end": 3.695
+    },
+    {
+     "w": "versus",
+     "start": 3.695,
+     "end": 4.11
+    },
+    {
+     "w": "Dolphins,",
+     "start": 4.11,
+     "end": 4.836
+    },
+    {
+     "w": "in",
+     "start": 4.836,
+     "end": 5.043
+    },
+    {
+     "w": "a",
+     "start": 5.043,
+     "end": 5.199
+    },
+    {
+     "w": "blizzard.",
+     "start": 5.199,
+     "end": 5.924
+    }
+   ]
+  },
+  {
+   "id": "zero",
+   "text": "Nobody can score. It's 0 to 0.",
+   "start": 6.144,
+   "end": 8.211,
+   "words": [
+    {
+     "w": "Nobody",
+     "start": 6.144,
+     "end": 6.529
+    },
+    {
+     "w": "can",
+     "start": 6.529,
+     "end": 6.769
+    },
+    {
+     "w": "score.",
+     "start": 6.769,
+     "end": 7.298
+    },
+    {
+     "w": "It's",
+     "start": 7.298,
+     "end": 7.538
+    },
+    {
+     "w": "0",
+     "start": 7.538,
+     "end": 7.682
+    },
+    {
+     "w": "to",
+     "start": 7.682,
+     "end": 7.875
+    },
+    {
+     "w": "0.",
+     "start": 7.875,
+     "end": 8.211
+    }
+   ]
+  },
+  {
+   "id": "clock",
+   "text": "4:45 left. The Patriots line up for a field goal.",
+   "start": 8.431,
+   "end": 11.693,
+   "words": [
+    {
+     "w": "4:45",
+     "start": 8.431,
+     "end": 8.682
+    },
+    {
+     "w": "left.",
+     "start": 8.682,
+     "end": 9.184
+    },
+    {
+     "w": "The",
+     "start": 9.184,
+     "end": 9.435
+    },
+    {
+     "w": "Patriots",
+     "start": 9.435,
+     "end": 9.937
+    },
+    {
+     "w": "line",
+     "start": 9.937,
+     "end": 10.238
+    },
+    {
+     "w": "up",
+     "start": 10.238,
+     "end": 10.439
+    },
+    {
+     "w": "for",
+     "start": 10.439,
+     "end": 10.69
+    },
+    {
+     "w": "a",
+     "start": 10.69,
+     "end": 10.84
+    },
+    {
+     "w": "field",
+     "start": 10.84,
+     "end": 11.191
+    },
+    {
+     "w": "goal.",
+     "start": 11.191,
+     "end": 11.693
+    }
+   ]
+  },
+  {
+   "id": "driver",
+   "text": "So their coach waves out the snowplow driver. A prisoner on work release.",
+   "start": 11.913,
+   "end": 16.035,
+   "words": [
+    {
+     "w": "So",
+     "start": 11.913,
+     "end": 12.091
+    },
+    {
+     "w": "their",
+     "start": 12.091,
+     "end": 12.401
+    },
+    {
+     "w": "coach",
+     "start": 12.401,
+     "end": 12.711
+    },
+    {
+     "w": "waves",
+     "start": 12.711,
+     "end": 13.021
+    },
+    {
+     "w": "out",
+     "start": 13.021,
+     "end": 13.243
+    },
+    {
+     "w": "the",
+     "start": 13.243,
+     "end": 13.464
+    },
+    {
+     "w": "snowplow",
+     "start": 13.464,
+     "end": 13.908
+    },
+    {
+     "w": "driver.",
+     "start": 13.908,
+     "end": 14.439
+    },
+    {
+     "w": "A",
+     "start": 14.439,
+     "end": 14.572
+    },
+    {
+     "w": "prisoner",
+     "start": 14.572,
+     "end": 15.016
+    },
+    {
+     "w": "on",
+     "start": 15.016,
+     "end": 15.193
+    },
+    {
+     "w": "work",
+     "start": 15.193,
+     "end": 15.459
+    },
+    {
+     "w": "release.",
+     "start": 15.459,
+     "end": 16.035
+    }
+   ]
+  },
+  {
+   "id": "sweep",
+   "text": "He swerves onto the field and sweeps a perfect spot for the kicker.",
+   "start": 16.255,
+   "end": 19.459,
+   "words": [
+    {
+     "w": "He",
+     "start": 16.255,
+     "end": 16.408
+    },
+    {
+     "w": "swerves",
+     "start": 16.408,
+     "end": 16.751
+    },
+    {
+     "w": "onto",
+     "start": 16.751,
+     "end": 16.98
+    },
+    {
+     "w": "the",
+     "start": 16.98,
+     "end": 17.17
+    },
+    {
+     "w": "field",
+     "start": 17.17,
+     "end": 17.437
+    },
+    {
+     "w": "and",
+     "start": 17.437,
+     "end": 17.628
+    },
+    {
+     "w": "sweeps",
+     "start": 17.628,
+     "end": 17.933
+    },
+    {
+     "w": "a",
+     "start": 17.933,
+     "end": 18.048
+    },
+    {
+     "w": "perfect",
+     "start": 18.048,
+     "end": 18.391
+    },
+    {
+     "w": "spot",
+     "start": 18.391,
+     "end": 18.62
+    },
+    {
+     "w": "for",
+     "start": 18.62,
+     "end": 18.811
+    },
+    {
+     "w": "the",
+     "start": 18.811,
+     "end": 19.002
+    },
+    {
+     "w": "kicker.",
+     "start": 19.002,
+     "end": 19.459
+    }
+   ]
+  },
+  {
+   "id": "kick",
+   "text": "33 yards. Good. Patriots win, 3 to 0.",
+   "start": 19.679,
+   "end": 22.802,
+   "words": [
+    {
+     "w": "33",
+     "start": 19.679,
+     "end": 19.895
+    },
+    {
+     "w": "yards.",
+     "start": 19.895,
+     "end": 20.487
+    },
+    {
+     "w": "Good.",
+     "start": 20.487,
+     "end": 21.025
+    },
+    {
+     "w": "Patriots",
+     "start": 21.025,
+     "end": 21.564
+    },
+    {
+     "w": "win,",
+     "start": 21.564,
+     "end": 22.049
+    },
+    {
+     "w": "3",
+     "start": 22.049,
+     "end": 22.21
+    },
+    {
+     "w": "to",
+     "start": 22.21,
+     "end": 22.425
+    },
+    {
+     "w": "0.",
+     "start": 22.425,
+     "end": 22.802
+    }
+   ]
+  },
+  {
+   "id": "shula",
+   "text": "The Dolphins were furious. They lost to a tractor.",
+   "start": 23.022,
+   "end": 25.333,
+   "words": [
+    {
+     "w": "The",
+     "start": 23.022,
+     "end": 23.197
+    },
+    {
+     "w": "Dolphins",
+     "start": 23.197,
+     "end": 23.547
+    },
+    {
+     "w": "were",
+     "start": 23.547,
+     "end": 23.757
+    },
+    {
+     "w": "furious.",
+     "start": 23.757,
+     "end": 24.213
+    },
+    {
+     "w": "They",
+     "start": 24.213,
+     "end": 24.423
+    },
+    {
+     "w": "lost",
+     "start": 24.423,
+     "end": 24.633
+    },
+    {
+     "w": "to",
+     "start": 24.633,
+     "end": 24.773
+    },
+    {
+     "w": "a",
+     "start": 24.773,
+     "end": 24.878
+    },
+    {
+     "w": "tractor.",
+     "start": 24.878,
+     "end": 25.333
+    }
+   ]
+  },
+  {
+   "id": "ban",
+   "text": "So the NFL made a rule: no snowplows during the game.",
+   "start": 25.553,
+   "end": 28.548,
+   "words": [
+    {
+     "w": "So",
+     "start": 25.553,
+     "end": 25.721
+    },
+    {
+     "w": "the",
+     "start": 25.721,
+     "end": 25.932
+    },
+    {
+     "w": "NFL",
+     "start": 25.932,
+     "end": 26.143
+    },
+    {
+     "w": "made",
+     "start": 26.143,
+     "end": 26.397
+    },
+    {
+     "w": "a",
+     "start": 26.397,
+     "end": 26.523
+    },
+    {
+     "w": "rule:",
+     "start": 26.523,
+     "end": 26.945
+    },
+    {
+     "w": "no",
+     "start": 26.945,
+     "end": 27.114
+    },
+    {
+     "w": "snowplows",
+     "start": 27.114,
+     "end": 27.578
+    },
+    {
+     "w": "during",
+     "start": 27.578,
+     "end": 27.915
+    },
+    {
+     "w": "the",
+     "start": 27.915,
+     "end": 28.126
+    },
+    {
+     "w": "game.",
+     "start": 28.126,
+     "end": 28.548
+    }
+   ]
+  },
+  {
+   "id": "loop",
+   "text": "Now you know...",
+   "start": 28.768,
+   "end": 29.395,
+   "words": [
+    {
+     "w": "Now",
+     "start": 28.768,
+     "end": 28.925
+    },
+    {
+     "w": "you",
+     "start": 28.925,
+     "end": 29.082
+    },
+    {
+     "w": "know...",
+     "start": 29.082,
+     "end": 29.395
+    }
+   ]
+  }
+ ]
+}

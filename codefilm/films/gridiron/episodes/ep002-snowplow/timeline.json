@@ -1,0 +1,557 @@
+{
+ "width": 1080,
+ "height": 1920,
+ "fps": 30,
+ "duration": 29.84,
+ "mood": "mystery",
+ "shots": [
+  {
+   "line": "hook",
+   "start": 0,
+   "end": 2.08,
+   "scene": {
+    "type": "object",
+    "icon": "tractor",
+    "label": "SNOWPLOW",
+    "snow": true
+   }
+  },
+  {
+   "line": "when",
+   "start": 2.08,
+   "end": 4.776,
+   "scene": {
+    "type": "scoreboard",
+    "date": "DEC 12, 1982",
+    "teams": [
+     {
+      "abbr": "MIA",
+      "name": "Dolphins",
+      "score": 0,
+      "color": "#008e97"
+     },
+     {
+      "abbr": "NE",
+      "name": "Patriots",
+      "score": 0,
+      "color": "#c8102e"
+     }
+    ],
+    "snow": true
+   }
+  },
+  {
+   "line": "when",
+   "start": 4.776,
+   "end": 6.084,
+   "scene": {
+    "type": "object",
+    "icon": "ball",
+    "label": "BLIZZARD",
+    "sub": "Foxborough, Massachusetts",
+    "snow": true
+   }
+  },
+  {
+   "line": "zero",
+   "start": 6.084,
+   "end": 8.371,
+   "scene": {
+    "type": "bignum",
+    "value": "0-0",
+    "label": "SCORE",
+    "sub": "the field is frozen",
+    "icon": "ball"
+   }
+  },
+  {
+   "line": "clock",
+   "start": 8.371,
+   "end": 11.853,
+   "scene": {
+    "type": "object",
+    "icon": "clock",
+    "label": "4:45 LEFT",
+    "sub": "4th quarter, still 0-0",
+    "snow": true
+   }
+  },
+  {
+   "line": "driver",
+   "start": 11.853,
+   "end": 14.379,
+   "scene": {
+    "type": "object",
+    "icon": "whistle",
+    "label": "THE COACH",
+    "sub": "waves at the sideline",
+    "snow": true
+   }
+  },
+  {
+   "line": "driver",
+   "start": 14.379,
+   "end": 16.195,
+   "scene": {
+    "type": "object",
+    "icon": "tractor",
+    "label": "MARK HENDERSON",
+    "sub": "prisoner on work release",
+    "snow": true
+   }
+  },
+  {
+   "line": "sweep",
+   "start": 16.195,
+   "end": 19.619,
+   "scene": {
+    "type": "play",
+    "kind": "run",
+    "td_at": 1.8,
+    "endzone": "#c8102e",
+    "snow": true
+   }
+  },
+  {
+   "line": "kick",
+   "start": 19.619,
+   "end": 20.965,
+   "scene": {
+    "type": "play",
+    "kind": "kick",
+    "td_at": 1.0,
+    "endzone": "#c8102e",
+    "snow": true
+   }
+  },
+  {
+   "line": "kick",
+   "start": 20.965,
+   "end": 22.962,
+   "scene": {
+    "type": "scoreboard",
+    "teams": [
+     {
+      "abbr": "MIA",
+      "name": "Dolphins",
+      "score": 0,
+      "color": "#008e97"
+     },
+     {
+      "abbr": "NE",
+      "name": "Patriots",
+      "score": 3,
+      "color": "#c8102e"
+     }
+    ],
+    "flip_at": 0.1,
+    "snow": true
+   }
+  },
+  {
+   "line": "shula",
+   "start": 22.962,
+   "end": 25.493,
+   "scene": {
+    "type": "versus",
+    "left": {
+     "icon": "helmet",
+     "label": "DOLPHINS",
+     "color": "#008e97"
+    },
+    "right": {
+     "icon": "tractor",
+     "label": "TRACTOR"
+    },
+    "winner": "right"
+   }
+  },
+  {
+   "line": "ban",
+   "start": 25.493,
+   "end": 28.708,
+   "scene": {
+    "type": "rule",
+    "title": "THE SNOWPLOW RULE",
+    "text": "No clearing snow from the field during the game.",
+    "stamp": "BANNED",
+    "stamp_at": 1.0
+   }
+  },
+  {
+   "line": "loop",
+   "start": 28.708,
+   "end": 29.84,
+   "scene": {
+    "type": "object",
+    "icon": "tractor",
+    "label": "SNOWPLOW",
+    "snow": true
+   }
+  }
+ ],
+ "captions": [
+  {
+   "text": "Why did the",
+   "start": 0.12,
+   "end": 0.795,
+   "line": "hook",
+   "hot": []
+  },
+  {
+   "text": "NFL ban",
+   "start": 0.795,
+   "end": 1.245,
+   "line": "hook",
+   "hot": []
+  },
+  {
+   "text": "snowplows?",
+   "start": 1.245,
+   "end": 2.12,
+   "line": "hook",
+   "hot": [
+    "snowplows?"
+   ]
+  },
+  {
+   "text": "December 1982.",
+   "start": 2.14,
+   "end": 3.176,
+   "line": "when",
+   "hot": [
+    "1982."
+   ]
+  },
+  {
+   "text": "Patriots versus",
+   "start": 3.176,
+   "end": 4.11,
+   "line": "when",
+   "hot": []
+  },
+  {
+   "text": "Dolphins,",
+   "start": 4.11,
+   "end": 4.836,
+   "line": "when",
+   "hot": []
+  },
+  {
+   "text": "in a blizzard.",
+   "start": 4.836,
+   "end": 6.124,
+   "line": "when",
+   "hot": [
+    "blizzard."
+   ]
+  },
+  {
+   "text": "Nobody can",
+   "start": 6.144,
+   "end": 6.769,
+   "line": "zero",
+   "hot": [
+    "Nobody"
+   ]
+  },
+  {
+   "text": "score.",
+   "start": 6.769,
+   "end": 7.298,
+   "line": "zero",
+   "hot": []
+  },
+  {
+   "text": "It's",
+   "start": 7.298,
+   "end": 7.538,
+   "line": "zero",
+   "hot": []
+  },
+  {
+   "text": "0 to 0.",
+   "start": 7.538,
+   "end": 8.411,
+   "line": "zero",
+   "hot": [
+    "0",
+    "0."
+   ]
+  },
+  {
+   "text": "4:45 left.",
+   "start": 8.431,
+   "end": 9.184,
+   "line": "clock",
+   "hot": [
+    "4:45"
+   ]
+  },
+  {
+   "text": "The Patriots",
+   "start": 9.184,
+   "end": 9.937,
+   "line": "clock",
+   "hot": []
+  },
+  {
+   "text": "line up for",
+   "start": 9.937,
+   "end": 10.69,
+   "line": "clock",
+   "hot": []
+  },
+  {
+   "text": "a field goal.",
+   "start": 10.69,
+   "end": 11.893,
+   "line": "clock",
+   "hot": [
+    "field",
+    "goal."
+   ]
+  },
+  {
+   "text": "So their coach",
+   "start": 11.913,
+   "end": 12.711,
+   "line": "driver",
+   "hot": []
+  },
+  {
+   "text": "waves out the",
+   "start": 12.711,
+   "end": 13.464,
+   "line": "driver",
+   "hot": []
+  },
+  {
+   "text": "snowplow",
+   "start": 13.464,
+   "end": 13.908,
+   "line": "driver",
+   "hot": [
+    "snowplow"
+   ]
+  },
+  {
+   "text": "driver.",
+   "start": 13.908,
+   "end": 14.439,
+   "line": "driver",
+   "hot": []
+  },
+  {
+   "text": "A prisoner on",
+   "start": 14.439,
+   "end": 15.193,
+   "line": "driver",
+   "hot": [
+    "prisoner"
+   ]
+  },
+  {
+   "text": "work release.",
+   "start": 15.193,
+   "end": 16.235,
+   "line": "driver",
+   "hot": []
+  },
+  {
+   "text": "He swerves onto",
+   "start": 16.255,
+   "end": 16.98,
+   "line": "sweep",
+   "hot": []
+  },
+  {
+   "text": "the field and",
+   "start": 16.98,
+   "end": 17.628,
+   "line": "sweep",
+   "hot": []
+  },
+  {
+   "text": "sweeps a",
+   "start": 17.628,
+   "end": 18.048,
+   "line": "sweep",
+   "hot": []
+  },
+  {
+   "text": "perfect spot",
+   "start": 18.048,
+   "end": 18.62,
+   "line": "sweep",
+   "hot": [
+    "perfect",
+    "spot"
+   ]
+  },
+  {
+   "text": "for the kicker.",
+   "start": 18.62,
+   "end": 19.659,
+   "line": "sweep",
+   "hot": []
+  },
+  {
+   "text": "33 yards.",
+   "start": 19.679,
+   "end": 20.487,
+   "line": "kick",
+   "hot": [
+    "33"
+   ]
+  },
+  {
+   "text": "Good.",
+   "start": 20.487,
+   "end": 21.025,
+   "line": "kick",
+   "hot": [
+    "Good."
+   ]
+  },
+  {
+   "text": "Patriots win,",
+   "start": 21.025,
+   "end": 22.049,
+   "line": "kick",
+   "hot": [
+    "win,"
+   ]
+  },
+  {
+   "text": "3 to 0.",
+   "start": 22.049,
+   "end": 23.002,
+   "line": "kick",
+   "hot": [
+    "3",
+    "0."
+   ]
+  },
+  {
+   "text": "The Dolphins",
+   "start": 23.022,
+   "end": 23.547,
+   "line": "shula",
+   "hot": []
+  },
+  {
+   "text": "were furious.",
+   "start": 23.547,
+   "end": 24.213,
+   "line": "shula",
+   "hot": [
+    "furious."
+   ]
+  },
+  {
+   "text": "They lost to",
+   "start": 24.213,
+   "end": 24.773,
+   "line": "shula",
+   "hot": []
+  },
+  {
+   "text": "a tractor.",
+   "start": 24.773,
+   "end": 25.533,
+   "line": "shula",
+   "hot": [
+    "tractor."
+   ]
+  },
+  {
+   "text": "So the NFL",
+   "start": 25.553,
+   "end": 26.143,
+   "line": "ban",
+   "hot": []
+  },
+  {
+   "text": "made a rule:",
+   "start": 26.143,
+   "end": 26.945,
+   "line": "ban",
+   "hot": [
+    "rule:"
+   ]
+  },
+  {
+   "text": "no snowplows",
+   "start": 26.945,
+   "end": 27.578,
+   "line": "ban",
+   "hot": []
+  },
+  {
+   "text": "during the",
+   "start": 27.578,
+   "end": 28.126,
+   "line": "ban",
+   "hot": []
+  },
+  {
+   "text": "game.",
+   "start": 28.126,
+   "end": 28.748,
+   "line": "ban",
+   "hot": []
+  },
+  {
+   "text": "Now you know...",
+   "start": 28.768,
+   "end": 29.595,
+   "line": "loop",
+   "hot": []
+  }
+ ],
+ "fx": [
+  {
+   "type": "stamp",
+   "word": "ban",
+   "text": "BANNED",
+   "y": 560,
+   "dur": 1.4,
+   "at": 1.02
+  },
+  {
+   "type": "flash",
+   "word": "score.",
+   "at": 6.769
+  },
+  {
+   "type": "shake",
+   "word": "prisoner",
+   "at": 14.572
+  },
+  {
+   "type": "touchdown",
+   "word": "Good.",
+   "text": "GOOD!",
+   "y": 1345,
+   "at": 20.487
+  },
+  {
+   "type": "flash",
+   "word": "tractor.",
+   "at": 24.878
+  }
+ ],
+ "sfx": [
+  {
+   "type": "whistle",
+   "word": "Patriots",
+   "at": 3.176
+  },
+  {
+   "type": "scratch",
+   "word": "swerves",
+   "at": 16.408
+  }
+ ]
+}

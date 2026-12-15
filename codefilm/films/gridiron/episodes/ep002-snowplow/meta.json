@@ -1,0 +1,14 @@
+{
+ "title": "Why did the NFL ban snowplows?",
+ "description": "December 1982, Patriots vs Dolphins in a snowstorm, 0-0 with 4:45 left. The Patriots waved out their snowplow driver, a prisoner on work release, to sweep a spot for the kicker. The kick was good, the Patriots won 3-0, and the NFL banned it.\n\nWas it genius or cheating?\n\nNew weird football story every day: subscribe to Gridiron Oddities.\n\n#shorts #nfl #football #nflhistory #patriots",
+ "tags": ["nfl", "football", "nfl history", "snowplow game", "patriots", "dolphins", "banned", "nfl rules", "snow game", "shorts"],
+ "categoryId": "17",
+ "first_comment": "Fun fact: that exact tractor is now on display in the Patriots' Hall of Fame museum.",
+ "topic_formula": "banned-for-the-stupidest-reason",
+ "hook": "why did the NFL ban snowplows",
+ "experiment": {"id": "E1", "arm": "question"},
+ "hook_form": "question",
+ "source_type": "evergreen",
+ "ending": "loop",
+ "lesson_applied": "E1 question arm (fewest episodes); EP1 too young for data, so fix from its script: no line over ~4 s without a picture change (EP1 line 2 ran 5 s), seasonal snow topic for December."
+}

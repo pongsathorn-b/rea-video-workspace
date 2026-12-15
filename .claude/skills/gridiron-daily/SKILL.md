@@ -21,6 +21,11 @@ If the connection is missing or not ACTIVE (list it with `'{"toolkits":[{"name":
 string means "add" and creates a new pending link), make the episode anyway and give the owner a fresh link (`"action":"add"`).
 Keep YouTube API calls few (one stats batch a day, no repeated reads): an upload costs ~1600 of the app's 10,000 daily units.
 
+Check push access before any other work: `git push --dry-run origin HEAD:claude/vibrant-thompson-x11kww`. The repo is this channel's
+memory: a run that uploads but cannot push makes the next run blind (it may repeat a topic). If push is refused, tell the owner in your
+first line that the repository must be added to the scheduled task's sources, do the episode anyway, and end your reply with the commit
+as a patch (`git format-patch -1 --stdout -- . ':(exclude)*timeline.json' ':(exclude)*voice_timing.json'`) so it can be saved later.
+
 ## 0b. Backlog first
 
 If `gridiron/episodes.json` has an episode with status "rendered" and no `episodes/<ep>/upload.json` (made while YouTube was not connected),

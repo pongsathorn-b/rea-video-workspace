@@ -13,7 +13,15 @@ when evidence changes it; move dead rules to the bottom with the reason.
 
 ## From our own data
 
-(none yet: EP1 published 2026-12-15; first comparable scores need 3 episodes at 72 h, so around 2026-12-20)
+(no scores yet: first comparable scores need 3 episodes at 72 h, around 2026-12-20)
+
+Observations (not rules):
+- 2026-12-15: EP1 (stickum, claim hook) had 148 views at 0.3 h, before Analytics exists (avg %, retention lag 1-2 days). Nothing to conclude.
+- 2026-12-15: EP1's line 2 ran ~5 s on one long sentence (name + team + "Stickum"); EP2 keeps every line <= ~4 s with a picture change
+  inside long lines. Check EP1's retention curve at 3 days: if line 2 is its worst line, make this a rule.
+- EP1 and EP2 went up 26 min apart on the same day (EP1 at setup, EP2 the first daily run). Their early views may cannibalise each other;
+  from now on one upload per calendar day, and compare them only at the same age.
+- Engine: added `tractor` icon, `snow: true` on object/play/scoreboard, `icon` on versus cards (ep002).
 
 ## Rejected
 

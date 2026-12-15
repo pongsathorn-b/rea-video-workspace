@@ -1,0 +1,258 @@
+{
+ "title": "Why did the NFL ban snowplows?",
+ "mood": "mystery",
+ "length_scale": 0.86,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Why did the NFL ban snowplows?",
+   "scene": {
+    "type": "object",
+    "icon": "tractor",
+    "label": "SNOWPLOW",
+    "snow": true
+   },
+   "fx": [
+    {
+     "type": "stamp",
+     "word": "ban",
+     "text": "BANNED",
+     "y": 560,
+     "dur": 1.4
+    }
+   ],
+   "hot": [
+    "snowplows?"
+   ]
+  },
+  {
+   "id": "when",
+   "text": "December 1982. Patriots versus Dolphins, in a blizzard.",
+   "sfx": [
+    {
+     "type": "whistle",
+     "word": "Patriots"
+    }
+   ],
+   "hot": [
+    "blizzard."
+   ],
+   "scenes": [
+    {
+     "type": "scoreboard",
+     "date": "DEC 12, 1982",
+     "teams": [
+      {
+       "abbr": "MIA",
+       "name": "Dolphins",
+       "score": 0,
+       "color": "#008e97"
+      },
+      {
+       "abbr": "NE",
+       "name": "Patriots",
+       "score": 0,
+       "color": "#c8102e"
+      }
+     ],
+     "snow": true
+    },
+    {
+     "type": "object",
+     "icon": "ball",
+     "label": "BLIZZARD",
+     "sub": "Foxborough, Massachusetts",
+     "from": "in",
+     "snow": true
+    }
+   ]
+  },
+  {
+   "id": "zero",
+   "text": "Nobody can score. It's 0 to 0.",
+   "say": "Nobody can score. It's zero to zero.",
+   "scene": {
+    "type": "bignum",
+    "value": "0-0",
+    "label": "SCORE",
+    "sub": "the field is frozen",
+    "icon": "ball"
+   },
+   "fx": [
+    {
+     "type": "flash",
+     "word": "score."
+    }
+   ],
+   "hot": [
+    "Nobody"
+   ]
+  },
+  {
+   "id": "clock",
+   "text": "4:45 left. The Patriots line up for a field goal.",
+   "say": "Four forty-five left. The Patriots line up for a field goal.",
+   "scene": {
+    "type": "object",
+    "icon": "clock",
+    "label": "4:45 LEFT",
+    "sub": "4th quarter, still 0-0",
+    "snow": true
+   },
+   "hot": [
+    "field",
+    "goal."
+   ]
+  },
+  {
+   "id": "driver",
+   "text": "So their coach waves out the snowplow driver. A prisoner on work release.",
+   "scenes": [
+    {
+     "type": "object",
+     "icon": "whistle",
+     "label": "THE COACH",
+     "sub": "waves at the sideline",
+     "snow": true
+    },
+    {
+     "type": "object",
+     "icon": "tractor",
+     "label": "MARK HENDERSON",
+     "sub": "prisoner on work release",
+     "from": "A",
+     "snow": true
+    }
+   ],
+   "fx": [
+    {
+     "type": "shake",
+     "word": "prisoner"
+    }
+   ],
+   "hot": [
+    "prisoner",
+    "snowplow"
+   ]
+  },
+  {
+   "id": "sweep",
+   "text": "He swerves onto the field and sweeps a perfect spot for the kicker.",
+   "scene": {
+    "type": "play",
+    "kind": "run",
+    "td_at": 1.8,
+    "endzone": "#c8102e",
+    "snow": true
+   },
+   "sfx": [
+    {
+     "type": "scratch",
+     "word": "swerves"
+    }
+   ],
+   "hot": [
+    "perfect",
+    "spot"
+   ]
+  },
+  {
+   "id": "kick",
+   "text": "33 yards. Good. Patriots win, 3 to 0.",
+   "say": "Thirty-three yards. Good. Patriots win, three to nothing.",
+   "scenes": [
+    {
+     "type": "play",
+     "kind": "kick",
+     "td_at": 1.0,
+     "endzone": "#c8102e",
+     "snow": true
+    },
+    {
+     "type": "scoreboard",
+     "teams": [
+      {
+       "abbr": "MIA",
+       "name": "Dolphins",
+       "score": 0,
+       "color": "#008e97"
+      },
+      {
+       "abbr": "NE",
+       "name": "Patriots",
+       "score": 3,
+       "color": "#c8102e"
+      }
+     ],
+     "flip_at": 0.1,
+     "from": "Patriots",
+     "snow": true
+    }
+   ],
+   "fx": [
+    {
+     "type": "touchdown",
+     "word": "Good.",
+     "text": "GOOD!",
+     "y": 1345
+    }
+   ],
+   "hot": [
+    "Good.",
+    "win,"
+   ]
+  },
+  {
+   "id": "shula",
+   "text": "The Dolphins were furious. They lost to a tractor.",
+   "scene": {
+    "type": "versus",
+    "left": {
+     "icon": "helmet",
+     "label": "DOLPHINS",
+     "color": "#008e97"
+    },
+    "right": {
+     "icon": "tractor",
+     "label": "TRACTOR"
+    },
+    "winner": "right"
+   },
+   "fx": [
+    {
+     "type": "flash",
+     "word": "tractor."
+    }
+   ],
+   "hot": [
+    "furious.",
+    "tractor."
+   ]
+  },
+  {
+   "id": "ban",
+   "text": "So the NFL made a rule: no snowplows during the game.",
+   "scene": {
+    "type": "rule",
+    "title": "THE SNOWPLOW RULE",
+    "text": "No clearing snow from the field during the game.",
+    "stamp": "BANNED",
+    "stamp_at": 1.0
+   },
+   "hot": [
+    "rule:"
+   ]
+  },
+  {
+   "id": "loop",
+   "text": "Now you know...",
+   "scene": {
+    "type": "object",
+    "icon": "tractor",
+    "label": "SNOWPLOW",
+    "snow": true
+   },
+   "gap_after": 0.0
+  }
+ ]
+}

@@ -48,6 +48,11 @@
     jar: (c = '#c98a1a') => g({}, rect(-150, -150, 300, 330, { rx: 40, fill: c, stroke: '#111', strokeWidth: 10 }), rect(-170, -210, 340, 80, { rx: 18, fill: '#2b2b2b', stroke: '#111', strokeWidth: 10 }),
       rect(-120, -60, 240, 140, { rx: 12, fill: '#f6efdc' }), path('M-150 -130 Q-120 -60 -150 0 M150 -130 Q170 -40 150 40', { stroke: '#7a4a08', strokeWidth: 14, fill: 'none', strokeLinecap: 'round' }),
       path('M-60 -140 Q-50 -80 -70 -40 Q-60 -20 -50 -40', { stroke: '#e0a826', strokeWidth: 18, fill: 'none', strokeLinecap: 'round' })),
+    tractor: (c = '#2f7d32') => g({}, rect(-250, 60, 120, 90, { rx: 10, fill: '#e8e8e8', stroke: '#111', strokeWidth: 8 }),
+      ...[-235, -205, -175, -145].map((x) => line(x, 70, x, 140, { stroke: '#888', strokeWidth: 6 })),
+      rect(-130, -20, 260, 110, { rx: 16, fill: c, stroke: '#111', strokeWidth: 10 }), rect(40, -170, 150, 160, { rx: 12, fill: c, stroke: '#111', strokeWidth: 10 }),
+      rect(62, -150, 106, 80, { rx: 8, fill: '#9fd0ff' }), rect(-110, -60, 26, 50, { fill: '#333' }),
+      circle(130, 110, 90, { fill: '#1a1a1a' }), circle(130, 110, 38, { fill: '#ffd400' }), circle(-70, 130, 60, { fill: '#1a1a1a' }), circle(-70, 130, 24, { fill: '#ffd400' })),
     tv: () => g({}, rect(-230, -170, 460, 340, { rx: 30, fill: 'url(#wood)', stroke: '#24140a', strokeWidth: 8 }), rect(-200, -140, 320, 280, { rx: 30, fill: '#9fc4ff' }),
       circle(165, -80, 22, { fill: '#c9b48a' }), circle(165, 0, 22, { fill: '#c9b48a' })),
   };
@@ -101,6 +106,10 @@
     return g({}, armsUp > 0.02 ? arm(-1) + arm(1) : '', ellipse(540, 1560, 120, 140, { fill: '#0c0806' }), rect(250, 1640, 580, 330, { rx: 90, fill: '#140d09' }));
   }
 
+  const snowFx = (t, n = 70) => { const r = rng(42); let o = '';
+    for (let i = 0; i < n; i++) { const x0 = r() * W, sp = 80 + r() * 140, rad = 4 + r() * 9, ph = r() * 2000;
+      const y = ((ph + t * sp) % (H + 40)) - 20, x = (x0 + Math.sin(t * 1.5 + i) * 30 + W) % W; o += circle(x, y, rad, { fill: '#fff', opacity: 0.75 }); }
+    return o; };
   const SCENES = {
     // {screen: game|static|movie|text, text, bug, arms_at (s into line), zoom}
     tv(t, S) {
@@ -123,7 +132,7 @@
       const clock = sp.clock ? g({ transform: T(CX, 1180) }, rect(-250, -40, 500, 190, { rx: 26, fill: '#120d0d', stroke: '#ff3b30', strokeWidth: 6 }),
         txt(0, 30, esc(sp.period || ''), { fill: '#ccc', fontSize: 44, fontWeight: 500 }), txt(0, 125, esc(sp.clock), { fill: mix('#ffffff', '#ff3b30', 0.5 + 0.5 * Math.sin(t * 9)), fontSize: 110 })) : '';
       return g({}, GX.fieldBg(t), sp.date ? g({ transform: T(CX, 300, inK) }, rect(-230, -60, 460, 100, { rx: 50, fill: '#ffd400' }), txt(0, 14, esc(sp.date), { fill: '#111', fontSize: 52 })) : '',
-        g({ transform: T(0, lerp(500, 0, inK)), opacity: inK }, ...teams.map((tm, i) => row(420 + i * 220, tm, i))), clock);
+        g({ transform: T(0, lerp(500, 0, inK)), opacity: inK }, ...teams.map((tm, i) => row(420 + i * 220, tm, i))), clock, sp.snow ? snowFx(t) : '');
     },
     // {value:"$500,000", label:"FINE", sub:"for wearing the wrong socks", color, icon}
     bignum(t, S) {
@@ -156,7 +165,8 @@
       return g({}, GX.studioBg(t), GX.rays(t, CX, 640, sp.ray || '#ffd400', 0.12), ellipse(CX, 900, 300, 40, { fill: '#000', opacity: 0.4 }),
         g({ transform: `translate(${CX} ${640 + bob}) rotate(${rot}) scale(${1.25 * inK})` }, ic(sp.color, sp.number)),
         sp.label ? pill(CX, 300, sp.label) : '',
-        sp.sub ? wrap(sp.sub, 24).map((l, i) => txt(CX, 1180 + i * 60, esc(l), { fill: '#fff', fontSize: 50, fontWeight: 500 })).join('') : '');
+        sp.sub ? wrap(sp.sub, 24).map((l, i) => txt(CX, 1180 + i * 60, esc(l), { fill: '#fff', fontSize: 50, fontWeight: 500 })).join('') : '',
+        sp.snow ? snowFx(t) : '');
     },
     // telestrator play {kind: pass|run|kick, td: true, offense:'#c9ccd2', defense:'#0f3d26', score:{home,away}}
     play(t, S) {
@@ -179,7 +189,7 @@
           if (bk < 1) { const bx = lerp(sx, 760, bk), by = lerp(sy, 10 * Y, bk) - Math.sin(Math.PI * bk) * 140; pl += ellipse(bx, by, 16, 26, { fill: '#7a3e17', stroke: '#fff', strokeWidth: 3 }); } } }
       const camY = key(u, [[0, 30 * Y], [tdAt, 16 * Y, 'inOutCubic']]);
       const sc = sp.score ? GX.bug({ home: sp.score.home, away: sp.score.away, period: sp.score.period, clock: sp.score.clock }, 260) : '';
-      return g({}, g({ transform: T(0, 760 - camY) }, f, pl), sc);
+      return g({}, g({ transform: T(0, 760 - camY) }, f, pl), sc, sp.snow ? snowFx(t) : '');
     },
     // {asset, in, speed, zoom:[a,b], focus, bug}
     footage(t, S) {
@@ -219,6 +229,7 @@
       const card = (x, o, win) => g({ transform: T(x, 640, k * (1 + 0.08 * (win ? wk : 0))), opacity: win === false ? 1 - 0.55 * wk : 1 },
         rect(-185, -260, 370, 520, { rx: 30, fill: o.color || '#1f6b45', stroke: win ? '#ffd400' : '#fff', strokeWidth: win ? 12 * wk + 4 : 4 }),
         ...wrap(o.label || '', 10).map((l, i) => txt(0, -150 + i * 60, esc(l), { fill: '#fff', fontSize: 52 })),
+        o.icon && ICON[o.icon] ? g({ transform: T(0, 70, 0.62) }, ICON[o.icon](o.icon_color)) : '',
         txt(0, 120, esc(o.value || ''), { fill: '#ffd400', fontSize: Math.min(110, 600 / Math.max(1, String(o.value || '').length)) }));
       const w = sp.winner;
       return g({}, GX.studioBg(t), card(285, L, w ? w === 'left' : undefined), card(695, R, w ? w === 'right' : undefined),

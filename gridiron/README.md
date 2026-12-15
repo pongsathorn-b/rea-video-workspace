@@ -43,6 +43,22 @@
 4. เขียนสคริปต์ → `build.sh` (เสียง → timeline → ดนตรี/SFX → ภาพนิ่งตรวจ → เรนเดอร์ → QA)
 5. อัปโหลดผ่าน Composio (สาธารณะ) + คอมเมนต์แรก → บันทึก + commit
 
+## คิว + ระบบสำรอง (ช่องไม่หยุดแม้ไม่มี Claude)
+
+ทุกคลิปเข้าคิวก่อน (`scripts/gridiron/publish_next.py`: `add` / `status` / `publish`) แล้วขึ้นวันละ 1 คลิป (ห่างกันอย่างน้อย 20 ชม.)
+
+| ใคร | เวลา (ไทย) | ทำอะไร |
+|---|---|---|
+| Claude (scheduled task) | 00:17 | ดูสถิติ → ทำคลิปคุณภาพสูงสุด → เข้าคิว → ปล่อยคลิปเก่าสุดในคิว; คิวเหลือ < 3 ทำเพิ่มอีก 1 |
+| GitHub Actions `gridiron.yml` (ฟรี ไม่ใช้ Claude) | 02:47 | ถ้าวันนี้ยังไม่มีคลิปขึ้น → ปล่อยคลิปถัดไปในคิว; ถ้าคิวว่าง → **Gemini** ทำคลิปเอง (`scripts/gridiron/gemini_episode.py`) แล้วปล่อย |
+
+Gemini ทำคลิปตามขั้นตอนเดียวกับ Claude: หาข้อมูลจาก Wikipedia + แหล่งอ้างอิง → เขียนสคริปต์ (ทุกข้อเท็จจริงต้องมีประโยคอ้างอิงที่อยู่ในแหล่งจริง
+ไม่งั้นเขียนใหม่) → เลือกภาพจริงด้วยการดูภาพ → ตรวจภาพกับเนื้อหา (fit sheet) → QA เดียวกัน. คลิปของ Gemini บันทึก `made_by: gemini`
+ใน ledger และ Claude เทียบผลกับคลิปของตัวเองเพื่อแก้ prompt.
+
+ข้อจำกัดของ Gemini key ฟรี: ใช้ Google Search ไม่ได้ (ตอบ 429) จึงทำได้เฉพาะเรื่องจากคลังหัวข้อ ไม่ทันข่าว; รุ่น Pro ใช้ไม่ได้ ใช้รุ่น Flash
+(บางช่วงตอบ 503 คนใช้เยอะ โค้ดรอแล้วลองใหม่เอง). เปิด billing ใน Google AI Studio ถ้าอยากให้ Gemini ทำข่าวสดได้.
+
 ## สถานะช่อง (15 ธ.ค. 2026)
 
 - เชื่อม Composio แล้ว (บัญชี `youtube_uvular-corey` ชื่อเล่น `gridiron-oddities`, ช่อง UC9JM7JmJW8bsUv80xTBmUPA)
@@ -72,3 +88,10 @@
 - ~~Wikimedia token~~ เสร็จแล้ว 15 ธ.ค. 2026 (ถ้าวันหนึ่ง Commons ตอบ 401: token หมดอายุ/ถูกยกเลิก ให้สร้างใหม่ที่
   https://meta.wikimedia.org/wiki/Special:OAuthConsumerRegistration/propose/oauth2 แล้วแก้ใน Network secrets ของ environment)
 - ~~`*.archive.org`~~ เพิ่มแล้ว 16 ธ.ค. 2026
+- **เปิดระบบสำรอง (GitHub Actions)** ทำครั้งเดียว:
+  1. GitHub → repo → Settings → Secrets and variables → Actions → New repository secret ใส่ 3 ตัว:
+     `GEMINI_API_KEY` (คีย์ใหม่จาก https://aistudio.google.com/apikey ), `COMPOSIO_API_KEY` (คีย์ใหม่จาก Composio dashboard; ตัวเก่าเคยวางในแชต ควรสร้างใหม่),
+     `WIKIMEDIA_TOKEN` (ตัวเดียวกับที่ใส่ใน environment, ไม่ใส่ก็ได้)
+  2. ไฟล์ `.github/workflows/gridiron.yml` ต้องอยู่บน branch `main` ด้วย (GitHub รัน schedule จาก main เท่านั้น):
+     merge PR ที่ Claude เปิดไว้ หรือคัดลอกไฟล์นี้ไปไว้บน main; ตัว workflow จะ checkout branch ของช่องเอง
+  3. ทดสอบ: Actions → gridiron → Run workflow (`make=1`, `publish=0` = ให้ Gemini ทำคลิปเข้าคิวโดยไม่อัปโหลด)

@@ -134,11 +134,18 @@ Like ep001: title <= 60 chars, curiosity + superlative, no hashtags in the title
 credits from `credits.txt` if any, `#shorts #nfl #football` + 1-2 tags; tags list; categoryId "17"; `first_comment` = an extra true fact;
 `topic_formula`; `hook`; plus the step-4 fields (experiment, hook_form, source_type, ending, lesson_applied).
 
-## 7. Publish
+## 7. Queue + publish
 
-`python3 scripts/gridiron/upload.py <ep>` (public). It writes `episodes/<ep>/upload.json`. If it fails (exit 2 = quota error: wait 5 min), retry up to 3 times; if it still fails,
-keep the episode as "rendered" and report the error to the owner in one line. Never upload the same episode twice (upload.json exists = done).
-Upload status is public; every video must stay `selfDeclaredMadeForKids: false` (stats.py reports it).
+Episodes go through a queue so the channel keeps posting when no Claude session runs (GitHub Actions `gridiron.yml`, 19:47 UTC daily,
+publishes the next queued episode and, if the queue is empty, has Gemini make one: `scripts/gridiron/gemini_episode.py`).
+1. `python3 scripts/gridiron/publish_next.py add <ep> --by claude` (checks script/meta/sources and a current media review; ledger status "queued").
+2. `python3 scripts/gridiron/publish_next.py publish`: builds and uploads the oldest queued episode unless something was uploaded in the last
+   20 h (exit 10 = skipped, fine; 11 = queue empty; 1 = failed: report one line to the owner). It retries quota errors and writes upload.json
+   and the ledger. Never upload the same episode twice (upload.json exists = done). Every video stays `selfDeclaredMadeForKids: false`.
+3. Keep a buffer: if `publish_next.py status` shows fewer than 3 queued after publishing, make one more episode (steps 2-6) and `add` it
+   (at most 2 episodes per run). A Claude-made buffer means a lapse in Claude runs is covered by Claude-quality clips before Gemini takes over.
+4. Gemini episodes (`made_by: gemini` in the ledger) are a different maker: analyze.py reports `maker` as a feature. When you review the
+   numbers, compare them and fix the Gemini prompt (`gemini_episode.py` `write_episode`) where its clips do worse.
 
 ## 8. Log + commit
 

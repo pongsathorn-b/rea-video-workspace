@@ -50,3 +50,11 @@ Everything here comes from measured data; change it when our own numbers say oth
 stats.py (age-stamped views + Analytics + retention curve) -> analyze.py (insights.md: same-age scores, hook hold, worst line, features,
 experiments) -> learnings.md (Claude's rules with evidence) -> today's episode applies them and runs one experiment arm. Details in the
 gridiron-daily skill. Early on (few episodes, few views) trust avg view % and hook hold more than raw views.
+
+## Never miss a day (queue + backup maker)
+
+Consistency matters more than any single clip: the channel posts once a day from a queue (`scripts/gridiron/publish_next.py`).
+Claude's daily run makes the best clip and keeps a buffer of up to 3; GitHub Actions (`.github/workflows/gridiron.yml`) publishes
+when no Claude run did, and when the queue is empty Gemini makes an episode with the same rules, fact check (every fact quotes a
+fetched source) and picture review. Gemini clips are tagged `made_by: gemini`; compare them to Claude's in insights.md and fix
+the Gemini prompt where they lose. The free Gemini key has no Google Search, so Gemini only does evergreen topics, never news.

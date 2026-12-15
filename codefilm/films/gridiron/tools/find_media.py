@@ -115,6 +115,7 @@ def search_commons(q, n):
         lic = m.get('LicenseShortName', {}).get('value', '')
         if not lic_ok(lic) or (i.get('width') or 0) < 900: continue
         who = html.unescape(re.sub(r'<[^>]+>', '', m.get('Artist', {}).get('value', ''))).strip() or 'unknown'
+        who = re.sub(r'^(.+?)\s*\1$', r'\1', re.sub(r'\s+', ' ', who))  # "Unknown authorUnknown author" -> once
         desc = html.unescape(re.sub(r'<[^>]+>', ' ', m.get('ImageDescription', {}).get('value', ''))).strip()
         tags = [t for t in m.get('Categories', {}).get('value', '').split('|') if t]
         out.append({'provider': 'commons', 'title': p['title'][5:95], 'date': m.get('DateTimeOriginal', {}).get('value', '')[:10],

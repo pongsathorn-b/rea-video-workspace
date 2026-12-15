@@ -1,0 +1,105 @@
+# Gridiron Oddities (YouTube Shorts): publish one episode a day without depending on a Claude session.
+#
+#   daily 19:47 UTC (02:47 Bangkok)   read stats -> publish the next queued episode (if none was uploaded in the last 20 h)
+#                                     -> queue empty? Gemini makes one (gemini_episode.py) and it is published
+#   Actions tab -> gridiron -> Run workflow   the same by hand (make=1 forces a Gemini episode into the queue, publish=0 skips upload)
+#
+# Claude's daily session (17:17 UTC) fills the queue first; this job is the safety net and the publisher.
+# The channel's files live on the branch below, not on main: the job checks it out and commits the ledger back to it.
+# Secrets (Settings -> Secrets and variables -> Actions): COMPOSIO_API_KEY (YouTube via Composio), GEMINI_API_KEY,
+# WIKIMEDIA_TOKEN (optional: Commons/Wikipedia without rate limits).
+name: gridiron
+
+on:
+  schedule:
+    - cron: "47 19 * * *"
+  workflow_dispatch:
+    inputs:
+      make:
+        description: "1 = let Gemini make an episode even if the queue is not empty"
+        default: "0"
+      publish:
+        description: "0 = do not upload (test the maker only)"
+        default: "1"
+      topic:
+        description: "Optional topic for Gemini (id from gridiron/topics.json or free text)"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gridiron
+  cancel-in-progress: false
+
+env:
+  CHANNEL_BRANCH: claude/vibrant-thompson-x11kww
+  COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+  GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+  WIKIMEDIA_TOKEN: ${{ secrets.WIKIMEDIA_TOKEN }}
+  WORKERS: "4"
+
+jobs:
+  daily:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CHANNEL_BRANCH }}
+          fetch-depth: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install ffmpeg, Piper voice, render engine
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          pip install -q piper-tts scipy numpy pillow
+          bash scripts/gridiron/setup.sh
+          cd codefilm && npm ci --no-audit --no-fund && npx playwright install --with-deps chromium
+      - name: Stats and learnings
+        continue-on-error: true
+        run: |
+          python3 scripts/gridiron/stats.py
+          python3 scripts/gridiron/analyze.py
+      - name: Gemini makes an episode when the queue is empty
+        id: make
+        env:
+          TOPIC: ${{ inputs.topic }}
+          MAKE: ${{ inputs.make }}
+        run: |
+          python3 scripts/gridiron/publish_next.py status | tee status.log
+          if [ "$MAKE" = "1" ] || grep -q '^queue: 0' status.log; then
+            args=(); [ -n "$TOPIC" ] && args=(--topic "$TOPIC")
+            python3 -u scripts/gridiron/gemini_episode.py "${args[@]}" || echo "::warning::Gemini could not make an episode"
+          fi
+      - name: Publish the next queued episode
+        if: inputs.publish != '0'
+        run: |
+          set +e; python3 -u scripts/gridiron/publish_next.py publish; rc=$?; set -e
+          case $rc in 0) echo "published";; 10) echo "skipped: uploaded in the last 20 h";; 11) echo "::warning::queue empty, nothing published";; *) exit $rc;; esac
+      - name: Commit the ledger and episode files
+        if: always()
+        run: |
+          git config user.name "gridiron-bot"; git config user.email "gridiron-bot@users.noreply.github.com"
+          git add -A gridiron codefilm/films/gridiron/episodes
+          git diff --cached --quiet && exit 0
+          git commit -q -m "gridiron: daily run $(date -u +%F)"
+          for i in 1 2 3 4; do
+            git pull -q --rebase origin "$CHANNEL_BRANCH" && git push -q origin "HEAD:$CHANNEL_BRANCH" && exit 0
+            sleep $((i * 10))
+          done
+          exit 1
+      - name: Keep the episode files for a week
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gridiron-${{ github.run_id }}
+          path: |
+            codefilm/films/gridiron/episodes/*/out/*.jpg
+            codefilm/films/gridiron/episodes/*/gemini_log.txt
+          retention-days: 7
+          if-no-files-found: ignore

@@ -195,13 +195,13 @@
     footage(t, S) {
       const sp = S.spec, z = sp.zoom || [1, 1.06];
       if (!GX.has(sp.asset)) return SCENES[sp.fallback?.type || 'object'](t, { ...S, spec: sp.fallback || { icon: 'ball', label: sp.label || '' } });
-      return g({}, GX.footage(sp.asset, (sp.in || 0) + S.u * (sp.speed || 1), { zoom: lerp(z[0], z[1], prog(S.u, 0, S.d)), focus: sp.focus }), GX.bug(sp.bug));
+      return g({}, GX.footage(sp.asset, (sp.in || 0) + S.u * (sp.speed || 1), { zoom: lerp(z[0], z[1], prog(S.u, 0, S.d)), focus: sp.focus, focusY: sp.focus_y, ...(sp.full ? { y0: 0, boxH: 1920 } : {}) }), GX.bug(sp.bug));
     },
-    // {asset, zoom:[a,b], focus, label}
+    // {asset, zoom:[a,b], focus, focus_y (0 top..1 bottom, matters when zoomed), full (fill the whole 1080x1920 frame), label}
     photo(t, S) {
       const sp = S.spec, z = sp.zoom || [1.0, 1.12];
       if (!GX.has(sp.asset)) return SCENES[sp.fallback?.type || 'object'](t, { ...S, spec: sp.fallback || { icon: 'camera', label: sp.label || '' } });
-      return g({}, GX.footage(sp.asset, 0, { zoom: lerp(z[0], z[1], ease.inOutSine(prog(S.u, 0, S.d))), focus: sp.focus }),
+      return g({}, GX.footage(sp.asset, 0, { zoom: lerp(z[0], z[1], ease.inOutSine(prog(S.u, 0, S.d))), focus: sp.focus, focusY: sp.focus_y, ...(sp.full ? { y0: 0, boxH: 1920 } : {}) }),
         sp.label ? g({ transform: T(CX, 1330) }, rect(-300, -34, 600, 56, { rx: 28, fill: '#000', opacity: 0.65 }), txt(0, 6, esc(sp.label), { fill: '#fff', fontSize: 32, fontWeight: 500 })) : '');
     },
     // {items:[{year, label}], active (index lit last)}

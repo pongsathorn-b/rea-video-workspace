@@ -56,13 +56,13 @@
   // ---------- real footage (free-licensed, prepared by tools/media.py into episodes/<ep>/assets) ----------
   GX.has = (id) => !!GX.A[id];
   GX.href = (h) => { GX.USED.add(h); return h; };
-  GX.footage = (id, u, { y0 = 200, boxH = 1120, zoom = 1, focus, flip = false, tint = 0 } = {}) => {
+  GX.footage = (id, u, { y0 = 200, boxH = 1120, zoom = 1, focus, focusY, flip = false, tint = 0 } = {}) => {
     const a = GX.A[id]; if (!a) return '';
     const base = `episodes/${GX.EP}/assets/${id}`;
     const fi = a.kind === 'video' ? String(1 + clamp(Math.floor(u * 30), 0, a.frames - 1)).padStart(4, '0') : '';
     const main = a.kind === 'video' ? `${base}/f${fi}.jpg` : `${base}/p.jpg`, bg = a.kind === 'video' ? `${base}/b${fi}.jpg` : `${base}/b.jpg`;
     const sc = (boxH / a.h) * zoom, w = a.w * sc, h = a.h * sc, fx = focus ?? a.focus_x ?? 0.5;
-    const x = clamp(540 - fx * w, 1080 - w, 0), y = y0 + (boxH - h) / 2, cid = 'fc_' + id;
+    const fy = focusY ?? a.focus_y ?? 0.5, x = clamp(540 - fx * w, 1080 - w, 0), y = h > boxH ? clamp(y0 + boxH / 2 - fy * h, y0 + boxH - h, y0) : y0 + (boxH - h) / 2, cid = 'fc_' + id;
     return g({}, el('image', { href: GX.href(bg), x: 0, y: 0, width: W, height: H, preserveAspectRatio: 'xMidYMid slice' }),
       el('clipPath', { id: cid }, rect(0, y0, W, boxH)),
       g({ clipPath: `url(#${cid})` }, el('image', { href: GX.href(main), x, y, width: w, height: h, preserveAspectRatio: 'none', transform: flip ? 'translate(1080 0) scale(-1 1)' : undefined })),

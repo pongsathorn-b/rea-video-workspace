@@ -75,14 +75,28 @@ Copy the shape of `episodes/ep001-stickum/script.json`. 7-10 lines:
   hospital gavel mic tv jar, label, sub, number, color}, `bignum` {value, label, sub, icon, color}, `rule` {title, text, stamp, stamp_at},
   `scoreboard` {date, teams[{abbr,name,score,color}], clock, period}, `play` {kind pass|run|kick, td_at, endzone, score}, `timeline` {items[{year,label}]},
   `quote` {text, who} (real quotes only), `versus` {left, right, winner}, `tv` {screen game|static|movie|text}, `city`, `switchboard` {crash_at},
-  `footage`/`photo` {asset, fallback} for Commons media.
+  `footage`/`photo` {asset, zoom, focus, focus_y, full, label, fallback} for real media (below).
 - `fx` on words: stamp {text}, flash, shake, touchdown {text}, money, static. `sfx`: whistle, ding, scratch, riser, boom, crowd, drop {until}, ring {until}.
 - `mood`: tension | mystery | wholesome | funny | hype.
 - Keep labels short (<= 20 chars) and anything big out of y 900-1080 (captions live there).
 
-Optional real media: `episodes/<ep>/media.json` like `codefilm/films/heidi-minute/media.json`, Commons files with CC BY / CC BY-SA / CC0 /
-public domain only, author + licence + source for each. Commons often answers 429 to this IP: if a fetch fails, the scene falls back to drawn art;
-do not retry in a loop. Never use NFL broadcast footage.
+Real media (default since 2026-12-15; quality matters): use real, free-licensed photos/footage in at least 2 shots whenever the
+story has them, drawn scenes for the rest. `tools/find_media.py` (run from `codefilm/films/gridiron`):
+1. `python3 tools/find_media.py search <ep> "<query>"`: Library of Congress (public domain, TIFF scan masters 5000-8000 px: zoom
+   2-3x on a face stays sharp; mostly 1900s-1960s football, NFL players of the 1930s-60s, stadiums by Carol Highsmith) + Openverse
+   (CC BY / BY-SA / CC0 Flickr photos, 1024 px: wide shots only, no deep zoom). Read the numbered contact sheet it writes.
+   Try 2-4 queries (player name, team + decade, stadium, "football 1920s"). Openverse allows only a few anonymous searches a day
+   from this IP: if it says 429, carry on with LoC.
+2. `python3 tools/find_media.py pick <ep> <query-slug> <n> <asset_id> [--focus 0.5]`: writes media.json with licence, author and
+   source (LoC masters ~40 s each to download; 2-4 photos per episode).
+3. Public-domain video you found yourself (DVIDS military pages: the HTML has a d34w7g4gy10iej.cloudfront.net .mp4 link):
+   `python3 tools/find_media.py video <ep> <id> <mp4> --source <page> --author "..." [--in s --dur s]`.
+4. Scene: `{"type": "photo", "asset": "<id>", "zoom": [1.0, 1.15], "focus": 0.5, "focus_y": 0.3, "full": true}` (`focus`/`focus_y`
+   = the point to keep in frame, 0..1; `full` fills the whole 1080x1920 frame instead of the 1120 px band; a punch-in on a face:
+   `"zoom": [2.2, 2.6]` with focus on the face, only on LoC masters). Always set `fallback` (a drawn scene) in case a fetch fails.
+Check the photo really shows what the line says (a 1920s college game is "football in the 1920s", not "the 1925 Bears"): caption
+honestly. Wikimedia Commons answers 429 to this IP without a token (see gridiron/README.md); do not retry in a loop.
+Never use NFL broadcast footage, NFL Films, team logos as the subject, or anything not clearly free.
 
 ## 5. Build + look (10 min)
 

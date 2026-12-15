@@ -1,17 +1,81 @@
 {
  "note": "One variable at a time. The daily run gives each episode the arm of the running experiment that has the fewest episodes (meta.json experiment {id, arm}) and keeps everything else on current best practice (learnings.md). When insights.md says READY TO DECIDE (min_n scored episodes per arm), write the verdict in learnings.md, set status done + winner, start the next queued one. Views are noisy for a new channel: a winner needs a median score gap >= 0.5 (about 1.4x) AND no contradicting avg%; otherwise 'no difference' (keep the simpler arm) .",
  "experiments": [
-  {"id": "E1", "name": "hook form", "variable": "first line + title: a claim of the payoff vs a question", "arms": ["claim", "question"], "min_n": 3, "status": "running",
-   "example": {"claim": "This NFL player was so good, they banned his glue.", "question": "Why did the NFL ban one player's glue?"},
-   "why": "True.'s top Shorts used both: claim (5.4M cleat) and question (2.1M dumbest rule)."},
-  {"id": "E2", "name": "length", "variable": "spoken length", "arms": ["short 20-26s", "long 32-40s"], "min_n": 3, "status": "queued",
-   "why": "Shorter raises avg view %; longer gives more story. Shorts ranking weighs both."},
-  {"id": "E3", "name": "ending", "variable": "last line", "arms": ["loop line", "question to viewers"], "min_n": 3, "status": "queued",
-   "why": "A loop line raises replays (avg% > 100); a question raises comments."},
-  {"id": "E4", "name": "topic source", "variable": "this week's news vs evergreen story", "arms": ["news", "evergreen"], "min_n": 3, "status": "queued",
-   "why": "News rides search/trend demand; evergreen keeps earning. Arms depend on what news exists, so assign when a fitting story appears."},
-  {"id": "E5", "name": "real footage", "variable": "free CC footage/photos in >= 2 shots vs drawn only", "arms": ["real", "drawn"], "min_n": 3, "status": "queued",
-   "why": "True. uses real footage; ours is drawn. Commons access is flaky, so run when media is obtainable."},
-  {"id": "E6", "name": "title number", "variable": "a number in the title vs none", "arms": ["number", "no number"], "min_n": 3, "status": "queued", "why": "Numbers are concrete; test it."}
+  {
+   "id": "E1",
+   "name": "hook form",
+   "variable": "first line + title: a claim of the payoff vs a question",
+   "arms": [
+    "claim",
+    "question"
+   ],
+   "min_n": 3,
+   "status": "running",
+   "example": {
+    "claim": "This NFL player was so good, they banned his glue.",
+    "question": "Why did the NFL ban one player's glue?"
+   },
+   "why": "True.'s top Shorts used both: claim (5.4M cleat) and question (2.1M dumbest rule)."
+  },
+  {
+   "id": "E2",
+   "name": "length",
+   "variable": "spoken length",
+   "arms": [
+    "short 20-26s",
+    "long 32-40s"
+   ],
+   "min_n": 3,
+   "status": "queued",
+   "why": "Shorter raises avg view %; longer gives more story. Shorts ranking weighs both."
+  },
+  {
+   "id": "E3",
+   "name": "ending",
+   "variable": "last line",
+   "arms": [
+    "loop line",
+    "question to viewers"
+   ],
+   "min_n": 3,
+   "status": "queued",
+   "why": "A loop line raises replays (avg% > 100); a question raises comments."
+  },
+  {
+   "id": "E4",
+   "name": "topic source",
+   "variable": "this week's news vs evergreen story",
+   "arms": [
+    "news",
+    "evergreen"
+   ],
+   "min_n": 3,
+   "status": "queued",
+   "why": "News rides search/trend demand; evergreen keeps earning. Arms depend on what news exists, so assign when a fitting story appears."
+  },
+  {
+   "id": "E5",
+   "name": "real footage",
+   "variable": "real-led (>= 50% of shots real photos/footage) vs mostly drawn (<= 1 real shot)",
+   "arms": [
+    "real",
+    "drawn"
+   ],
+   "min_n": 3,
+   "status": "next",
+   "why": "Since 2026-12-15 real media is default practice (LoC masters are sharp). E5 confirms it with data: run it right after E1; if 'mostly drawn' wins, go back."
+  },
+  {
+   "id": "E6",
+   "name": "title number",
+   "variable": "a number in the title vs none",
+   "arms": [
+    "number",
+    "no number"
+   ],
+   "min_n": 3,
+   "status": "queued",
+   "why": "Numbers are concrete; test it."
+  }
  ]
 }

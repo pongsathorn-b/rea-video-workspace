@@ -1,11 +1,11 @@
 """episodes/<ep>/media.json + out/raw/<file> -> assets/<id>/ frames (video) or p.jpg (photo) + blurred backgrounds + assets/assets.json,
 and the credit lines -> credits.txt.  Usage: python3 tools/media.py <ep>  (fetch first: python3 tools/media.py <ep> --fetch).
-Only free-licensed media (Wikimedia Commons: CC BY / CC BY-SA / CC0 / public domain). Every item records author, licence, source."""
+Only free-licensed media (CC BY / CC BY-SA / CC0 / public domain / LoC 'no known restrictions'; find them with tools/find_media.py). Every item records author, licence, source."""
 import json, sys, time, pathlib, subprocess, shutil, urllib.request, urllib.parse, hashlib
 EP = pathlib.Path(__file__).resolve().parent.parent / 'episodes' / sys.argv[1]; RAW = EP / 'out' / 'raw'; OUT = EP / 'assets'
 MF = EP / 'media.json'
 M = json.load(open(MF)) if MF.exists() else {'items': []}
-OK_LIC = ('CC BY', 'CC0', 'Public domain', 'No known copyright')
+OK_LIC = ('CC BY', 'CC0', 'Public domain', 'No known copyright', 'No known restrictions')
 UA = {'User-Agent': 'codefilm-shorts/1.0 (educational short videos; low volume)'}
 def commons_url(name, width=None):
     n = name.replace(' ', '_'); h = hashlib.md5(n.encode()).hexdigest(); q = urllib.parse.quote(n)
@@ -25,7 +25,7 @@ if '--fetch' in sys.argv:
         for u in urls:
             for tries in range(3):
                 try:
-                    with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60) as r: dst.write_bytes(r.read())
+                    with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=300) as r: dst.write_bytes(r.read())
                     print('fetched', it['id'], u); break
                 except Exception as e:
                     print('  ', getattr(e, 'code', e), u); time.sleep(8 * (tries + 1))
@@ -40,16 +40,17 @@ for it in M['items']:
     blur = 'scale=270:480:force_original_aspect_ratio=increase,crop=270:480,boxblur=12:2,eq=brightness=-0.12'
     if it['kind'] == 'video':
         cut = ['-ss', str(it.get('in', 0)), '-t', str(it.get('dur', 12))]
-        subprocess.run(['ffmpeg', '-v', 'error', *cut, '-i', str(src), '-vf', 'fps=30,scale=-2:1000:flags=lanczos,unsharp=5:5:0.6', '-q:v', '3', str(d / 'f%04d.jpg')], check=True)
+        subprocess.run(['ffmpeg', '-v', 'error', *cut, '-i', str(src), '-vf', 'fps=30,scale=-2:1120:flags=lanczos,unsharp=5:5:0.5', '-q:v', '3', str(d / 'f%04d.jpg')], check=True)
         subprocess.run(['ffmpeg', '-v', 'error', *cut, '-i', str(src), '-vf', 'fps=30,' + blur, '-q:v', '5', str(d / 'b%04d.jpg')], check=True)
         n = len(list(d.glob('f*.jpg'))); probe = d / 'f0001.jpg'
     else:
-        subprocess.run(['ffmpeg', '-v', 'error', '-i', str(src), '-vf', 'scale=-2:1400:flags=lanczos', '-q:v', '2', str(d / 'p.jpg')], check=True)
-        subprocess.run(['ffmpeg', '-v', 'error', '-i', str(src), '-vf', blur, '-q:v', '5', str(d / 'b.jpg')], check=True)
+        tr = it.get('trim', 0); crop = f'crop=iw*{1 - 2 * tr}:ih*{1 - 2 * tr},' if tr else ''  # scan borders off
+        subprocess.run(['ffmpeg', '-v', 'error', '-i', str(src), '-vf', crop + r'scale=-2:min(2400\,ih):flags=lanczos,format=yuvj444p', '-q:v', '2', str(d / 'p.jpg')], check=True)
+        subprocess.run(['ffmpeg', '-v', 'error', '-i', str(src), '-vf', crop + blur, '-q:v', '5', str(d / 'b.jpg')], check=True)
         n = 1; probe = d / 'p.jpg'
     w, h = map(int, subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', str(probe)]).decode().split(','))
-    avail[it['id']] = {'kind': it['kind'], 'frames': n, 'w': w, 'h': h, 'focus_x': it.get('focus_x', 0.5)}
+    avail[it['id']] = {'kind': it['kind'], 'frames': n, 'w': w, 'h': h, 'focus_x': it.get('focus_x', 0.5), 'focus_y': it.get('focus_y', 0.5)}
     print('ok', it['id'], avail[it['id']])
 json.dump(avail, open(OUT / 'assets.json', 'w'), indent=1)
 used = [it for it in M['items'] if it['id'] in avail]
-(EP / 'credits.txt').write_text(('Footage/photos (Wikimedia Commons):\n' + ''.join(f"- {it['author']}, {it['licence']}: {it['source']}\n" for it in used)) if used else '')
+(EP / 'credits.txt').write_text(('Footage/photos:\n' + ''.join(f"- {it['author']}, {it['licence']}: {it['source']}\n" for it in used)) if used else '')

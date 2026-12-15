@@ -10,6 +10,7 @@ cd "$HERE"
 python3 tools/voice.py "$EP"
 python3 tools/timeline.py "$EP"
 if [ -f "$D/media.json" ]; then python3 tools/media.py "$EP" --fetch || python3 tools/media.py "$EP"; else mkdir -p "$D/assets"; echo '{}' > "$D/assets/assets.json"; : > "$D/credits.txt"; fi
+python3 tools/credits_to_meta.py "$EP"
 python3 tools/audio.py "$EP"
 cd "$CF"
 STILLS=$(python3 -c "import json;t=json.load(open('$D/timeline.json'));print(','.join(str(round((s['start']+s['end'])/2,2)) for s in t['shots']))")

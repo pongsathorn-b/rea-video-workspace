@@ -22,7 +22,7 @@ def views_at(e, h):
 rows = []
 for e in L['episodes']:
     d = EPD / e['id']
-    if not (d / 'script.json').exists(): continue
+    if not e.get('video_id') or not (d / 'script.json').exists(): continue  # queued/failed: not published
     S = json.load(open(d / 'script.json')); M = json.load(open(d / 'meta.json')) if (d / 'meta.json').exists() else {}
     T = json.load(open(d / 'timeline.json')) if (d / 'timeline.json').exists() else {'shots': [], 'duration': 0}
     title = M.get('title', ''); hook = S['lines'][0]['text']; dur = T.get('duration', 0); shots = len(T.get('shots', []))
@@ -31,7 +31,7 @@ for e in L['episodes']:
          'hook_form': M.get('hook_form') or ('question' if hook.rstrip().endswith('?') else 'claim'),
          'title_number': 'yes' if re.search(r'\d', title) else 'no', 'title_question': 'yes' if title.rstrip().endswith('?') else 'no',
          'media': 'real' if (d / 'media.json').exists() and (d / 'credits.txt').exists() and (d / 'credits.txt').read_text().strip() else 'drawn',
-         'source': M.get('source_type', 'evergreen'), 'ending': M.get('ending', 'loop')}
+         'source': M.get('source_type', 'evergreen'), 'ending': M.get('ending', 'loop'), 'maker': e.get('made_by', 'claude')}
     a = e.get('analytics', {}); v72 = views_at(e, 72)
     o = {'v24': views_at(e, 24), 'v72': v72, 'v7d': views_at(e, 168), 'avp': a.get('averageViewPercentage'), 'avd': a.get('averageViewDuration'),
          'subs1k': round(1000 * a['subscribersGained'] / a['views'], 2) if a.get('views') else None,

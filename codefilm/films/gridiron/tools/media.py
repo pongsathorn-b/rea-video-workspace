@@ -1,12 +1,16 @@
 """episodes/<ep>/media.json + out/raw/<file> -> assets/<id>/ frames (video) or p.jpg (photo) + blurred backgrounds + assets/assets.json,
 and the credit lines -> credits.txt.  Usage: python3 tools/media.py <ep>  (fetch first: python3 tools/media.py <ep> --fetch).
 Only free-licensed media (CC BY / CC BY-SA / CC0 / public domain / LoC 'no known restrictions'; find them with tools/find_media.py). Every item records author, licence, source."""
-import json, sys, time, pathlib, subprocess, shutil, urllib.request, urllib.parse, hashlib
+import json, os, sys, time, pathlib, subprocess, shutil, urllib.request, urllib.parse, hashlib
 EP = pathlib.Path(__file__).resolve().parent.parent / 'episodes' / sys.argv[1]; RAW = EP / 'out' / 'raw'; OUT = EP / 'assets'
 MF = EP / 'media.json'
 M = json.load(open(MF)) if MF.exists() else {'items': []}
 OK_LIC = ('CC BY', 'CC0', 'Public domain', 'PD', 'No known copyright', 'No known restrictions')
 UA = {'User-Agent': 'codefilm-shorts/1.0 (educational short videos; low volume)'}
+def hdrs(u):  # + Wikimedia token from the env in GitHub Actions (WIKIMEDIA_TOKEN secret); the Claude proxy adds its own
+    h = dict(UA); tok = os.environ.get('WIKIMEDIA_TOKEN', '').strip()
+    if tok and (urllib.parse.urlparse(u).hostname or '').endswith('wikimedia.org'): h['Authorization'] = 'Bearer ' + tok
+    return h
 def commons_url(name, width=None):
     n = name.replace(' ', '_'); h = hashlib.md5(n.encode()).hexdigest(); q = urllib.parse.quote(n)
     if width: return f'https://thumb.wikimedia.org/wikipedia/commons/thumb/{h[0]}/{h[:2]}/{q}/{width}px-{q}' + ('.jpg' if n.lower().endswith(('.webm', '.ogv', '.tif', '.tiff')) else '')
@@ -28,7 +32,7 @@ if '--fetch' in sys.argv:
         for u in urls:
             for tries in range(3):
                 try:
-                    with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=300) as r: dst.write_bytes(r.read())
+                    with urllib.request.urlopen(urllib.request.Request(u, headers=hdrs(u)), timeout=300) as r: dst.write_bytes(r.read())
                     print('fetched', it['id'], u); break
                 except Exception as e:
                     print('  ', getattr(e, 'code', e), u); time.sleep(8 * (tries + 1))

@@ -62,7 +62,7 @@
 | Openverse (Flickr CC) | ใช้ได้แต่โควต้า IP เต็มบ่อย (ใช้ IP ร่วมกับคนอื่น) | 1024 px ใช้ได้กับช็อตกว้าง ซูมลึกไม่ได้ |
 | DVIDS (วิดีโอทหาร, public domain) | ดาวน์โหลด MP4 ได้; ค้นหาบนเว็บติด bot check (ไม่เลี่ยง) | 720p; มีงาน NFL Salute to Service, flyover |
 | Wikimedia Commons | ✅ ใช้ได้ (token ของเจ้าของช่องเก็บใน network secret ของ environment, ดาวน์โหลดผ่าน thumb.wikimedia.org) | ดีมาก ภาพ NFL ยุคใหม่ (ผู้เล่นดัง, เกมจริง เช่น Madrid 2026) สูงสุด 3840 px; แหล่งหลัก |
-| Internet Archive (newsreel เก่า) | **ติด**: ไฟล์ redirect ไปหลาย host (`*.archive.org`) | newsreel NFL ยุค 1930-60 เป็น public domain |
+| Internet Archive (Universal Newsreels) | ✅ ใช้ได้ (เจ้าของช่องเพิ่ม `*.archive.org` แล้ว) | **ฟุตเทจเกม NFL จริง** ยุค 1940-60 (เช่น Rams vs Colts 1955) public domain, 640x480; ดึงเฉพาะวินาทีที่ใช้ |
 
 ไม่ใช้ภาพถ่ายทอดสด NFL / NFL Films / โลโก้ทีมเป็นตัวหลัก (โดน Content ID) และไม่ใช้ AI หรือ stock
 
@@ -71,4 +71,4 @@
 - YouTube Studio → ปรับแต่งช่อง: handle @gridironoddities และรูปโปรไฟล์ `branding/avatar.png` (ถ้ายังไม่ได้ทำ)
 - ~~Wikimedia token~~ เสร็จแล้ว 15 ธ.ค. 2026 (ถ้าวันหนึ่ง Commons ตอบ 401: token หมดอายุ/ถูกยกเลิก ให้สร้างใหม่ที่
   https://meta.wikimedia.org/wiki/Special:OAuthConsumerRegistration/propose/oauth2 แล้วแก้ใน Network secrets ของ environment)
-- (ช่วยเรื่องคุณภาพภาพ) Settings ของ environment: เพิ่ม allowed host `*.archive.org` (wildcard Claude ขอเองไม่ได้)
+- ~~`*.archive.org`~~ เพิ่มแล้ว 16 ธ.ค. 2026

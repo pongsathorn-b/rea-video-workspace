@@ -17,6 +17,9 @@ if '--fetch' in sys.argv:
         lic = it.get('licence', ''); assert lic.startswith(OK_LIC) and not any(x in lic for x in ('NC', 'ND')), f"{it['id']}: licence not allowed: {lic}"
         dst = RAW / it['file']
         if dst.exists(): continue
+        if it.get('range'):  # a byte slice of a long film (Internet Archive MPEG2), via curl (ffmpeg cannot use the proxy)
+            a, b = it['range']; subprocess.run(['curl', '-sfL', '--retry', '3', '-r', f'{a}-{b}', '-o', str(dst), it['url']], check=True, timeout=600)
+            print('fetched', it['id'], f'{(b - a) / 1e6:.1f} MB slice'); continue
         urls = [it['url']] if it.get('url') else []
         if it['kind'] == 'video':
             q = urllib.parse.quote(it['file'].replace(' ', '_')); n = it['file'].replace(' ', '_'); h = hashlib.md5(n.encode()).hexdigest()
@@ -40,8 +43,8 @@ for it in M['items']:
     blur = 'scale=270:480:force_original_aspect_ratio=increase,crop=270:480,boxblur=12:2,eq=brightness=-0.12'
     if it['kind'] == 'video':
         cut = ['-ss', str(it.get('in', 0)), '-t', str(it.get('dur', 12))]
-        subprocess.run(['ffmpeg', '-v', 'error', *cut, '-i', str(src), '-vf', 'fps=30,scale=-2:1120:flags=lanczos,unsharp=5:5:0.5', '-q:v', '3', str(d / 'f%04d.jpg')], check=True)
-        subprocess.run(['ffmpeg', '-v', 'error', *cut, '-i', str(src), '-vf', 'fps=30,' + blur, '-q:v', '5', str(d / 'b%04d.jpg')], check=True)
+        subprocess.run(['ffmpeg', '-v', 'fatal', *cut, '-i', str(src), '-vf', 'fps=30,scale=trunc(iw*sar/2)*2:ih,setsar=1,scale=-2:1120:flags=lanczos,unsharp=5:5:0.5', '-q:v', '3', str(d / 'f%04d.jpg')], check=True)
+        subprocess.run(['ffmpeg', '-v', 'fatal', *cut, '-i', str(src), '-vf', 'fps=30,' + blur, '-q:v', '5', str(d / 'b%04d.jpg')], check=True)
         n = len(list(d.glob('f*.jpg'))); probe = d / 'f0001.jpg'
     else:
         tr = it.get('trim', 0); crop = f'crop=iw*{1 - 2 * tr}:ih*{1 - 2 * tr},' if tr else ''  # scan borders off

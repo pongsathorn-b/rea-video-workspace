@@ -4,6 +4,9 @@
       -> episodes/<ep>/out/cand/<slug>.json + <slug>.jpg (numbered contact sheet: look at it before picking)
   python3 tools/find_media.py pick <ep> <slug> <n> <asset_id> [--focus 0.5]
       -> appends the candidate to media.json (url, licence, author, source); tools/media.py --fetch downloads it
+  python3 tools/find_media.py search <ep> "football Rams" --src archive   (newsreels: public-domain NFL games of the 1930s-60s)
+  python3 tools/find_media.py strip <ep> <slug> <n> [--from s --to s]   -> timestamped filmstrip of one reel (find the game)
+  python3 tools/find_media.py pick <ep> <slug> <n> <asset_id> --in <s> --dur <s>   (only those seconds are downloaded)
   python3 tools/find_media.py video <ep> <asset_id> <mp4-url> --source <page-url> --author "<who>" [--licence "Public domain"] [--in 0 --dur 12]
       -> a public-domain clip you found yourself (DVIDS: the page HTML has the CDN .mp4 link; NASA; National Archives)
 
@@ -21,7 +24,7 @@ Sources (Openverse anonymous allows only a few searches a day from this IP, so i
              rate-limits this machine's IP without a token; see gridiron/README.md).
 Licences that need credit (CC BY, BY-SA) go into credits.txt and the description; build.sh/qa.py check that.
 """
-import json, sys, re, time, pathlib, urllib.request, urllib.parse, io, http.cookiejar, html
+import json, sys, re, time, pathlib, urllib.request, urllib.parse, io, http.cookiejar, html, subprocess, tempfile
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -114,6 +117,47 @@ def search_commons(q, n):
     return out
 
 
+def search_archive(q, n):
+    """Internet Archive films (Universal Newsreels 1929-67 are public domain and show NFL games, e.g. 'Rams vs Bears 1956').
+    Only items whose licenseurl is public domain / CC0 / CC BY(-SA). A reel holds several stories: use `strip` to find the
+    football part. The MPEG2 file is read by byte range (time -> byte is linear), so only the seconds used are downloaded."""
+    qq = f'({q}) AND mediatype:movies AND (licenseurl:*publicdomain* OR licenseurl:*by*) AND collection:(universal_newsreels OR prelinger)'  # only collections whose licence is reliable (not user reuploads)
+    d = get('https://archive.org/advancedsearch.php?q=' + urllib.parse.quote(qq) +
+            '&fl[]=identifier&fl[]=title&fl[]=date&fl[]=description&fl[]=licenseurl&fl[]=creator&rows=' + str(n * 4) + '&output=json')
+    out = []
+    for r in d.get('response', {}).get('docs', []):
+        lu = (r.get('licenseurl') or '').lower()
+        if not (('publicdomain' in lu or '/zero/' in lu or '/by/' in lu or '/by-sa/' in lu) and not re.search(r'-nc|-nd', lu)): continue
+        ds = r.get('description') or ''; ds = ds if isinstance(ds, str) else ' '.join(ds); ds = re.sub(r'<[^>]+>', ' ', ds)
+        k = max(0, ds.lower().find(q.split()[0].lower()) - 120)
+        lic = 'Public domain' if ('publicdomain' in lu or '/zero/' in lu) else ('CC BY-SA' if 'by-sa' in lu else 'CC BY')
+        out.append({'provider': 'archive', 'kind': 'video', 'id': r['identifier'], 'title': (r.get('title') or '')[:90],
+                    'date': (r.get('date') or '')[:10], 'author': (r.get('creator') or 'Internet Archive') if isinstance(r.get('creator'), str) else 'Internet Archive',
+                    'licence': lic, 'source': f"https://archive.org/details/{r['identifier']}", 'desc': re.sub(r'\s+', ' ', ds[k:k + 400]),
+                    'tags': [], 'preview': f"https://archive.org/services/img/{r['identifier']}", 'w': None, 'h': None})
+        if len(out) >= n: break
+    return out
+
+
+def archive_file(ident):
+    """The item's best video file for ranged reads: MPEG2 (640x480, linear bytes) first, else the largest h.264 MP4."""
+    d = get(f'https://archive.org/metadata/{ident}')
+    fs = [f for f in d.get('files', []) if f['name'].lower().endswith(('.mpeg', '.mpg'))]
+    fs = fs or [f for f in d.get('files', []) if f['name'].lower().endswith('.mp4') and not f['name'].endswith('_512kb.mp4')]
+    f = max(fs, key=lambda f: int(f.get('size') or 0))
+    return {'url': f"https://archive.org/download/{ident}/{urllib.parse.quote(f['name'])}", 'size': int(f['size']),
+            'length': float(f.get('length') or 0), 'w': f.get('width'), 'h': f.get('height'), 'linear': f['name'].lower().endswith(('.mpeg', '.mpg'))}
+
+
+def ranged_frame(af, t, out, label=None):
+    """One frame at about t seconds, reading ~0.6 MB from byte size*t/length (curl: ffmpeg cannot use this machine's proxy)."""
+    a = int(af['size'] * t / af['length']); b = min(af['size'] - 1, a + 600_000)
+    with tempfile.NamedTemporaryFile(suffix='.mpg') as tmp:
+        subprocess.run(['curl', '-sL', '-r', f'{a}-{b}', '-o', tmp.name, af['url']], check=True, timeout=120)
+        vf = 'scale=360:-2' + (f",drawtext=text='{label}':x=6:y=6:fontsize=26:fontcolor=yellow:box=1:boxcolor=black@0.7" if label else '')
+        subprocess.run(['ffmpeg', '-v', 'fatal', '-y', '-ss', '0.6', '-i', tmp.name, '-frames:v', '1', '-vf', vf, out], check=True)
+
+
 def search_openverse(q, n, wikimedia=False):
     d = get(f'https://api.openverse.org/v1/images/?q={urllib.parse.quote(q)}&license={",".join(sorted(OK_CC))}&page_size={min(20, n * 2)}&mature=false')
     out = []
@@ -168,10 +212,10 @@ def main():
     cmd, ep = sys.argv[1], sys.argv[2]
     E = ROOT / 'episodes' / ep; CD = E / 'out' / 'cand'; CD.mkdir(parents=True, exist_ok=True)
     if cmd == 'search':
-        q = sys.argv[3]; n = int(arg('--n', 16)); src = arg('--src', 'commons,loc,openverse').split(',')
+        q = sys.argv[3]; n = int(arg('--n', 16)); src = arg('--src', 'commons,loc,openverse').split(',')  # add archive for newsreel film: --src archive
         cands = []
         for s in src:
-            try: cands += {'loc': lambda: search_loc(q, n), 'commons': lambda: search_commons(q, n)}.get(s, lambda: search_openverse(q, n, '--wikimedia' in sys.argv))()
+            try: cands += {'loc': lambda: search_loc(q, n), 'commons': lambda: search_commons(q, n), 'archive': lambda: search_archive(q, n)}.get(s, lambda: search_openverse(q, n, '--wikimedia' in sys.argv))()
             except Exception as e: print(f'{s}: {e}')
         slug = slugify(q); json.dump(cands, open(CD / f'{slug}.json', 'w'), indent=1)
         sheet(cands, CD / f'{slug}.jpg')
@@ -181,11 +225,32 @@ def main():
             if c.get('tags'): print('    tags:', ', '.join(c['tags'][:8])[:160])
         print(f'contact sheet: {CD / (slug + ".jpg")}  (look at it, then: pick {ep} {slug} <n> <asset_id>)')
         return
+    if cmd == 'strip':  # strip <ep> <slug> <n> [--from s] [--to s]: 20 timestamped frames of a film candidate
+        c = json.load(open(CD / f'{sys.argv[3]}.json'))[int(sys.argv[4])]; af = archive_file(c['id'])
+        t0, t1 = float(arg('--from', 0)), float(arg('--to', af['length'] - 1)); k = 20; tmpd = pathlib.Path(tempfile.mkdtemp())
+        print(f"{c['title']}: {af['length']:.0f} s, {af['w']}x{af['h']}, {'MPEG2' if af['linear'] else 'MP4 (whole file)'}")
+        for i in range(k):
+            t = t0 + (t1 - t0) * (i + 0.5) / k
+            try: ranged_frame(af, t, str(tmpd / f'f{i:02d}.jpg'), f'{t:.0f}s')
+            except Exception as e: print('  frame', round(t), e)
+        out = CD / f"strip_{sys.argv[3]}_{sys.argv[4]}.jpg"
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-pattern_type', 'glob', '-i', str(tmpd / 'f*.jpg'), '-vf', 'tile=5x4', '-frames:v', '1', str(out)], check=True)
+        print('strip:', out, f'(then: pick {ep} {sys.argv[3]} {sys.argv[4]} <asset_id> --in <s> --dur <s>)'); return
     MF = E / 'media.json'; M = json.load(open(MF)) if MF.exists() else {'items': []}
     if cmd == 'pick':
         slug, i, aid = sys.argv[3], int(sys.argv[4]), sys.argv[5]
         c = json.load(open(CD / f'{slug}.json'))[i]
         url = c.get('url')
+        if c['provider'] == 'archive':  # a slice of a newsreel: only bytes [in, in+dur] are fetched (tools/media.py)
+            af = archive_file(c['id']); t_in, dur = float(arg('--in', 0)), float(arg('--dur', 6))
+            if not af['linear']: sys.exit('this item has no MPEG2 file: use another reel (whole-file MP4 downloads are too big)')
+            a = int(af['size'] * t_in / af['length']); b = int(af['size'] * (t_in + dur + 1.5) / af['length'])
+            item = {'id': aid, 'kind': 'video', 'file': f'{aid}.mpg', 'url': af['url'], 'range': [a, b], 'in': 0.6, 'dur': dur,
+                    'reel_in': t_in, 'licence': c['licence'], 'author': c['author'], 'source': c['source'], 'title': c['title'],
+                    'provider': 'archive', 'date': c.get('date', ''), 'desc': c.get('desc', ''), 'tags': c.get('tags', []),
+                    'focus_x': float(arg('--focus', 0.5))}
+            M['items'] = [x for x in M['items'] if x['id'] != aid] + [item]
+            json.dump(M, open(MF, 'w'), indent=1); print('media.json <-', json.dumps(item)); return
         if c['provider'] == 'loc':
             url, f = loc_master(c); print('master:', url, f and f.get('size'))
         if c['provider'] == 'commons':

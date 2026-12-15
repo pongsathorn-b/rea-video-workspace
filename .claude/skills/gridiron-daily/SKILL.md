@@ -91,9 +91,13 @@ story has them, drawn scenes for the rest. `tools/find_media.py` (run from `code
    from this IP: if it says 429, carry on with LoC.
 2. `python3 tools/find_media.py pick <ep> <query-slug> <n> <asset_id> [--focus 0.5]`: writes media.json with licence, author and
    source (LoC masters ~40 s each to download; 2-4 photos per episode).
-3. Public-domain video you found yourself (DVIDS military pages: the HTML has a d34w7g4gy10iej.cloudfront.net .mp4 link):
+3. Real NFL game film of the 1940s-60s (Universal Newsreels, public domain): `search <ep> "football Rams" --src archive`
+   (the desc says which story of the reel is football, usually the last), then `strip <ep> <slug> <n> --from <s> --to <s>`
+   (20 timestamped frames; read it to find the game), then `pick <ep> <slug> <n> <id> --in <s> --dur <s>` (only those seconds
+   are downloaded). 640x480 film: use the normal 1120 px band, not `full`. Only that era: never as "the 2024 game".
+4. Public-domain video you found yourself (DVIDS military pages: the HTML has a d34w7g4gy10iej.cloudfront.net .mp4 link):
    `python3 tools/find_media.py video <ep> <id> <mp4> --source <page> --author "..." [--in s --dur s]`.
-4. Scene: `{"type": "photo", "asset": "<id>", "zoom": [1.0, 1.15], "focus": 0.5, "focus_y": 0.3, "full": true}` (`focus`/`focus_y`
+5. Scene: `{"type": "photo", "asset": "<id>", "zoom": [1.0, 1.15], "focus": 0.5, "focus_y": 0.3, "full": true}` (`focus`/`focus_y`
    = the point to keep in frame, 0..1; `full` fills the whole 1080x1920 frame instead of the 1120 px band; a punch-in on a face:
    `"zoom": [2.2, 2.6]` with focus on the face, only on LoC masters). Always set `fallback` (a drawn scene) in case a fetch fails.
 Picking a photo that fits (read each candidate's desc/tags/date printed by `search`, not only the thumbnail):

@@ -67,7 +67,19 @@ boom(C['heidi'], 0.5)
 crowd(C['td1']); crowd(C['td2'], 2.2, 0.55); boom(C['td1'], 0.4); boom(C['td2'], 0.5)
 ring(C['ring'], C['crash']); crash(C['crash'])
 boom(C['zero'], 0.6); whistle(C['whistle']); crowd(C['whistle'] + 0.1, 2.0, 0.4)
-mix = voice * 1.0 + music * 0.55 + sfx * 0.6
+# real stadium sound from the footage (CC BY 2.0 clip), under the scenes that show it
+import subprocess
+amb = np.zeros(N); raw = HERE / 'out' / 'raw' / 'Devin_Singletary_touchdown_(51394753691).webm'
+if raw.exists() and (HERE / 'out' / 'assets' / 'td_singletary').exists():
+    pcm = subprocess.check_output(['ffmpeg', '-v', 'error', '-i', str(raw), '-ac', '1', '-ar', str(SR), '-f', 's16le', '-']); clip = np.frombuffer(pcm, np.int16).astype(np.float32) / 32768
+    sh = {x['id']: x for x in TL['shots']}
+    def seg(at, src_in, dur, g):
+        a = clip[int(src_in * SR):int((src_in + dur) * SR)]; n = len(a); f = np.minimum(1, np.minimum(np.arange(n), n - np.arange(n)) / (0.08 * SR)); put(amb, a * f, at, g)
+    seg(0, 0.4, C['static1'], 0.9)
+    seg(sh['field']['start'], 7.7, C['td1'] + 0.35 - sh['field']['start'], 1.0); seg(C['td1'] + 0.35, 10.2, sh['field']['end'] - C['td1'] - 0.35, 1.0)
+    seg(sh['final']['start'], 0.2, sh['final']['end'] - sh['final']['start'], 0.8)
+    amb = hp(amb, 120) / (np.abs(amb).max() + 1e-9) * 0.35 * duck
+mix = voice * 1.0 + music * 0.55 + sfx * 0.6 + amb
 mix = np.tanh(mix * 1.1) / np.tanh(1.1)
 # loudness ~ -14 LUFS-ish: scale RMS of the voiced part, keep peak under -1 dBFS
 rms = np.sqrt(np.mean(mix[np.abs(voice) > 0.02] ** 2)); mix *= 0.2 / rms; mix /= max(1, np.abs(mix).max() / 0.89)

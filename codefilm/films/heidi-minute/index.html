@@ -20,7 +20,7 @@
   const { g, rect, el, key, clamp, prog, lerp, rng, mix, ease, circle, ellipse, line, path, poly, T } = CF;
   const W = 1080, H = 1920;
   const stage = document.getElementById('stage');
-  let TL, C, FR = 0;
+  let TL, C, FR = 0, A = {}; const USED = new Set(), IMG = new Map();
   const txt = (x, y, s, o = {}) => el('text', { x, y, fontFamily: 'Kanit', fontWeight: 600, textAnchor: 'middle', ...o }, s);
   const capAt = (re) => (TL.captions.find((c) => re.test(c.text)) || {}).start;
   const pulse = (t, at, len = 0.35) => { const k = (t - at) / len; return k < 0 || k > 1 ? 0 : Math.sin(Math.PI * k); };
@@ -98,6 +98,33 @@
       rect(0, 0, 600, 450, { rx: 46, fill: 'none', stroke: '#111', strokeWidth: 10 }));
   }
   function staticBox(a = 1) { return g({ opacity: a }, rect(0, 0, 600, 450, { fill: '#888' }), rect(0, 0, 600, 450, { filter: 'url(#static)', opacity: 0.95 })); }
+
+  // ---------- real footage (Wikimedia Commons, see media.json / credits.txt) ----------
+  const has = (id) => !!A[id];
+  const href = (h) => { USED.add(h); return h; };
+  // a video frame (or photo) in a tall box over its own blurred copy; u = seconds into the clip; zoom = push-in factor
+  function footage(id, u, { y0 = 200, boxH = 1120, zoom = 1, focus, flip = false, tint = 0 } = {}) {
+    const a = A[id]; if (!a) return '';
+    const fi = a.kind === 'video' ? String(1 + clamp(Math.floor(u * 30), 0, a.frames - 1)).padStart(4, '0') : '';
+    const main = a.kind === 'video' ? `out/assets/${id}/f${fi}.jpg` : `out/assets/${id}/p.jpg`;
+    const bg = a.kind === 'video' ? `out/assets/${id}/b${fi}.jpg` : `out/assets/${id}/b.jpg`;
+    const sc = (boxH / a.h) * zoom, w = a.w * sc, h = a.h * sc, fx = focus ?? a.focus_x ?? 0.5;
+    const x = clamp(540 - fx * w, 1080 - w, 0), y = y0 + (boxH - h) / 2;
+    const id2 = 'fc' + id;
+    return g({},
+      el('image', { href: href(bg), x: 0, y: 0, width: W, height: H, preserveAspectRatio: 'xMidYMid slice' }),
+      el('clipPath', { id: id2 }, rect(0, y0, W, boxH)),
+      g({ clipPath: `url(#${id2})` },
+        el('image', { href: href(main), x, y, width: w, height: h, preserveAspectRatio: 'none', transform: flip ? `translate(1080 0) scale(-1 1)` : undefined })),
+      tint ? rect(0, y0, W, boxH, { fill: '#000', opacity: tint }) : '',
+      rect(0, y0, W, 6, { fill: '#000', opacity: 0.35 }), rect(0, y0 + boxH - 6, W, 6, { fill: '#000', opacity: 0.35 }));
+  }
+  function tvBug(clock, final = false) {   // broadcast score bug on top of footage (inside the safe area)
+    return g({ transform: T(490, 1180) }, rect(-330, -42, 660, 84, { rx: 10, fill: '#0d1626', opacity: 0.95 }),
+      rect(-330, -42, 170, 84, { rx: 10, fill: '#1f6b45' }), txt(-245, 16, 'NYJ 32', { fill: '#fff', fontSize: 40 }),
+      rect(-160, -42, 170, 84, { fill: '#555b66' }), txt(-75, 16, 'OAK 29', { fill: '#fff', fontSize: 40 }),
+      txt(85, 16, final ? 'FINAL' : '4TH', { fill: '#ffd400', fontSize: 40 }), txt(240, 18, clock, { fill: '#fff', fontSize: 44 }));
+  }
   function tvSet(t, screen, { glow = '#9fc4ff' } = {}) {
     // cabinet 860x620 around a 600x450 screen; origin = cabinet top-left
     const knobs = [0, 1].map((i) => g({ transform: T(760, 120 + i * 120) }, circle(0, 0, 34, { fill: '#2b1a0c' }), circle(0, 0, 26, { fill: '#c9b48a' }),
@@ -115,7 +142,7 @@
   function room(t, glowCol = '#9fc4ff', glowA = 0.7) {
     let stripes = ''; for (let i = 0; i < 14; i++) stripes += rect(i * 80, 0, 36, 1500, { fill: '#000', opacity: 0.08 });
     return rect(0, 0, W, H, { fill: '#2a1d16' }) + stripes + rect(0, 1500, W, 420, { fill: '#3b2618' }) +
-      ellipse(540, 900, 760, 680, { fill: glowCol === '#9fc4ff' ? 'url(#glow)' : 'url(#warmGlow)', opacity: glowA });
+      ellipse(540, 560, 760, 680, { fill: glowCol === '#9fc4ff' ? 'url(#glow)' : 'url(#warmGlow)', opacity: glowA });
   }
   function viewer(t, armsUp = 0) {
     // back of an armchair + head, foreground silhouette
@@ -129,15 +156,22 @@
   // ---------- shots ----------
   const SHOTS = {
     tv(t) {
-      const s = 1 + 0.05 * prog(t, 0, 3.85), c = C.static1;
+      const c = C.static1;
+      if (has('td_singletary') && t < c + 0.55) {
+        const clock = '1:0' + Math.max(0, 5 - Math.floor(t * 1.4));
+        let pic = footage('td_singletary', 0.4 + t * 0.9, { zoom: 1 + 0.06 * t, focus: 0.55 }) + tvBug(clock);
+        if (t > c) pic += g({ transform: T(0, 0) }, rect(0, 0, W, H, { fill: '#888' }), rect(0, 0, W, H, { filter: 'url(#static)', opacity: 0.95 }), rect(0, ((t - c) * 2600) % H, W, 30, { fill: '#000' }));
+        return pic;
+      }
+      const s = 1 + 0.05 * prog(t, 0, 3.85);
       const clock = '1:0' + Math.max(0, 5 - Math.floor(t * 1.4));
       let scr = screenGame(t, clock);
       if (t > c && t < c + 0.55) scr = staticBox();
       else if (t >= c + 0.55) scr = screenMovie(t);
       const roll = t > c && t < c + 0.55 ? (t - c) * 1400 : 0;
-      return g({ transform: `translate(540 860) scale(${s}) translate(-540 -860)` },
+      return g({ transform: `translate(540 525) scale(${s}) translate(-540 -525)` },
         room(t, t >= c + 0.55 ? '#ffcf7a' : '#9fc4ff', 0.7 + 0.25 * pulse(t, c, 0.5)),
-        g({ transform: T(110, 520) }, tvSet(t, crt(t, scr, { roll }))),
+        g({ transform: T(110, 215) }, tvSet(t, crt(t, scr, { roll }))),
         viewer(t, key(t, [[c, 0], [c + 0.25, 1, 'outBack']])));
     },
     score(t) {
@@ -147,18 +181,20 @@
       const inK = key(t, [[C.shotStart.score, 0], [C.shotStart.score + 0.45, 1, 'outBack']]);
       const flip = (at, v) => { const k = prog(t, at, at + 0.25); return k <= 0 ? '0' : String(Math.round(v * ease.outCubic(k))); };
       const row = (y, col, name, abbr, sc, at) => g({ transform: T(0, y) },
-        rect(110, 0, 860, 190, { rx: 24, fill: '#0d1626', stroke: '#fff', strokeWidth: 4 }),
-        rect(110, 0, 230, 190, { rx: 24, fill: col }), rect(310, 0, 30, 190, { fill: col }),
-        txt(225, 125, abbr, { fill: '#fff', fontSize: 80 }),
-        txt(560, 122, name, { fill: '#fff', fontSize: 70, fontWeight: 500 }),
-        txt(860, 140, flip(at, sc), { fill: '#ffd400', fontSize: 130 }));
+        rect(90, 0, 800, 190, { rx: 24, fill: '#0d1626', stroke: '#fff', strokeWidth: 4 }),
+        rect(90, 0, 230, 190, { rx: 24, fill: col }), rect(290, 0, 30, 190, { fill: col }),
+        txt(205, 125, abbr, { fill: '#fff', fontSize: 80 }),
+        txt(510, 122, name, { fill: '#fff', fontSize: 70, fontWeight: 500 }),
+        txt(780, 140, flip(at, sc), { fill: '#ffd400', fontSize: 130 }));
       const clockOn = prog(t, tC, tC + 0.2), secs = Math.max(0, 65 - Math.floor(Math.max(0, t - tC) * 0.6));
       const clockTxt = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`;
       const red = 0.5 + 0.5 * Math.sin(t * 9);
+      if (has('namath')) bg = footage('namath', 0, { zoom: 1 + 0.1 * prog(t, C.shotStart.score, C.shotStart.movie), focus: 0.45 }) +
+        g({ transform: T(490, 1330) }, rect(-210, -34, 420, 52, { rx: 26, fill: '#000', opacity: 0.6 }), txt(0, 4, 'JOE NAMATH, JETS QB', { fill: '#fff', fontSize: 30, fontWeight: 500 }));
       return g({}, bg, rect(0, 0, W, H, { fill: '#000', opacity: 0.35 }),
-        g({ transform: T(540, 330, inK) }, rect(-230, -60, 460, 100, { rx: 50, fill: '#ffd400' }), txt(0, 14, 'NOV 17, 1968', { fill: '#111', fontSize: 52 })),
-        g({ transform: T(0, lerp(500, 0, inK)), opacity: inK }, row(470, '#1f6b45', 'Jets', 'NYJ', 32, tS), row(700, '#555b66', 'Raiders', 'OAK', 29, tS + 0.2)),
-        g({ opacity: clockOn, transform: T(540, 1080, 1 + 0.08 * pulse(t, tC, 0.3)) },
+        g({ transform: T(490, 300, inK) }, rect(-230, -60, 460, 100, { rx: 50, fill: '#ffd400' }), txt(0, 14, 'NOV 17, 1968', { fill: '#111', fontSize: 52 })),
+        g({ transform: T(0, lerp(500, 0, inK)), opacity: inK }, row(420, '#1f6b45', 'Jets', 'NYJ', 32, tS), row(640, '#555b66', 'Raiders', 'OAK', 29, tS + 0.2)),
+        g({ opacity: clockOn, transform: T(490, 1150, 1 + 0.08 * pulse(t, tC, 0.3)) },
           rect(-250, -40, 500, 190, { rx: 26, fill: '#120d0d', stroke: mix('#ffffff', '#ff3b30', red), strokeWidth: 6 }),
           txt(-120, 30, '4TH QTR', { fill: '#ccc', fontSize: 44, fontWeight: 500, textAnchor: 'middle' }),
           txt(0, 120, clockTxt, { fill: mix('#ffffff', '#ff3b30', red), fontSize: 120 })));
@@ -171,30 +207,31 @@
       const roll = t > a && t < a + 0.6 ? (t - a) * 1600 : 0;
       // part A: TV close-up; part B: pull back to a night neighbourhood full of TVs showing the same movie
       const k = key(t, [[z0, 0], [z0 + 1.6, 1, 'inOutCubic']]);
-      const close = g({ transform: `translate(540 860) scale(${lerp(1.55, 0.05, k)}) translate(-540 -860)`, opacity: 1 - prog(t, z0 + 0.9, z0 + 1.4) },
-        room(t, t >= a + 0.5 ? '#ffcf7a' : '#9fc4ff'), g({ transform: T(110, 520) }, tvSet(t, crt(t, scr, { roll }))));
+      const close = g({ transform: `translate(540 525) scale(${lerp(1.55, 0.05, k)}) translate(-540 -525)`, opacity: 1 - prog(t, z0 + 0.9, z0 + 1.4) },
+        room(t, t >= a + 0.5 ? '#ffcf7a' : '#9fc4ff'), g({ transform: T(110, 215) }, tvSet(t, crt(t, scr, { roll }))));
       if (t < z0) return close;
+      if (has('tv_family')) return g({}, footage('tv_family', 0, { zoom: 1.25 - 0.2 * ease.outCubic(prog(t, z0, C.shotStart.field)), focus: 0.5 }), close);
       // neighbourhood
       const r = rng(21); let city = rect(0, 0, W, H, { fill: 'url(#night)' });
       for (let i = 0; i < 90; i++) city += circle(r() * W, r() * 700, r() * 2 + 0.6, { fill: '#fff', opacity: 0.6 });
       const rows = 7, cols = 4;
       for (let row = 0; row < rows; row++) for (let col = 0; col < cols; col++) {
-        const bx = 40 + col * 255, by = 640 + row * 175, bw = 230, bh = 160, rr = rng(row * 10 + col);
-        city += rect(bx, by, bw, bh, { fill: mix('#1d2238', '#2b2f45', rr()) });
+        const bx = 50 + col * 215, by = 300 + row * 160, bw = 230, bh = 160, rr = rng(row * 10 + col);
+        city += rect(bx, by, 195, 145, { fill: mix('#1d2238', '#2b2f45', rr()) });
         for (let wy = 0; wy < 2; wy++) for (let wx = 0; wx < 3; wx++) {
           const on = rr() < 0.86, fl = 0.75 + 0.25 * Math.sin(t * (5 + rr() * 6) + rr() * 9);
-          const x = bx + 18 + wx * 72, y = by + 22 + wy * 70;
+          const x = bx + 12 + wx * 62, y = by + 18 + wy * 64;
           city += rect(x, y, 54, 50, { fill: on ? mix('#ffd98a', '#9fd0ff', rr() * 0.7) : '#0e1222', opacity: on ? fl : 1 });
           if (on) city += poly([[x + 6, y + 46], [x + 20, y + 26], [x + 30, y + 36], [x + 40, y + 22], [x + 50, y + 46]], { fill: '#6d8f5a', opacity: 0.8 });
         }
       }
       const sc = lerp(5, 1, ease.outCubic(k));
-      return g({}, g({ transform: `translate(540 1020) scale(${sc}) translate(-540 -1020)` }, city), close);
+      return g({}, g({ transform: `translate(540 720) scale(${sc}) translate(-540 -720)` }, city), close);
     },
     field(t) {
       const t0 = C.shotStart.field, t1 = C.td1, t2 = C.td2;
       const Y = 30; // px per yard; world: y=0 top back line, top goal line at 10*Y, bottom goal at 110*Y
-      const camY = key(t, [[t0, 18 * Y], [t1, 4 * Y], [t1 + 0.35, 4 * Y], [t2 - 0.25, 86 * Y], [t2 + 1, 86 * Y]], 'inOutCubic');
+      const camY = key(t, [[t0, 18 * Y], [t1, 4 * Y], [t1 + 0.35, 4 * Y], [t2 - 0.25, 96 * Y], [t2 + 1, 96 * Y]], 'inOutCubic');
       let f = rect(0, 0, W, 120 * Y, { fill: '#3c8a3a' });
       for (let yd = 10; yd <= 110; yd += 5) f += rect(0, yd * Y, W, 5 * Y, { fill: (yd / 5) % 2 ? '#418f3e' : '#3c8a3a' }) + line(0, yd * Y, W, yd * Y, { stroke: '#f2f7ee', strokeWidth: yd % 10 ? 3 : 7 });
       for (let yd = 20; yd <= 100; yd += 10) { const n = yd <= 60 ? yd - 10 : 110 - yd; f += txt(110, yd * Y + 24, String(n), { fill: '#f2f7ee', fontSize: 64, opacity: 0.85 }) + txt(970, yd * Y + 24, String(n), { fill: '#f2f7ee', fontSize: 64, opacity: 0.85 }); }
@@ -224,17 +261,23 @@
         play += ellipse(bx, by, 16, 26, { fill: '#7a3e17', stroke: '#fff', strokeWidth: 3, transform: `rotate(${fum * 720} ${bx} ${by})` });
         if (fum > 0 && fum < 1) play += txt(bx + 110, by - 40, 'FUMBLE!', { fill: '#ff3b30', fontSize: 58, stroke: '#fff', strokeWidth: 6, paintOrder: 'stroke' });
       }
-      const world = g({ transform: T(0, 960 - camY) }, rect(0, -1200, W, 1200, { fill: '#2a2f3a' }), rect(0, 120 * Y, W, 1200, { fill: '#2a2f3a' }), f, play);
+      if (has('td_singletary')) {
+        const first = t < t1 + 0.35;
+        const vid = first ? footage('td_singletary', 7.7 + (t - t0), { zoom: 1.05 + 0.08 * prog(t, t0, t1), focus: 0.6 })
+          : has('td_hopkins') ? footage('td_hopkins', 6 + (t - t1), { zoom: 1.1 }) : footage('td_singletary', 10.2 + (t - t1) * 0.9, { zoom: 1.25, focus: 0.75 });
+        play = ''; f = vid;
+      }
+      const world = has('td_singletary') ? f : g({ transform: T(0, 800 - camY) }, rect(0, -1200, W, 1200, { fill: '#2a2f3a' }), rect(0, 120 * Y, W, 1200, { fill: '#2a2f3a' }), f, play) ;
       const sJ = 32, sR = t < t1 ? 29 : t < t2 ? 36 : 43;
       const bump = Math.max(pulse(t, t1, 0.45), pulse(t, t2, 0.45));
-      const board = g({ transform: T(540, 170) }, rect(-420, -70, 840, 140, { rx: 30, fill: '#0d1626', opacity: 0.94 }),
+      const board = g({ transform: T(490, 250) }, rect(-420, -70, 840, 140, { rx: 30, fill: '#0d1626', opacity: 0.94 }),
         rect(-420, -70, 210, 140, { rx: 30, fill: '#1f6b45' }), txt(-315, 24, 'NYJ', { fill: '#fff', fontSize: 60 }), txt(-130, 28, String(sJ), { fill: '#fff', fontSize: 80 }),
         rect(30, -70, 210, 140, { fill: '#555b66' }), txt(135, 24, 'OAK', { fill: '#fff', fontSize: 60 }),
         g({ transform: T(330, 6, 1 + 0.35 * bump) }, txt(0, 22, String(sR), { fill: '#ffd400', fontSize: 80 })));
-      const sw = prog(t, t1, t2), watch = t >= t1 ? g({ transform: T(540, 360, 1 + 0.15 * pulse(t, t2, 0.4)) },
+      const sw = prog(t, t1, t2), watch = t >= t1 ? g({ transform: T(490, 420, 1 + 0.15 * pulse(t, t2, 0.4)) },
         rect(-170, -55, 340, 110, { rx: 55, fill: '#ff3b30' }), txt(0, 26, `${Math.round(9 * sw)} SEC`, { fill: '#fff', fontSize: 74 })) : '';
       const td = (at) => { const k = prog(t, at, at + 0.9); if (k <= 0 || k >= 1) return '';
-        return g({ opacity: Math.sin(Math.PI * k), transform: T(540, 760, 0.7 + 0.5 * ease.outBack(clamp(k * 3))) },
+        return g({ opacity: Math.sin(Math.PI * k), transform: T(490, 700, 0.62 + 0.4 * ease.outBack(clamp(k * 3))) },
           txt(0, 0, 'TOUCHDOWN!', { fill: '#ffd400', fontSize: 132, stroke: '#111', strokeWidth: 14, paintOrder: 'stroke', strokeLinejoin: 'round' })); };
       const [sx, sy] = shake(t, t1, 16, 0.5, 2), [sx2, sy2] = shake(t, t2, 22, 0.6, 4);
       return g({ transform: T(sx + sx2, sy + sy2) }, world, rect(0, 0, W, H, { fill: '#fff', opacity: 0.35 * Math.max(pulse(t, t1, 0.25), pulse(t, t2, 0.25)) }), board, watch, td(t1), td(t2));
@@ -270,8 +313,16 @@
         fx += rect(0, 0, W, H, { fill: '#fff', opacity: 0.8 * pulse(t, cr, 0.18) });
       }
       const [sx, sy] = shake(t, cr, 30, 0.7, 6);
-      return g({ transform: T(sx, sy) }, rect(0, 0, W, H, { fill: dead ? '#0d0a08' : '#1a120d' }), panel, cords, g({}, lines), phone,
-        txt(540, 125, 'NBC SWITCHBOARD', { fill: '#e9dcc4', fontSize: 58, letterSpacing: 6, opacity: 0.9 }), fx,
+      if (has('switchboard')) {
+        const rl = rng(31); let lamps = '';
+        for (let i = 0; i < 40; i++) { const x = 60 + rl() * 960, y = 260 + rl() * 900, th = rl(), on = !dead && th < lit * 1.1 && Math.sin(t * (6 + th * 8) + th * 30) > 0;
+          if (on) lamps += circle(x, y, 16, { fill: '#ff3b30' }) + circle(x, y, 40, { fill: '#ff3b30', opacity: 0.25 }); }
+        return g({ transform: T(sx, sy) }, footage('switchboard', 0, { zoom: 1.05 + 0.15 * prog(t, t0, cr), tint: dead ? 0.55 : 0 }), lamps,
+          g({ transform: 'translate(490 1290) scale(0.62) translate(-540 -1560)' }, g({}, lines), phone),
+          txt(490, 245, 'NBC SWITCHBOARD', { fill: '#fff', fontSize: 54, letterSpacing: 6, stroke: '#000', strokeWidth: 10, paintOrder: 'stroke' }), fx);
+      }
+      return g({ transform: T(sx, sy) }, rect(0, 0, W, H, { fill: dead ? '#0d0a08' : '#1a120d' }), g({ transform: 'translate(46 170) scale(0.82)' }, panel, cords), g({ transform: 'translate(490 1290) scale(0.72) translate(-540 -1560)' }, g({}, lines), phone),
+        txt(490, 225, 'NBC SWITCHBOARD', { fill: '#e9dcc4', fontSize: 58, letterSpacing: 6, opacity: 0.9 }), fx,
         dead ? rect(0, 0, W, H, { fill: '#000', opacity: 0.35 * prog(t, cr + 0.2, cr + 0.6) }) : '');
     },
     final(t) {
@@ -280,10 +331,16 @@
       const isFinal = t >= z;
       const s = lerp(1.18, 1.0, ease.outCubic(prog(t, t0, t0 + 1.2)));
       const scr = screenGame(t, `0:0${secs}`, isFinal);
-      const banner = g({ transform: T(540, 1430, 0.6 + 0.4 * ease.outBack(prog(t, z, z + 0.35))), opacity: prog(t, z, z + 0.15) },
+      if (has('td_singletary')) {
+        const banner2 = g({ transform: T(490, 1300, 0.6 + 0.4 * ease.outBack(prog(t, z, z + 0.35))), opacity: prog(t, z, z + 0.15) },
+          rect(-330, -70, 660, 130, { rx: 26, fill: '#ffd400' }), txt(0, 22, 'PLAYED TO 0:00', { fill: '#111', fontSize: 70 }));
+        const vid = has('uva_1950s') ? footage('uva_1950s', t - t0, { zoom: 1.1 }) : footage('td_singletary', 0.2 + (t - t0) * 0.8, { zoom: 1.0 + 0.05 * prog(t, t0, TL.duration), focus: 0.4 });
+        return g({}, vid, g({ transform: T(0, -80) }, tvBug(`0:0${secs}`, isFinal)), rect(0, 0, W, H, { fill: '#fff', opacity: 0.25 * pulse(t, wh, 0.3) }), banner2);
+      }
+      const banner = g({ transform: T(490, 1300, 0.6 + 0.4 * ease.outBack(prog(t, z, z + 0.35))), opacity: prog(t, z, z + 0.15) },
         rect(-330, -70, 660, 130, { rx: 26, fill: '#ffd400' }), txt(0, 22, 'PLAYED TO 0:00', { fill: '#111', fontSize: 70 }));
-      return g({ transform: `translate(540 860) scale(${s}) translate(-540 -860)` }, room(t, '#9fc4ff', 0.75 + 0.2 * pulse(t, wh, 0.4)),
-        g({ transform: T(110, 520) }, tvSet(t, crt(t, scr))), viewer(t, key(t, [[wh - 0.1, 0], [wh + 0.25, 1, 'outBack']])), banner);
+      return g({ transform: `translate(540 525) scale(${s}) translate(-540 -525)` }, room(t, '#9fc4ff', 0.75 + 0.2 * pulse(t, wh, 0.4)),
+        g({ transform: T(110, 215) }, tvSet(t, crt(t, scr))), viewer(t, key(t, [[wh - 0.1, 0], [wh + 0.25, 1, 'outBack']])), banner);
     },
   };
 
@@ -294,8 +351,8 @@
     const k = clamp((t - c.start) / 0.09), s = lerp(0.82, 1, ease.outBack(k));
     const words = c.text.split(' ');
     const spans = words.map((w) => `<tspan fill="${c.hot.includes(w) ? '#ffd400' : '#ffffff'}">${w.replace(/&/g, '&amp;')}</tspan>`).join(' ');
-    const fs = c.text.length > 13 ? 86 : 100;
-    return g({ transform: `translate(540 1290) scale(${s})` },
+    const fs = Math.min(104, 720 / (0.56 * c.text.length));
+    return g({ transform: `translate(490 ${TL.caption_y || 990}) scale(${s})` },
       el('text', { x: 0, y: 0, fontFamily: 'Kanit', fontWeight: 600, fontSize: fs, textAnchor: 'middle', stroke: '#000', strokeWidth: 18, strokeLinejoin: 'round', paintOrder: 'stroke' }, spans));
   }
 
@@ -320,7 +377,11 @@
     C = { ...TL.cues, shotStart: Object.fromEntries(TL.shots.map((s) => [s.id, s.start])) };
     await Promise.all([500, 600].map((w) => document.fonts.load(`${w} 40px Kanit`, 'TOUCHDOWN 0123')));
     await document.fonts.ready;
-    window.FILM = { duration: TL.duration, fps: TL.fps, width: W, height: H, seek(t) { stage.innerHTML = frame(t); },
+    try { A = await (await fetch('out/assets.json')).json(); } catch (e) { A = {}; }
+    const load = (h) => { if (!IMG.has(h)) { const im = new Image(); im.src = h; IMG.set(h, im.decode().catch(() => {})); } return IMG.get(h); };
+    window.FILM = { duration: TL.duration, fps: TL.fps, width: W, height: H,
+      async seek(t) { USED.clear(); const svg = frame(t); await Promise.all([...USED].map(load)); stage.innerHTML = svg;
+        await Promise.all([...stage.querySelectorAll('image')].map((im) => new Promise((r) => { if (im.getBBox) requestAnimationFrame(() => r()); else r(); }))); },
       events() { return TL.cues; } };
     if (!navigator.webdriver) {
       const q = new URLSearchParams(location.search);

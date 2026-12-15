@@ -70,7 +70,20 @@ python3 build_timeline.py && python3 audio.py
 cd ../.. && node engine/render.mjs films/heidi-minute --workers 4 --audio films/heidi-minute/out/audio.wav --out ../media/heidi-minute.mp4
 ```
 
-Upload text (English): title `A kids' movie made millions miss the craziest minute in NFL history #shorts`; description: `Nov 17, 1968: Jets 32, Raiders 29, 65 seconds left, and NBC cut to "Heidi". #nfl #football #history #shorts`.
+### Version 2 (real free footage + Shorts-safe layout)
+
+- **Footage**: free-licensed media from Wikimedia Commons, listed with licence and author in `media.json`; `prep_media.py` turns files in `out/raw/` into 30 fps frames
+  (clip in a tall 9:16 box over a blurred copy of itself) and writes `credits.txt` for the description. `seek()` waits for the frame images before the screenshot.
+  Used now: *Devin Singletary touchdown* (Ryan Dickey, CC BY 2.0, fan footage at Soldier Field) for the hook, both touchdowns and the ending, plus its crowd sound.
+  It is illustrative B-roll (a modern game, not the 1968 one), the same way True. uses clips. Scenes with no free footage stay code-drawn (scoreboard, *Heidi* TV, switchboard).
+- **Also cleared but not downloaded** (Wikimedia answered 429 to this server's shared IP): DeAndre Hopkins TD (CC BY-SA 2.0), UVA football 1950s 8 mm (public domain),
+  Bell System switchboard (no known restrictions), Joe Namath 1960s (State Archives of Florida), LBJ family watching TV (public domain). Put any of them in `out/raw/`,
+  run `python3 prep_media.py` and re-render: the film uses them automatically (Namath behind the scoreboard, the family for "millions of fans", the switchboard photo, the 1950s film at the end).
+- **Layout**: subtitles in the centre (y 990, max 720 px wide, centred at x 490), every key element inside the Shorts safe area x 60–900, y 170–1420.
+  Check any frame with `python3 scripts/shorts/safe_zone.py sheet.jpg frame1.png ...` (draws the app's top bar, right action column and bottom title area).
+- Credits for the description: see `codefilm/films/heidi-minute/credits.txt` (CC BY / BY-SA need the author and licence in the description).
+
+Upload text (English): title `A kids' movie made millions miss the craziest minute in NFL history #shorts`; description: `Nov 17, 1968: Jets 32, Raiders 29, 65 seconds left, and NBC cut to "Heidi". #nfl #football #history #shorts` + the lines of `credits.txt`.
 
 ## 3. Lessons
 

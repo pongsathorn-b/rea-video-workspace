@@ -1,0 +1,17 @@
+{
+  "note": "Free-licensed media from Wikimedia Commons (downloaded as Commons thumbnails / transcodes). Raw files are not committed: put them in out/raw/ (see fetch list) and run prep_media.py. Credits go in the video description.",
+  "items": [
+    {"id": "td_singletary", "kind": "video", "file": "Devin_Singletary_touchdown_(51394753691).webm", "in": 0.0, "dur": 15.0, "focus_x": 0.62,
+     "licence": "CC BY 2.0", "author": "Ryan Dickey", "source": "https://commons.wikimedia.org/wiki/File:Devin_Singletary_touchdown_(51394753691).webm"},
+    {"id": "td_hopkins", "kind": "video", "file": "Buccaneers_at_Chiefs_(54133058812)-DeAndre_Hopkins_Touchdown.webm", "in": 0.0, "dur": 25.0, "focus_x": 0.5,
+     "licence": "CC BY-SA 2.0", "author": "Flickr user 187103922@N04", "source": "https://commons.wikimedia.org/wiki/File:Buccaneers_at_Chiefs_(54133058812)-DeAndre_Hopkins_Touchdown.webm"},
+    {"id": "uva_1950s", "kind": "video", "file": "UVA_Football_Game_1950s.webm", "in": 20.0, "dur": 40.0, "focus_x": 0.5,
+     "licence": "Public domain", "author": "John Dudley (8mm film)", "source": "https://commons.wikimedia.org/wiki/File:UVA_Football_Game_1950s.webm"},
+    {"id": "switchboard", "kind": "photo", "file": "Photograph_of_Women_Working_at_a_Bell_System_Telephone_Switchboard_(3660047829).jpg",
+     "licence": "No known copyright restrictions", "author": "U.S. National Archives", "source": "https://commons.wikimedia.org/wiki/File:Photograph_of_Women_Working_at_a_Bell_System_Telephone_Switchboard_(3660047829).jpg"},
+    {"id": "namath", "kind": "photo", "file": "N.Y._Jets_football_team_quarterback_Joe_Namath_speaking_at_the_microphone-_Fort_Lauderdale,_Florida_(3881419884).jpg",
+     "licence": "No known copyright restrictions (State Archives of Florida)", "author": "State Archives of Florida", "source": "https://commons.wikimedia.org/wiki/File:N.Y._Jets_football_team_quarterback_Joe_Namath_speaking_at_the_microphone-_Fort_Lauderdale,_Florida_(3881419884).jpg"},
+    {"id": "tv_family", "kind": "photo", "file": "President_Lyndon_B._Johnson_and_family_watch_the_Democratic_National_Convention_on_television_-_A6701-31.jpg",
+     "licence": "Public domain (US federal government work)", "author": "LBJ Presidential Library", "source": "https://commons.wikimedia.org/wiki/File:President_Lyndon_B._Johnson_and_family_watch_the_Democratic_National_Convention_on_television_-_A6701-31.jpg"}
+  ]
+}

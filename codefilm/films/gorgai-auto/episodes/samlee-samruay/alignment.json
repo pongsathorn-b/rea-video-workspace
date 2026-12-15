@@ -353,7 +353,7 @@
    "word": "\nShall"
   },
   {
-   "end_s": 12,
+   "end_s": 12.0,
    "p_align": 1,
    "start_s": 11.754,
    "success": true,
@@ -451,7 +451,7 @@
    "word": "\nLot"
   },
   {
-   "end_s": 16,
+   "end_s": 16.0,
    "p_align": 1,
    "start_s": 15.803,
    "success": true,
@@ -591,1264 +591,1284 @@
    "word": " i"
   },
   {
-   "end_s": 23.121,
+   "end_s": 21.461,
    "p_align": 1,
-   "start_s": 22.733,
+   "start_s": 21.073,
    "success": true,
    "word": "t"
   },
   {
-   "end_s": 23.38,
+   "end_s": 21.72,
    "p_align": 1,
-   "start_s": 23.121,
+   "start_s": 21.461,
    "success": true,
    "word": " three"
   },
   {
-   "end_s": 23.56,
+   "end_s": 21.9,
    "p_align": 1,
-   "start_s": 23.38,
+   "start_s": 21.72,
    "success": true,
    "word": " times"
   },
   {
-   "end_s": 23.813,
+   "end_s": 22.153,
    "p_align": 1,
-   "start_s": 23.56,
+   "start_s": 21.9,
    "success": true,
    "word": " fast"
   },
   {
-   "end_s": 24.131,
+   "end_s": 22.471,
    "p_align": 1,
-   "start_s": 23.813,
+   "start_s": 22.153,
    "success": true,
    "word": ". Go"
   },
   {
-   "end_s": 28.968,
+   "end_s": 25.648,
    "p_align": 1,
-   "start_s": 28.701,
+   "start_s": 25.381,
    "success": true,
    "word": "!\nส"
   },
   {
-   "end_s": 29.085,
+   "end_s": 25.765,
    "p_align": 1,
-   "start_s": 28.968,
+   "start_s": 25.648,
    "success": true,
    "word": "ำล"
   },
   {
-   "end_s": 29.205,
+   "end_s": 25.885,
    "p_align": 1,
-   "start_s": 29.085,
+   "start_s": 25.765,
    "success": true,
    "word": "ี"
   },
   {
-   "end_s": 29.293,
+   "end_s": 25.973,
    "p_align": 1,
-   "start_s": 29.205,
+   "start_s": 25.885,
    "success": true,
    "word": "ข"
   },
   {
-   "end_s": 29.39,
+   "end_s": 26.07,
    "p_align": 1,
-   "start_s": 29.372,
+   "start_s": 26.052,
    "success": true,
    "word": "าย"
   },
   {
-   "end_s": 29.47,
+   "end_s": 26.15,
    "p_align": 1,
-   "start_s": 29.39,
+   "start_s": 26.07,
    "success": true,
    "word": "ห"
   },
   {
-   "end_s": 29.584,
+   "end_s": 26.264,
    "p_align": 1,
-   "start_s": 29.484,
+   "start_s": 26.164,
    "success": true,
    "word": "อม"
   },
   {
-   "end_s": 29.773,
+   "end_s": 26.453,
    "p_align": 1,
-   "start_s": 29.584,
+   "start_s": 26.264,
    "success": true,
    "word": "ส"
   },
   {
-   "end_s": 29.863,
+   "end_s": 26.543,
    "p_align": 1,
-   "start_s": 29.783,
+   "start_s": 26.463,
    "success": true,
    "word": "ำร"
   },
   {
-   "end_s": 30.042,
+   "end_s": 26.722,
    "p_align": 1,
-   "start_s": 29.863,
+   "start_s": 26.543,
    "success": true,
    "word": "วย"
   },
   {
-   "end_s": 31.053,
+   "end_s": 27.733,
    "p_align": 1,
-   "start_s": 30.042,
+   "start_s": 26.722,
    "success": true,
    "word": "ข"
   },
   {
-   "end_s": 31.288,
+   "end_s": 27.968,
    "p_align": 1,
-   "start_s": 31.056,
+   "start_s": 27.736,
    "success": true,
    "word": "า"
   },
   {
-   "end_s": 31.737,
+   "end_s": 28.417,
    "p_align": 1,
-   "start_s": 31.288,
+   "start_s": 27.968,
    "success": true,
    "word": "ย"
   },
   {
-   "end_s": 31.921,
+   "end_s": 28.601,
    "p_align": 1,
-   "start_s": 31.737,
+   "start_s": 28.417,
    "success": true,
    "word": "ส"
   },
   {
-   "end_s": 32.253,
+   "end_s": 28.933,
    "p_align": 1,
-   "start_s": 31.921,
+   "start_s": 28.601,
    "success": true,
    "word": "ี"
   },
   {
-   "end_s": 32.521,
+   "end_s": 29.201,
    "p_align": 1,
-   "start_s": 32.267,
+   "start_s": 28.947,
    "success": true,
    "word": "\nCo"
   },
   {
-   "end_s": 32.72,
+   "end_s": 29.4,
    "p_align": 1,
-   "start_s": 32.521,
+   "start_s": 29.201,
    "success": true,
    "word": "m"
   },
   {
-   "end_s": 32.932,
+   "end_s": 29.612,
    "p_align": 1,
-   "start_s": 32.72,
+   "start_s": 29.4,
    "success": true,
    "word": "b"
   },
   {
-   "end_s": 33.132,
+   "end_s": 29.812,
    "p_align": 1,
-   "start_s": 32.932,
+   "start_s": 29.612,
    "success": true,
    "word": "? ห"
   },
   {
-   "end_s": 33.604,
+   "end_s": 30.284,
    "p_align": 1,
-   "start_s": 33.132,
+   "start_s": 29.812,
    "success": true,
    "word": "ว"
   },
   {
-   "end_s": 33.766,
+   "end_s": 30.446,
    "p_align": 1,
-   "start_s": 33.604,
+   "start_s": 30.284,
    "success": true,
    "word": "ี"
   },
   {
-   "end_s": 33.933,
+   "end_s": 30.613,
    "p_align": 1,
-   "start_s": 33.766,
+   "start_s": 30.446,
    "success": true,
    "word": "\nห"
   },
   {
-   "end_s": 34.574,
+   "end_s": 31.254,
    "p_align": 1,
-   "start_s": 33.939,
+   "start_s": 30.619,
    "success": true,
    "word": "อ"
   },
   {
-   "end_s": 35.013,
+   "end_s": 31.693,
    "p_align": 1,
-   "start_s": 34.589,
+   "start_s": 31.269,
    "success": true,
    "word": "ม"
   },
   {
-   "end_s": 35.204,
+   "end_s": 31.884,
    "p_align": 1,
-   "start_s": 35.013,
+   "start_s": 31.693,
    "success": true,
    "word": " ส"
   },
   {
-   "end_s": 35.614,
+   "end_s": 32.294,
    "p_align": 1,
-   "start_s": 35.204,
+   "start_s": 31.884,
    "success": true,
    "word": "ี"
   },
   {
-   "end_s": 36.413,
+   "end_s": 33.093,
    "p_align": 1,
-   "start_s": 35.617,
+   "start_s": 32.297,
    "success": true,
    "word": " ห"
   },
   {
-   "end_s": 38.803,
+   "end_s": 35.483,
    "p_align": 1,
-   "start_s": 36.419,
+   "start_s": 33.099,
    "success": true,
    "word": "ว"
   },
   {
-   "end_s": 40.596,
+   "end_s": 37.276,
    "p_align": 1,
-   "start_s": 40.286,
+   "start_s": 36.966,
    "success": true,
    "word": "ย"
   },
   {
-   "end_s": 40.854,
+   "end_s": 37.534,
    "p_align": 1,
-   "start_s": 40.774,
+   "start_s": 37.454,
    "success": true,
    "word": " ห"
   },
   {
-   "end_s": 41.179,
+   "end_s": 37.859,
    "p_align": 1,
-   "start_s": 41.002,
+   "start_s": 37.682,
    "success": true,
    "word": "ว"
   },
   {
-   "end_s": 41.402,
+   "end_s": 38.082,
    "p_align": 1,
-   "start_s": 41.284,
+   "start_s": 37.964,
    "success": true,
    "word": "ี."
   },
   {
-   "end_s": 41.788,
+   "end_s": 38.468,
    "p_align": 1,
-   "start_s": 41.402,
+   "start_s": 38.082,
    "success": true,
    "word": ".. Easy"
   },
   {
-   "end_s": 56.559,
+   "end_s": 39.961,
    "p_align": 1,
-   "start_s": 56.39,
+   "start_s": 39.792,
    "success": true,
    "word": "?\n\nAun"
   },
   {
-   "end_s": 56.781,
+   "end_s": 40.183,
    "p_align": 1,
-   "start_s": 56.559,
+   "start_s": 39.961,
    "success": true,
    "word": "tie"
   },
   {
-   "end_s": 57.012,
+   "end_s": 40.414,
    "p_align": 1,
-   "start_s": 56.781,
+   "start_s": 40.183,
    "success": true,
    "word": " Sam"
   },
   {
-   "end_s": 57.23,
+   "end_s": 40.632,
    "p_align": 1,
-   "start_s": 57.012,
+   "start_s": 40.414,
    "success": true,
    "word": "lee"
   },
   {
-   "end_s": 57.557,
+   "end_s": 40.959,
    "p_align": 1,
-   "start_s": 57.23,
+   "start_s": 40.632,
    "success": true,
    "word": " crying"
   },
   {
-   "end_s": 57.777,
+   "end_s": 41.179,
    "p_align": 1,
-   "start_s": 57.557,
+   "start_s": 40.959,
    "success": true,
    "word": " shall"
   },
   {
-   "end_s": 58.016,
+   "end_s": 41.418,
    "p_align": 1,
-   "start_s": 57.777,
+   "start_s": 41.179,
    "success": true,
    "word": "ots"
   },
   {
-   "end_s": 58.254,
+   "end_s": 41.656,
    "p_align": 1,
-   "start_s": 58.016,
+   "start_s": 41.418,
    "success": true,
    "word": " while"
   },
   {
-   "end_s": 58.476,
+   "end_s": 41.878,
    "p_align": 1,
-   "start_s": 58.254,
+   "start_s": 41.656,
    "success": true,
    "word": " she"
   },
   {
-   "end_s": 58.55,
+   "end_s": 41.952,
    "p_align": 1,
-   "start_s": 58.476,
+   "start_s": 41.878,
    "success": true,
    "word": " ru"
   },
   {
-   "end_s": 58.733,
+   "end_s": 42.135,
    "p_align": 1,
-   "start_s": 58.55,
+   "start_s": 41.952,
    "success": true,
    "word": "bs"
   },
   {
-   "end_s": 58.835,
+   "end_s": 42.237,
    "p_align": 1,
-   "start_s": 58.747,
+   "start_s": 42.149,
    "success": true,
    "word": " a"
   },
   {
-   "end_s": 59.155,
+   "end_s": 42.557,
    "p_align": 1,
-   "start_s": 58.835,
+   "start_s": 42.237,
    "success": true,
    "word": " tree"
   },
   {
-   "end_s": 59.271,
+   "end_s": 42.673,
    "p_align": 1,
-   "start_s": 59.168,
+   "start_s": 42.57,
    "success": true,
    "word": " for"
   },
   {
-   "end_s": 59.454,
+   "end_s": 42.856,
    "p_align": 1,
-   "start_s": 59.271,
+   "start_s": 42.673,
    "success": true,
    "word": " lot"
   },
   {
-   "end_s": 59.616,
+   "end_s": 43.018,
    "p_align": 1,
-   "start_s": 59.454,
+   "start_s": 42.856,
    "success": true,
    "word": "to"
   },
   {
-   "end_s": 60.064,
+   "end_s": 43.466,
    "p_align": 1,
-   "start_s": 59.743,
+   "start_s": 43.145,
    "success": true,
    "word": "\nUncle"
   },
   {
-   "end_s": 60.284,
+   "end_s": 43.686,
    "p_align": 1,
-   "start_s": 60.064,
+   "start_s": 43.466,
    "success": true,
    "word": " Sam"
   },
   {
-   "end_s": 60.383,
+   "end_s": 43.785,
    "p_align": 1,
-   "start_s": 60.284,
+   "start_s": 43.686,
    "success": true,
    "word": "rua"
   },
   {
-   "end_s": 60.469,
+   "end_s": 43.871,
    "p_align": 1,
-   "start_s": 60.383,
+   "start_s": 43.785,
    "success": true,
    "word": "y"
   },
   {
-   "end_s": 60.5,
+   "end_s": 43.902,
    "p_align": 1,
-   "start_s": 60.469,
+   "start_s": 43.871,
    "success": true,
    "word": " f"
   },
   {
-   "end_s": 60.581,
+   "end_s": 43.983,
    "p_align": 1,
-   "start_s": 60.5,
+   "start_s": 43.902,
    "success": true,
    "word": "le"
   },
   {
-   "end_s": 60.791,
+   "end_s": 44.193,
    "p_align": 1,
-   "start_s": 60.581,
+   "start_s": 43.983,
    "success": true,
    "word": "x"
   },
   {
-   "end_s": 60.945,
+   "end_s": 44.347,
    "p_align": 1,
-   "start_s": 60.791,
+   "start_s": 44.193,
    "success": true,
    "word": "ing"
   },
   {
-   "end_s": 61.294,
+   "end_s": 44.696,
    "p_align": 1,
-   "start_s": 60.945,
+   "start_s": 44.347,
    "success": true,
    "word": " neon"
   },
   {
-   "end_s": 61.601,
+   "end_s": 45.003,
    "p_align": 1,
-   "start_s": 61.304,
+   "start_s": 44.706,
    "success": true,
    "word": " paint"
   },
   {
-   "end_s": 61.771,
+   "end_s": 45.173,
    "p_align": 1,
-   "start_s": 61.601,
+   "start_s": 45.003,
    "success": true,
    "word": " and"
   },
   {
-   "end_s": 62.017,
+   "end_s": 45.419,
    "p_align": 1,
-   "start_s": 61.771,
+   "start_s": 45.173,
    "success": true,
    "word": " comb"
   },
   {
-   "end_s": 62.204,
+   "end_s": 45.606,
    "p_align": 1,
-   "start_s": 62.017,
+   "start_s": 45.419,
    "success": true,
    "word": "ing"
   },
   {
-   "end_s": 62.444,
+   "end_s": 45.846,
    "p_align": 1,
-   "start_s": 62.204,
+   "start_s": 45.606,
    "success": true,
    "word": " his"
   },
   {
-   "end_s": 62.565,
+   "end_s": 45.967,
    "p_align": 1,
-   "start_s": 62.455,
+   "start_s": 45.857,
    "success": true,
    "word": " big"
   },
   {
-   "end_s": 62.672,
+   "end_s": 46.074,
    "p_align": 1,
-   "start_s": 62.565,
+   "start_s": 45.967,
    "success": true,
    "word": " af"
   },
   {
-   "end_s": 62.901,
+   "end_s": 46.303,
    "p_align": 1,
-   "start_s": 62.672,
+   "start_s": 46.074,
    "success": true,
    "word": "ro"
   },
   {
-   "end_s": 63.005,
+   "end_s": 46.407,
    "p_align": 1,
-   "start_s": 62.901,
+   "start_s": 46.303,
    "success": true,
    "word": "\nSw"
   },
   {
-   "end_s": 63.294,
+   "end_s": 46.696,
    "p_align": 1,
-   "start_s": 63.005,
+   "start_s": 46.407,
    "success": true,
    "word": "ap"
   },
   {
-   "end_s": 63.422,
+   "end_s": 46.824,
    "p_align": 1,
-   "start_s": 63.328,
+   "start_s": 46.73,
    "success": true,
    "word": " the"
   },
   {
-   "end_s": 63.66,
+   "end_s": 47.062,
    "p_align": 1,
-   "start_s": 63.422,
+   "start_s": 46.824,
    "success": true,
    "word": " brush"
   },
   {
-   "end_s": 63.854,
+   "end_s": 47.256,
    "p_align": 1,
-   "start_s": 63.66,
+   "start_s": 47.062,
    "success": true,
    "word": " and"
   },
   {
-   "end_s": 64.022,
+   "end_s": 47.424,
    "p_align": 1,
-   "start_s": 63.854,
+   "start_s": 47.256,
    "success": true,
    "word": " com"
   },
   {
-   "end_s": 64.203,
+   "end_s": 47.605,
    "p_align": 1,
-   "start_s": 64.022,
+   "start_s": 47.424,
    "success": true,
    "word": "b"
   },
   {
-   "end_s": 64.493,
+   "end_s": 47.895,
    "p_align": 1,
-   "start_s": 64.239,
+   "start_s": 47.641,
    "success": true,
    "word": ", now"
   },
   {
-   "end_s": 64.632,
+   "end_s": 48.034,
    "p_align": 1,
-   "start_s": 64.513,
+   "start_s": 47.915,
    "success": true,
    "word": " his"
   },
   {
-   "end_s": 64.933,
+   "end_s": 48.335,
    "p_align": 1,
-   "start_s": 64.632,
+   "start_s": 48.034,
    "success": true,
    "word": " hair"
   },
   {
-   "end_s": 65.072,
+   "end_s": 48.474,
    "p_align": 1,
-   "start_s": 64.933,
+   "start_s": 48.335,
    "success": true,
    "word": " is"
   },
   {
-   "end_s": 65.553,
+   "end_s": 48.955,
    "p_align": 1,
-   "start_s": 65.072,
+   "start_s": 48.474,
    "success": true,
    "word": " glowing"
   },
   {
-   "end_s": 65.873,
+   "end_s": 49.275,
    "p_align": 1,
-   "start_s": 65.553,
+   "start_s": 48.955,
    "success": true,
    "word": " pink"
   },
   {
-   "end_s": 66.219,
+   "end_s": 49.621,
    "p_align": 1,
-   "start_s": 65.894,
+   "start_s": 49.296,
    "success": true,
    "word": "\nTried"
   },
   {
-   "end_s": 66.358,
+   "end_s": 49.76,
    "p_align": 1,
-   "start_s": 66.219,
+   "start_s": 49.621,
    "success": true,
    "word": " it"
   },
   {
-   "end_s": 66.72,
+   "end_s": 50.122,
    "p_align": 1,
-   "start_s": 66.358,
+   "start_s": 49.76,
    "success": true,
    "word": " three"
   },
   {
-   "end_s": 67.077,
+   "end_s": 50.479,
    "p_align": 1,
-   "start_s": 66.72,
+   "start_s": 50.122,
    "success": true,
    "word": " times"
   },
   {
-   "end_s": 67.534,
+   "end_s": 50.936,
    "p_align": 1,
-   "start_s": 67.077,
+   "start_s": 50.479,
    "success": true,
    "word": " fast"
   },
   {
-   "end_s": 67.801,
+   "end_s": 51.203,
    "p_align": 1,
-   "start_s": 67.565,
+   "start_s": 50.967,
    "success": true,
    "word": " and"
   },
   {
-   "end_s": 67.981,
+   "end_s": 51.383,
    "p_align": 1,
-   "start_s": 67.801,
+   "start_s": 51.203,
    "success": true,
    "word": " my"
   },
   {
-   "end_s": 68.325,
+   "end_s": 51.727,
    "p_align": 1,
-   "start_s": 67.981,
+   "start_s": 51.383,
    "success": true,
    "word": " tongue"
   },
   {
-   "end_s": 68.653,
+   "end_s": 52.055,
    "p_align": 1,
-   "start_s": 68.325,
+   "start_s": 51.727,
    "success": true,
    "word": " lost"
   },
   {
-   "end_s": 68.775,
+   "end_s": 52.177,
    "p_align": 1,
-   "start_s": 68.678,
+   "start_s": 52.08,
    "success": true,
    "word": " the"
   },
   {
-   "end_s": 69.175,
+   "end_s": 52.577,
    "p_align": 1,
-   "start_s": 68.775,
+   "start_s": 52.177,
    "success": true,
    "word": " fight"
   },
   {
-   "end_s": 69.968,
+   "end_s": 53.37,
    "p_align": 1,
-   "start_s": 69.701,
+   "start_s": 53.103,
    "success": true,
    "word": "\n\nส"
   },
   {
-   "end_s": 70.082,
+   "end_s": 53.484,
    "p_align": 1,
-   "start_s": 69.968,
+   "start_s": 53.37,
    "success": true,
    "word": "ำล"
   },
   {
-   "end_s": 70.224,
+   "end_s": 53.626,
    "p_align": 1,
-   "start_s": 70.082,
+   "start_s": 53.484,
    "success": true,
    "word": "ี"
   },
   {
-   "end_s": 70.334,
+   "end_s": 53.736,
    "p_align": 1,
-   "start_s": 70.224,
+   "start_s": 53.626,
    "success": true,
    "word": "ข"
   },
   {
-   "end_s": 70.606,
+   "end_s": 54.008,
    "p_align": 1,
-   "start_s": 70.354,
+   "start_s": 53.756,
    "success": true,
    "word": "าย"
   },
   {
-   "end_s": 70.874,
+   "end_s": 54.276,
    "p_align": 1,
-   "start_s": 70.786,
+   "start_s": 54.188,
    "success": true,
    "word": "...ส"
   },
   {
-   "end_s": 71.238,
+   "end_s": 54.64,
    "p_align": 1,
-   "start_s": 70.874,
+   "start_s": 54.276,
    "success": true,
    "word": "ี"
   },
   {
-   "end_s": 71.544,
+   "end_s": 54.946,
    "p_align": 1,
-   "start_s": 71.464,
+   "start_s": 54.866,
    "success": true,
    "word": "?! ส"
   },
   {
-   "end_s": 71.703,
+   "end_s": 55.105,
    "p_align": 1,
-   "start_s": 71.562,
+   "start_s": 54.964,
    "success": true,
    "word": "ำร"
   },
   {
-   "end_s": 71.783,
+   "end_s": 55.185,
    "p_align": 1,
-   "start_s": 71.703,
+   "start_s": 55.105,
    "success": true,
    "word": "ว"
   },
   {
-   "end_s": 71.916,
+   "end_s": 55.318,
    "p_align": 1,
-   "start_s": 71.786,
+   "start_s": 55.188,
    "success": true,
    "word": "ย"
   },
   {
-   "end_s": 72.093,
+   "end_s": 55.495,
    "p_align": 1,
-   "start_s": 71.916,
+   "start_s": 55.318,
    "success": true,
    "word": "เล"
   },
   {
-   "end_s": 72.359,
+   "end_s": 55.761,
    "p_align": 1,
-   "start_s": 72.111,
+   "start_s": 55.513,
    "success": true,
    "word": "่น"
   },
   {
-   "end_s": 72.893,
+   "end_s": 56.295,
    "p_align": 1,
-   "start_s": 72.646,
+   "start_s": 56.048,
    "success": true,
    "word": "...หว"
   },
   {
-   "end_s": 73.083,
+   "end_s": 56.485,
    "p_align": 1,
-   "start_s": 72.91,
+   "start_s": 56.312,
    "success": true,
    "word": "ย"
   },
   {
-   "end_s": 73.524,
+   "end_s": 56.926,
    "p_align": 1,
-   "start_s": 73.316,
+   "start_s": 56.718,
    "success": true,
    "word": "?!\n\nไม่"
   },
   {
-   "end_s": 73.823,
+   "end_s": 57.225,
    "p_align": 1,
-   "start_s": 73.524,
+   "start_s": 56.926,
    "success": true,
    "word": "ใช่"
   },
   {
-   "end_s": 74.45,
+   "end_s": 57.852,
    "p_align": 1,
-   "start_s": 74.168,
+   "start_s": 57.57,
    "success": true,
    "word": "! ส"
   },
   {
-   "end_s": 74.582,
+   "end_s": 57.984,
    "p_align": 1,
-   "start_s": 74.45,
+   "start_s": 57.852,
    "success": true,
    "word": "ำล"
   },
   {
-   "end_s": 74.653,
+   "end_s": 58.055,
    "p_align": 1,
-   "start_s": 74.582,
+   "start_s": 57.984,
    "success": true,
    "word": "ี"
   },
   {
-   "end_s": 74.719,
+   "end_s": 58.121,
    "p_align": 1,
-   "start_s": 74.666,
+   "start_s": 58.068,
    "success": true,
    "word": "ข"
   },
   {
-   "end_s": 74.814,
+   "end_s": 58.216,
    "p_align": 1,
-   "start_s": 74.719,
+   "start_s": 58.121,
    "success": true,
    "word": "า"
   },
   {
-   "end_s": 74.961,
+   "end_s": 58.363,
    "p_align": 1,
-   "start_s": 74.845,
+   "start_s": 58.247,
    "success": true,
    "word": "ย"
   },
   {
-   "end_s": 75.05,
+   "end_s": 58.452,
    "p_align": 1,
-   "start_s": 74.961,
+   "start_s": 58.363,
    "success": true,
    "word": "ห"
   },
   {
-   "end_s": 75.133,
+   "end_s": 58.535,
    "p_align": 1,
-   "start_s": 75.05,
+   "start_s": 58.452,
    "success": true,
    "word": "อ"
   },
   {
-   "end_s": 75.293,
+   "end_s": 58.695,
    "p_align": 1,
-   "start_s": 75.159,
+   "start_s": 58.561,
    "success": true,
    "word": "ม"
   },
   {
-   "end_s": 75.382,
+   "end_s": 58.784,
    "p_align": 1,
-   "start_s": 75.302,
+   "start_s": 58.704,
    "success": true,
    "word": "ส"
   },
   {
-   "end_s": 75.55,
+   "end_s": 58.952,
    "p_align": 1,
-   "start_s": 75.394,
+   "start_s": 58.796,
    "success": true,
    "word": "ำร"
   },
   {
-   "end_s": 75.723,
+   "end_s": 59.125,
    "p_align": 1,
-   "start_s": 75.55,
+   "start_s": 58.952,
    "success": true,
    "word": "วย"
   },
   {
-   "end_s": 75.853,
+   "end_s": 59.255,
    "p_align": 1,
-   "start_s": 75.723,
+   "start_s": 59.125,
    "success": true,
    "word": "ข"
   },
   {
-   "end_s": 75.961,
+   "end_s": 59.363,
    "p_align": 1,
-   "start_s": 75.856,
+   "start_s": 59.258,
    "success": true,
    "word": "าย"
   },
   {
-   "end_s": 76.057,
+   "end_s": 59.459,
    "p_align": 1,
-   "start_s": 75.961,
+   "start_s": 59.363,
    "success": true,
    "word": "ส"
   },
   {
-   "end_s": 76.326,
+   "end_s": 59.728,
    "p_align": 1,
-   "start_s": 76.057,
+   "start_s": 59.459,
    "success": true,
    "word": "ี"
   },
   {
-   "end_s": 76.792,
+   "end_s": 60.194,
    "p_align": 1,
-   "start_s": 76.57,
+   "start_s": 59.972,
    "success": true,
    "word": "! ส"
   },
   {
-   "end_s": 76.876,
+   "end_s": 60.278,
    "p_align": 1,
-   "start_s": 76.792,
+   "start_s": 60.194,
    "success": true,
    "word": "ำล"
   },
   {
-   "end_s": 77.032,
+   "end_s": 60.434,
    "p_align": 1,
-   "start_s": 76.876,
+   "start_s": 60.278,
    "success": true,
    "word": "ี"
   },
   {
-   "end_s": 77.164,
+   "end_s": 60.566,
    "p_align": 1,
-   "start_s": 77.032,
+   "start_s": 60.434,
    "success": true,
    "word": "เล"
   },
   {
-   "end_s": 77.269,
+   "end_s": 60.671,
    "p_align": 1,
-   "start_s": 77.164,
+   "start_s": 60.566,
    "success": true,
    "word": "่น"
   },
   {
-   "end_s": 77.354,
+   "end_s": 60.756,
    "p_align": 1,
-   "start_s": 77.269,
+   "start_s": 60.671,
    "success": true,
    "word": "ห"
   },
   {
-   "end_s": 77.454,
+   "end_s": 60.856,
    "p_align": 1,
-   "start_s": 77.354,
+   "start_s": 60.756,
    "success": true,
    "word": "ว"
   },
   {
-   "end_s": 77.536,
+   "end_s": 60.938,
    "p_align": 1,
-   "start_s": 77.487,
+   "start_s": 60.889,
    "success": true,
    "word": "ย"
   },
   {
-   "end_s": 77.616,
+   "end_s": 61.018,
    "p_align": 1,
-   "start_s": 77.536,
+   "start_s": 60.938,
    "success": true,
    "word": "ส"
   },
   {
-   "end_s": 77.779,
+   "end_s": 61.181,
    "p_align": 1,
-   "start_s": 77.619,
+   "start_s": 61.021,
    "success": true,
    "word": "ำร"
   },
   {
-   "end_s": 77.867,
+   "end_s": 61.269,
    "p_align": 1,
-   "start_s": 77.788,
+   "start_s": 61.19,
    "success": true,
    "word": "ว"
   },
   {
-   "end_s": 77.979,
+   "end_s": 61.381,
    "p_align": 1,
-   "start_s": 77.867,
+   "start_s": 61.269,
    "success": true,
    "word": "ย"
   },
   {
-   "end_s": 78.087,
+   "end_s": 61.489,
    "p_align": 1,
-   "start_s": 77.979,
+   "start_s": 61.381,
    "success": true,
    "word": "เล"
   },
   {
-   "end_s": 78.233,
+   "end_s": 61.635,
    "p_align": 1,
-   "start_s": 78.087,
+   "start_s": 61.489,
    "success": true,
    "word": "่น"
   },
   {
-   "end_s": 78.305,
+   "end_s": 61.707,
    "p_align": 1,
-   "start_s": 78.233,
+   "start_s": 61.635,
    "success": true,
    "word": "หว"
   },
   {
-   "end_s": 78.823,
+   "end_s": 62.225,
    "p_align": 1,
-   "start_s": 78.305,
+   "start_s": 61.707,
    "success": true,
    "word": "ี"
   },
   {
-   "end_s": 81.514,
+   "end_s": 64.916,
    "p_align": 1,
-   "start_s": 81.42,
+   "start_s": 64.822,
    "success": true,
    "word": "!\n\nส"
   },
   {
-   "end_s": 81.679,
+   "end_s": 65.081,
    "p_align": 1,
-   "start_s": 81.514,
+   "start_s": 64.916,
    "success": true,
    "word": "ำล"
   },
   {
-   "end_s": 81.902,
+   "end_s": 65.304,
    "p_align": 1,
-   "start_s": 81.679,
+   "start_s": 65.081,
    "success": true,
    "word": "ี"
   },
   {
-   "end_s": 81.999,
+   "end_s": 65.401,
    "p_align": 1,
-   "start_s": 81.902,
+   "start_s": 65.304,
    "success": true,
    "word": "ข"
   },
   {
-   "end_s": 82.165,
+   "end_s": 65.567,
    "p_align": 1,
-   "start_s": 81.999,
+   "start_s": 65.401,
    "success": true,
    "word": "าย"
   },
   {
-   "end_s": 82.254,
+   "end_s": 65.656,
    "p_align": 1,
-   "start_s": 82.165,
+   "start_s": 65.567,
    "success": true,
    "word": "ห"
   },
   {
-   "end_s": 82.333,
+   "end_s": 65.735,
    "p_align": 1,
-   "start_s": 82.327,
+   "start_s": 65.729,
    "success": true,
    "word": "อม"
   },
   {
-   "end_s": 82.399,
+   "end_s": 65.801,
    "p_align": 1,
-   "start_s": 82.333,
+   "start_s": 65.735,
    "success": true,
    "word": "ส"
   },
   {
-   "end_s": 82.545,
+   "end_s": 65.947,
    "p_align": 1,
-   "start_s": 82.399,
+   "start_s": 65.801,
    "success": true,
    "word": "ำร"
   },
   {
-   "end_s": 82.772,
+   "end_s": 66.174,
    "p_align": 1,
-   "start_s": 82.545,
+   "start_s": 65.947,
    "success": true,
    "word": "วย"
   },
   {
-   "end_s": 82.891,
+   "end_s": 66.293,
    "p_align": 1,
-   "start_s": 82.772,
+   "start_s": 66.174,
    "success": true,
    "word": "ข"
   },
   {
-   "end_s": 82.971,
+   "end_s": 66.373,
    "p_align": 1,
-   "start_s": 82.891,
+   "start_s": 66.293,
    "success": true,
    "word": "าย"
   },
   {
-   "end_s": 83.133,
+   "end_s": 66.535,
    "p_align": 1,
-   "start_s": 82.971,
+   "start_s": 66.373,
    "success": true,
    "word": "ส"
   },
   {
-   "end_s": 83.182,
+   "end_s": 66.584,
    "p_align": 1,
-   "start_s": 83.179,
+   "start_s": 66.581,
    "success": true,
    "word": "ี"
   },
   {
-   "end_s": 83.275,
+   "end_s": 66.677,
    "p_align": 1,
-   "start_s": 83.182,
+   "start_s": 66.584,
    "success": true,
    "word": "\nส"
   },
   {
-   "end_s": 83.415,
+   "end_s": 66.817,
    "p_align": 1,
-   "start_s": 83.275,
+   "start_s": 66.677,
    "success": true,
    "word": "ำล"
   },
   {
-   "end_s": 83.534,
+   "end_s": 66.936,
    "p_align": 1,
-   "start_s": 83.415,
+   "start_s": 66.817,
    "success": true,
    "word": "ี"
   },
   {
-   "end_s": 83.591,
+   "end_s": 66.993,
    "p_align": 1,
-   "start_s": 83.554,
+   "start_s": 66.956,
    "success": true,
    "word": "เ"
   },
   {
-   "end_s": 83.694,
+   "end_s": 67.096,
    "p_align": 1,
-   "start_s": 83.591,
+   "start_s": 66.993,
    "success": true,
    "word": "ล"
   },
   {
-   "end_s": 83.785,
+   "end_s": 67.187,
    "p_align": 1,
-   "start_s": 83.707,
+   "start_s": 67.109,
    "success": true,
    "word": "่น"
   },
   {
-   "end_s": 83.933,
+   "end_s": 67.335,
    "p_align": 1,
-   "start_s": 83.785,
+   "start_s": 67.187,
    "success": true,
    "word": "ห"
   },
   {
-   "end_s": 83.993,
+   "end_s": 67.395,
    "p_align": 1,
-   "start_s": 83.993,
+   "start_s": 67.395,
    "success": true,
    "word": "วย"
   },
   {
-   "end_s": 84.068,
+   "end_s": 67.47,
    "p_align": 1,
-   "start_s": 83.993,
+   "start_s": 67.395,
    "success": true,
    "word": "ส"
   },
   {
-   "end_s": 84.207,
+   "end_s": 67.609,
    "p_align": 1,
-   "start_s": 84.068,
+   "start_s": 67.47,
    "success": true,
    "word": "ำร"
   },
   {
-   "end_s": 84.402,
+   "end_s": 67.804,
    "p_align": 1,
-   "start_s": 84.207,
+   "start_s": 67.609,
    "success": true,
    "word": "วย"
   },
   {
-   "end_s": 84.474,
+   "end_s": 67.876,
    "p_align": 1,
-   "start_s": 84.402,
+   "start_s": 67.804,
    "success": true,
    "word": "เล"
   },
   {
-   "end_s": 84.633,
+   "end_s": 68.035,
    "p_align": 1,
-   "start_s": 84.474,
+   "start_s": 67.876,
    "success": true,
    "word": "่น"
   },
   {
-   "end_s": 84.749,
+   "end_s": 68.151,
    "p_align": 1,
-   "start_s": 84.633,
+   "start_s": 68.035,
    "success": true,
    "word": "หว"
   },
   {
-   "end_s": 86.049,
+   "end_s": 69.451,
    "p_align": 1,
-   "start_s": 84.749,
+   "start_s": 68.151,
    "success": true,
    "word": "ี"
   },
   {
-   "end_s": 87.13,
+   "end_s": 70.532,
    "p_align": 1,
-   "start_s": 86.874,
+   "start_s": 70.276,
    "success": true,
    "word": "\nYour"
   },
   {
-   "end_s": 87.334,
+   "end_s": 70.736,
    "p_align": 1,
-   "start_s": 87.13,
+   "start_s": 70.532,
    "success": true,
    "word": " turn"
   },
   {
-   "end_s": 87.446,
+   "end_s": 70.848,
    "p_align": 1,
-   "start_s": 87.334,
+   "start_s": 70.736,
    "success": true,
    "word": "! Say"
   },
   {
-   "end_s": 87.555,
+   "end_s": 70.957,
    "p_align": 1,
-   "start_s": 87.446,
+   "start_s": 70.848,
    "success": true,
    "word": " it"
   },
   {
-   "end_s": 87.739,
+   "end_s": 71.141,
    "p_align": 1,
-   "start_s": 87.555,
+   "start_s": 70.957,
    "success": true,
    "word": " three"
   },
   {
-   "end_s": 87.956,
+   "end_s": 71.358,
    "p_align": 1,
-   "start_s": 87.739,
+   "start_s": 71.141,
    "success": true,
    "word": " times"
   },
   {
-   "end_s": 88.276,
+   "end_s": 71.678,
    "p_align": 1,
-   "start_s": 87.956,
+   "start_s": 71.358,
    "success": true,
    "word": " fast!\n\n"
   }
- ]
+ ],
+ "gaps_closed": {
+  "cuts": [
+   [
+    20.737,
+    22.397
+   ],
+   [
+    25.716,
+    27.376
+   ],
+   [
+    42.314,
+    55.592
+   ]
+  ],
+  "end": 90.847,
+  "max_gap": 2.5,
+  "bar": 1.6598,
+  "origin": 0.82
+ }
 }

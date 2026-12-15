@@ -217,15 +217,15 @@
       "slug": "samlee-samruay",
       "line_th": "สำลีขายหอมสำรวยขายสีสำลีเล่นหวยสำรวยเล่นหวี",
       "created_by": "gemini-neon",
-      "status": "published",
+      "status": "rebuilt",
       "suno_clip_id": "a152f345-abec-4fd8-be6e-1c24685b36cf",
       "suno_url": "https://suno.com/song/a152f345-abec-4fd8-be6e-1c24685b36cf",
       "bpm": 144.6,
-      "duration_sec": 88.8,
+      "duration_sec": 72.2,
       "scheduled_for": "2026-12-15T18:00:00+07:00",
-      "note": "Created by Gemini Neon: 145 BPM Speed UK Garage + 2-Set Sunny Thai Temple Market & Spinning Temple-Fair Ferris Wheel slapstick world.",
+      "note": "Created by Gemini Neon: 145 BPM Speed UK Garage + 2-Set Sunny Thai Temple Market & Spinning Temple-Fair Ferris Wheel slapstick world. | 2026-12-15 Claude: gaps closed (close_gaps.py, cut2), Gemini's captions remapped (remap_script.py); IG re-post queued, YouTube version unchanged.",
       "qa_ok": true,
-      "file_mb": 51.2,
+      "file_mb": 41.2,
       "release_tag": "gorgai-samlee-samruay",
       "video_url": "https://github.com/pongsathorn-b/rea-video-workspace/releases/download/gorgai-samlee-samruay/samlee-samruay.mp4",
       "cover_url": "https://github.com/pongsathorn-b/rea-video-workspace/releases/download/gorgai-samlee-samruay/samlee-samruay-cover.jpg",
@@ -244,7 +244,18 @@
       "first_comment_id": "17982464976168718",
       "youtube_video_id": "GBR4Eqv56qQ",
       "youtube_url": "https://youtube.com/shorts/GBR4Eqv56qQ",
-      "youtube_channel_id": "UC2jSpXIE4QcaRBUFY1WyxKA"
+      "youtube_channel_id": "UC2jSpXIE4QcaRBUFY1WyxKA",
+      "history": [
+        {
+          "status": "published",
+          "published_at": "2026-12-15T11:27:40+00:00",
+          "permalink": "https://www.instagram.com/reel/Dg96omZBnaz/",
+          "ig_media_id": "18119701148033438",
+          "duration_sec": 88.8,
+          "file_mb": 51.2,
+          "ended": "deleted from IG by the user 2026-12-15: long wordless drop"
+        }
+      ]
     }
   ]
 }

@@ -1,22 +1,22 @@
 {
   "slug": "samlee-samruay",
-  "checked_at": "2026-12-14T18:01:28+00:00",
+  "checked_at": "2026-12-15T12:41:08+00:00",
   "ok": true,
   "checks": [
     {
       "check": "video file exists",
       "ok": true,
-      "detail": "media/samlee-samruay.mp4"
+      "detail": "/home/user/rea-video-workspace/media/samlee-samruay.mp4"
     },
     {
       "check": "cover file exists",
       "ok": true,
-      "detail": "media/samlee-samruay-cover.jpg"
+      "detail": "/home/user/rea-video-workspace/media/samlee-samruay-cover.jpg"
     },
     {
       "check": "file size <= 65 MB",
       "ok": true,
-      "detail": "51.2 MB"
+      "detail": "39.3 MB"
     },
     {
       "check": "video 1080x1920 h264",
@@ -24,9 +24,9 @@
       "detail": "h264 1080x1920"
     },
     {
-      "check": "duration 30-90s",
+      "check": "duration 30-105s",
       "ok": true,
-      "detail": "88.80s"
+      "detail": "72.20s"
     },
     {
       "check": "audio aac stereo 48k",
@@ -36,12 +36,12 @@
     {
       "check": "loudness -14 LUFS +-2.0",
       "ok": true,
-      "detail": "-13.50 LUFS"
+      "detail": "-14.03 LUFS"
     },
     {
       "check": "true peak <= -0.9 dBTP",
       "ok": true,
-      "detail": "-1.02 dBTP"
+      "detail": "-1.35 dBTP"
     },
     {
       "check": "no black frames",
@@ -56,7 +56,22 @@
     {
       "check": "contact sheet generated",
       "ok": true,
-      "detail": "/home/runner/work/rea-video-workspace/rea-video-workspace/codefilm/films/gorgai-auto/episodes/samlee-samruay/contact.jpg"
+      "detail": "/home/user/rea-video-workspace/codefilm/films/gorgai-auto/episodes/samlee-samruay/contact.jpg"
+    },
+    {
+      "check": "every sung line shows its English translation",
+      "ok": true,
+      "detail": "missing: "
+    },
+    {
+      "check": "no text-free stretch >= 2.2 s",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "singer never stops > 3 s (run close_gaps.py)",
+      "ok": true,
+      "detail": ""
     }
   ],
   "vision": null

@@ -72,6 +72,7 @@ The user: "there are stretches where the singer doesn't sing; it shouldn't be li
   one bar of music left, the medley technique, so no seam is heard; the user also rejected a 4.6 s phin solo at 24-28 s), cuts the tail to 1 bar after the last word, and shifts `alignment.json` to match.
   Originals are kept as `song_full.mp3` / `alignment_full.json`; reruns always cut from them. `run_episode.py` runs it after the judge.
 - `qa.py` fails a clip when Suno's word timings show no sung word for more than 3 s inside the clip.
+- Do not re-arrange the song (hook pasted x3, sections dropped): the user tried it and called it a mess; keep Suno's order and only close gaps ("cut2").
 - In the Suno lyrics prefer vocal tags over the drop ("[Drop, chant the hook over the beat]"), but trust the cut, not the tag.
 
 ## Subtitle sync (viewers complain when text is early, late or missing)

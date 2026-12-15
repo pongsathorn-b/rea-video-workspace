@@ -64,10 +64,10 @@ def main():
             cmd.append("--force")
         run(cmd)
 
-    # 1b. Hook often, singer never stops: re-arrange the take on its bar grid (hook x3 after "Go!", rap and
-    #     wordless drop out, gaps > 2.5 s closed) -> song.mp3 + alignment.json (originals kept as *_full)
+    # 1b. The singer never stops: cut wordless stretches > 2.5 s out on the bar grid, song order kept
+    #     (user picked this "cut2" over re-arranging the song, 2026-12-15) -> song.mp3 + alignment.json
     if os.path.exists(os.path.join(ep_dir, "alignment.json")):
-        run([py, os.path.join(sd, "arrange_song.py"), a.slug])
+        run([py, os.path.join(sd, "close_gaps.py"), a.slug])
 
     # 2. Auto-script + DSP beat/vocal + loudness-normalized audio.wav + ig.md
     run([py, os.path.join(sd, "auto_script.py"), a.slug])
@@ -87,10 +87,9 @@ def main():
     ], cwd=codefilm_dir)
     # Find rendered still PNG and convert to crisp JPG cover
     out_dir = os.path.join(ENGINE_DIR, "out")
-    still_candidates = [f for f in os.listdir(out_dir) if f.startswith(f"{a.slug}_cover") and f.endswith(".png")]
-    if not still_candidates:
-        raise RuntimeError(f"Cover still PNG not found in {out_dir}")
-    still_png = os.path.join(out_dir, sorted(still_candidates)[-1])
+    still_png = os.path.join(out_dir, f"{a.slug}_cover_{cover_t:.2f}.png")  # exact name: old stills linger
+    if not os.path.exists(still_png):
+        raise RuntimeError(f"Cover still {still_png} not found")
     os.makedirs(MEDIA_DIR, exist_ok=True)
     cover_jpg = os.path.join(MEDIA_DIR, f"{a.slug}-cover.jpg")
     run(["ffmpeg", "-y", "-v", "error", "-i", still_png, "-q:v", "2", cover_jpg])

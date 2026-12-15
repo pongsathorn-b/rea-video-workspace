@@ -509,6 +509,9 @@ def build_script(slug, song_path, map_path=None):
     bpm_hint = 135.0
     if judge.get("takes"):
         bpm_hint = float(judge["takes"][0].get("estimated_bpm") or 135.0)
+    takes = load_json(os.path.join(ep_dir, "suno_takes.json")) or {}
+    if takes.get("bpm"):  # Suno's own analysis of the winning take (samlee: 144.6, the default 135 hint read 141.6)
+        bpm_hint = float(takes["bpm"])
 
     print(f"[1/4] DSP beat & vocal analysis ({os.path.basename(local_song)}) ...")
     dsp = dsp_analyse(local_song, bpm_hint=bpm_hint)

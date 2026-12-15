@@ -120,7 +120,7 @@ Inspect strictly for visual defects and return ONLY valid JSON:
     if os.path.exists(sp):
         sj = json.load(open(sp, encoding="utf-8"))
         sung = [l for l in sj.get("lines", []) if l.get("th") and not (l.get("fail") or l.get("cue") or l.get("cta"))]
-        miss = [l["id"] for l in sung if not l.get("en")]
+        miss = [l["id"] for l in sung if not (l.get("en") or l.get("rom_en"))]  # rom_en: the sung line is English itself
         check("every sung line shows its English translation", not miss, "missing: " + ", ".join(miss))
         spans = sorted([(l["t0"], l["t1"]) for l in sj.get("lines", [])] + [(c["t0"], c["t1"]) for c in sj.get("cards", [])])
         cur, dead = 0.0, []

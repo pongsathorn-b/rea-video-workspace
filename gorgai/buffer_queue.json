@@ -340,7 +340,8 @@
       "platform": "youtube",
       "post_id": "6b20414022b5db086d413d33",
       "due_at": "2026-12-15T00:00:00.000Z",
-      "status": "scheduled"
+      "status": "sent",
+      "permalink": "https://www.youtube.com/watch?v=bo0uDeQoGqg"
     }
   ]
 }

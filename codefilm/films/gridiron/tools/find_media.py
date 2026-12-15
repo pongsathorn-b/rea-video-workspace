@@ -7,7 +7,11 @@
   python3 tools/find_media.py video <ep> <asset_id> <mp4-url> --source <page-url> --author "<who>" [--licence "Public domain"] [--in 0 --dur 12]
       -> a public-domain clip you found yourself (DVIDS: the page HTML has the CDN .mp4 link; NASA; National Archives)
 
-Sources (all without a key; Openverse anonymous allows only a few searches a minute, so search once or twice per episode):
+Sources (Openverse anonymous allows only a few searches a day from this IP, so it is last):
+  commons    Wikimedia Commons: the most modern NFL photos (games, stadiums, players; e.g. 2026 Madrid game, CC0, 8160 px).
+             The environment holds a Wikimedia token for commons.wikimedia.org (the proxy adds it; nothing in files). Picks
+             download from thumb.wikimedia.org at a standard width (3840 px max); upload.wikimedia.org is 429 without a token.
+             Licences: CC BY / BY-SA / CC0 / public domain only (never NC or ND).
   loc        Library of Congress photos. Only items with access_restricted=false and a rights advisory that says
              "No known restrictions" / "No known copyright". Picks download the TIFF scan master (often 5000-8000 px):
              sharp even when the vertical frame zooms into one face. Scan borders are trimmed (trim, default 3%).
@@ -17,19 +21,35 @@ Sources (all without a key; Openverse anonymous allows only a few searches a min
              rate-limits this machine's IP without a token; see gridiron/README.md).
 Licences that need credit (CC BY, BY-SA) go into credits.txt and the description; build.sh/qa.py check that.
 """
-import json, sys, re, time, pathlib, urllib.request, urllib.parse, io
+import json, sys, re, time, pathlib, urllib.request, urllib.parse, io, http.cookiejar, html
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 UA = {'User-Agent': 'codefilm-shorts/1.0 (educational short videos; low volume)'}
 OK_ADV = ('No known restrictions', 'No known copyright')
 OK_CC = {'by', 'by-sa', 'cc0', 'pdm'}
+OPENER = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+WM_STEPS = (3840, 1920, 1280, 960)  # Wikimedia's standard thumbnail widths (other widths get 429)
+
+
+def lic_ok(l):
+    l = (l or '').strip()
+    return l.startswith(('CC BY', 'CC0', 'Public domain', 'PD', 'No known')) and not re.search(r'\bN[CD]\b|NC-|ND-|-NC|-ND', l)
+
+
+def wm_thumb(orig, w):
+    """upload.wikimedia.org original -> thumb.wikimedia.org at the largest standard width <= w (the original if it is smaller)."""
+    path = urllib.parse.urlparse(orig).path  # /wikipedia/commons/e/e7/Name.jpg
+    step = next((x for x in WM_STEPS if x <= (w or 0)), None)
+    if not step: return 'https://upload.wikimedia.org' + path
+    name = path.rsplit('/', 1)[1]
+    return f"https://thumb.wikimedia.org{path.replace('/commons/', '/commons/thumb/', 1)}/{step}px-{name}" + ('.jpg' if name.lower().endswith(('.tif', '.tiff')) else '')
 
 
 def get(url, tries=4, binary=False, timeout=60):
     for i in range(tries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
+            with OPENER.open(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
                 b = r.read()
             return b if binary else json.loads(b)
         except Exception as e:
@@ -67,6 +87,25 @@ def search_loc(q, n):
                     'author': re.sub(r',? *(photographer|artist|creator)?[.,]*$', '', str(who[0])) or 'Library of Congress',
                     'licence': 'No known restrictions (Library of Congress)', 'source': r.get('url') or r['id'],
                     'resource': res, 'preview': prev, 'w': None, 'h': None})
+        if len(out) >= n: break
+    return out
+
+
+def search_commons(q, n):
+    """Wikimedia Commons (the environment's network secret logs the requests in: per-user limits instead of the shared IP's)."""
+    d = get('https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6'
+            f'&gsrsearch={urllib.parse.quote(q + " filetype:bitmap")}&gsrlimit={min(50, n * 3)}'
+            '&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=500')
+    pages = sorted(d.get('query', {}).get('pages', {}).values(), key=lambda p: p.get('index', 0))
+    out = []
+    for p in pages:
+        i = (p.get('imageinfo') or [{}])[0]; m = i.get('extmetadata', {})
+        lic = m.get('LicenseShortName', {}).get('value', '')
+        if not lic_ok(lic) or (i.get('width') or 0) < 900: continue
+        who = html.unescape(re.sub(r'<[^>]+>', '', m.get('Artist', {}).get('value', ''))).strip() or 'unknown'
+        out.append({'provider': 'commons', 'title': p['title'][5:95], 'date': m.get('DateTimeOriginal', {}).get('value', '')[:10],
+                    'author': who[:80], 'licence': lic, 'source': i.get('descriptionurl'), 'orig': i['url'].split('?')[0],
+                    'preview': i.get('thumburl') or i['url'], 'w': i.get('width'), 'h': i.get('height')})
         if len(out) >= n: break
     return out
 
@@ -124,10 +163,10 @@ def main():
     cmd, ep = sys.argv[1], sys.argv[2]
     E = ROOT / 'episodes' / ep; CD = E / 'out' / 'cand'; CD.mkdir(parents=True, exist_ok=True)
     if cmd == 'search':
-        q = sys.argv[3]; n = int(arg('--n', 16)); src = arg('--src', 'loc,openverse').split(',')
+        q = sys.argv[3]; n = int(arg('--n', 16)); src = arg('--src', 'commons,loc,openverse').split(',')
         cands = []
         for s in src:
-            try: cands += search_loc(q, n) if s == 'loc' else search_openverse(q, n, '--wikimedia' in sys.argv)
+            try: cands += {'loc': lambda: search_loc(q, n), 'commons': lambda: search_commons(q, n)}.get(s, lambda: search_openverse(q, n, '--wikimedia' in sys.argv))()
             except Exception as e: print(f'{s}: {e}')
         slug = slugify(q); json.dump(cands, open(CD / f'{slug}.json', 'w'), indent=1)
         sheet(cands, CD / f'{slug}.jpg')
@@ -141,6 +180,8 @@ def main():
         url = c.get('url')
         if c['provider'] == 'loc':
             url, f = loc_master(c); print('master:', url, f and f.get('size'))
+        if c['provider'] == 'commons':
+            url = wm_thumb(c['orig'], c['w']); print('commons:', url)
         ext = pathlib.Path(urllib.parse.urlparse(url).path).suffix.lower() or '.jpg'
         item = {'id': aid, 'kind': 'photo', 'file': f'{aid}{ext}', 'url': url, 'licence': c['licence'], 'author': c['author'],
                 'source': c['source'], 'title': c['title'], 'provider': c['provider'], 'focus_x': float(arg('--focus', 0.5)),

@@ -82,7 +82,9 @@ Copy the shape of `episodes/ep001-stickum/script.json`. 7-10 lines:
 
 Real media (default since 2026-12-15; quality matters): use real, free-licensed photos/footage in at least 2 shots whenever the
 story has them, drawn scenes for the rest. `tools/find_media.py` (run from `codefilm/films/gridiron`):
-1. `python3 tools/find_media.py search <ep> "<query>"`: Library of Congress (public domain, TIFF scan masters 5000-8000 px: zoom
+1. `python3 tools/find_media.py search <ep> "<query>"`: Wikimedia Commons first (modern NFL: star players, real games, stadiums,
+   up to 3840 px; the environment's Wikimedia token makes it work, a 401 means the token expired: tell the owner, carry on with LoC),
+   then Library of Congress (public domain, TIFF scan masters 5000-8000 px: zoom
    2-3x on a face stays sharp; mostly 1900s-1960s football, NFL players of the 1930s-60s, stadiums by Carol Highsmith) + Openverse
    (CC BY / BY-SA / CC0 Flickr photos, 1024 px: wide shots only, no deep zoom). Read the numbered contact sheet it writes.
    Try 2-4 queries (player name, team + decade, stadium, "football 1920s"). Openverse allows only a few anonymous searches a day
@@ -95,7 +97,7 @@ story has them, drawn scenes for the rest. `tools/find_media.py` (run from `code
    = the point to keep in frame, 0..1; `full` fills the whole 1080x1920 frame instead of the 1120 px band; a punch-in on a face:
    `"zoom": [2.2, 2.6]` with focus on the face, only on LoC masters). Always set `fallback` (a drawn scene) in case a fetch fails.
 Check the photo really shows what the line says (a 1920s college game is "football in the 1920s", not "the 1925 Bears"): caption
-honestly. Wikimedia Commons answers 429 to this IP without a token (see gridiron/README.md); do not retry in a loop.
+honestly. Credits: BY / BY-SA need the author + licence + link in the description (credits.txt; qa.py checks). Do not retry 429s in a loop.
 Never use NFL broadcast footage, NFL Films, team logos as the subject, or anything not clearly free.
 
 ## 5. Build + look (10 min)

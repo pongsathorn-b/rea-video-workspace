@@ -5,16 +5,16 @@ import json, sys, time, pathlib, subprocess, shutil, urllib.request, urllib.pars
 EP = pathlib.Path(__file__).resolve().parent.parent / 'episodes' / sys.argv[1]; RAW = EP / 'out' / 'raw'; OUT = EP / 'assets'
 MF = EP / 'media.json'
 M = json.load(open(MF)) if MF.exists() else {'items': []}
-OK_LIC = ('CC BY', 'CC0', 'Public domain', 'No known copyright', 'No known restrictions')
+OK_LIC = ('CC BY', 'CC0', 'Public domain', 'PD', 'No known copyright', 'No known restrictions')
 UA = {'User-Agent': 'codefilm-shorts/1.0 (educational short videos; low volume)'}
 def commons_url(name, width=None):
     n = name.replace(' ', '_'); h = hashlib.md5(n.encode()).hexdigest(); q = urllib.parse.quote(n)
-    if width: return f'https://upload.wikimedia.org/wikipedia/commons/thumb/{h[0]}/{h[:2]}/{q}/{width}px-{q}' + ('.jpg' if n.lower().endswith(('.webm', '.ogv', '.tif', '.tiff')) else '')
+    if width: return f'https://thumb.wikimedia.org/wikipedia/commons/thumb/{h[0]}/{h[:2]}/{q}/{width}px-{q}' + ('.jpg' if n.lower().endswith(('.webm', '.ogv', '.tif', '.tiff')) else '')
     return f'https://upload.wikimedia.org/wikipedia/commons/{h[0]}/{h[:2]}/{q}'
 if '--fetch' in sys.argv:
     RAW.mkdir(parents=True, exist_ok=True)
     for it in M['items']:
-        assert it.get('licence', '').startswith(OK_LIC), f"{it['id']}: licence not allowed: {it.get('licence')}"
+        lic = it.get('licence', ''); assert lic.startswith(OK_LIC) and not any(x in lic for x in ('NC', 'ND')), f"{it['id']}: licence not allowed: {lic}"
         dst = RAW / it['file']
         if dst.exists(): continue
         urls = [it['url']] if it.get('url') else []

@@ -25,7 +25,7 @@ Everything here comes from measured data; change it when our own numbers say oth
   (top 150 px, right rail x>930, bottom 480 px): `scripts/shorts/safe_zone.py` checks it; `tools/qa.py` makes a sheet.
 - A cut every 1.5-3 s (each narration line, or `scenes` with `from`), a hit (stamp/flash/shake/touchdown/money) on the key word.
 - Picture: drawn scenes from code (scoreboard, big number count-up, rulebook + BANNED stamp, objects, telestrator play, timeline, versus,
-  retro TV, switchboard) + real free-licensed photos/footage in >= 2 shots whenever the story has them (`tools/find_media.py`: Library of Congress public-domain
+  retro TV, switchboard) + real free-licensed photos/footage in >= 2 shots whenever the story has them (`tools/find_media.py`: Wikimedia Commons for modern players and games, Library of Congress public-domain
   scan masters, sharp at 2-3x zoom; Openverse CC photos; DVIDS public-domain video), credited in the description.
   No NFL broadcast footage (Content ID claims and strikes), no AI images or video, no stock.
 - Voice: Piper `en_US-ryan-high`, length scale 0.86. Bed and SFX synthesised (tools/audio.py). About -14 LUFS.

@@ -61,7 +61,7 @@
 | Library of Congress | ใช้ได้ ไม่ต้องมี key | ดีที่สุด: ไฟล์สแกนต้นฉบับ 5000-8000 px, ซูม 2-3 เท่าเข้าหน้าคนยังคม; ส่วนใหญ่เป็นภาพเก่า 1900-1960 + สนามยุคใหม่ |
 | Openverse (Flickr CC) | ใช้ได้แต่โควต้า IP เต็มบ่อย (ใช้ IP ร่วมกับคนอื่น) | 1024 px ใช้ได้กับช็อตกว้าง ซูมลึกไม่ได้ |
 | DVIDS (วิดีโอทหาร, public domain) | ดาวน์โหลด MP4 ได้; ค้นหาบนเว็บติด bot check (ไม่เลี่ยง) | 720p; มีงาน NFL Salute to Service, flyover |
-| Wikimedia Commons | **ติด 429** (IP นี้ถูกจำกัด ถ้าไม่ login) | ดีมาก มีภาพ NFL ยุคใหม่ CC เยอะที่สุด |
+| Wikimedia Commons | ✅ ใช้ได้ (token ของเจ้าของช่องเก็บใน network secret ของ environment, ดาวน์โหลดผ่าน thumb.wikimedia.org) | ดีมาก ภาพ NFL ยุคใหม่ (ผู้เล่นดัง, เกมจริง เช่น Madrid 2026) สูงสุด 3840 px; แหล่งหลัก |
 | Internet Archive (newsreel เก่า) | **ติด**: ไฟล์ redirect ไปหลาย host (`*.archive.org`) | newsreel NFL ยุค 1930-60 เป็น public domain |
 
 ไม่ใช้ภาพถ่ายทอดสด NFL / NFL Films / โลโก้ทีมเป็นตัวหลัก (โดน Content ID) และไม่ใช้ AI หรือ stock
@@ -69,6 +69,6 @@
 ## สิ่งที่เจ้าของช่องต้องทำเอง (API ทำแทนไม่ได้)
 
 - YouTube Studio → ปรับแต่งช่อง: handle @gridironoddities และรูปโปรไฟล์ `branding/avatar.png` (ถ้ายังไม่ได้ทำ)
-- (ช่วยเรื่องคุณภาพภาพ) Wikimedia token: สร้าง owner-only OAuth 2 consumer ที่ meta.wikimedia.org (Special:OAuthConsumerRegistration/propose/oauth2,
-  ติ๊ก "This consumer is for use only by …", grant แค่ basic) แล้วใส่ access token ในฟอร์ม credential ที่ Claude ขอ (ห้ามวางใน chat)
+- ~~Wikimedia token~~ เสร็จแล้ว 15 ธ.ค. 2026 (ถ้าวันหนึ่ง Commons ตอบ 401: token หมดอายุ/ถูกยกเลิก ให้สร้างใหม่ที่
+  https://meta.wikimedia.org/wiki/Special:OAuthConsumerRegistration/propose/oauth2 แล้วแก้ใน Network secrets ของ environment)
 - (ช่วยเรื่องคุณภาพภาพ) Settings ของ environment: เพิ่ม allowed host `*.archive.org` (wildcard Claude ขอเองไม่ได้)

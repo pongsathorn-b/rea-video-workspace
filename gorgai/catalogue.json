@@ -2797,19 +2797,11 @@
      "sep": " "
     },
     {
-     "rom": "Hia",
-     "th": "เฮีย",
-     "en": "Hia",
+     "rom": "Hia Lii",
+     "th": "เฮียหลี",
+     "en": "Hia Lee (one guy)",
      "syl": [
-      1
-     ],
-     "sep": " "
-    },
-    {
-     "rom": "Lii",
-     "th": "หลี",
-     "en": "Lee",
-     "syl": [
+      1,
       2
      ],
      "sep": " "
@@ -2817,7 +2809,7 @@
     {
      "rom": "pai haa",
      "th": "ไปหา",
-     "en": "Visit",
+     "en": "Goes to see",
      "syl": [
       3,
       4
@@ -2825,20 +2817,12 @@
      "sep": " "
     },
     {
-     "rom": "Lii Hia",
-     "th": "หลีเฮีย",
-     "en": "Lee Hia",
+     "rom": "Aa Lii Hia",
+     "th": "อาหลีเฮีย",
+     "en": "Uncle Lee Hia (another guy!)",
      "syl": [
       5,
-      6
-     ],
-     "sep": ", "
-    },
-    {
-     "rom": "mia",
-     "th": "เมีย",
-     "en": "Wife",
-     "syl": [
+      6,
       7
      ],
      "sep": "!"
@@ -2865,7 +2849,27 @@
    "scene": {
     "sign": "บ้านอาหลีเฮีย",
     "accent": "#ffd23f"
-   }
+   },
+   "syllables": [
+    "อา",
+    "เฮีย",
+    "หลี",
+    "ไป",
+    "หา",
+    "อา",
+    "หลี",
+    "เฮีย"
+   ],
+   "rom_syllables": [
+    "Aa",
+    "Hia",
+    "Lii",
+    "pai",
+    "haa",
+    "Aa",
+    "Lii",
+    "Hia"
+   ]
   }
  ]
 }

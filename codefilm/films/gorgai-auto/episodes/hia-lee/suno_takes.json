@@ -1,0 +1,78 @@
+{
+  "slug": "hia-lee",
+  "takes": [
+    {
+      "id": "b0b7095d-0b3f-469a-998c-1ad90508925f",
+      "created_at": "2026-12-15T11:38:07Z",
+      "source": "composio",
+      "account": "suno_mcp_tig-torch",
+      "song_url": "https://suno.com/song/b0b7095d-0b3f-469a-998c-1ad90508925f",
+      "status": "complete",
+      "duration": 100.36,
+      "model": "v6-mini",
+      "lyrics_chars": 1069,
+      "alignment": {
+        "status": "complete",
+        "words": 292,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.16
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 135,
+        "key": "Bb minor",
+        "uk_garage": 0.0,
+        "singing": 0.95
+      },
+      "listen": {
+        "thai_clarity_score": 8,
+        "trap_words_distinct": true,
+        "energy_groove_score": 9,
+        "hook_start_sec": 0.0,
+        "issues": []
+      },
+      "intro_sec": 0.16,
+      "composite_score": 10.35,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-15T11:39:08+00:00"
+    },
+    {
+      "id": "da38a474-1a98-4848-97c0-3e1af1382869",
+      "created_at": "2026-12-15T11:38:07Z",
+      "source": "composio",
+      "account": "suno_mcp_tig-torch",
+      "song_url": "https://suno.com/song/da38a474-1a98-4848-97c0-3e1af1382869",
+      "status": "complete",
+      "duration": 94.28,
+      "model": "v6-mini",
+      "lyrics_chars": 1069,
+      "alignment": {
+        "status": "complete",
+        "words": 308,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.553
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 135,
+        "key": "Eb minor",
+        "uk_garage": 0.89,
+        "singing": 0.96
+      },
+      "listen": {
+        "error": "could not answer the question about this audio"
+      },
+      "intro_sec": 0.553,
+      "composite_score": -4.0,
+      "fails": [
+        "thai clarity 0 < 5"
+      ],
+      "pass": false,
+      "warnings": [],
+      "checked_at": "2026-12-15T11:39:08+00:00"
+    }
+  ],
+  "best": "b0b7095d-0b3f-469a-998c-1ad90508925f"
+}

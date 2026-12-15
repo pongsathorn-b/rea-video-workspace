@@ -1,0 +1,553 @@
+{
+ "width": 1080,
+ "height": 1920,
+ "fps": 30,
+ "duration": 28.54,
+ "mood": "funny",
+ "shots": [
+  {
+   "line": "hook",
+   "start": 0,
+   "end": 3.124,
+   "scene": {
+    "type": "object",
+    "icon": "cap",
+    "color": "#f2a33a",
+    "label": "$100,000 HAT"
+   }
+  },
+  {
+   "line": "when",
+   "start": 3.124,
+   "end": 5.933,
+   "scene": {
+    "type": "photo",
+    "asset": "sb41stadium",
+    "zoom": [
+     1.0,
+     1.12
+    ],
+    "focus": 0.75,
+    "focus_y": 0.35,
+    "full": true,
+    "label": "SUPER BOWL XLI, 2007",
+    "shows": "Dolphin Stadium, Miami, being prepared for Super Bowl XLI, Feb 3 2007",
+    "fallback": {
+     "type": "scoreboard",
+     "date": "FEB 2007",
+     "teams": [
+      {
+       "abbr": "CHI",
+       "name": "Bears",
+       "score": 0,
+       "color": "#c83803"
+      },
+      {
+       "abbr": "IND",
+       "name": "Colts",
+       "score": 0,
+       "color": "#002c5f"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "line": "who",
+   "start": 5.933,
+   "end": 9.172,
+   "scene": {
+    "type": "photo",
+    "asset": "urlacher",
+    "zoom": [
+     1.05,
+     1.25
+    ],
+    "focus": 0.45,
+    "focus_y": 0.3,
+    "full": true,
+    "label": "BRIAN URLACHER",
+    "shows": "Brian Urlacher in his Chicago Bears uniform, 2008 season",
+    "fallback": {
+     "type": "object",
+     "icon": "jersey",
+     "color": "#0b162a",
+     "number": "54",
+     "label": "BRIAN URLACHER"
+    }
+   }
+  },
+  {
+   "line": "hat",
+   "start": 9.172,
+   "end": 10.195,
+   "scene": {
+    "type": "object",
+    "icon": "cap",
+    "color": "#f2a33a",
+    "label": "VITAMINWATER HAT"
+   }
+  },
+  {
+   "line": "hat",
+   "start": 10.195,
+   "end": 11.575,
+   "scene": {
+    "type": "object",
+    "icon": "money",
+    "label": "HIS SPONSOR",
+    "sub": "an endorsement deal"
+   }
+  },
+  {
+   "line": "gatorade",
+   "start": 11.575,
+   "end": 15.162,
+   "scene": {
+    "type": "versus",
+    "left": {
+     "icon": "bottle",
+     "label": "GATORADE"
+    },
+    "right": {
+     "icon": "cap",
+     "label": "HIS HAT"
+    },
+    "winner": "left"
+   }
+  },
+  {
+   "line": "normal",
+   "start": 15.162,
+   "end": 17.808,
+   "scene": {
+    "type": "bignum",
+    "value": "$10K",
+    "label": "REGULAR SEASON",
+    "sub": "uniform violation",
+    "icon": "flag"
+   }
+  },
+  {
+   "line": "sb",
+   "start": 17.808,
+   "end": 19.712,
+   "scene": {
+    "type": "bignum",
+    "value": "$100K",
+    "label": "SUPER BOWL",
+    "sub": "same violation",
+    "icon": "money"
+   }
+  },
+  {
+   "line": "ambush",
+   "start": 19.712,
+   "end": 21.72,
+   "scene": {
+    "type": "rule",
+    "title": "SUPER BOWL UNIFORM RULE",
+    "text": "Only league-approved brands at the Super Bowl.",
+    "stamp": "FINED",
+    "stamp_at": 1.0
+   }
+  },
+  {
+   "line": "coke",
+   "start": 21.72,
+   "end": 25.107,
+   "scene": {
+    "type": "object",
+    "icon": "bottle",
+    "color": "#f2a33a",
+    "label": "VITAMINWATER",
+    "sub": "made by Glaceau"
+   }
+  },
+  {
+   "line": "coke",
+   "start": 25.107,
+   "end": 26.583,
+   "scene": {
+    "type": "bignum",
+    "value": "$4.1B",
+    "label": "SOLD TO COCA-COLA",
+    "sub": "2007",
+    "icon": "money"
+   }
+  },
+  {
+   "line": "loop",
+   "start": 26.583,
+   "end": 28.54,
+   "scene": {
+    "type": "object",
+    "icon": "cap",
+    "color": "#f2a33a",
+    "label": "$100,000 HAT"
+   }
+  }
+ ],
+ "captions": [
+  {
+   "text": "This hat cost",
+   "start": 0.12,
+   "end": 1.195,
+   "line": "hook",
+   "hot": [
+    "hat"
+   ]
+  },
+  {
+   "text": "an NFL star",
+   "start": 1.195,
+   "end": 2.143,
+   "line": "hook",
+   "hot": []
+  },
+  {
+   "text": "$100,000.",
+   "start": 2.143,
+   "end": 3.164,
+   "line": "hook",
+   "hot": [
+    "$100,000."
+   ]
+  },
+  {
+   "text": "Super Bowl",
+   "start": 3.184,
+   "end": 3.886,
+   "line": "when",
+   "hot": [
+    "Super",
+    "Bowl"
+   ]
+  },
+  {
+   "text": "week,",
+   "start": 3.886,
+   "end": 4.425,
+   "line": "when",
+   "hot": []
+  },
+  {
+   "text": "2007,",
+   "start": 4.425,
+   "end": 4.964,
+   "line": "when",
+   "hot": [
+    "2007,"
+   ]
+  },
+  {
+   "text": "in Miami.",
+   "start": 4.964,
+   "end": 5.973,
+   "line": "when",
+   "hot": []
+  },
+  {
+   "text": "Bears",
+   "start": 5.993,
+   "end": 6.309,
+   "line": "who",
+   "hot": []
+  },
+  {
+   "text": "linebacker",
+   "start": 6.309,
+   "end": 6.849,
+   "line": "who",
+   "hot": []
+  },
+  {
+   "text": "Brian Urlacher",
+   "start": 6.849,
+   "end": 7.615,
+   "line": "who",
+   "hot": [
+    "Urlacher"
+   ]
+  },
+  {
+   "text": "shows up to",
+   "start": 7.615,
+   "end": 8.291,
+   "line": "who",
+   "hot": []
+  },
+  {
+   "text": "media day...",
+   "start": 8.291,
+   "end": 9.212,
+   "line": "who",
+   "hot": []
+  },
+  {
+   "text": "...in a",
+   "start": 9.232,
+   "end": 9.471,
+   "line": "hat",
+   "hot": []
+  },
+  {
+   "text": "Vitaminwater",
+   "start": 9.471,
+   "end": 9.948,
+   "line": "hat",
+   "hot": [
+    "Vitaminwater"
+   ]
+  },
+  {
+   "text": "hat.",
+   "start": 9.948,
+   "end": 10.255,
+   "line": "hat",
+   "hot": []
+  },
+  {
+   "text": "He had a",
+   "start": 10.255,
+   "end": 10.664,
+   "line": "hat",
+   "hot": []
+  },
+  {
+   "text": "deal with them.",
+   "start": 10.664,
+   "end": 11.615,
+   "line": "hat",
+   "hot": [
+    "deal"
+   ]
+  },
+  {
+   "text": "One problem:",
+   "start": 11.635,
+   "end": 12.465,
+   "line": "gatorade",
+   "hot": [
+    "problem:"
+   ]
+  },
+  {
+   "text": "the NFL's",
+   "start": 12.465,
+   "end": 12.972,
+   "line": "gatorade",
+   "hot": []
+  },
+  {
+   "text": "official sports",
+   "start": 12.972,
+   "end": 13.802,
+   "line": "gatorade",
+   "hot": []
+  },
+  {
+   "text": "drink was",
+   "start": 13.802,
+   "end": 14.356,
+   "line": "gatorade",
+   "hot": []
+  },
+  {
+   "text": "Gatorade.",
+   "start": 14.356,
+   "end": 15.202,
+   "line": "gatorade",
+   "hot": [
+    "Gatorade."
+   ]
+  },
+  {
+   "text": "A normal",
+   "start": 15.222,
+   "end": 15.857,
+   "line": "normal",
+   "hot": [
+    "normal"
+   ]
+  },
+  {
+   "text": "uniform fine?",
+   "start": 15.857,
+   "end": 16.955,
+   "line": "normal",
+   "hot": []
+  },
+  {
+   "text": "$10,000.",
+   "start": 16.955,
+   "end": 17.848,
+   "line": "normal",
+   "hot": [
+    "$10,000."
+   ]
+  },
+  {
+   "text": "At the Super",
+   "start": 17.868,
+   "end": 18.441,
+   "line": "sb",
+   "hot": [
+    "Super"
+   ]
+  },
+  {
+   "text": "Bowl?",
+   "start": 18.441,
+   "end": 18.799,
+   "line": "sb",
+   "hot": [
+    "Bowl?"
+   ]
+  },
+  {
+   "text": "10 times that.",
+   "start": 18.799,
+   "end": 19.752,
+   "line": "sb",
+   "hot": [
+    "10"
+   ]
+  },
+  {
+   "text": "The league",
+   "start": 19.772,
+   "end": 20.256,
+   "line": "ambush",
+   "hot": []
+  },
+  {
+   "text": "called it",
+   "start": 20.256,
+   "end": 20.703,
+   "line": "ambush",
+   "hot": []
+  },
+  {
+   "text": "ambush",
+   "start": 20.703,
+   "end": 21.001,
+   "line": "ambush",
+   "hot": [
+    "ambush"
+   ]
+  },
+  {
+   "text": "marketing.",
+   "start": 21.001,
+   "end": 21.76,
+   "line": "ambush",
+   "hot": [
+    "marketing."
+   ]
+  },
+  {
+   "text": "That same year,",
+   "start": 21.78,
+   "end": 22.981,
+   "line": "coke",
+   "hot": []
+  },
+  {
+   "text": "Coca-Cola",
+   "start": 22.981,
+   "end": 23.528,
+   "line": "coke",
+   "hot": [
+    "Coca-Cola"
+   ]
+  },
+  {
+   "text": "bought",
+   "start": 23.528,
+   "end": 23.965,
+   "line": "coke",
+   "hot": []
+  },
+  {
+   "text": "Vitaminwater's",
+   "start": 23.965,
+   "end": 24.784,
+   "line": "coke",
+   "hot": []
+  },
+  {
+   "text": "maker for $4.1 billion.",
+   "start": 24.784,
+   "end": 26.623,
+   "line": "coke",
+   "hot": [
+    "$4.1",
+    "billion."
+   ]
+  },
+  {
+   "text": "And it all",
+   "start": 26.643,
+   "end": 27.116,
+   "line": "loop",
+   "hot": []
+  },
+  {
+   "text": "started with",
+   "start": 27.116,
+   "end": 27.622,
+   "line": "loop",
+   "hot": []
+  },
+  {
+   "text": "one hat...",
+   "start": 27.622,
+   "end": 28.295,
+   "line": "loop",
+   "hot": []
+  }
+ ],
+ "fx": [
+  {
+   "type": "money",
+   "word": "$100,000.",
+   "at": 2.143
+  },
+  {
+   "type": "flash",
+   "word": "Vitaminwater",
+   "at": 9.471
+  },
+  {
+   "type": "stamp",
+   "word": "times",
+   "text": "FINED",
+   "y": 560,
+   "dur": 1.4,
+   "at": 18.943
+  },
+  {
+   "type": "money",
+   "word": "billion.",
+   "at": 25.713
+  }
+ ],
+ "sfx": [
+  {
+   "type": "crowd",
+   "word": "Super",
+   "at": 3.184
+  },
+  {
+   "type": "whistle",
+   "word": "problem:",
+   "at": 11.865
+  },
+  {
+   "type": "boom",
+   "word": "times",
+   "at": 18.943
+  }
+ ]
+}

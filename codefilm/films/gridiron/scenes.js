@@ -53,6 +53,13 @@
       rect(-130, -20, 260, 110, { rx: 16, fill: c, stroke: '#111', strokeWidth: 10 }), rect(40, -170, 150, 160, { rx: 12, fill: c, stroke: '#111', strokeWidth: 10 }),
       rect(62, -150, 106, 80, { rx: 8, fill: '#9fd0ff' }), rect(-110, -60, 26, 50, { fill: '#333' }),
       circle(130, 110, 90, { fill: '#1a1a1a' }), circle(130, 110, 38, { fill: '#ffd400' }), circle(-70, 130, 60, { fill: '#1a1a1a' }), circle(-70, 130, 24, { fill: '#ffd400' })),
+    cap: (c = '#e8e8e8') => g({}, path('M-170 40 Q-180 -170 0 -180 Q170 -170 170 40 Z', { fill: c, stroke: '#111', strokeWidth: 10 }),
+      path('M-170 40 L170 40 Q300 50 320 100 Q200 120 -170 80 Z', { fill: c, stroke: '#111', strokeWidth: 10 }),
+      path('M0 -180 L0 40 M-90 -160 Q-110 -60 -100 40 M90 -160 Q110 -60 100 40', { stroke: '#111', strokeWidth: 6, opacity: 0.35, fill: 'none' }),
+      circle(0, -182, 16, { fill: c, stroke: '#111', strokeWidth: 6 })),
+    bottle: (c = '#f08a1c') => g({}, rect(-40, -230, 80, 50, { rx: 10, fill: '#ddd', stroke: '#111', strokeWidth: 8 }),
+      path('M-50 -180 L50 -180 Q110 -150 110 -60 L110 190 Q110 220 80 220 L-80 220 Q-110 220 -110 190 L-110 -60 Q-110 -150 -50 -180 Z', { fill: c, stroke: '#111', strokeWidth: 10 }),
+      rect(-110, -20, 220, 120, { fill: '#fff', opacity: 0.85 }), path('M-80 10 L80 10 M-80 50 L40 50', { stroke: '#111', strokeWidth: 10, opacity: 0.5 })),
     tv: () => g({}, rect(-230, -170, 460, 340, { rx: 30, fill: 'url(#wood)', stroke: '#24140a', strokeWidth: 8 }), rect(-200, -140, 320, 280, { rx: 30, fill: '#9fc4ff' }),
       circle(165, -80, 22, { fill: '#c9b48a' }), circle(165, 0, 22, { fill: '#c9b48a' })),
   };

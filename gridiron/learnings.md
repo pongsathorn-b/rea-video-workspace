@@ -22,6 +22,15 @@ Observations (not rules):
 - EP1 and EP2 went up 26 min apart on the same day (EP1 at setup, EP2 the first daily run). Their early views may cannibalise each other;
   from now on one upload per calendar day, and compare them only at the same age.
 - Engine: added `tractor` icon, `snow: true` on object/play/scoreboard, `icon` on versus cards (ep002).
+- 2026-12-15 (run 3, 17:20 UTC): stats.py failed all day on YouTube quota (403 quotaExceeded: setup + 2 uploads + reads used the
+  10,000 units), so no numbers to learn from yet; EP1 last seen 118 views at 0.2 h. The upload itself still went through but the
+  first-comment call 403'd. Rule (operational, confirmed): one upload per day leaves room for one stats batch; never run more than one
+  upload in a UTC day, and if stats 403s, skip it rather than retry in a loop.
+- EP3 (urlacher-hat): first "fined" formula episode, first with real photos (2 of 10 shots, Commons). Money in the hook line itself
+  ("$100,000"), every line <= ~3.5 s with a mid-line cut in the two long lines. Compare its hook hold with EP1/EP2 once Analytics exists.
+- Engine: added `cap` and `bottle` icons. bignum values wider than ~6 characters clip at 1080 px ("$10,000" did): write "$10K".
+  Stamp text on `rule` must be short ("FINED"), "$100,000" overflowed the card.
+- TODO next run: post EP3's first comment (meta.json first_comment) - it failed on quota (episodes.json first_comment_posted false).
 
 ## Rejected
 

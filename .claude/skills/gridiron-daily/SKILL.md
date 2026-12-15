@@ -29,7 +29,10 @@ as today's episode (one upload per day; the next run makes the next one).
 
 ## 1. Numbers first (2 min)
 
-`python3 scripts/gridiron/stats.py` -> episodes.json. On Mondays (or if the last weekly entry in REPORT.md is > 7 days old) write the weekly
+`python3 scripts/gridiron/stats.py` -> episodes.json (runs in the Composio workbench: outside it, big tool answers come back as a cut
+"data_preview"). It also lists every channel video: the channel must show only Gridiron Oddities episodes. The owner's 34 old kids-animation
+videos were set to private on 2026-12-15 (`gridiron/hidden_videos.json`, restorable); if it reports a STRAY public video not in the
+ledger, tell the owner (do not hide or delete it yourself: it may be theirs on purpose). On Mondays (or if the last weekly entry in REPORT.md is > 7 days old) write the weekly
 review in `gridiron/REPORT.md`: views per formula, median, top/bottom 3 with their hooks, subs gained, and what changes this week
 (re-weight formulas; a breakout >= 5x median earns a new-angle retelling in 3 weeks). If a video shows `made_for_kids: true`, tell the owner
 (Studio > Settings > Channel > Advanced > not made for kids).
@@ -84,6 +87,7 @@ credits from `credits.txt` if any, `#shorts #nfl #football` + 1-2 tags; tags lis
 
 `python3 scripts/gridiron/upload.py <ep>` (public). It writes `episodes/<ep>/upload.json`. If it fails (exit 2 = quota error: wait 5 min), retry up to 3 times; if it still fails,
 keep the episode as "rendered" and report the error to the owner in one line. Never upload the same episode twice (upload.json exists = done).
+Upload status is public; every video must stay `selfDeclaredMadeForKids: false` (stats.py reports it).
 
 ## 8. Log + commit
 

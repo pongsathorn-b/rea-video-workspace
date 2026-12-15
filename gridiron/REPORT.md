@@ -10,4 +10,6 @@ Updated by the gridiron-daily skill (weekly review on Mondays, quick numbers eve
 - Episode 1 uploaded 13:22 UTC: https://youtube.com/shorts/0QaKIDzXwY8 ("This NFL player was so good, they banned his glue"), first comment posted.
 - A first quotaExceeded answer right after connecting was transient: a minute later every call on every connection worked.
   Do not treat one quota error as a lost day: wait a few minutes and retry.
-- Baseline: 6 subscribers, old videos being cleared by the owner.
+- Owner asked to hide all old videos except the new one: 34 old videos set to private (not deleted; list in hidden_videos.json).
+  Verified after: only EP1 is public, no video is made for kids. Channel name already shows Gridiron Oddities.
+- Baseline: 6 subscribers, 0 public videos before EP1.

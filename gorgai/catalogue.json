@@ -1564,7 +1564,7 @@
    "slug": "ya-nat",
    "line_th": "ยานัตถุ์หมอมีแก้ฝีแก้หิด",
    "line_rom": "Yaa-nat Mo Mii, kae fii kae hit!",
-   "line_en": "(Dr. Mee's herbal snuff cures boils and itch)",
+   "line_en": "Dr. Mee's snuff cures boils & itch; Dr. Chit's cures itch & boils!",
    "emoji": "🧪👨‍⚕️✨",
    "words": [
     {
@@ -1633,11 +1633,11 @@
     }
    ],
    "trap": {
-    "q": "Classic Thai jingle!",
-    "rom": "Mo Mii · Kae Fii · Kae Hit",
-    "th": "มี · ฝี · หิด",
-    "explain": "A legendary retro Bangkok pharmacy rhyme — repeat it 3x fast without sneezing!",
-    "comment": "Only legends know the second line of ยานัตถุ์หมอมี — drop it below! 👇🧪"
+    "q": "Boil? Itch? Chit?!",
+    "rom": "Fii (ฝี) · Hit (หิด) · Chit (ชิต)",
+    "th": "ฝี ≠ หิด ≠ ชิต",
+    "explain": "ฝี = boil, หิด = itch, หมอชิต = Dr. Chit. Say it 3x fast without slipping into a naughty word!",
+    "comment": "พูด 3 รอบติด ใครหลุดคำไหนสารภาพมา!! 😂🧪"
    },
    "fail_line": {
     "rom": "Yaa-nat Mo FII kae MII...?!",
@@ -1656,7 +1656,9 @@
     "actor_color": "#ffffff",
     "prop_a": "#20c4b4",
     "prop_b": "#ffd23f"
-   }
+   },
+   "line2_th": "ยานัตถุ์หมอชิตแก้หิดแก้ฝี",
+   "line2_rom": "Yaa-nat Mo Chit, kae hit kae fii!"
   },
   {
    "slug": "dog-bite-tail",
@@ -2562,6 +2564,308 @@
    "emoji": "🕺😵",
    "medley": true,
    "note": "Not a planner episode: the 9:16 cut of codefilm/films/twister-medley (made 2026-12-15)."
+  },
+  {
+   "slug": "samlee-samruay",
+   "line_th": "สำลีขายหอมสำรวยขายสี",
+   "line2_th": "สำลีเล่นหวยสำรวยเล่นหวี",
+   "line_rom": "Sam-lii khai hom, Sam-ruay khai sii!",
+   "line2_rom": "Sam-lii len huay, Sam-ruay len wii!",
+   "line_en": "Samlee sells shallots & plays lotto; Samruay sells paint & plays with his comb!",
+   "emoji": "🧅🎨🎟️🪮",
+   "words": [
+    {
+     "rom": "Sam-lii",
+     "th": "สำลี",
+     "en": "Samlee",
+     "syl": [
+      0,
+      1
+     ],
+     "sep": " "
+    },
+    {
+     "rom": "khai",
+     "th": "ขาย",
+     "en": "Sell",
+     "syl": [
+      2
+     ],
+     "sep": " "
+    },
+    {
+     "rom": "hom",
+     "th": "หอม",
+     "en": "Shallots",
+     "syl": [
+      3
+     ],
+     "sep": ", "
+    },
+    {
+     "rom": "Sam-ruay",
+     "th": "สำรวย",
+     "en": "Samruay",
+     "syl": [
+      4,
+      5
+     ],
+     "sep": " "
+    },
+    {
+     "rom": "khai",
+     "th": "ขาย",
+     "en": "Sell",
+     "syl": [
+      6
+     ],
+     "sep": " "
+    },
+    {
+     "rom": "sii",
+     "th": "สี",
+     "en": "Paint",
+     "syl": [
+      7
+     ],
+     "sep": "!"
+    },
+    {
+     "rom": "len",
+     "th": "เล่น",
+     "en": "Play",
+     "syl": [
+      8
+     ],
+     "sep": " "
+    },
+    {
+     "rom": "huay",
+     "th": "หวย",
+     "en": "Lotto",
+     "syl": [
+      9
+     ],
+     "sep": ", "
+    },
+    {
+     "rom": "wii",
+     "th": "หวี",
+     "en": "Comb",
+     "syl": [
+      10
+     ],
+     "sep": "!"
+    }
+   ],
+   "trap": {
+    "q": "Shallots? Paint? Lotto? Comb?!",
+    "rom": "Hom · Sii · Huay · Wii",
+    "th": "หอม · สี · หวย · หวี",
+    "explain": "หอม = shallots, สี = paint, หวย = lottery, หวี = comb. Mix up ขายสี and เล่นหวี at 135 BPM and it turns cheeky real fast!",
+    "comment": "พูด 3 รอบติด ใครเผลอพูดสลับ 'ขายสี–เล่นหวี' บ้างสารภาพมา!! 😂🧅🎨🎟️🪮"
+   },
+   "fail_line": {
+    "rom": "Sam-lii khai... SII?! Sam-ruay len... HUAY?!",
+    "th": "สำลีขาย...สี?! สำรวยเล่น...หวย?!"
+   },
+   "verse": [
+    "Auntie Samlee crying shallots while she rubs a tree for lotto",
+    "Uncle Samruay flexing neon paint and combing his big afro",
+    "Swap the brush and comb, now his hair is glowing pink",
+    "Tried it three times fast and my tongue lost the fight"
+   ],
+   "theme": "samlee-samruay",
+   "scene": {
+    "sign": "สำลีหอมแดง-สำรวยสีทาบ้าน",
+    "sign_a": "ร้านสำลี หอมแดง",
+    "sign_b": "ร้านสำรวย สีทาบ้าน",
+    "neon_sign": "เลขเด็ดสำลี-สำรวย",
+    "accent": "#ff4fa3"
+   }
+  },
+  {
+   "slug": "pillow-swim",
+   "line_th": "หมอนลอยน้ำมาว่ายน้ำไปถอยหมอน",
+   "line_rom": "Mon loi naam maa, waai naam pai thoi mon!",
+   "line_en": "A pillow floats down the canal, swim out and pull the pillow back!",
+   "emoji": "🛏️🏊‍♂️😂",
+   "words": [
+    {
+     "rom": "Mon",
+     "th": "หมอน",
+     "en": "Pillow",
+     "syl": [
+      0
+     ],
+     "sep": " "
+    },
+    {
+     "rom": "loi",
+     "th": "ลอย",
+     "en": "Float",
+     "syl": [
+      1
+     ],
+     "sep": " "
+    },
+    {
+     "rom": "naam",
+     "th": "น้ำ",
+     "en": "Water",
+     "syl": [
+      2
+     ],
+     "sep": " "
+    },
+    {
+     "rom": "maa",
+     "th": "มา",
+     "en": "Come",
+     "syl": [
+      3
+     ],
+     "sep": ", "
+    },
+    {
+     "rom": "waai",
+     "th": "ว่าย",
+     "en": "Swim",
+     "syl": [
+      4
+     ],
+     "sep": " "
+    },
+    {
+     "rom": "thoi",
+     "th": "ถอย",
+     "en": "Pull back",
+     "syl": [
+      5
+     ],
+     "sep": " "
+    },
+    {
+     "rom": "mon",
+     "th": "หมอน",
+     "en": "Pillow",
+     "syl": [
+      6
+     ],
+     "sep": "!"
+    }
+   ],
+   "trap": {
+    "q": "Pull back a pillow?!",
+    "rom": "Thoi Mon (ถอยหมอน)!",
+    "th": "ถอย ≠ หมอน",
+    "explain": "ถอยหมอน = pull back the pillow. Say it 3x fast and Thai spoonerism flips it into something super cheeky!",
+    "comment": "พูดคำว่า 'ว่ายน้ำไปถอยหมอน' 3 รอบติด ใครผวนหลุดบ้าง!! 😂🛏️💦"
+   },
+   "fail_line": {
+    "rom": "Waai naam pai... WAIT A SECOND?!",
+    "th": "ว่ายน้ำไปถอน... เฮ้ย! ถอยหมอน!!"
+   },
+   "verse": [
+    "Giant fluffy pillow floating down the Bangkok canal",
+    "Dive right off the pier just to rescue that pal",
+    "One slip on thoi mon and the whole chat goes wild",
+    "Tried it three times fast and my tongue lost the fight"
+   ],
+   "theme": "canal-pillow",
+   "scene": {
+    "sign": "คลองถอยหมอน",
+    "accent": "#40d9ff"
+   }
+  },
+  {
+   "slug": "hia-lee",
+   "line_th": "อาเฮียหลีไปหาอาหลีเฮีย",
+   "line2_th": "อาหลีเฮียไม่อยู่เจอแต่เมียของอาเฮียหลี",
+   "line_rom": "Aa Hia Lii pai haa Aa Lii Hia!",
+   "line2_rom": "Aa Lii Hia mai yuu, joe tae mia khong Aa Hia Lii!",
+   "line_en": "Uncle Hia Lee visits Lee Hia — Lee Hia's out, only Hia Lee's wife is there!",
+   "emoji": "🕵️‍♂️🚪🧹😂",
+   "words": [
+    {
+     "rom": "Aa",
+     "th": "อา",
+     "en": "Uncle",
+     "syl": [
+      0
+     ],
+     "sep": " "
+    },
+    {
+     "rom": "Hia",
+     "th": "เฮีย",
+     "en": "Hia",
+     "syl": [
+      1
+     ],
+     "sep": " "
+    },
+    {
+     "rom": "Lii",
+     "th": "หลี",
+     "en": "Lee",
+     "syl": [
+      2
+     ],
+     "sep": " "
+    },
+    {
+     "rom": "pai haa",
+     "th": "ไปหา",
+     "en": "Visit",
+     "syl": [
+      3,
+      4
+     ],
+     "sep": " "
+    },
+    {
+     "rom": "Lii Hia",
+     "th": "หลีเฮีย",
+     "en": "Lee Hia",
+     "syl": [
+      5,
+      6
+     ],
+     "sep": ", "
+    },
+    {
+     "rom": "mia",
+     "th": "เมีย",
+     "en": "Wife",
+     "syl": [
+      7
+     ],
+     "sep": "!"
+    }
+   ],
+   "trap": {
+    "q": "Hia Lee? Lee Hia? Whose wife?!",
+    "rom": "Hia Lii ≠ Lii Hia · Mia",
+    "th": "เฮียหลี ≠ หลีเฮีย · เมีย",
+    "explain": "อาเฮียหลี vs อาหลีเฮีย — flip two syllables and it turns into Thai's favorite cheeky word!",
+    "comment": "สรุปเมียใคร?! แล้วใครพูด 'อาหลีเฮีย' หลุดคำหยาบบ้าง 😂🚪🧹"
+   },
+   "fail_line": {
+    "rom": "Aa Lii... WAIT! Whose wife is that?!",
+    "th": "อาเฮีย... เฮ้ย! เมียใครกันแน่?!"
+   },
+   "verse": [
+    "Sneaking down the shophouse in a white tank top",
+    "Knocking on the door when the bro ain't in the shop",
+    "Out comes Auntie with a broom swinging left and right",
+    "Tried it three times fast and my tongue lost the fight"
+   ],
+   "theme": "hia-lee",
+   "scene": {
+    "sign": "บ้านอาหลีเฮีย",
+    "accent": "#ffd23f"
+   }
   }
  ]
 }

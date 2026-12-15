@@ -114,7 +114,7 @@ function lightAt(n) {
 
 // ------------------------------------------------------------------ Bangkok soi backdrop (hidden for custom-world themes like cool-duck)
 const soiGroup = grp(scene);
-soiGroup.visible = THEME !== 'cool-duck' && THEME !== 'giraffe-art' && THEME !== 'jail-bars' && THEME !== 'palm-fall' && THEME !== 'palm-saga' && THEME !== 'monkey-longan';
+soiGroup.visible = THEME !== 'cool-duck' && THEME !== 'giraffe-art' && THEME !== 'jail-bars' && THEME !== 'palm-fall' && THEME !== 'palm-saga' && THEME !== 'monkey-longan' && THEME !== 'samlee-samruay';
 const KO = /[가-힣]/.test(S.line_th); // Korean episodes: spaced subtitles, Korean tagline
 const groundTex = canvasTex(256, 256, (g, w, h) => {
   g.fillStyle = '#8d7f96'; g.fillRect(0, 0, w, h); g.strokeStyle = '#7a6d84'; g.lineWidth = 3;
@@ -175,7 +175,7 @@ for (let i = 0; i <= 28; i++) {
 }
 
 // ------------------------------------------------------------------ DJ Gor Gai (resident host — in every clip, no neon sign above!)
-const DJX = (THEME === 'chase-ring' || THEME === 'clam-bear' || THEME === 'bear-pig' || THEME === 'giraffe-art' || THEME === 'jail-bars' || THEME === 'palm-fall' || THEME === 'palm-saga' || THEME === 'monkey-longan') ? 0 : 1.15;
+const DJX = (THEME === 'chase-ring' || THEME === 'clam-bear' || THEME === 'bear-pig' || THEME === 'giraffe-art' || THEME === 'jail-bars' || THEME === 'palm-fall' || THEME === 'palm-saga' || THEME === 'monkey-longan' || THEME === 'samlee-samruay') ? 0 : 1.15;
 const decks = makeDecks(scene); decks.root.position.set(DJX, 0, 0.48);
 const DJ = makeGorGai(scene); DJ.root.position.set(DJX, 0, -0.15);
 
@@ -241,7 +241,537 @@ function buildStallBase(signText, accentCol) {
   return stall;
 }
 
-if (THEME === 'cool-duck') {
+if (THEME === 'samlee-samruay') {
+  // 2-SET BRAND-NEW THAI MARKET & TEMPLE-FAIR SLAPSTICK WORLD (Zero recycled shophouses!):
+  // Set 1 (x = 0): Sunlit Open-Air Thai Temple Market Plaza + Golden Wat Chedi + Ubosot Roof + Striped Market Tents + Thai Tuk-Tuk + Coconut Palms!
+  // Set 2 (x = 40): Neon Thai Temple Fair (งานวัด) + HUGE Spinning Neon Ferris Wheel (ชิงช้าสวรรค์) + Sacred Takian Tree + Lotto Cage!
+  const SX = 40;
+  const T_DROP = S.drop_t ?? 47.79;
+  const T_FAIL = S.fail ? S.fail[0] : 79.30;
+  const T_FAIL_END = S.fail ? S.fail[1] : 85.80;
+
+  // ---- BRAND-NEW SET 1 BACKDROP (x = 0): Sunny Thai Open-Air Market Plaza & Golden Temple!
+  const set1Bg = grp(scene, 0, 0, 0);
+  const plazaTex = canvasTex(256, 256, (g, w, h) => {
+    g.fillStyle = '#f2dec0'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#e5c49a';
+    for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) if ((x + y) % 2) g.fillRect(x * 64, y * 64, 64, 64);
+  }, [22, 22]);
+  const plazaFloor = new THREE.Mesh(new THREE.PlaneGeometry(52, 52), tmat(plazaTex));
+  plazaFloor.rotation.x = -Math.PI / 2; plazaFloor.receiveShadow = true; set1Bg.add(plazaFloor);
+  // Lush green grass lawn behind the temple wall
+  const lawn = new THREE.Mesh(new THREE.PlaneGeometry(80, 40), new THREE.MeshLambertMaterial({ color: '#58b35a' }));
+  lawn.rotation.x = -Math.PI / 2; lawn.position.set(0, -0.02, -26); set1Bg.add(lawn);
+  // White Thai Temple Courtyard Wall (กำแพงวัดสีขาว + เสาบัวทอง)
+  box(36, 1.35, 0.45, '#fff8ee', 0, 0.68, -9.2, set1Bg, false);
+  box(36, 0.16, 0.56, '#e24938', 0, 1.4, -9.2, set1Bg, false);
+  for (let i = -5; i <= 5; i++) {
+    box(0.42, 1.75, 0.56, '#fff8ee', i * 3.2, 0.88, -9.2, set1Bg, false);
+    box(0.32, 0.28, 0.32, '#ffd23f', i * 3.2, 1.9, -9.2, set1Bg, false);
+  }
+  // Golden Thai Wat Chedi (เจดีย์ทอง) rising center-right behind temple wall!
+  const chedi = grp(set1Bg, 2.3, 0, -14.8);
+  box(4.2, 1.1, 4.2, '#f5e7ce', 0, 0.55, 0, chedi, false);
+  box(3.3, 1.2, 3.3, '#f0be38', 0, 1.7, 0, chedi, false);
+  box(2.5, 1.6, 2.5, '#ffd23f', 0, 3.1, 0, chedi, false);
+  box(1.7, 1.8, 1.7, '#ffe066', 0, 4.8, 0, chedi, false);
+  box(0.95, 1.8, 0.95, '#ffd23f', 0, 6.6, 0, chedi, false);
+  box(0.42, 2.0, 0.42, '#fff099', 0, 8.5, 0, chedi, false);
+  // Classic Red & Gold Thai Ubosot Temple Hall (โบสถ์หลังคาแดง-ทอง) center-left!
+  const wat = grp(set1Bg, -2.5, 0, -14.5);
+  box(5.2, 3.2, 3.8, '#fff7ea', 0, 1.6, 0, wat, false);
+  box(1.2, 2.2, 0.15, '#c9382b', 0, 1.1, 1.92, wat, false); // red temple door
+  box(1.36, 2.34, 0.08, '#ffd23f', 0, 1.12, 1.88, wat, false);
+  // Tiered Thai red-orange roof with gold chofa finials!
+  box(6.0, 0.65, 4.4, '#d9402e', 0, 3.5, 0, wat, false);
+  box(5.0, 0.7, 3.5, '#e85334', 0, 4.15, 0, wat, false);
+  box(3.8, 0.75, 2.6, '#d9402e', 0, 4.85, 0, wat, false);
+  box(2.2, 0.6, 1.7, '#ffd23f', 0, 5.45, 0, wat, false);
+  for (const cx of [-2.9, 2.9]) box(0.24, 1.1, 0.24, '#ffd23f', cx, 4.15, 2.0, wat, false);
+  box(0.28, 1.35, 0.28, '#ffd23f', 0, 6.2, 0.7, wat, false); // top chofa
+
+  // Tropical Coconut Palms flanking the temple & plaza
+  function makePalmTree(parent, x, z, sc = 1.0) {
+    const p = grp(parent, x, 0, z); p.scale.setScalar(sc);
+    for (let i = 0; i < 6; i++) box(0.42 - i * 0.02, 0.85, 0.42 - i * 0.02, i % 2 ? '#8f5e3b' : '#7b4d2e', Math.sin(i * 0.28) * 0.25, 0.42 + i * 0.8, 0, p, false);
+    const top = grp(p, 0.25, 5.1, 0);
+    for (let a = 0; a < 6; a++) {
+      const fr = grp(top, 0, 0, 0); fr.rotation.y = (a / 6) * Math.PI * 2; fr.rotation.z = -0.35;
+      box(2.0, 0.14, 0.56, a % 2 ? '#3ea84d' : '#4ec45a', 1.0, 0, 0, fr, false);
+    }
+    box(0.32, 0.32, 0.32, '#5c3c1e', -0.2, -0.25, 0.18, top, false);
+    box(0.32, 0.32, 0.32, '#5c3c1e', 0.2, -0.25, -0.1, top, false);
+  }
+  makePalmTree(set1Bg, -5.6, -8.2, 1.15);
+  makePalmTree(set1Bg, 5.6, -8.2, 1.15);
+  makePalmTree(set1Bg, -7.2, -13.5, 1.35);
+  makePalmTree(set1Bg, 7.2, -13.5, 1.35);
+
+  // Colorful Striped Open-Air Thai Market Tents lining the mid-background!
+  const tentColors = ['#ff7043', '#26c6da', '#ffca28', '#ec407a'];
+  for (let i = 0; i < 4; i++) {
+    const tx = -5.4 + i * 3.6;
+    if (Math.abs(tx) < 1.2) continue; // keep center open for Tuk-Tuk + Temple view!
+    const tn = grp(set1Bg, tx, 0, -6.4);
+    for (const [px, pz] of [[-1.0, -0.8], [1.0, -0.8], [-1.0, 0.8], [1.0, 0.8]]) box(0.08, 2.3, 0.08, '#e8e4dc', px, 1.15, pz, tn, false);
+    box(2.35, 0.35, 1.9, tentColors[i % 4], 0, 2.42, 0, tn, false);
+    box(1.5, 0.32, 1.2, '#fff8ec', 0, 2.75, 0, tn, false);
+  }
+
+  // Iconic Voxel Thai Tuk-Tuk (รถตุ๊กตุ๊ก) parked behind DJ Gor Gai!
+  const tuktuk = grp(set1Bg, 0.15, 0, -5.3); tuktuk.rotation.y = -0.35;
+  box(2.2, 0.65, 1.35, '#1976d2', 0, 0.65, 0, tuktuk, false); // blue body
+  box(2.26, 0.2, 1.4, '#ffd23f', 0, 0.72, 0, tuktuk, false);  // yellow trim stripe
+  box(0.85, 0.95, 1.25, '#1565c0', -0.7, 1.25, 0, tuktuk, false); // front windshield hood
+  box(0.16, 0.24, 0.32, '#fff59d', -1.14, 1.05, 0, tuktuk, false); // glowing headlight
+  for (const [px, pz] of [[-0.95, -0.58], [-0.95, 0.58], [0.95, -0.58], [0.95, 0.58]]) box(0.08, 1.1, 0.08, '#eceff1', px, 1.45, pz, tuktuk, false);
+  box(2.35, 0.22, 1.48, '#ffd23f', 0.05, 2.05, 0, tuktuk, false); // yellow canopy roof
+  box(1.9, 0.12, 1.5, '#e53935', 0.05, 2.18, 0, tuktuk, false);   // red top stripe
+  for (const [wx, wz] of [[-0.85, 0], [0.75, -0.62], [0.75, 0.62]]) box(0.45, 0.45, 0.2, '#22202a', wx, 0.24, wz, tuktuk, false); // 3 wheels!
+
+  // Vibrant Rainbow Temple-Fair Bunting Flags crisscrossing sunny Set 1 sky!
+  const s1Cols = ['#ff4fa3', '#ffd23f', '#20c4b4', '#ff6833', '#7fe0ff', '#7ce85b'];
+  for (let i = 0; i < 16; i++) {
+    const fx = -4.5 + i * 0.6;
+    const fy = 4.6 - Math.sin((i / 15) * Math.PI) * 0.55;
+    box(0.28, 0.34, 0.05, s1Cols[i % s1Cols.length], fx, fy, -3.4, set1Bg, false);
+  }
+
+  // --- Helper: build compact market stall at custom x
+  function buildTwinStall(x, z, signText, awningCol, borderCol) {
+    const st = grp(scene, x, 0, z);
+    box(1.62, 1.0, 0.95, '#b67442', 0, 0.5, 0, st);
+    box(1.74, 0.1, 1.08, '#efe3ce', 0, 1.05, 0, st);
+    const sg = new THREE.Mesh(new THREE.PlaneGeometry(1.52, 0.48), tmat(textTex(signText, { w: 320, h: 92, bg: '#fff8ec', fg: '#b82538', border: borderCol, size: 36 })));
+    sg.position.set(0, 0.52, 0.49); st.add(sg);
+    box(0.07, 2.55, 0.07, '#c8c4d0', -0.72, 1.28, -0.32, st);
+    box(0.07, 2.55, 0.07, '#c8c4d0', 0.72, 1.28, -0.32, st);
+    const roof = grp(st, 0, 2.56, 0); roof.rotation.x = 0.15;
+    box(1.86, 0.14, 1.38, awningCol, 0, 0, 0, roof);
+    for (let i = -2; i <= 2; i += 2) box(0.32, 0.16, 1.4, '#fff8ec', i * 0.34, 0.01, 0, roof, false);
+    return st;
+  }
+
+  // SET 1 LEFT: Auntie Samlee's Shallot & Secret Lotto Stall
+  const stallL = buildTwinStall(-2.0, 0.45, S.scene?.sign_a || 'ร้านสำลี หอมแดง', '#ff5ea8', '#ff5ea8');
+  // Giant hanging shallot bunches (หอมแดงพวงยักษ์)
+  const shallotRack = grp(stallL, 0, 1.12, 0.05);
+  for (let i = 0; i < 6; i++) {
+    const ox = -0.48 + (i % 3) * 0.46, oz = (i < 3 ? 0.16 : -0.16);
+    box(0.28, 0.24, 0.28, i % 2 ? '#9e2a5b' : '#b8356c', ox, 0.14, oz, shallotRack);
+    box(0.1, 0.16, 0.1, '#689f38', ox, 0.3, oz, shallotRack, false);
+  }
+  // Hanging shallot braid from roof
+  const shallotBraid = grp(stallL, -0.58, 2.15, 0.42);
+  for (let i = 0; i < 5; i++) box(0.24, 0.22, 0.24, i % 2 ? '#b8356c' : '#8e2250', (i % 2 ? 0.08 : -0.08), -i * 0.2, 0, shallotBraid);
+
+  // Lucky Banana Tree beside Samlee's stall for rubbing powder (ต้นกล้วยขูดหวย!)
+  const bananaTree = grp(scene, -3.25, 0, -0.35);
+  box(0.42, 2.5, 0.42, '#5c8a38', 0, 1.25, 0, bananaTree);
+  box(0.46, 0.22, 0.46, '#ff4fa3', 0, 1.45, 0, bananaTree, false); // pink ribbon
+  box(0.46, 0.22, 0.46, '#ffd23f', 0, 1.2, 0, bananaTree, false);  // yellow ribbon
+  box(0.46, 0.22, 0.46, '#20c4b4', 0, 0.95, 0, bananaTree, false); // cyan ribbon
+  for (const [lx, lz, rz] of [[-0.65, 0.2, 0.45], [0.65, 0.2, -0.45], [0, 0.65, 0.2]]) {
+    const lf = grp(bananaTree, lx, 2.55, lz); lf.rotation.z = rz;
+    box(1.15, 0.09, 0.48, '#46a84f', 0, 0, 0, lf);
+  }
+
+  // SET 1 RIGHT: Uncle Samruay's Paint & Comb Stall
+  const stallR = buildTwinStall(2.0, 0.45, S.scene?.sign_b || 'ร้านสำรวย สีทาบ้าน', '#20c4b4', '#ffd23f');
+  const paintCols = ['#ff4fa3', '#ffd23f', '#20c4b4'];
+  const buckets = [];
+  for (let i = 0; i < 3; i++) {
+    const bk = grp(stallR, -0.5 + i * 0.5, 1.1, 0.08);
+    box(0.4, 0.52, 0.4, '#e8e4dc', 0, 0.26, 0, bk);
+    box(0.42, 0.14, 0.42, paintCols[i], 0, 0.48, 0, bk, false); // paint rim
+    box(0.12, 0.24, 0.04, paintCols[i], 0.08, 0.32, 0.21, bk, false); // paint drip
+    buckets.push(bk);
+  }
+
+  // --- CHARACTER 1: Auntie Samlee (เจ๊สำลี — pink apron, high bun, crying shallots & playing lotto!)
+  const samlee = makeChar({ skin: '#e6b892', shirt: '#ff6fae', sleeve: '#ff8cc2', pants: '#6d3c9e', shoes: '#40284c', hair: '#2a1d28', headS: 0.64 });
+  box(0.3, 0.26, 0.3, '#2a1d28', 0, 0.78, -0.1, samlee.head); // high hair bun
+  box(0.14, 0.08, 0.06, '#ffd23f', 0.22, 0.68, 0.18, samlee.head, false); // gold hairclip
+  box(0.62, 0.68, 0.06, '#fff0f6', 0, 0.36, 0.23, samlee.hips, false); // apron front
+  // Props in Samlee's hands: giant shallot (L) + lottery ticket board / powder can (R)
+  const heldShallot = grp(samlee.handL, 0, -0.05, 0.18);
+  box(0.32, 0.28, 0.32, '#b8356c', 0, 0, 0, heldShallot);
+  box(0.1, 0.16, 0.1, '#689f38', 0, 0.18, 0, heldShallot, false);
+  const lottoBoard = grp(samlee.handR, 0, 0.05, 0.28);
+  box(0.86, 0.58, 0.07, '#9e623c', 0, 0, 0, lottoBoard);
+  for (let r = 0; r < 2; r++) for (let c = 0; c < 3; c++) {
+    box(0.22, 0.2, 0.04, '#fff8c4', -0.26 + c * 0.26, -0.12 + r * 0.24, 0.05, lottoBoard, false);
+    box(0.16, 0.05, 0.02, '#e8423a', -0.26 + c * 0.26, -0.08 + r * 0.24, 0.075, lottoBoard, false);
+  }
+  const powderCan = grp(samlee.handL, 0, -0.04, 0.18);
+  box(0.18, 0.36, 0.18, '#ffffff', 0, 0, 0, powderCan);
+  box(0.19, 0.1, 0.19, '#5ec8ff', 0, 0.16, 0, powderCan, false);
+  powderCan.visible = false;
+
+  // --- CHARACTER 2: Uncle Samruay (เฮียสำรวย — white tank top with paint splatters, HUGE Afro that turns NEON PINK!)
+  const samruay = makeChar({ skin: '#d6a074', shirt: '#f4f4f0', sleeve: '#d6a074', pants: '#2c4a8a', shoes: '#22202a', hair: '#1d1724', headS: 0.64 });
+  // Paint splatters on his white tank top + Thai pha-khao-ma sash
+  box(0.18, 0.16, 0.03, '#ff4fa3', -0.16, 0.48, 0.22, samruay.hips, false);
+  box(0.14, 0.14, 0.03, '#ffd23f', 0.18, 0.32, 0.22, samruay.hips, false);
+  box(0.12, 0.12, 0.03, '#20c4b4', -0.04, 0.22, 0.22, samruay.hips, false);
+  box(0.78, 0.18, 0.46, '#e8423a', 0, 0.08, 0, samruay.hips, false); // pha-khao-ma waist sash
+  // Giant dynamic Afro hair (starts black #1d1724 -> turns HOT NEON PINK #ff4fa3 on brush-comb mixup!)
+  const afroMat = new THREE.MeshLambertMaterial({ color: '#1d1724' });
+  const afro = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.54, 0.86), afroMat);
+  afro.position.set(0, 0.72, -0.04); afro.castShadow = true; samruay.head.add(afro);
+  // Props in Samruay's hands: neon pink paint brush (L) + GIANT GOLDEN AFRO COMB (R)
+  const paintBrush = grp(samruay.handL, 0, -0.04, 0.2);
+  box(0.08, 0.42, 0.08, '#c9884c', 0, 0, 0, paintBrush);
+  box(0.24, 0.22, 0.1, '#ff4fa3', 0, 0.28, 0, paintBrush, false); // dripping neon pink bristles!
+  function buildGiantComb(parent) {
+    const cb = grp(parent, 0, 0, 0);
+    box(0.56, 0.14, 0.08, '#ffd23f', 0, 0.24, 0, cb); // gold comb spine
+    for (let i = -3; i <= 3; i++) box(0.045, 0.34, 0.06, '#ffea75', i * 0.075, 0.04, 0, cb, false);
+    box(0.1, 0.24, 0.08, '#e69f1a', 0, 0.38, 0, cb);
+    return cb;
+  }
+  const giantComb = buildGiantComb(samruay.handR);
+  giantComb.position.set(0, -0.02, 0.22);
+
+  // --- COMEDY PARTICLES (Tear fountains, onion fumes, paint splashes, powder puffs, flying lotto tickets!)
+  const tears = [];
+  for (let c = 0; c < 3; c++) for (let side of [-1, 1]) for (let i = 0; i < 6; i++) {
+    tears.push({ m: box(0.09, 0.09, 0.09, '#5ec8ff', 0, -9, 0, scene, false), c, side, i });
+  }
+  const onionFumes = [];
+  for (let i = 0; i < 8; i++) onionFumes.push({ m: box(0.16, 0.16, 0.16, '#84e86a', 0, -9, 0, scene, false), i });
+
+  const paintSplats = [];
+  const pr = rng(73);
+  for (let i = 0; i < 18; i++) {
+    paintSplats.push({ m: box(0.18, 0.16, 0.18, paintCols[i % 3], 0, -9, 0, scene, false), vx: (pr() - 0.5) * 4.4, vy: 1.8 + pr() * 2.6, vz: (pr() - 0.5) * 3.0 });
+  }
+  // Paint splat hat that lands ON TOP of DJ Gor Gai's head on FAIL!
+  const djPaintHat = grp(scene, 0, -9, 0);
+  box(0.95, 0.18, 0.88, '#ff4fa3', 0, 0, 0, djPaintHat, false);
+  box(0.24, 0.38, 0.12, '#ff4fa3', -0.36, -0.22, 0.38, djPaintHat, false);
+  box(0.2, 0.45, 0.12, '#ffd23f', 0.28, -0.25, 0.38, djPaintHat, false);
+  // Flying giant comb that impales DJ Gor Gai's crest on FAIL!
+  const impaledComb = buildGiantComb(scene);
+  impaledComb.position.set(0, -9, 0);
+  impaledComb.scale.setScalar(1.35);
+
+  // Giant FAIL billboard lottery ticket "000000 หวยกิน!!" (sized & placed over DJ decks so DJ's shocked face + paint hat + comb stay 100% clear!)
+  const failTicket = new THREE.Mesh(
+    new THREE.PlaneGeometry(1.92, 0.86),
+    tmat(textTex('000000 หวยกิน!!', { w: 480, h: 210, bg: '#fff5b8', fg: '#d81b3a', border: '#e8423a', size: 60 }))
+  );
+  failTicket.position.set(0, -9, 0); scene.add(failTicket);
+
+  const flyingTickets = [];
+  const tr = rng(91);
+  for (let i = 0; i < 16; i++) {
+    flyingTickets.push({ m: box(0.32, 0.18, 0.03, i % 2 ? '#fff8c4' : '#ffe37a', 0, -9, 0, scene, false), a: tr() * Math.PI * 2, r: 1.4 + tr() * 2.6, h: 1.0 + tr() * 2.8, sp: 0.8 + tr() * 1.4 });
+  }
+
+  // =========================================================================
+  // SET 2 (x = 40): NEON THAI SACRED TREE LOTTO STAGE (ลานต้นตะเคียนขูดหวยนีออน!)
+  // =========================================================================
+  const set2 = grp(scene, SX, 0, 0);
+  box(26, 0.08, 22, '#342c4c', 0, -0.04, 0, set2); // glowing dark lilac temple-fair floor
+  // Stage deck
+  box(7.4, 0.32, 4.6, '#261e3e', 0, 0.16, 0, set2);
+  box(7.55, 0.1, 4.75, '#ff4fa3', 0, 0.33, 0, set2, false);
+  // Glowing neon archway sign: "เลขเด็ดสำลี-สำรวย" (clear of Takian canopy!)
+  for (const px of [-2.7, 2.7]) box(0.22, 4.4, 0.22, '#ffd23f', px, 2.2, -1.85, set2);
+  const neonArch = new THREE.Mesh(
+    new THREE.PlaneGeometry(4.6, 0.9),
+    tmat(textTex(S.scene?.neon_sign || 'เลขเด็ดสำลี-สำรวย', { w: 640, h: 120, bg: '#1d1432', fg: '#ffd23f', border: '#ff4fa3', size: 56 }))
+  );
+  neonArch.position.set(0, 3.85, -1.78); set2.add(neonArch);
+  // Giant Sacred Takian Tree (ต้นตะเคียนผูกผ้า 3 สี) on far-left of Set 2 (never blocks neon sign!)
+  const takian = grp(set2, -3.25, 0.32, -1.25);
+  box(0.95, 3.6, 0.95, '#6e472b', 0, 1.8, 0, takian);
+  box(1.06, 0.32, 1.06, '#ff4fa3', 0, 1.95, 0, takian, false);
+  box(1.06, 0.32, 1.06, '#ffd23f', 0, 1.6, 0, takian, false);
+  box(1.06, 0.32, 1.06, '#20c4b4', 0, 1.25, 0, takian, false);
+  box(1.06, 0.32, 1.06, '#ff6833', 0, 0.9, 0, takian, false);
+  box(1.9, 1.15, 1.8, '#2d7a42', 0, 3.85, 0, takian);
+  // White baby-powder rubbing sparkles around Takian trunk!
+  const powderPuffs = [];
+  for (let i = 0; i < 10; i++) powderPuffs.push({ m: box(0.2, 0.2, 0.2, '#ffffff', 0, -9, 0, set2, false), i });
+
+  // Spinning Golden Lottery Ball Cage (กรงหมุนออกหวยยักษ์) on right of Set 2!
+  const cageBase = grp(set2, 2.55, 0.32, -1.05);
+  box(0.22, 1.6, 0.22, '#ffd23f', -0.7, 0.8, 0, cageBase);
+  box(0.22, 1.6, 0.22, '#ffd23f', 0.7, 0.8, 0, cageBase);
+  const cageWheel = grp(cageBase, 0, 1.65, 0);
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2;
+    box(1.22, 0.08, 0.08, '#ffea75', 0, Math.sin(a) * 0.72, Math.cos(a) * 0.72, cageWheel, false);
+  }
+  const lottoBalls = [];
+  for (let i = 0; i < 6; i++) {
+    const bl = box(0.26, 0.26, 0.26, i % 2 ? '#ff4fa3' : '#ffd23f', (i - 2.5) * 0.18, -0.25 + (i % 3) * 0.2, 0, cageWheel, false);
+    lottoBalls.push(bl);
+  }
+  // Temple-fair colorful bunting flags across Set 2!
+  const buntCols = ['#ff4fa3', '#ffd23f', '#20c4b4', '#ff6833', '#7fe0ff'];
+  for (let i = 0; i < 14; i++) {
+    const fx = -4.2 + i * 0.65;
+    box(0.32, 0.38, 0.06, buntCols[i % buntCols.length], fx, 3.65 - Math.sin((i / 13) * Math.PI) * 0.45, 0.4, set2, false);
+  }
+  // Neon fireworks in Set 2 dusk sky
+  const fw = [];
+  const fwr = rng(55);
+  for (let b = 0; b < 3; b++) for (let q = 0; q < 10; q++) {
+    fw.push({ m: box(0.18, 0.18, 0.18, buntCols[q % buntCols.length], 0, -9, 0, scene, false), b, dir: [fwr() - 0.5, fwr() * 0.8 + 0.25, fwr() - 0.5] });
+  }
+
+  // HUGE SPINNING NEON THAI TEMPLE-FAIR FERRIS WHEEL (ชิงช้าสวรรค์งานวัด!) behind Set 2!
+  const ferrisBase = grp(set2, 0.2, 0, -9.8);
+  const legL = grp(ferrisBase, -1.8, 0, 0); legL.rotation.z = -0.26; box(0.32, 7.6, 0.32, '#ffd23f', 0, 3.8, 0, legL, false);
+  const legR = grp(ferrisBase, 1.8, 0, 0); legR.rotation.z = 0.26; box(0.32, 7.6, 0.32, '#ffd23f', 0, 3.8, 0, legR, false);
+  const ferrisWheel = grp(ferrisBase, 0, 6.8, 0.35);
+  box(0.85, 0.85, 0.5, '#ff4fa3', 0, 0, 0, ferrisWheel, false); // glowing center hub
+  const gondolas = [];
+  const FW_R = 4.6;
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * Math.PI * 2;
+    const spk = grp(ferrisWheel, 0, 0, 0); spk.rotation.z = a;
+    box(FW_R, 0.12, 0.1, i % 2 ? '#7fe0ff' : '#ffd23f', FW_R / 2, 0, 0, spk, false);
+    // rim light cube
+    box(0.3, 0.3, 0.22, buntCols[i % buntCols.length], Math.cos(a) * FW_R, Math.sin(a) * FW_R, 0, ferrisWheel, false);
+    // hanging gondola cab
+    const cab = grp(ferrisWheel, Math.cos(a) * FW_R, Math.sin(a) * FW_R, 0.25);
+    box(0.68, 0.62, 0.55, buntCols[i % buntCols.length], 0, -0.35, 0, cab, false);
+    box(0.72, 0.14, 0.58, '#fff8ec', 0, -0.02, 0, cab, false);
+    gondolas.push(cab);
+  }
+  // Temple-fair glowing side game booths (ปาโป่ง / สอยดาว) behind Set 2!
+  for (const [bx, txt, col] of [[-5.6, 'ปาโป่ง', '#ff4fa3'], [5.8, 'สอยดาว', '#20c4b4']]) {
+    const gb = grp(set2, bx, 0, -6.2);
+    box(2.8, 2.2, 1.4, '#2c1e4a', 0, 1.1, 0, gb, false);
+    box(3.0, 0.35, 1.6, col, 0, 2.35, 0, gb, false);
+    const gs = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 0.6), tmat(textTex(txt, { w: 256, h: 72, bg: '#1d1432', fg: '#ffd23f', border: col, size: 42 })));
+    gs.position.set(0, 2.8, 0.65); gb.add(gs);
+  }
+
+  // Pink/gold flash cut on Drop & Fail!
+  window.ytFlash = (t) => {
+    const d1 = Math.abs(t - T_DROP);
+    if (d1 < 0.26) return (1 - d1 / 0.26) * 0.92;
+    const d2 = Math.abs(t - T_FAIL);
+    if (d2 < 0.22) return (1 - d2 / 0.22) * 0.78;
+    return 0;
+  };
+
+  // Custom 2-Set Slapstick Camera Choreography (synced to 144.6 BPM Fast Take a152f345!)
+  window.ssCam = (t) => {
+    if (COVER) return { p: [0.0, 2.5, 13.0], l: [0.0, 1.85, 0.1], fov: 45 };
+    const inSet2 = t >= T_DROP;
+    const failing = t >= T_FAIL && t < T_FAIL_END;
+    if (!inSet2) {
+      if (t < 7.4) { // Beat 1 Hook: Wide lively push-in showing Sunny Thai Temple Market + Tuk-Tuk + BOTH stalls + DJ Gor Gai
+        const u = clamp(t / 7.4);
+        return { p: [lerp(-0.6, 0.6, u), 2.5, lerp(13.2, 11.4, u)], l: [0, 1.75, 0.15], fov: 45 };
+      }
+      if (t < 9.6) { // Break: DJ Gor Gai smug close-up "Thai is easy, innit?"
+        const u = clamp((t - 7.4) / 2.2);
+        return { p: [lerp(0.6, -0.4, u), 2.1, lerp(6.2, 4.9, u)], l: [0, 1.7, 0], fov: 39 };
+      }
+      if (t < 12.85) { // Word gloss: Samlee + Shallots (tears!)
+        const u = clamp((t - 9.6) / 3.25);
+        return { p: [-1.8 + lerp(-0.4, 0.3, u), 2.1, 6.6], l: [-1.95, 1.55, 0.2], fov: 42 };
+      }
+      if (t < 15.45) { // Word gloss: Samruay + Paint!
+        const u = clamp((t - 12.85) / 2.6);
+        return { p: [1.8 + lerp(0.4, -0.3, u), 2.1, 6.6], l: [1.95, 1.55, 0.2], fov: 42 };
+      }
+      if (t < 16.55) { // Word gloss: Lotto! (Samlee dashing to rub baby powder on banana tree!)
+        return { p: [-2.55, 2.15, 7.6], l: [-2.75, 1.55, -0.1], fov: 43 };
+      }
+      if (t < 19.1) { // Word gloss: Comb! (Samruay flexing giant gold comb!)
+        return { p: [1.85, 2.1, 6.4], l: [1.95, 1.6, 0.2], fov: 41 };
+      }
+      if (t < 28.5) { // Stutter Build-Up + Thai Phin riff: hype orbit around DJ & both stalls!
+        const u = clamp((t - 19.1) / 9.4);
+        return { p: [lerp(-1.2, 1.4, u), 2.4, lerp(11.8, 10.6, u)], l: [0, 1.75, 0.15], fov: 44 };
+      }
+      // Double-time Chant + Chaos Swap (28.5..T_DROP): Samruay paints his OWN afro neon pink!
+      const u = clamp((t - 28.5) / Math.max(0.1, T_DROP - 28.5));
+      return { p: [lerp(1.5, 0.2, u) + Math.sin(t * 24) * 0.06 * u, 2.35, lerp(11.6, 9.6, u)], l: [0.2, 1.75, 0.2], fov: 44 };
+    }
+    if (failing) { // FAIL PAYOFF: Shaky comedy medium framing ALL 4 disasters cleanly below subtitle box!
+      const u = clamp((t - T_FAIL) / Math.max(0.1, T_FAIL_END - T_FAIL));
+      return { p: [SX + Math.sin(t * 34) * 0.14, 2.45, lerp(10.6, 11.4, u)], l: [SX, 2.25, 0.2], fov: 45 };
+    }
+    // SET 2 DROP / RAP VERSE / FINAL HOOK PARTY (Giant Spinning Ferris Wheel + Takian Tree + Lotto Cage!)
+    const dt = t - T_DROP;
+    const seg = Math.floor(dt / (BAR * 4)) % 4;
+    const u = (dt % (BAR * 4)) / (BAR * 4);
+    if (seg === 0) { const a = lerp(-0.35, 0.35, u); return { p: [SX + Math.sin(a) * 11.4, 2.75, Math.cos(a) * 11.4], l: [SX, 2.15, -0.2], fov: 45 }; }
+    if (seg === 1) return { p: [SX - 1.3 + lerp(-0.5, 0.5, u), 2.35, 8.6], l: [SX - 1.4, 1.85, -0.2], fov: 43 }; // Samlee rubbing Takian tree!
+    if (seg === 2) return { p: [SX + 1.3 + lerp(0.5, -0.5, u), 2.35, 8.6], l: [SX + 1.4, 1.85, -0.2], fov: 43 }; // Pink-afro Samruay + Lotto cage!
+    return { p: [SX + Math.sin(u * Math.PI) * 1.6, lerp(2.5, 3.5, u), lerp(11.4, 9.8, u)], l: [SX, 2.1, 0], fov: 45 };
+  };
+
+  // Master Animation Loop for Samlee & Samruay 2-Set Slapstick World
+  animHooks.push((t, bt, g) => {
+    const cov = typeof COVER !== 'undefined' && COVER;
+    const inSet2 = !cov && t >= T_DROP;
+    const failing = !cov && t >= T_FAIL && t < T_FAIL_END;
+    const postFail = !cov && t >= T_FAIL;
+    const bS = Math.sin(bt * Math.PI * 2), bA = Math.abs(bS);
+
+    // Performance cull: only render active set (2x faster SwiftShader render, identical output!)
+    set1Bg.visible = !inSet2; stallL.visible = !inSet2; stallR.visible = !inSet2; bananaTree.visible = !inSet2;
+    set2.visible = inSet2;
+
+    // Move DJ Gor Gai + Decks cleanly between Set 1 market and Set 2 neon lotto stage
+    if (inSet2) {
+      DJ.root.position.set(SX, 0.32, -0.35); decks.root.position.set(SX, 0.32, 0.28);
+    } else {
+      DJ.root.position.set(0, 0, -0.15); decks.root.position.set(0, 0, 0.48);
+    }
+
+    // Samruay's Afro turns HOT NEON PINK during double-time brush-comb mixup (t >= 31.5)!
+    const pinkHair = !cov && t >= 31.5;
+    afroMat.color.set(pinkHair ? '#ff4fa3' : '#1d1724');
+    afro.scale.setScalar(pinkHair ? (1.14 + bA * 0.08) : 1.0);
+
+    // Character positioning & comedy animations
+    const rubbingTree = (!inSet2 && t >= 15.3 && t < 17.5) || (inSet2 && !failing && t >= 56.0 && t < 60.0);
+    const combingMixup = !inSet2 && t >= 29.5 && t < T_DROP;
+
+    if (cov) {
+      samlee.root.position.set(-1.95, 0, -0.35); samlee.root.rotation.y = 0.22;
+      samlee.armL.rotation.x = -1.6; samlee.armR.rotation.x = -1.3;
+      samruay.root.position.set(1.95, 0, -0.35); samruay.root.rotation.y = -0.22;
+      samruay.armL.rotation.x = -1.5; samruay.armR.rotation.x = -1.8;
+      heldShallot.visible = true; lottoBoard.visible = true; powderCan.visible = false;
+      paintBrush.visible = true; giantComb.visible = true;
+    } else if (!inSet2) {
+      if (rubbingTree) {
+        // Auntie Samlee dashes over to rub baby powder on the banana tree for lottery numbers!
+        samlee.root.position.set(-2.65, bA * 0.14, -0.15); samlee.root.rotation.y = -1.1;
+        samlee.armL.rotation.x = -1.4 + Math.sin(t * 22) * 0.45;
+        samlee.armR.rotation.x = -1.5 - Math.sin(t * 22) * 0.45;
+        heldShallot.visible = false; powderCan.visible = true; lottoBoard.visible = true;
+      } else {
+        samlee.root.position.set(-1.95, bA * 0.16 * g, -0.35); samlee.root.rotation.y = 0.22 + Math.sin(bt * Math.PI) * 0.12;
+        samlee.armL.rotation.x = -1.45 - bA * 0.45; samlee.armR.rotation.x = -1.1 + bS * 0.45;
+        heldShallot.visible = true; powderCan.visible = false; lottoBoard.visible = t >= 26.5 || t < 10.0;
+      }
+      samruay.root.position.set(1.95, bA * 0.18 * g, -0.35); samruay.root.rotation.y = -0.22 - Math.sin(bt * Math.PI) * 0.12;
+      if (combingMixup) {
+        // Samruay frantically combs his own hair with the PINK PAINT BRUSH!
+        samruay.armL.rotation.x = -2.45 + Math.sin(t * 20) * 0.35;
+        samruay.armR.rotation.x = -0.9 + Math.sin(t * 14) * 0.3;
+      } else {
+        samruay.armL.rotation.x = -1.35 + bS * 0.5;
+        samruay.armR.rotation.x = -2.1 + Math.sin(t * 14) * 0.35; // combing afro!
+      }
+      paintBrush.visible = true; giantComb.visible = true;
+    } else {
+      // SET 2 (x = 40): Neon Temple-Fair Sacred Tree Lotto Party!
+      samlee.root.position.set(SX - 1.85, 0.32 + bA * 0.22, 0.35);
+      samlee.root.rotation.y = rubbingTree ? -0.95 : (0.35 + Math.sin(bt * Math.PI) * 0.2);
+      samlee.armL.rotation.x = failing ? -2.85 : (-1.6 + Math.sin(t * 18) * 0.45);
+      samlee.armR.rotation.x = failing ? -2.85 : (-1.5 - Math.sin(t * 18) * 0.45);
+      heldShallot.visible = !rubbingTree; powderCan.visible = rubbingTree; lottoBoard.visible = true;
+
+      samruay.root.position.set(SX + 1.85, 0.32 + bA * 0.24, 0.35);
+      samruay.root.rotation.y = -0.35 - Math.sin(bt * Math.PI) * 0.2;
+      samruay.armL.rotation.x = failing ? -2.9 : (-1.5 + bS * 0.65);
+      samruay.armR.rotation.x = failing ? -2.9 : (-2.2 + Math.sin(t * 16) * 0.35);
+      paintBrush.visible = true; giantComb.visible = !postFail;
+    }
+
+    // Spin Golden Lottery Ball Cage & Giant Neon Ferris Wheel on Set 2!
+    cageWheel.rotation.x = t * (failing ? 9.0 : 3.2);
+    lottoBalls.forEach((bl, i) => { bl.position.y = Math.sin(t * 9 + i) * 0.35; });
+    const fwAng = t * 0.45;
+    ferrisWheel.rotation.z = fwAng;
+    gondolas.forEach((cab) => { cab.rotation.z = -fwAng; }); // keep gondolas upright!
+
+    // Baby powder puffs when rubbing tree!
+    powderPuffs.forEach((p, i) => {
+      const on = inSet2 && (rubbingTree || t >= T_DROP);
+      p.m.visible = on;
+      if (!on) return;
+      const ph = ((t * 1.4 + i * 0.19) % 1);
+      p.m.position.set(-2.6 + Math.cos(i * 1.7 + t) * (0.65 + ph * 0.55), 1.3 + ph * 1.1, -0.7 + Math.sin(i * 1.7) * 0.5);
+      p.m.scale.setScalar(1 - ph * 0.65);
+    });
+
+    // Twin Voxel Tear Fountains! (Samlee cries on shallots; ALL 3 cry on FAIL!)
+    const samleeCrying = cov || (!inSet2 && (t < 7.4 || (t >= 11.4 && t < 13.0))) || failing;
+    const allCrying = failing;
+    const tearOrigins = [
+      { x: samlee.root.position.x, y: samlee.root.position.y + 1.92, z: samlee.root.position.z + 0.34, on: samleeCrying },
+      { x: samruay.root.position.x, y: samruay.root.position.y + 1.92, z: samruay.root.position.z + 0.34, on: allCrying },
+      { x: DJ.root.position.x, y: DJ.root.position.y + 2.02, z: DJ.root.position.z + 0.36, on: allCrying },
+    ];
+    tears.forEach((trObj) => {
+      const o = tearOrigins[trObj.c];
+      trObj.m.visible = o.on;
+      if (!o.on) return;
+      const ph = ((t * 2.4 + trObj.i * 0.17) % 1);
+      trObj.m.position.set(o.x + trObj.side * (0.16 + ph * 0.72), o.y + Math.sin(ph * Math.PI) * 0.35 - ph * ph * 0.85, o.z + ph * 0.35);
+      trObj.m.scale.setScalar(1 - ph * 0.45);
+    });
+
+    // Green Onion Fumes over Samlee's shallots in Set 1
+    onionFumes.forEach((f, i) => {
+      const on = !inSet2 && (cov || t < 26.0);
+      f.m.visible = on;
+      if (!on) return;
+      const ph = ((t * 0.8 + i * 0.14) % 1);
+      f.m.position.set(-2.55 + Math.sin(t * 2 + i) * 0.55, 1.35 + ph * 1.15, 0.45 + Math.cos(i) * 0.3);
+      f.m.scale.setScalar(0.5 + Math.sin(ph * Math.PI) * 0.65);
+    });
+
+    // 4-WAY FAIL DISASTER PAYOFF (Paint Hat on DJ + Impaled Gold Comb + Paint Explosion + "000000 หวยกิน!!" Ticket!)
+    if (postFail) {
+      const fu = Math.max(0, t - T_FAIL);
+      const dropIn = Math.min(1, fu / 0.35);
+      djPaintHat.position.set(DJ.root.position.x, lerp(4.6, DJ.root.position.y + 2.32, dropIn), DJ.root.position.z);
+      impaledComb.position.set(DJ.root.position.x + 0.25, lerp(5.2, DJ.root.position.y + 2.48, dropIn), DJ.root.position.z + 0.05);
+      impaledComb.rotation.set(0, 0.2, -0.52);
+      failTicket.visible = failing;
+      failTicket.position.set(SX, 0.78 + Math.sin(t * 8) * 0.06, 1.55);
+      failTicket.rotation.z = Math.sin(t * 10) * 0.06;
+    } else {
+      djPaintHat.position.set(0, -9, 0);
+      impaledComb.position.set(0, -9, 0);
+      failTicket.visible = false;
+    }
+    paintSplats.forEach((sp, i) => {
+      const on = failing && (t - T_FAIL) < 2.2;
+      sp.m.visible = on;
+      if (!on) return;
+      const dt = Math.max(0, t - T_FAIL - (i % 4) * 0.06);
+      sp.m.position.set(SX + sp.vx * dt, 1.85 + sp.vy * dt - 2.6 * dt * dt, 0.2 + sp.vz * dt);
+      sp.m.rotation.set(dt * 7, dt * 5, dt * 4);
+    });
+
+    // Swirling Lottery Tickets in Set 2!
+    flyingTickets.forEach((tk, i) => {
+      tk.m.visible = inSet2;
+      if (!inSet2) return;
+      const a = tk.a + t * tk.sp;
+      tk.m.position.set(SX + Math.cos(a) * tk.r, tk.h + Math.sin(t * 3 + i) * 0.45, Math.sin(a) * tk.r * 0.65);
+      tk.m.rotation.set(t * 2.5 + i, a, Math.sin(t * 4 + i) * 0.5);
+    });
+
+    // Fireworks in Set 2 dusk sky!
+    fw.forEach((sp) => {
+      const on = inSet2 && t >= T_DROP + 0.4;
+      if (!on) { sp.m.visible = false; return; }
+      const ph = ((t - T_DROP) / (BAR * 2) + sp.b / 3) % 1;
+      sp.m.visible = ph < 0.62;
+      const e = ph / 0.62;
+      sp.m.position.set(SX + (sp.b - 1) * 2.4 + sp.dir[0] * e * 2.4, 3.8 + sp.dir[1] * e * 1.9 - e * e * 0.8, -2.0 + sp.dir[2] * e * 2.0);
+      sp.m.scale.setScalar(1 - e * 0.65);
+    });
+  });
+} else if (THEME === 'cool-duck') {
   // BRAND-NEW 2-SET THAI CANAL WORLD (0..54.8s = Tropical Thai Canal / Floating Market; 54.8s..end = Neon Floating Parade Boat at x=40!)
   const BX = 40; // Set 2 offset (Neon Parade Boat / เรือแห่คลองจ๊าบ)
   const T_DROP = S.drop_t || 54.81, T_PINCH = (S.fail && S.fail[0]) || 92.66;
@@ -2433,6 +2963,7 @@ function poseDJ(t) {
 }
 
 function cam(t) {
+  if (THEME === 'samlee-samruay') { if (COVER) return { p: [0.0, 2.35, 13.0], l: [0.0, 2.05, 0.2], fov: 45 }; if (window.ssCam) { const o = window.ssCam(t); if (o) return o; } }
   if (THEME === 'cool-duck' && window.cdCam) return window.cdCam(t);
   if (COVER) return { p: [0.0, 2.35, THEME === 'clam-bear' ? 11.4 : THEME === 'bear-pig' ? 10.6 : THEME === 'giraffe-art' ? 10.8 : THEME === 'jail-bars' ? 11.2 : THEME === 'palm-fall' || THEME === 'palm-saga' ? 11.4 : THEME === 'monkey-longan' ? 8.6 : 9.6], l: [0.0, THEME === 'giraffe-art' ? 3.05 : THEME === 'jail-bars' ? 2.7 : THEME === 'palm-fall' || THEME === 'palm-saga' ? 3.1 : THEME === 'monkey-longan' ? 1.75 : 2.05, 0.2], fov: 44 };
   if ((THEME === 'bear-pig' || THEME === 'giraffe-art' || THEME === 'jail-bars' || THEME === 'palm-fall' || THEME === 'palm-saga' || THEME === 'monkey-longan') && window.bpCam) { const o = window.bpCam(t); if (o) return o; }

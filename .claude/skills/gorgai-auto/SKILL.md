@@ -1,11 +1,11 @@
 ---
 name: gorgai-auto
-description: Fully automated end-to-end DJ Gor Gai Thai tongue-twister Reels factory: plans next episode, generates and checks Suno takes via Composio suno_mcp, judges audio and maps song sections with code (DSP + Suno lyric alignment, no model listening), auto-times beats & script, renders 3D voxel video + 3:4 cover, passes Dual Tech+Vision QA, and auto-publishes to Instagram @claudw.island.
+description: Fully automated end-to-end DJ Gor Gai Thai tongue-twister Reels factory: plans next episode, generates and checks Suno takes via Composio suno_mcp, judges audio and maps song sections with code (DSP + Suno lyric alignment, no model listening), auto-times beats & script, renders 3D voxel video + 3:4 cover, passes Dual Tech+Vision QA, and auto-publishes to Instagram @itsgorgai.
 ---
 
 # gorgai-auto: Full-Loop End-to-End DJ Gor Gai Automation
 
-Everything runs end-to-end with **zero manual human input** once a Composio `suno_mcp` connection has credits and Composio `instagram_deer-burgle` (`@claudw.island`) is active.
+Everything runs end-to-end with **zero manual human input** once a Composio `suno_mcp` connection has credits and Composio `instagram_deer-burgle` (`@itsgorgai`) is active.
 
 ## Cloud and phone sessions (Composio key, no CLI)
 Sessions started from Claude mobile or the web run in a cloud container with no `composio` CLI and no login. Setup (done once, Dec 2026):
@@ -21,6 +21,13 @@ The series is not Thai only. Set `lang` on the catalogue entry; the look, the DJ
 - Language-dependent text lives in one place, `LANGS` in `scripts/gorgai/common.py` (spoken and on-screen "… is easy, innit?", the "no!" line, music-style swaps, hashtags). `plan.py`, the judge question, `auto_script.py` (subtitles, `ig.md`) all read it. A new language = a new entry there plus its letters in `NOT_THAI` (`judge_song.py`) and `auto_script.py`'s text filter.
 - `line_th`/`line2_th`/`words[].th` hold the native script whatever the language. Two-part lines set `line2_en` so each hook line gets its own translation. Words with a particle use `tail`/`rtail` (card shows the word, the subtitle shows word + particle).
 - Before any publish, check for leftovers of another language in `script.json` and `ig.md`, and look at a still in every subtitle kind (hook, "easy, innit", cards, fail, outro): `giraffe-drawing` went out with "Thai is easy" on a Korean clip.
+
+## Episode Selection & Slapstick Playbook (Read Before Adding New Episodes!)
+Always read `gorgai/REPORT.md` (Section 6) before picking or adding new episodes:
+- **Never invent fake tongue-twisters**: always web-search real famous Thai tongue-twisters/spoonerisms and check `gorgai/viewer_comments.json` for viewer requests first.
+- **3-Gate Viral Filter**: (1) Innocent PG-13 Thai text whose syllables blur/spoonerize into cheeky/naughty sounds at 135 BPM (drives 10–13% DM-Share rate), (2) 1-second Thai nostalgia recognition (`Skip < 35%`), (3) No non-Thai languages or non-challenge songs on `@itsgorgai` (audience is 94%+ Thailand).
+- **2-Set Physical Slapstick 3D Choreography**: every episode needs oversized props, a Set 1 -> Set 2 (`x = 40`) neon drop warp, and a multi-prop disaster payoff on `T_FAIL`.
+- **Posting window**: publish between `11:30–12:30` or `16:00–18:30` ICT (avoid after `21:00` ICT).
 
 ## Full Loop Sequence
 
@@ -54,7 +61,7 @@ This single command automatically runs:
 2. **`auto_script.py`**: Pure-numpy/ffmpeg DSP (2s) measures BPM, bar origin, 30fps `venv`, vocal syllable onsets and drum bars; **`code_song_map` places every section with no model listening** -> writes `script.json`, `ig.md`, and `-14 LUFS` normalized `audio.wav`. The sections come from the `[tags]` in the lyrics `plan.py` sent (`suno_prompt.json`) lined up against Suno's word timings (`alignment.json`, saved by the judge) with one difflib global alignment: each lyric line, and fragments inside it (the English and Thai halves of a gloss, the trap words, `Go`), get their sung span. A line the take skipped maps to nothing and is listed in `song_map.json -> missing` instead of stealing the time of an identical line later in the song. `drop_sec` falls back to the first verse line, then to the DSP drop bars.
 3. **Render**: Renders 3:4 Instagram cover (`media/<slug>-cover.jpg`) and 1080x1920 30fps MP4 (`media/<slug>.mp4`, CRF 20) using `codefilm/films/gorgai-auto/index.html?ep=<slug>`.
 4. **`qa.py`**: Dual QA Gate — Tech QA (`ffprobe`/loudnorm/blackdetect/freezedetect/<=35MB) + **Gemini Vision QA** inspecting 12-frame `contact.jpg` + `cover.jpg` (`dj_gorgai_visible`, no severe text overlap, cover readable, no visual glitch, `overall_score >= 8`).
-5. **`publish_ig.py`**: Uploads assets to GitHub Release `gorgai-<slug>` for clean HTTPS URLs -> creates IG Reel container on `@claudw.island` (`media_type: REELS`, `cover_url`, `audio_name`, `share_to_feed: true`) -> polls until `FINISHED` -> publishes -> posts pinned-style trap question as first comment -> updates `gorgai/episodes.json`.
+5. **`publish_ig.py`**: Uploads assets to GitHub Release `gorgai-<slug>` for clean HTTPS URLs -> creates IG Reel container on `@itsgorgai` (`media_type: REELS`, `cover_url`, `audio_name`, `share_to_feed: true`) -> polls until `FINISHED` -> publishes -> posts pinned-style trap question as first comment -> updates `gorgai/episodes.json`.
 
 Pass `--dry-publish` to run everything through Dual QA and verify IG connection without posting publicly.
 The user wants to watch every clip before it goes out: always run with `--skip-publish`, send the MP4, and publish only after their yes. `--force-audio` lets a take through a failed code check (the user's ear decides, e.g. clam-bear scored 6/10 and was approved). Only the Vision QA still uses `gemini-api`, which shares a 5-hour quota: `ask-gemini --usage` before a run, or pass `--skip-vision`.

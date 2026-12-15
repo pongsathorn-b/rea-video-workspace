@@ -82,13 +82,27 @@
       "slug": "samlee-samruay",
       "line_th": "สำลีขายหอมสำรวยขายสีสำลีเล่นหวยสำรวยเล่นหวี",
       "created_by": "gemini-neon",
-      "status": "rendering",
+      "status": "rendered",
       "suno_clip_id": "a152f345-abec-4fd8-be6e-1c24685b36cf",
       "suno_url": "https://suno.com/song/a152f345-abec-4fd8-be6e-1c24685b36cf",
       "bpm": 144.6,
       "duration_sec": 88.8,
       "scheduled_for": "2026-12-15T18:00:00+07:00",
-      "note": "Created by Gemini Neon: 145 BPM Speed UK Garage + 2-Set Sunny Thai Temple Market & Spinning Temple-Fair Ferris Wheel slapstick world."
+      "note": "Created by Gemini Neon: 145 BPM Speed UK Garage + 2-Set Sunny Thai Temple Market & Spinning Temple-Fair Ferris Wheel slapstick world.",
+      "qa_ok": true,
+      "file_mb": 51.2,
+      "release_tag": "gorgai-samlee-samruay",
+      "video_url": "https://github.com/pongsathorn-b/rea-video-workspace/releases/download/gorgai-samlee-samruay/samlee-samruay.mp4",
+      "cover_url": "https://github.com/pongsathorn-b/rea-video-workspace/releases/download/gorgai-samlee-samruay/samlee-samruay-cover.jpg",
+      "contact_url": "https://github.com/pongsathorn-b/rea-video-workspace/releases/download/gorgai-samlee-samruay/contact.jpg",
+      "buffer_target": {
+        "account": "buffer_try-gentle",
+        "organization_id": "6b1eb010f4d9d5b488277ae9",
+        "channel_id": "6b1eb18fce80d47a499d679a",
+        "ig_username": "itsgorgai",
+        "preferred_window_ict": "11:30-12:30 or 16:00-18:30"
+      },
+      "handoff_note": "Rendered & QA-passed (11/11 tech + contact sheet verified) via .github/workflows/render-gorgai.yml (4m08s on 16 runners). Ready for Claude to schedule via Buffer GraphQL createPost (BUFFER_CREATE_CONTENT_ITEM wrapper returned 500; proxy GraphQL createPost works on /) or publish directly via scripts/gorgai/publish_ig.py."
     }
   ]
 }

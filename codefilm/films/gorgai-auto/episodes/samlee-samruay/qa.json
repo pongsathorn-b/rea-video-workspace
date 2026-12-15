@@ -1,0 +1,63 @@
+{
+  "slug": "samlee-samruay",
+  "checked_at": "2026-12-14T18:01:28+00:00",
+  "ok": true,
+  "checks": [
+    {
+      "check": "video file exists",
+      "ok": true,
+      "detail": "media/samlee-samruay.mp4"
+    },
+    {
+      "check": "cover file exists",
+      "ok": true,
+      "detail": "media/samlee-samruay-cover.jpg"
+    },
+    {
+      "check": "file size <= 65 MB",
+      "ok": true,
+      "detail": "51.2 MB"
+    },
+    {
+      "check": "video 1080x1920 h264",
+      "ok": true,
+      "detail": "h264 1080x1920"
+    },
+    {
+      "check": "duration 30-90s",
+      "ok": true,
+      "detail": "88.80s"
+    },
+    {
+      "check": "audio aac stereo 48k",
+      "ok": true,
+      "detail": "aac 2ch 48000"
+    },
+    {
+      "check": "loudness -14 LUFS +-2.0",
+      "ok": true,
+      "detail": "-13.50 LUFS"
+    },
+    {
+      "check": "true peak <= -0.9 dBTP",
+      "ok": true,
+      "detail": "-1.02 dBTP"
+    },
+    {
+      "check": "no black frames",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "no frozen picture",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "contact sheet generated",
+      "ok": true,
+      "detail": "/home/runner/work/rea-video-workspace/rea-video-workspace/codefilm/films/gorgai-auto/episodes/samlee-samruay/contact.jpg"
+    }
+  ],
+  "vision": null
+}

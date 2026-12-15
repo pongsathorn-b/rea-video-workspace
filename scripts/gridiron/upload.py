@@ -18,7 +18,7 @@ r = C.run('YOUTUBE_MULTIPART_UPLOAD_VIDEO', {'title': meta['title'], 'descriptio
           'categoryId': meta.get('categoryId', '17'), 'privacyStatus': a.privacy,
           'videoFile': {'name': f'{a.ep}.mp4', 'mimetype': 'video/mp4', 's3key': s3key}}, account)
 out = json.dumps(r); print(out[:2000])
-if 'quotaExceeded' in out: print('QUOTA: YouTube API quota exhausted, retry after midnight Pacific'); sys.exit(2)
+if 'quotaExceeded' in out: print('QUOTA: YouTube API quota exhausted, rewait a few minutes and retry'); sys.exit(2)
 m = re.search(r'"id":\s*"([\w-]{11})"', out)
 if not m: raise SystemExit('upload failed (no video id)')
 vid = m.group(1)

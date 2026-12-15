@@ -14,11 +14,12 @@ Reply to the owner in Thai; everything published (script, title, description, co
 `bash scripts/gridiron/setup.sh` (Piper + voice + ffmpeg + playwright). Composio: the environment proxy injects the key for
 `connect.composio.dev`; use `scripts/gridiron/composio.py` (never write a key anywhere). Account: `gridiron/channel.json` `composio_account`.
 Then `python3 scripts/gridiron/channel_setup.py`: it checks that `composio_account` really is our channel (saves `channel_id`) and, the first
-time, uploads the banner and sets description/keywords. Exit 3 = wrong channel: upload nothing, tell the owner. Exit 2 = YouTube API quota
-exhausted (resets at midnight Pacific): still make the episode, commit it as "rendered" (it is uploaded first next run), tell the owner one line.
+time, uploads the banner and sets description/keywords. Exit 3 = wrong channel: upload nothing, tell the owner. Exit 2 = a YouTube quota error:
+it has been transient before, so wait 5 minutes and retry (up to 3 times); only if it persists, commit the episode as "rendered"
+(it is uploaded first next run) and tell the owner one line.
 If the connection is missing or not ACTIVE (list it with `'{"toolkits":[{"name":"youtube","action":"list"}]}'`; toolkits are objects, a bare
 string means "add" and creates a new pending link), make the episode anyway and give the owner a fresh link (`"action":"add"`).
-Composio's API quota is the bottleneck: keep YouTube calls few (no repeated reads, one stats batch a day). Upload costs ~1600 of 10,000 units.
+Keep YouTube API calls few (one stats batch a day, no repeated reads): an upload costs ~1600 of the app's 10,000 daily units.
 
 ## 0b. Backlog first
 
@@ -81,7 +82,7 @@ credits from `credits.txt` if any, `#shorts #nfl #football` + 1-2 tags; tags lis
 
 ## 7. Publish
 
-`python3 scripts/gridiron/upload.py <ep>` (public). It writes `episodes/<ep>/upload.json`. If it fails, retry once; if it still fails,
+`python3 scripts/gridiron/upload.py <ep>` (public). It writes `episodes/<ep>/upload.json`. If it fails (exit 2 = quota error: wait 5 min), retry up to 3 times; if it still fails,
 keep the episode as "rendered" and report the error to the owner in one line. Never upload the same episode twice (upload.json exists = done).
 
 ## 8. Log + commit

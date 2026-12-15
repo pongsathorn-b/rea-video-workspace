@@ -7,7 +7,7 @@
  "language": "en",
  "categoryId": "17",
  "composio_account": "youtube_uvular-corey",
- "channel_id": null,
+ "channel_id": "UC9JM7JmJW8bsUv80xTBmUPA",
  "branding": {
   "avatar": "gridiron/branding/avatar.png",
   "banner": "gridiron/branding/banner.png",
@@ -25,5 +25,5 @@
    "@gridironoddities"
   ]
  },
- "channel_setup_done": false
+ "channel_setup_done": true
 }

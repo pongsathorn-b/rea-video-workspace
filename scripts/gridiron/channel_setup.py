@@ -1,7 +1,7 @@
 """Verify the connected channel, then one-time setup through Composio: banner + description/keywords/country (+ title attempt).
   python3 scripts/gridiron/channel_setup.py            verify (+ setup if channel_setup_done is false)
   python3 scripts/gridiron/channel_setup.py --verify   only check that composio_account is the expected channel; saves channel_id
-Exit 2 = YouTube API quota exhausted (resets at midnight Pacific), exit 3 = wrong channel (never upload then).
+Exit 2 = YouTube quota error (was transient before: wait and retry), exit 3 = wrong channel (never upload then).
 The avatar and handle cannot be set by the API: the owner does them in YouTube Studio."""
 import json, re, sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
@@ -10,7 +10,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]; CP = ROOT / 'gridiron/channe
 C.init()
 def check(r):
     s = json.dumps(r, ensure_ascii=False)
-    if 'quotaExceeded' in s: print('QUOTA: YouTube API quota exhausted, try after midnight Pacific'); sys.exit(2)
+    if 'quotaExceeded' in s: print('QUOTA: YouTube API quota exhausted, wait a few minutes and retry'); sys.exit(2)
     return s
 r = C.run('YOUTUBE_GET_CHANNEL_STATISTICS', {'mine': True, 'part': 'snippet,statistics,status'}, acc); s = check(r)
 m = re.search(r'"id":\s*"(UC[\w-]{22})"', s); title = re.search(r'"title":\s*"([^"]+)"', s); handle = re.search(r'"customUrl":\s*"([^"]+)"', s)

@@ -1,8 +1,20 @@
 {
  "note": "Ledger: one entry per episode, newest last. Filled by the gridiron-daily skill (build -> upload -> stats). stats: list of {at, views, likes, comments}.",
  "episodes": [
-  {"id": "ep001-stickum", "date": "2026-12-15", "title": "This NFL player was so good, they banned his glue",
-   "topic": "Lester Hayes and the Stickum ban (1981)", "formula": "banned-for-being-too-good", "mood": "tension", "media": "drawn only",
-   "duration": 26.5, "status": "rendered", "video_id": null, "stats": []}
+  {
+   "id": "ep001-stickum",
+   "date": "2026-12-15",
+   "title": "This NFL player was so good, they banned his glue",
+   "topic": "Lester Hayes and the Stickum ban (1981)",
+   "formula": "banned-for-being-too-good",
+   "mood": "tension",
+   "media": "drawn only",
+   "duration": 26.5,
+   "status": "uploaded",
+   "video_id": "0QaKIDzXwY8",
+   "stats": [],
+   "url": "https://youtube.com/shorts/0QaKIDzXwY8",
+   "uploaded_at": "2026-12-15T13:22:27Z"
+  }
  ]
 }

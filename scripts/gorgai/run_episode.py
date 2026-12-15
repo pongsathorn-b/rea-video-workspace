@@ -64,9 +64,10 @@ def main():
             cmd.append("--force")
         run(cmd)
 
-    # 1b. The singer never stops: cut Suno's long instrumental drop/tail on the bar grid (song.mp3 + alignment.json)
+    # 1b. Hook often, singer never stops: re-arrange the take on its bar grid (hook x3 after "Go!", rap and
+    #     wordless drop out, gaps > 2.5 s closed) -> song.mp3 + alignment.json (originals kept as *_full)
     if os.path.exists(os.path.join(ep_dir, "alignment.json")):
-        run([py, os.path.join(sd, "close_gaps.py"), a.slug])
+        run([py, os.path.join(sd, "arrange_song.py"), a.slug])
 
     # 2. Auto-script + DSP beat/vocal + loudness-normalized audio.wav + ig.md
     run([py, os.path.join(sd, "auto_script.py"), a.slug])

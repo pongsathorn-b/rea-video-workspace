@@ -1,0 +1,508 @@
+{
+ "sr": 22050,
+ "duration": 26.04,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "This NFL player was so good, they banned his glue.",
+   "start": 0.12,
+   "end": 2.779,
+   "words": [
+    {
+     "w": "This",
+     "start": 0.12,
+     "end": 0.358
+    },
+    {
+     "w": "NFL",
+     "start": 0.358,
+     "end": 0.557
+    },
+    {
+     "w": "player",
+     "start": 0.557,
+     "end": 0.874
+    },
+    {
+     "w": "was",
+     "start": 0.874,
+     "end": 1.072
+    },
+    {
+     "w": "so",
+     "start": 1.072,
+     "end": 1.231
+    },
+    {
+     "w": "good,",
+     "start": 1.231,
+     "end": 1.628
+    },
+    {
+     "w": "they",
+     "start": 1.628,
+     "end": 1.866
+    },
+    {
+     "w": "banned",
+     "start": 1.866,
+     "end": 2.183
+    },
+    {
+     "w": "his",
+     "start": 2.183,
+     "end": 2.382
+    },
+    {
+     "w": "glue.",
+     "start": 2.382,
+     "end": 2.779
+    }
+   ]
+  },
+  {
+   "id": "who",
+   "text": "In 1980, Raiders cornerback Lester Hayes covered his hands in a sticky goo called Stickum.",
+   "start": 2.999,
+   "end": 8.13,
+   "words": [
+    {
+     "w": "In",
+     "start": 2.999,
+     "end": 3.182
+    },
+    {
+     "w": "1980,",
+     "start": 3.182,
+     "end": 3.64
+    },
+    {
+     "w": "Raiders",
+     "start": 3.64,
+     "end": 4.052
+    },
+    {
+     "w": "cornerback",
+     "start": 4.052,
+     "end": 4.602
+    },
+    {
+     "w": "Lester",
+     "start": 4.602,
+     "end": 4.969
+    },
+    {
+     "w": "Hayes",
+     "start": 4.969,
+     "end": 5.29
+    },
+    {
+     "w": "covered",
+     "start": 5.29,
+     "end": 5.702
+    },
+    {
+     "w": "his",
+     "start": 5.702,
+     "end": 5.931
+    },
+    {
+     "w": "hands",
+     "start": 5.931,
+     "end": 6.252
+    },
+    {
+     "w": "in",
+     "start": 6.252,
+     "end": 6.435
+    },
+    {
+     "w": "a",
+     "start": 6.435,
+     "end": 6.572
+    },
+    {
+     "w": "sticky",
+     "start": 6.572,
+     "end": 6.939
+    },
+    {
+     "w": "goo",
+     "start": 6.939,
+     "end": 7.168
+    },
+    {
+     "w": "called",
+     "start": 7.168,
+     "end": 7.535
+    },
+    {
+     "w": "Stickum.",
+     "start": 7.535,
+     "end": 8.13
+    }
+   ]
+  },
+  {
+   "id": "stuck",
+   "text": "Passes basically stuck to him.",
+   "start": 8.35,
+   "end": 9.918,
+   "words": [
+    {
+     "w": "Passes",
+     "start": 8.35,
+     "end": 8.672
+    },
+    {
+     "w": "basically",
+     "start": 8.672,
+     "end": 9.114
+    },
+    {
+     "w": "stuck",
+     "start": 9.114,
+     "end": 9.395
+    },
+    {
+     "w": "to",
+     "start": 9.395,
+     "end": 9.556
+    },
+    {
+     "w": "him.",
+     "start": 9.556,
+     "end": 9.918
+    }
+   ]
+  },
+  {
+   "id": "thirteen",
+   "text": "He picked off 13 passes that season. Thirteen.",
+   "start": 10.138,
+   "end": 12.634,
+   "words": [
+    {
+     "w": "He",
+     "start": 10.138,
+     "end": 10.301
+    },
+    {
+     "w": "picked",
+     "start": 10.301,
+     "end": 10.629
+    },
+    {
+     "w": "off",
+     "start": 10.629,
+     "end": 10.833
+    },
+    {
+     "w": "13",
+     "start": 10.833,
+     "end": 10.997
+    },
+    {
+     "w": "passes",
+     "start": 10.997,
+     "end": 11.324
+    },
+    {
+     "w": "that",
+     "start": 11.324,
+     "end": 11.57
+    },
+    {
+     "w": "season.",
+     "start": 11.57,
+     "end": 12.061
+    },
+    {
+     "w": "Thirteen.",
+     "start": 12.061,
+     "end": 12.634
+    }
+   ]
+  },
+  {
+   "id": "ring",
+   "text": "Then 5 more in the playoffs, and the Raiders won the Super Bowl.",
+   "start": 12.854,
+   "end": 16.058,
+   "words": [
+    {
+     "w": "Then",
+     "start": 12.854,
+     "end": 13.083
+    },
+    {
+     "w": "5",
+     "start": 13.083,
+     "end": 13.197
+    },
+    {
+     "w": "more",
+     "start": 13.197,
+     "end": 13.426
+    },
+    {
+     "w": "in",
+     "start": 13.426,
+     "end": 13.579
+    },
+    {
+     "w": "the",
+     "start": 13.579,
+     "end": 13.769
+    },
+    {
+     "w": "playoffs,",
+     "start": 13.769,
+     "end": 14.303
+    },
+    {
+     "w": "and",
+     "start": 14.303,
+     "end": 14.494
+    },
+    {
+     "w": "the",
+     "start": 14.494,
+     "end": 14.685
+    },
+    {
+     "w": "Raiders",
+     "start": 14.685,
+     "end": 15.028
+    },
+    {
+     "w": "won",
+     "start": 15.028,
+     "end": 15.219
+    },
+    {
+     "w": "the",
+     "start": 15.219,
+     "end": 15.41
+    },
+    {
+     "w": "Super",
+     "start": 15.41,
+     "end": 15.677
+    },
+    {
+     "w": "Bowl.",
+     "start": 15.677,
+     "end": 16.058
+    }
+   ]
+  },
+  {
+   "id": "complain",
+   "text": "Quarterbacks complained the ball was too sticky to throw.",
+   "start": 16.278,
+   "end": 18.774,
+   "words": [
+    {
+     "w": "Quarterbacks",
+     "start": 16.278,
+     "end": 16.777
+    },
+    {
+     "w": "complained",
+     "start": 16.777,
+     "end": 17.205
+    },
+    {
+     "w": "the",
+     "start": 17.205,
+     "end": 17.384
+    },
+    {
+     "w": "ball",
+     "start": 17.384,
+     "end": 17.598
+    },
+    {
+     "w": "was",
+     "start": 17.598,
+     "end": 17.776
+    },
+    {
+     "w": "too",
+     "start": 17.776,
+     "end": 17.954
+    },
+    {
+     "w": "sticky",
+     "start": 17.954,
+     "end": 18.239
+    },
+    {
+     "w": "to",
+     "start": 18.239,
+     "end": 18.382
+    },
+    {
+     "w": "throw.",
+     "start": 18.382,
+     "end": 18.774
+    }
+   ]
+  },
+  {
+   "id": "ban",
+   "text": "So the NFL banned Stickum. People still call it the Lester Hayes Rule.",
+   "start": 18.994,
+   "end": 22.408,
+   "words": [
+    {
+     "w": "So",
+     "start": 18.994,
+     "end": 19.146
+    },
+    {
+     "w": "the",
+     "start": 19.146,
+     "end": 19.336
+    },
+    {
+     "w": "NFL",
+     "start": 19.336,
+     "end": 19.525
+    },
+    {
+     "w": "banned",
+     "start": 19.525,
+     "end": 19.829
+    },
+    {
+     "w": "Stickum.",
+     "start": 19.829,
+     "end": 20.322
+    },
+    {
+     "w": "People",
+     "start": 20.322,
+     "end": 20.625
+    },
+    {
+     "w": "still",
+     "start": 20.625,
+     "end": 20.891
+    },
+    {
+     "w": "call",
+     "start": 20.891,
+     "end": 21.118
+    },
+    {
+     "w": "it",
+     "start": 21.118,
+     "end": 21.27
+    },
+    {
+     "w": "the",
+     "start": 21.27,
+     "end": 21.459
+    },
+    {
+     "w": "Lester",
+     "start": 21.459,
+     "end": 21.763
+    },
+    {
+     "w": "Hayes",
+     "start": 21.763,
+     "end": 22.028
+    },
+    {
+     "w": "Rule.",
+     "start": 22.028,
+     "end": 22.408
+    }
+   ]
+  },
+  {
+   "id": "after",
+   "text": "He never picked off more than 4 in a season again.",
+   "start": 22.628,
+   "end": 25.147,
+   "words": [
+    {
+     "w": "He",
+     "start": 22.628,
+     "end": 22.783
+    },
+    {
+     "w": "never",
+     "start": 22.783,
+     "end": 23.054
+    },
+    {
+     "w": "picked",
+     "start": 23.054,
+     "end": 23.364
+    },
+    {
+     "w": "off",
+     "start": 23.364,
+     "end": 23.558
+    },
+    {
+     "w": "more",
+     "start": 23.558,
+     "end": 23.79
+    },
+    {
+     "w": "than",
+     "start": 23.79,
+     "end": 24.023
+    },
+    {
+     "w": "4",
+     "start": 24.023,
+     "end": 24.139
+    },
+    {
+     "w": "in",
+     "start": 24.139,
+     "end": 24.294
+    },
+    {
+     "w": "a",
+     "start": 24.294,
+     "end": 24.411
+    },
+    {
+     "w": "season",
+     "start": 24.411,
+     "end": 24.721
+    },
+    {
+     "w": "again.",
+     "start": 24.721,
+     "end": 25.147
+    }
+   ]
+  },
+  {
+   "id": "loop",
+   "text": "All because...",
+   "start": 25.367,
+   "end": 26.04,
+   "words": [
+    {
+     "w": "All",
+     "start": 25.367,
+     "end": 25.554
+    },
+    {
+     "w": "because...",
+     "start": 25.554,
+     "end": 26.04
+    }
+   ]
+  }
+ ]
+}

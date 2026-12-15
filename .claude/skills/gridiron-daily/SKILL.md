@@ -1,0 +1,82 @@
+---
+name: gridiron-daily
+description: Make and publish today's Gridiron Oddities YouTube Short end to end, with no one asking - pick a topic (this week's NFL news or the evergreen bank), fact-check it, write the script, render with the gridiron engine, QA, upload through Composio, log stats, commit. Also the weekly analytics review. Use when the daily scheduled task fires, or when asked for a new Gridiron Oddities episode, the channel's numbers, or the weekly report.
+---
+
+# Gridiron Oddities: daily episode
+
+Claude owns this channel (handed over by the owner on 2026-12-15). KPI: views and subscribers. The owner does not know American football and
+does not want to be asked; decide and ship. Read `gridiron/strategy.md` first (formulas from real data), then do every step below.
+Reply to the owner in Thai; everything published (script, title, description, comment) is English.
+
+## 0. Setup (fresh session)
+
+`bash scripts/gridiron/setup.sh` (Piper + voice + ffmpeg + playwright). Composio: the environment proxy injects the key for
+`connect.composio.dev`; use `scripts/gridiron/composio.py` (never write a key anywhere). Account: `gridiron/channel.json` `composio_account`.
+If `composio_account` is null or the connection is not ACTIVE (`python3 scripts/gridiron/composio.py COMPOSIO_MANAGE_CONNECTIONS '{"toolkits":["youtube"],"action":"list"}'`),
+still make the episode, commit it with status "rendered", and tell the owner one line: the connection needs a click (give the fresh link).
+
+## 1. Numbers first (2 min)
+
+`python3 scripts/gridiron/stats.py` -> episodes.json. On Mondays (or if the last weekly entry in REPORT.md is > 7 days old) write the weekly
+review in `gridiron/REPORT.md`: views per formula, median, top/bottom 3 with their hooks, subs gained, and what changes this week
+(re-weight formulas; a breakout >= 5x median earns a new-angle retelling in 3 weeks). If a video shows `made_for_kids: true`, tell the owner
+(Studio > Settings > Channel > Advanced > not made for kids).
+
+## 2. Pick today's topic (10 min)
+
+1. News check, 2-3 WebSearch queries (standard mode) for the last 7 days: "NFL fined", "NFL rule controversy", "NFL viral moment", "NFL weird".
+   A fresh story wins if it fits a strong formula (banned / fined / rule / celebration / money / unbelievable) and is confirmed by 2 outlets.
+2. Otherwise take the highest-weighted `idea` in `gridiron/topics.json` whose formula is doing best in REPORT.md, not used in 60 days
+   (check `episodes.json`). Add any good leads found while searching to topics.json.
+3. Avoid: injury/tragedy bait, gambling promotion, mocking real people, anything you cannot confirm.
+
+## 3. Fact-check (10 min)
+
+Confirm every number, date, name and claim with >= 2 independent sources (Wikipedia + a news/league/SI/ESPN page). Write
+`codefilm/films/gridiron/episodes/<ep>/sources.md` (claim -> links). Soften or drop what is not confirmed. No invented quotes.
+Episode id: `epNNN-<slug>` (next number in episodes.json, hyphens only).
+
+## 4. Script (`episodes/<ep>/script.json`), 24-35 s spoken
+
+Copy the shape of `episodes/ep001-stickum/script.json`. 7-10 lines:
+- `hook` (<= 2.8 s): the payoff as a claim, the title's idea ("This NFL player was so good, they banned his glue."). Its scene shows the object.
+- setup -> escalation (numbers!) -> twist/consequence -> a last line that flows back into the hook when the video loops ("All because...").
+- Numbers as digits in `text` and as words in `say` ("13" / "thirteen"). `hot` lists key words (numbers are hot automatically).
+- One scene per line, or `scenes` with `"from": "<word>"` to cut inside a long line: cut every 1.5-3 s (QA warns > 4.2 s).
+- Scenes (`codefilm/films/gridiron/scenes.js`): `object` {icon: cleat helmet jersey trophy ball flag whistle phone money clock camera house car
+  hospital gavel mic tv jar, label, sub, number, color}, `bignum` {value, label, sub, icon, color}, `rule` {title, text, stamp, stamp_at},
+  `scoreboard` {date, teams[{abbr,name,score,color}], clock, period}, `play` {kind pass|run|kick, td_at, endzone, score}, `timeline` {items[{year,label}]},
+  `quote` {text, who} (real quotes only), `versus` {left, right, winner}, `tv` {screen game|static|movie|text}, `city`, `switchboard` {crash_at},
+  `footage`/`photo` {asset, fallback} for Commons media.
+- `fx` on words: stamp {text}, flash, shake, touchdown {text}, money, static. `sfx`: whistle, ding, scratch, riser, boom, crowd, drop {until}, ring {until}.
+- `mood`: tension | mystery | wholesome | funny | hype.
+- Keep labels short (<= 20 chars) and anything big out of y 900-1080 (captions live there).
+
+Optional real media: `episodes/<ep>/media.json` like `codefilm/films/heidi-minute/media.json`, Commons files with CC BY / CC BY-SA / CC0 /
+public domain only, author + licence + source for each. Commons often answers 429 to this IP: if a fetch fails, the scene falls back to drawn art;
+do not retry in a loop. Never use NFL broadcast footage.
+
+## 5. Build + look (10 min)
+
+`codefilm/films/gridiron/build.sh <ep> --stills` then Read `episodes/<ep>/out/stills_sheet.jpg`: text inside the green box, nothing under the
+captions, labels not clipped, every scene says what the narration says. Fix and repeat. Then `codefilm/films/gridiron/build.sh <ep>`
+(full render + `tools/qa.py`). QA must PASS; read `out/qa_sheet.jpg` once more.
+
+## 6. Metadata (`episodes/<ep>/meta.json`)
+
+Like ep001: title <= 60 chars, curiosity + superlative, no hashtags in the title; description = 1-2 sentences, a question, subscribe line,
+credits from `credits.txt` if any, `#shorts #nfl #football` + 1-2 tags; tags list; categoryId "17"; `first_comment` = an extra true fact;
+`topic_formula`; `hook`.
+
+## 7. Publish
+
+`python3 scripts/gridiron/upload.py <ep>` (public). It writes `episodes/<ep>/upload.json`. If it fails, retry once; if it still fails,
+keep the episode as "rendered" and report the error to the owner in one line. Never upload the same episode twice (upload.json exists = done).
+
+## 8. Log + commit
+
+Add/update the entry in `gridiron/episodes.json` (id, date, title, topic, formula, mood, media, duration, status, video_id); mark the topic
+`done` in topics.json. Commit `episodes/<ep>/` (script, sources, meta, timeline, voice_timing, credits, upload.json; out/ and assets/ are
+gitignored) + gridiron/*.json + REPORT.md, push to the working branch. Final message to the owner (Thai, 3 lines): what was posted (link),
+yesterday's numbers, anything they must do.

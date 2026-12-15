@@ -1,0 +1,495 @@
+{
+ "width": 1080,
+ "height": 1920,
+ "fps": 30,
+ "duration": 26.49,
+ "mood": "tension",
+ "shots": [
+  {
+   "line": "hook",
+   "start": 0,
+   "end": 2.939,
+   "scene": {
+    "type": "object",
+    "icon": "jar",
+    "label": "STICKUM"
+   }
+  },
+  {
+   "line": "who",
+   "start": 2.939,
+   "end": 5.23,
+   "scene": {
+    "type": "object",
+    "icon": "jersey",
+    "number": "37",
+    "color": "#1a1a1a",
+    "label": "LESTER HAYES",
+    "sub": "Raiders cornerback"
+   }
+  },
+  {
+   "line": "who",
+   "start": 5.23,
+   "end": 8.29,
+   "scene": {
+    "type": "object",
+    "icon": "jar",
+    "label": "STICKUM",
+    "sub": "basically football glue"
+   }
+  },
+  {
+   "line": "stuck",
+   "start": 8.29,
+   "end": 10.078,
+   "scene": {
+    "type": "play",
+    "kind": "pass",
+    "td_at": 1.5,
+    "endzone": "#1a1a1a"
+   }
+  },
+  {
+   "line": "thirteen",
+   "start": 10.078,
+   "end": 12.794,
+   "scene": {
+    "type": "bignum",
+    "value": "13",
+    "label": "INTERCEPTIONS",
+    "sub": "in one regular season",
+    "icon": "ball"
+   }
+  },
+  {
+   "line": "ring",
+   "start": 12.794,
+   "end": 14.625,
+   "scene": {
+    "type": "bignum",
+    "value": "+5",
+    "label": "PLAYOFF PICKS",
+    "sub": "18 in one year"
+   }
+  },
+  {
+   "line": "ring",
+   "start": 14.625,
+   "end": 16.218,
+   "scene": {
+    "type": "object",
+    "icon": "trophy",
+    "label": "SUPER BOWL XV",
+    "sub": "Raiders 27, Eagles 10"
+   }
+  },
+  {
+   "line": "complain",
+   "start": 16.218,
+   "end": 18.934,
+   "scene": {
+    "type": "object",
+    "icon": "flag",
+    "label": "COMPLAINTS",
+    "sub": "too sticky to throw"
+   }
+  },
+  {
+   "line": "ban",
+   "start": 18.934,
+   "end": 22.568,
+   "scene": {
+    "type": "rule",
+    "title": "THE LESTER HAYES RULE",
+    "text": "No sticky or slippery substance on a player's body, equipment or uniform.",
+    "stamp": "BANNED",
+    "stamp_at": 0.9
+   }
+  },
+  {
+   "line": "after",
+   "start": 22.568,
+   "end": 25.307,
+   "scene": {
+    "type": "bignum",
+    "value": "4",
+    "label": "MOST PICKS AFTER",
+    "sub": "in any season after the ban",
+    "color": "#e02b20"
+   }
+  },
+  {
+   "line": "loop",
+   "start": 25.307,
+   "end": 26.49,
+   "scene": {
+    "type": "object",
+    "icon": "jar",
+    "label": "STICKUM"
+   }
+  }
+ ],
+ "captions": [
+  {
+   "text": "This NFL player",
+   "start": 0.12,
+   "end": 0.874,
+   "line": "hook",
+   "hot": []
+  },
+  {
+   "text": "was so good,",
+   "start": 0.874,
+   "end": 1.628,
+   "line": "hook",
+   "hot": []
+  },
+  {
+   "text": "they banned his",
+   "start": 1.628,
+   "end": 2.382,
+   "line": "hook",
+   "hot": []
+  },
+  {
+   "text": "glue.",
+   "start": 2.382,
+   "end": 2.979,
+   "line": "hook",
+   "hot": [
+    "glue."
+   ]
+  },
+  {
+   "text": "In 1980,",
+   "start": 2.999,
+   "end": 3.64,
+   "line": "who",
+   "hot": [
+    "1980,"
+   ]
+  },
+  {
+   "text": "Raiders",
+   "start": 3.64,
+   "end": 4.052,
+   "line": "who",
+   "hot": []
+  },
+  {
+   "text": "cornerback",
+   "start": 4.052,
+   "end": 4.602,
+   "line": "who",
+   "hot": []
+  },
+  {
+   "text": "Lester Hayes",
+   "start": 4.602,
+   "end": 5.29,
+   "line": "who",
+   "hot": [
+    "Lester",
+    "Hayes"
+   ]
+  },
+  {
+   "text": "covered his",
+   "start": 5.29,
+   "end": 5.931,
+   "line": "who",
+   "hot": []
+  },
+  {
+   "text": "hands in a",
+   "start": 5.931,
+   "end": 6.572,
+   "line": "who",
+   "hot": []
+  },
+  {
+   "text": "sticky goo",
+   "start": 6.572,
+   "end": 7.168,
+   "line": "who",
+   "hot": []
+  },
+  {
+   "text": "called Stickum.",
+   "start": 7.168,
+   "end": 8.33,
+   "line": "who",
+   "hot": [
+    "Stickum."
+   ]
+  },
+  {
+   "text": "Passes",
+   "start": 8.35,
+   "end": 8.672,
+   "line": "stuck",
+   "hot": []
+  },
+  {
+   "text": "basically stuck",
+   "start": 8.672,
+   "end": 9.395,
+   "line": "stuck",
+   "hot": [
+    "stuck"
+   ]
+  },
+  {
+   "text": "to him.",
+   "start": 9.395,
+   "end": 10.118,
+   "line": "stuck",
+   "hot": []
+  },
+  {
+   "text": "He picked off",
+   "start": 10.138,
+   "end": 10.833,
+   "line": "thirteen",
+   "hot": []
+  },
+  {
+   "text": "13 passes that",
+   "start": 10.833,
+   "end": 11.57,
+   "line": "thirteen",
+   "hot": [
+    "13"
+   ]
+  },
+  {
+   "text": "season.",
+   "start": 11.57,
+   "end": 12.061,
+   "line": "thirteen",
+   "hot": []
+  },
+  {
+   "text": "Thirteen.",
+   "start": 12.061,
+   "end": 12.834,
+   "line": "thirteen",
+   "hot": [
+    "Thirteen."
+   ]
+  },
+  {
+   "text": "Then 5 more",
+   "start": 12.854,
+   "end": 13.426,
+   "line": "ring",
+   "hot": [
+    "5"
+   ]
+  },
+  {
+   "text": "in the",
+   "start": 13.426,
+   "end": 13.769,
+   "line": "ring",
+   "hot": []
+  },
+  {
+   "text": "playoffs,",
+   "start": 13.769,
+   "end": 14.303,
+   "line": "ring",
+   "hot": []
+  },
+  {
+   "text": "and the Raiders",
+   "start": 14.303,
+   "end": 15.028,
+   "line": "ring",
+   "hot": []
+  },
+  {
+   "text": "won the Super",
+   "start": 15.028,
+   "end": 15.677,
+   "line": "ring",
+   "hot": [
+    "Super"
+   ]
+  },
+  {
+   "text": "Bowl.",
+   "start": 15.677,
+   "end": 16.258,
+   "line": "ring",
+   "hot": [
+    "Bowl."
+   ]
+  },
+  {
+   "text": "Quarterbacks",
+   "start": 16.278,
+   "end": 16.777,
+   "line": "complain",
+   "hot": []
+  },
+  {
+   "text": "complained the",
+   "start": 16.777,
+   "end": 17.384,
+   "line": "complain",
+   "hot": []
+  },
+  {
+   "text": "ball was too",
+   "start": 17.384,
+   "end": 17.954,
+   "line": "complain",
+   "hot": []
+  },
+  {
+   "text": "sticky to",
+   "start": 17.954,
+   "end": 18.382,
+   "line": "complain",
+   "hot": [
+    "sticky"
+   ]
+  },
+  {
+   "text": "throw.",
+   "start": 18.382,
+   "end": 18.974,
+   "line": "complain",
+   "hot": []
+  },
+  {
+   "text": "So the NFL",
+   "start": 18.994,
+   "end": 19.525,
+   "line": "ban",
+   "hot": []
+  },
+  {
+   "text": "banned Stickum.",
+   "start": 19.525,
+   "end": 20.322,
+   "line": "ban",
+   "hot": []
+  },
+  {
+   "text": "People still",
+   "start": 20.322,
+   "end": 20.891,
+   "line": "ban",
+   "hot": []
+  },
+  {
+   "text": "call it the",
+   "start": 20.891,
+   "end": 21.459,
+   "line": "ban",
+   "hot": []
+  },
+  {
+   "text": "Lester Hayes",
+   "start": 21.459,
+   "end": 22.028,
+   "line": "ban",
+   "hot": [
+    "Lester",
+    "Hayes"
+   ]
+  },
+  {
+   "text": "Rule.",
+   "start": 22.028,
+   "end": 22.608,
+   "line": "ban",
+   "hot": [
+    "Rule."
+   ]
+  },
+  {
+   "text": "He never picked",
+   "start": 22.628,
+   "end": 23.364,
+   "line": "after",
+   "hot": [
+    "never"
+   ]
+  },
+  {
+   "text": "off more than",
+   "start": 23.364,
+   "end": 24.023,
+   "line": "after",
+   "hot": []
+  },
+  {
+   "text": "4 in a",
+   "start": 24.023,
+   "end": 24.411,
+   "line": "after",
+   "hot": [
+    "4"
+   ]
+  },
+  {
+   "text": "season again.",
+   "start": 24.411,
+   "end": 25.347,
+   "line": "after",
+   "hot": []
+  },
+  {
+   "text": "All because...",
+   "start": 25.367,
+   "end": 26.24,
+   "line": "loop",
+   "hot": []
+  }
+ ],
+ "fx": [
+  {
+   "type": "stamp",
+   "word": "banned",
+   "text": "BANNED",
+   "y": 560,
+   "dur": 1.4,
+   "at": 1.866
+  },
+  {
+   "type": "shake",
+   "word": "stuck",
+   "at": 9.114
+  },
+  {
+   "type": "flash",
+   "word": "Thirteen.",
+   "at": 12.061
+  },
+  {
+   "type": "touchdown",
+   "word": "won",
+   "text": "CHAMPIONS!",
+   "y": 1345,
+   "at": 15.028
+  }
+ ],
+ "sfx": [
+  {
+   "type": "whistle",
+   "word": "complained",
+   "at": 16.777
+  },
+  {
+   "type": "drop",
+   "word": "never",
+   "until": "again.",
+   "at": 22.783,
+   "end": 24.721
+  }
+ ]
+}

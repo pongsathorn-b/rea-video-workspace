@@ -1,0 +1,30 @@
+{
+ "note": "Evergreen topic bank. Facts here are leads only: the daily run fact-checks each one with >= 2 sources before writing (sources.md). status: idea | done | rejected (reason). Add new leads whenever research turns them up. Formulas: see strategy.md.",
+ "topics": [
+  {"id": "stickum", "lead": "Lester Hayes' Stickum, 13 INTs in 1980, banned after the season", "formula": "banned-for-being-too-good", "status": "done", "ep": "ep001-stickum"},
+  {"id": "heidi", "lead": "Heidi Game 1968: NBC cut to the movie Heidi, Raiders scored twice in the last minute", "formula": "tv-disaster", "status": "idea", "note": "already made as codefilm/films/heidi-minute (CC footage), can be re-cut with this engine"},
+  {"id": "holy-roller", "lead": "Holy Roller 1978: Stabler 'fumbles' forward, Raiders roll it into the end zone; NFL changed fumble rules", "formula": "one-play-changed-the-rules", "status": "idea"},
+  {"id": "urlacher-hat", "lead": "Brian Urlacher fined $100,000 for wearing an unapproved hat at Super Bowl media day (2007)", "formula": "fined-for-the-stupidest-reason", "status": "idea"},
+  {"id": "horn-phone", "lead": "Joe Horn pulls a cellphone out of the goalpost padding to celebrate (2003), fined", "formula": "fined-for-the-stupidest-reason", "status": "idea"},
+  {"id": "owens-sharpie", "lead": "Terrell Owens signs the TD ball with a Sharpie from his sock (2002)", "formula": "celebration", "status": "idea"},
+  {"id": "tuck-rule", "lead": "Tuck Rule game (Jan 2002) and the rule's repeal in 2013", "formula": "one-play-changed-the-rules", "status": "idea"},
+  {"id": "snowplow", "lead": "Snowplow Game 1982: a plow driver cleared a spot for the Patriots' kicker; plows banned after", "formula": "banned-for-the-stupidest-reason", "status": "idea"},
+  {"id": "dempsey", "lead": "Tom Dempsey's 63-yard FG (1970) with a modified shoe; later shoe rule", "formula": "banned-for-being-too-good", "status": "idea"},
+  {"id": "wrong-way", "lead": "Jim Marshall's 66-yard wrong-way run for a safety (1964)", "formula": "biggest-blunder", "status": "idea"},
+  {"id": "leon-lett", "lead": "Leon Lett's Super Bowl XXVII showboat stripped by Don Beebe; Thanksgiving 1993 snow play", "formula": "biggest-blunder", "status": "idea"},
+  {"id": "garo", "lead": "Garo Yepremian's botched pass in Super Bowl VII (perfect season survived)", "formula": "biggest-blunder", "status": "idea"},
+  {"id": "ice-bowl", "lead": "Ice Bowl 1967: about -13F, a ref's whistle froze to his lips", "formula": "extreme-conditions", "status": "idea"},
+  {"id": "fridge-ring", "lead": "William 'The Refrigerator' Perry's Super Bowl ring, said to be the biggest ever", "formula": "record-object", "status": "idea"},
+  {"id": "fail-mary", "lead": "Fail Mary 2012: replacement refs decide Packers-Seahawks; lockout ended days later", "formula": "one-play-changed-the-rules", "status": "idea"},
+  {"id": "butt-fumble", "lead": "Mark Sanchez's Butt Fumble, Thanksgiving 2012", "formula": "biggest-blunder", "status": "idea"},
+  {"id": "santa-boo", "lead": "Eagles fans booed and threw snowballs at Santa (1968)", "formula": "fans", "status": "idea"},
+  {"id": "lions-thanksgiving", "lead": "Why the Lions always play on Thanksgiving (since 1934, a radio owner's idea)", "formula": "why-does", "status": "idea"},
+  {"id": "gatorade", "lead": "Origin of the Gatorade shower (Giants, Jim Burt / Harry Carson, 1980s) and of Gatorade itself (Florida Gators 1965)", "formula": "why-does", "status": "idea"},
+  {"id": "hip-drop", "lead": "Hip-drop tackle banned in 2024", "formula": "banned", "status": "idea"},
+  {"id": "kickoff", "lead": "The 2024 'dynamic kickoff' borrowed from the XFL", "formula": "why-does", "status": "idea"},
+  {"id": "music-city", "lead": "Music City Miracle 2000: the lateral that is still argued about", "formula": "one-play", "status": "idea"},
+  {"id": "cleats-fines", "lead": "Players fined for custom cleats (causes, colours) before 'My Cause My Cleats' (2016)", "formula": "fined-for-the-stupidest-reason", "status": "idea", "note": "True.'s top topic (5.4M); find a different player/angle"},
+  {"id": "bert-emanuel", "lead": "Bert Emanuel catch (1999 NFC title game) changed the catch rule", "formula": "one-play-changed-the-rules", "status": "idea"},
+  {"id": "ickey-shuffle", "lead": "Ickey Shuffle and the 1980s celebration crackdown ('No Fun League')", "formula": "celebration", "status": "idea"}
+ ]
+}

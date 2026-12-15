@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gridiron Oddities: episode player (?ep=&lt;episode id&gt;)</title>
+<style>
+  @font-face { font-family: 'Kanit'; font-weight: 500; src: url('../../fonts/Kanit-Medium.ttf'); }
+  @font-face { font-family: 'Kanit'; font-weight: 600; src: url('../../fonts/Kanit-SemiBold.ttf'); }
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #stage svg { display: block; }
+  #ui { position: fixed; left: 8px; bottom: 8px; font: 12px monospace; color: #9ab; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="ui"></div>
+<script src="../../engine/lib.js"></script>
+<script src="core.js"></script>
+<script src="scenes.js"></script>
+<script>
+(function () {
+  const { g, rect, prog, clamp } = CF;
+  const { W, H } = GX;
+  const stage = document.getElementById('stage'), IMG = new Map();
+  const q = new URLSearchParams(location.search);
+  let TL;
+
+  function frame(t) {
+    GX.FR = Math.floor(t * TL.fps);
+    const i = Math.max(0, TL.shots.findIndex((s) => t >= s.start && t < s.end)), shot = TL.shots[i] || TL.shots[TL.shots.length - 1];
+    const fn = SCENES[shot.scene.type] || SCENES.object;
+    const { over, dx, dy } = GX.fx(t, TL.fx);
+    const pic = fn(t, { u: t - shot.start, d: shot.end - shot.start, spec: shot.scene, t0: shot.start });
+    const flash = Math.max(0, ...TL.shots.slice(1).map((s) => GX.pulse(t, s.start - 0.04, 0.16)));
+    const fadeIn = 1 - clamp(t / 0.1);   // no fade-out: the last line hands straight back to the hook (Shorts loop)
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${GX.defs(GX.FR)}
+      ${g({ transform: `translate(${dx} ${dy})` }, pic)}
+      ${rect(0, 0, W, H, { fill: 'url(#vig)' })}
+      ${rect(0, 0, W, H, { filter: 'url(#grain)', opacity: 0.06, style: 'mix-blend-mode:overlay' })}
+      ${rect(0, 0, W, H, { fill: '#fff', opacity: 0.2 * flash })}
+      ${over}
+      ${GX.captions(t, TL.captions)}
+      ${rect(0, 0, W, H, { fill: '#000', opacity: fadeIn * 0.6 })}
+    </svg>`;
+  }
+
+  window.FILM_READY = (async () => {
+    GX.EP = q.get('ep') || 'demo';
+    TL = await (await fetch(`episodes/${GX.EP}/timeline.json`)).json();
+    await Promise.all([500, 600].map((w) => document.fonts.load(`${w} 40px Kanit`, 'TOUCHDOWN 0123')));
+    await document.fonts.ready;
+    try { GX.A = await (await fetch(`episodes/${GX.EP}/assets/assets.json`)).json(); } catch (e) { GX.A = {}; }
+    const load = (h) => { if (!IMG.has(h)) { const im = new Image(); im.src = h; IMG.set(h, im.decode().catch(() => {})); } return IMG.get(h); };
+    window.FILM = { duration: TL.duration, fps: TL.fps, width: W, height: H,
+      async seek(t) { GX.USED.clear(); const svg = frame(t); await Promise.all([...GX.USED].map(load)); stage.innerHTML = svg;
+        if (GX.USED.size) await new Promise((r) => requestAnimationFrame(() => r())); },
+      events() { return TL.cues || {}; } };
+    if (!navigator.webdriver) {
+      if (q.has('t')) FILM.seek(+q.get('t'));
+      else { const t0 = performance.now(); const loop = () => { const t = ((performance.now() - t0) / 1000) % TL.duration; FILM.seek(t); document.getElementById('ui').textContent = t.toFixed(2); requestAnimationFrame(loop); }; loop(); }
+    }
+    return true;
+  })();
+})();
+</script>
+</body>
+</html>

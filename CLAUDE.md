@@ -16,6 +16,9 @@ then to make a new video in the same style. There will be many cases, of many ki
   thumbnail text) is English. A new object goes in `objects.js` (try it in `slice-lab`) and `daily/catalogue.json` with a true fact.
 - Tongue-twister series (Suno song + voxel film + DJ Gor Gai in every clip): `.claude/skills/garage-episode/SKILL.md` (Suno setup and
   lyrics template in `suno.md` next to it), example `codefilm/films/soldier-cement-suno/`, the DJ in `codefilm/characters/` (`README.md` = bible).
+- YouTube channel Gridiron Oddities (Claude owns it; KPI views + subs; English NFL-story Shorts, one a day, autonomous): `gridiron/` (strategy, topics,
+  ledger, REPORT.md, channel.json), engine `codefilm/films/gridiron/` (`build.sh <ep>`), Composio scripts `scripts/gridiron/`, daily steps
+  `.claude/skills/gridiron-daily/SKILL.md`. Episode MP4s stay out of git (gitignored `episodes/*/out/`).
 - `refs/<case-id>/` (downloaded reference) and `out/<case-id>/` (raw rea-video output) are gitignored. Never commit the creator's
   video or frames; keep text-only artifacts (review answers, summary) in the case folder.
 - `scripts/new-case.sh <slug> <url>` creates the next numbered case, downloads the video and runs `rea-video decompose`.

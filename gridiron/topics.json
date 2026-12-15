@@ -25,7 +25,8 @@
    "id": "urlacher-hat",
    "lead": "Brian Urlacher fined $100,000 for wearing an unapproved hat at Super Bowl media day (2007)",
    "formula": "fined-for-the-stupidest-reason",
-   "status": "idea"
+   "status": "done",
+   "ep": "ep003-urlacher-hat"
   },
   {
    "id": "horn-phone",

@@ -1,0 +1,466 @@
+{
+ "sr": 22050,
+ "duration": 28.095,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "This hat cost an NFL star $100,000.",
+   "start": 0.12,
+   "end": 2.964,
+   "words": [
+    {
+     "w": "This",
+     "start": 0.12,
+     "end": 0.499
+    },
+    {
+     "w": "hat",
+     "start": 0.499,
+     "end": 0.815
+    },
+    {
+     "w": "cost",
+     "start": 0.815,
+     "end": 1.195
+    },
+    {
+     "w": "an",
+     "start": 1.195,
+     "end": 1.447
+    },
+    {
+     "w": "NFL",
+     "start": 1.447,
+     "end": 1.763
+    },
+    {
+     "w": "star",
+     "start": 1.763,
+     "end": 2.143
+    },
+    {
+     "w": "$100,000.",
+     "start": 2.143,
+     "end": 2.964
+    }
+   ]
+  },
+  {
+   "id": "when",
+   "text": "Super Bowl week, 2007, in Miami.",
+   "start": 3.184,
+   "end": 5.773,
+   "words": [
+    {
+     "w": "Super",
+     "start": 3.184,
+     "end": 3.562
+    },
+    {
+     "w": "Bowl",
+     "start": 3.562,
+     "end": 3.886
+    },
+    {
+     "w": "week,",
+     "start": 3.886,
+     "end": 4.425
+    },
+    {
+     "w": "2007,",
+     "start": 4.425,
+     "end": 4.964
+    },
+    {
+     "w": "in",
+     "start": 4.964,
+     "end": 5.18
+    },
+    {
+     "w": "Miami.",
+     "start": 5.18,
+     "end": 5.773
+    }
+   ]
+  },
+  {
+   "id": "who",
+   "text": "Bears linebacker Brian Urlacher shows up to media day...",
+   "start": 5.993,
+   "end": 9.012,
+   "words": [
+    {
+     "w": "Bears",
+     "start": 5.993,
+     "end": 6.309
+    },
+    {
+     "w": "linebacker",
+     "start": 6.309,
+     "end": 6.849
+    },
+    {
+     "w": "Brian",
+     "start": 6.849,
+     "end": 7.165
+    },
+    {
+     "w": "Urlacher",
+     "start": 7.165,
+     "end": 7.615
+    },
+    {
+     "w": "shows",
+     "start": 7.615,
+     "end": 7.931
+    },
+    {
+     "w": "up",
+     "start": 7.931,
+     "end": 8.111
+    },
+    {
+     "w": "to",
+     "start": 8.111,
+     "end": 8.291
+    },
+    {
+     "w": "media",
+     "start": 8.291,
+     "end": 8.607
+    },
+    {
+     "w": "day...",
+     "start": 8.607,
+     "end": 9.012
+    }
+   ]
+  },
+  {
+   "id": "hat",
+   "text": "...in a Vitaminwater hat. He had a deal with them.",
+   "start": 9.232,
+   "end": 11.415,
+   "words": [
+    {
+     "w": "...in",
+     "start": 9.232,
+     "end": 9.368
+    },
+    {
+     "w": "a",
+     "start": 9.368,
+     "end": 9.471
+    },
+    {
+     "w": "Vitaminwater",
+     "start": 9.471,
+     "end": 9.948
+    },
+    {
+     "w": "hat.",
+     "start": 9.948,
+     "end": 10.255
+    },
+    {
+     "w": "He",
+     "start": 10.255,
+     "end": 10.392
+    },
+    {
+     "w": "had",
+     "start": 10.392,
+     "end": 10.562
+    },
+    {
+     "w": "a",
+     "start": 10.562,
+     "end": 10.664
+    },
+    {
+     "w": "deal",
+     "start": 10.664,
+     "end": 10.869
+    },
+    {
+     "w": "with",
+     "start": 10.869,
+     "end": 11.074
+    },
+    {
+     "w": "them.",
+     "start": 11.074,
+     "end": 11.415
+    }
+   ]
+  },
+  {
+   "id": "gatorade",
+   "text": "One problem: the NFL's official sports drink was Gatorade.",
+   "start": 11.635,
+   "end": 15.002,
+   "words": [
+    {
+     "w": "One",
+     "start": 11.635,
+     "end": 11.865
+    },
+    {
+     "w": "problem:",
+     "start": 11.865,
+     "end": 12.465
+    },
+    {
+     "w": "the",
+     "start": 12.465,
+     "end": 12.696
+    },
+    {
+     "w": "NFL's",
+     "start": 12.696,
+     "end": 12.972
+    },
+    {
+     "w": "official",
+     "start": 12.972,
+     "end": 13.433
+    },
+    {
+     "w": "sports",
+     "start": 13.433,
+     "end": 13.802
+    },
+    {
+     "w": "drink",
+     "start": 13.802,
+     "end": 14.125
+    },
+    {
+     "w": "was",
+     "start": 14.125,
+     "end": 14.356
+    },
+    {
+     "w": "Gatorade.",
+     "start": 14.356,
+     "end": 15.002
+    }
+   ]
+  },
+  {
+   "id": "normal",
+   "text": "A normal uniform fine? $10,000.",
+   "start": 15.222,
+   "end": 17.648,
+   "words": [
+    {
+     "w": "A",
+     "start": 15.222,
+     "end": 15.395
+    },
+    {
+     "w": "normal",
+     "start": 15.395,
+     "end": 15.857
+    },
+    {
+     "w": "uniform",
+     "start": 15.857,
+     "end": 16.377
+    },
+    {
+     "w": "fine?",
+     "start": 16.377,
+     "end": 16.955
+    },
+    {
+     "w": "$10,000.",
+     "start": 16.955,
+     "end": 17.648
+    }
+   ]
+  },
+  {
+   "id": "sb",
+   "text": "At the Super Bowl? 10 times that.",
+   "start": 17.868,
+   "end": 19.552,
+   "words": [
+    {
+     "w": "At",
+     "start": 17.868,
+     "end": 18.011
+    },
+    {
+     "w": "the",
+     "start": 18.011,
+     "end": 18.19
+    },
+    {
+     "w": "Super",
+     "start": 18.19,
+     "end": 18.441
+    },
+    {
+     "w": "Bowl?",
+     "start": 18.441,
+     "end": 18.799
+    },
+    {
+     "w": "10",
+     "start": 18.799,
+     "end": 18.943
+    },
+    {
+     "w": "times",
+     "start": 18.943,
+     "end": 19.193
+    },
+    {
+     "w": "that.",
+     "start": 19.193,
+     "end": 19.552
+    }
+   ]
+  },
+  {
+   "id": "ambush",
+   "text": "The league called it ambush marketing.",
+   "start": 19.772,
+   "end": 21.56,
+   "words": [
+    {
+     "w": "The",
+     "start": 19.772,
+     "end": 19.958
+    },
+    {
+     "w": "league",
+     "start": 19.958,
+     "end": 20.256
+    },
+    {
+     "w": "called",
+     "start": 20.256,
+     "end": 20.554
+    },
+    {
+     "w": "it",
+     "start": 20.554,
+     "end": 20.703
+    },
+    {
+     "w": "ambush",
+     "start": 20.703,
+     "end": 21.001
+    },
+    {
+     "w": "marketing.",
+     "start": 21.001,
+     "end": 21.56
+    }
+   ]
+  },
+  {
+   "id": "coke",
+   "text": "That same year, Coca-Cola bought Vitaminwater's maker for $4.1 billion.",
+   "start": 21.78,
+   "end": 26.423,
+   "words": [
+    {
+     "w": "That",
+     "start": 21.78,
+     "end": 22.107
+    },
+    {
+     "w": "same",
+     "start": 22.107,
+     "end": 22.435
+    },
+    {
+     "w": "year,",
+     "start": 22.435,
+     "end": 22.981
+    },
+    {
+     "w": "Coca-Cola",
+     "start": 22.981,
+     "end": 23.528
+    },
+    {
+     "w": "bought",
+     "start": 23.528,
+     "end": 23.965
+    },
+    {
+     "w": "Vitaminwater's",
+     "start": 23.965,
+     "end": 24.784
+    },
+    {
+     "w": "maker",
+     "start": 24.784,
+     "end": 25.167
+    },
+    {
+     "w": "for",
+     "start": 25.167,
+     "end": 25.44
+    },
+    {
+     "w": "$4.1",
+     "start": 25.44,
+     "end": 25.713
+    },
+    {
+     "w": "billion.",
+     "start": 25.713,
+     "end": 26.423
+    }
+   ]
+  },
+  {
+   "id": "loop",
+   "text": "And it all started with one hat...",
+   "start": 26.643,
+   "end": 28.095,
+   "words": [
+    {
+     "w": "And",
+     "start": 26.643,
+     "end": 26.812
+    },
+    {
+     "w": "it",
+     "start": 26.812,
+     "end": 26.947
+    },
+    {
+     "w": "all",
+     "start": 26.947,
+     "end": 27.116
+    },
+    {
+     "w": "started",
+     "start": 27.116,
+     "end": 27.42
+    },
+    {
+     "w": "with",
+     "start": 27.42,
+     "end": 27.622
+    },
+    {
+     "w": "one",
+     "start": 27.622,
+     "end": 27.791
+    },
+    {
+     "w": "hat...",
+     "start": 27.791,
+     "end": 28.095
+    }
+   ]
+  }
+ ]
+}

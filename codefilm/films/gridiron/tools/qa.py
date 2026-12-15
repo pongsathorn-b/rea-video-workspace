@@ -1,6 +1,7 @@
 """Checks a finished episode before upload. Usage: python3 tools/qa.py <ep>   (exit 1 on a hard failure)
 Hard: video 1080x1920 30 fps with audio, 15-59 s, loudness -16..-12 LUFS, first word < 0.5 s, sources.md with >= 2 links,
-meta.json title <= 100 chars, credits in the description when free media was used, no shot longer than 6 s.
+meta.json title <= 100 chars, credits in the description when free media was used, no shot longer than 6 s,
+every real photo/clip passes tools/media_fit.py and has an ok in media_review.json.
 Soft (warnings): 25-45 s sweet spot, caption chunk <= 16 chars, shots <= 4 s.  Also writes out/qa_sheet.jpg (safe-zone overlay)."""
 import json, re, subprocess, sys, pathlib
 HERE = pathlib.Path(__file__).resolve().parent.parent; EP = HERE / 'episodes' / sys.argv[1]; ROOT = HERE.parents[2]
@@ -32,6 +33,9 @@ if meta:
     cr = (EP / 'credits.txt').read_text().strip() if (EP / 'credits.txt').exists() else ''
     for l in cr.splitlines()[1:]: chk(l.split(': ')[-1] in meta.get('description', ''), f'credit missing from description: {l}')
     chk('#shorts' in meta.get('description', '').lower() or '#shorts' in meta.get('title', '').lower(), 'no #shorts tag', False)
+# real photos/clips must fit the narration (tools/media_fit.py: automatic checks + Claude's reviewed media_review.json)
+sys.path.insert(0, str(HERE / 'tools')); import media_fit
+for b in media_fit.review_state(sys.argv[1]): chk(False, 'media fit: ' + b)
 # contact sheet: one frame per shot, with the Shorts UI overlay
 if vid.exists():
     ts = [round((s['start'] + s['end']) / 2, 2) for s in TL['shots']][:10]; fr = []

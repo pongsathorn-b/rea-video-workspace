@@ -96,8 +96,18 @@ story has them, drawn scenes for the rest. `tools/find_media.py` (run from `code
 4. Scene: `{"type": "photo", "asset": "<id>", "zoom": [1.0, 1.15], "focus": 0.5, "focus_y": 0.3, "full": true}` (`focus`/`focus_y`
    = the point to keep in frame, 0..1; `full` fills the whole 1080x1920 frame instead of the 1120 px band; a punch-in on a face:
    `"zoom": [2.2, 2.6]` with focus on the face, only on LoC masters). Always set `fallback` (a drawn scene) in case a fetch fails.
-Check the photo really shows what the line says (a 1920s college game is "football in the 1920s", not "the 1925 Bears"): caption
-honestly. Credits: BY / BY-SA need the author + licence + link in the description (credits.txt; qa.py checks). Do not retry 429s in a loop.
+Picking a photo that fits (read each candidate's desc/tags/date printed by `search`, not only the thumbnail):
+- the photo's own record must name the person the line names (title, description or categories). Same jersey number or
+  "looks like him" is not enough. No photo of the right person -> a drawn scene, or a line that does not name him.
+- same team and, for a specific game, the same game or at least the same season; the opponent in the photo must not
+  contradict the story (a Chiefs-Bills story over a Chiefs-Commanders photo is fine only for a line about Mahomes himself).
+- same era: a line about 1982 over a 2026 photo needs an on-screen `label` saying what it really is ("FOXBORO TODAY");
+  a 1920s college game is "football in the 1920s", never "the 1925 Bears".
+- the subject stays in the vertical crop for the whole shot (set `focus`/`focus_y`); nothing in the frame mocks, injures or
+  embarrasses a real person; no minors as the subject; no sponsor or logo as the point of the shot.
+In script.json list every real person the episode names in `"people": ["Patrick Mahomes", ...]` and the teams in
+`"teams": ["Chiefs", ...]`, and give every photo/footage scene `"shows"`: what is really in the picture
+("Mahomes under center, Chiefs at Washington, Oct 2021"). Credits: BY / BY-SA need the author + licence + link in the description (credits.txt; qa.py checks). Do not retry 429s in a loop.
 Never use NFL broadcast footage, NFL Films, team logos as the subject, or anything not clearly free.
 
 ## 5. Build + look (10 min)
@@ -105,6 +115,14 @@ Never use NFL broadcast footage, NFL Films, team logos as the subject, or anythi
 `codefilm/films/gridiron/build.sh <ep> --stills` then Read `episodes/<ep>/out/stills_sheet.jpg`: text inside the green box, nothing under the
 captions, labels not clipped, every scene says what the narration says. Fix and repeat. Then `codefilm/films/gridiron/build.sh <ep>`
 (full render + `tools/qa.py`). QA must PASS; read `out/qa_sheet.jpg` once more.
+
+Real media: `build.sh --stills` also runs `tools/media_fit.py` (automatic checks: a name said over a photo whose record does
+not have it, a year said over a photo from another era without a label) and writes `out/fit_sheet.jpg`: for every real shot,
+its frames at start / middle / end after the crop, next to what is said, `shows` and the photo's record. Read it and write
+`episodes/<ep>/media_review.json` from the printed skeleton: per shot `ok` true/false + `why` (right person, team, era, thing?
+subject in frame the whole shot? anything that contradicts the line or that a fan would call out?). Be strict: when unsure,
+ok:false and change the shot. qa.py blocks the upload when the review is missing, stale (shots changed after it) or has an
+ok:false; the full build stops on an automatic FAIL.
 
 ## 6. Metadata (`episodes/<ep>/meta.json`)
 

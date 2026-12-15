@@ -86,7 +86,8 @@ def search_loc(q, n):
         out.append({'provider': 'loc', 'title': r.get('title', '')[:90], 'date': r.get('date', ''),
                     'author': re.sub(r',? *(photographer|artist|creator)?[.,]*$', '', str(who[0])) or 'Library of Congress',
                     'licence': 'No known restrictions (Library of Congress)', 'source': r.get('url') or r['id'],
-                    'resource': res, 'preview': prev, 'w': None, 'h': None})
+                    'resource': res, 'preview': prev, 'w': None, 'h': None,
+                    'desc': ' '.join(r.get('description') or [])[:400], 'tags': (r.get('subject') or [])[:30]})
         if len(out) >= n: break
     return out
 
@@ -103,8 +104,11 @@ def search_commons(q, n):
         lic = m.get('LicenseShortName', {}).get('value', '')
         if not lic_ok(lic) or (i.get('width') or 0) < 900: continue
         who = html.unescape(re.sub(r'<[^>]+>', '', m.get('Artist', {}).get('value', ''))).strip() or 'unknown'
+        desc = html.unescape(re.sub(r'<[^>]+>', ' ', m.get('ImageDescription', {}).get('value', ''))).strip()
+        tags = [t for t in m.get('Categories', {}).get('value', '').split('|') if t]
         out.append({'provider': 'commons', 'title': p['title'][5:95], 'date': m.get('DateTimeOriginal', {}).get('value', '')[:10],
                     'author': who[:80], 'licence': lic, 'source': i.get('descriptionurl'), 'orig': i['url'].split('?')[0],
+                    'desc': re.sub(r'\s+', ' ', desc)[:400], 'tags': tags[:30],
                     'preview': i.get('thumburl') or i['url'], 'w': i.get('width'), 'h': i.get('height')})
         if len(out) >= n: break
     return out
@@ -119,6 +123,7 @@ def search_openverse(q, n, wikimedia=False):
         lic = 'Public domain' if r['license'] == 'pdm' else ('CC0' if r['license'] == 'cc0' else f"CC {r['license'].upper()} {r.get('license_version') or ''}".strip())
         out.append({'provider': r.get('source') or r.get('provider'), 'title': (r.get('title') or '')[:90], 'date': '',
                     'author': r.get('creator') or 'unknown', 'licence': lic, 'source': r.get('foreign_landing_url'),
+                    'desc': '', 'tags': [t.get('name', '') for t in (r.get('tags') or [])][:30],
                     'url': r['url'], 'preview': r.get('thumbnail') or r['url'], 'w': r.get('width'), 'h': r.get('height')})
         if len(out) >= n: break
     return out
@@ -170,7 +175,10 @@ def main():
             except Exception as e: print(f'{s}: {e}')
         slug = slugify(q); json.dump(cands, open(CD / f'{slug}.json', 'w'), indent=1)
         sheet(cands, CD / f'{slug}.jpg')
-        for i, c in enumerate(cands): print(i, c['provider'], c['licence'], '|', c['title'], '|', c['source'])
+        for i, c in enumerate(cands):
+            print(i, c['provider'], c['licence'], c.get('date', ''), '|', c['title'], '|', c['source'])
+            if c.get('desc'): print('    desc:', c['desc'][:160])
+            if c.get('tags'): print('    tags:', ', '.join(c['tags'][:8])[:160])
         print(f'contact sheet: {CD / (slug + ".jpg")}  (look at it, then: pick {ep} {slug} <n> <asset_id>)')
         return
     MF = E / 'media.json'; M = json.load(open(MF)) if MF.exists() else {'items': []}
@@ -184,7 +192,8 @@ def main():
             url = wm_thumb(c['orig'], c['w']); print('commons:', url)
         ext = pathlib.Path(urllib.parse.urlparse(url).path).suffix.lower() or '.jpg'
         item = {'id': aid, 'kind': 'photo', 'file': f'{aid}{ext}', 'url': url, 'licence': c['licence'], 'author': c['author'],
-                'source': c['source'], 'title': c['title'], 'provider': c['provider'], 'focus_x': float(arg('--focus', 0.5)),
+                'source': c['source'], 'title': c['title'], 'provider': c['provider'], 'date': c.get('date', ''),
+                'desc': c.get('desc', ''), 'tags': c.get('tags', []), 'focus_x': float(arg('--focus', 0.5)),
                 'trim': float(arg('--trim', 0.03 if c['provider'] == 'loc' else 0))}
     elif cmd == 'video':
         aid, url = sys.argv[3], sys.argv[4]

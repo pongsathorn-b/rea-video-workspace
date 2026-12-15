@@ -15,6 +15,7 @@ cd "$CF"
 STILLS=$(python3 -c "import json;t=json.load(open('$D/timeline.json'));print(','.join(str(round((s['start']+s['end'])/2,2)) for s in t['shots']))")
 node engine/render.mjs films/gridiron --query "ep=$EP" --prefix "$EP" --stills "$STILLS"
 python3 "$CF/../scripts/shorts/safe_zone.py" "$D/out/stills_sheet.jpg" $(ls films/gridiron/out/${EP}_*.png | sort -t_ -k2 -n)
+if [ -f "$D/media.json" ]; then (cd "$HERE" && python3 tools/media_fit.py "$EP") || { echo "media fit: FAIL (fix the shots above)"; [ "$MODE" = "--stills" ] || exit 1; }; fi
 [ "$MODE" = "--stills" ] && { echo "stills: $D/out/stills_sheet.jpg"; exit 0; }
 node engine/render.mjs films/gridiron --query "ep=$EP" --workers "${WORKERS:-4}" --crf "${CRF:-20}" --audio "$D/out/audio.wav" --out "$D/out/episode.mp4"
 cd "$HERE" && python3 tools/qa.py "$EP"

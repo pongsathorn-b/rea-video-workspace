@@ -256,6 +256,9 @@ def main():
               + "; ".join(best["gate_fails"]) + ". Generate more Suno takes and retry, or pass --force.")
         sys.exit(1)
 
+    for stale in ("song_full.mp3", "alignment_full.json"):  # close_gaps.py originals of an older winner
+        if os.path.exists(os.path.join(ep_dir, stale)):
+            os.remove(os.path.join(ep_dir, stale))
     words = alignment(best.get("clip_id"), best.get("account"))
     if words:  # auto_script maps the sections from these timings, so keep them with the episode
         save_json(os.path.join(ep_dir, "alignment.json"),

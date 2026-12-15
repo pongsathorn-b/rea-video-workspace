@@ -64,6 +64,10 @@ def main():
             cmd.append("--force")
         run(cmd)
 
+    # 1b. The singer never stops: cut Suno's long instrumental drop/tail on the bar grid (song.mp3 + alignment.json)
+    if os.path.exists(os.path.join(ep_dir, "alignment.json")):
+        run([py, os.path.join(sd, "close_gaps.py"), a.slug])
+
     # 2. Auto-script + DSP beat/vocal + loudness-normalized audio.wav + ig.md
     run([py, os.path.join(sd, "auto_script.py"), a.slug])
     # 2b. Subtitles from the words Suno says were SUNG (Korean): real syllable times, repeated lines, no text in gaps

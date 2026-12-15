@@ -66,6 +66,14 @@ This single command automatically runs:
 Pass `--dry-publish` to run everything through Dual QA and verify IG connection without posting publicly.
 The user wants to watch every clip before it goes out: always run with `--skip-publish`, send the MP4, and publish only after their yes. `--force-audio` lets a take through a failed code check (the user's ear decides, e.g. clam-bear scored 6/10 and was approved). Only the Vision QA still uses `gemini-api`, which shares a 5-hour quota: `ask-gemini --usage` before a run, or pass `--skip-vision`.
 
+## The singer never stops (user rule, 2026-12-15)
+The user: "there are stretches where the singer doesn't sing; it shouldn't be like that" (samlee-samruay had 14.6 s of instrumental drop, 41.8-56.4 s).
+- `scripts/gorgai/close_gaps.py <slug>` cuts every vocal-free stretch longer than 3.6 s down on the song's bar grid (whole 2-bar phrases,
+  1 bar kept, the medley technique, so no seam is heard), cuts the tail to 1 bar after the last word, and shifts `alignment.json` to match.
+  Originals are kept as `song_full.mp3` / `alignment_full.json`; reruns always cut from them. `run_episode.py` runs it after the judge.
+- `qa.py` fails a clip when Suno's word timings show no sung word for more than 5 s inside the clip.
+- In the Suno lyrics prefer vocal tags over the drop ("[Drop, chant the hook over the beat]"), but trust the cut, not the tag.
+
 ## Subtitle sync (viewers complain when text is early, late or missing)
 `auto_script.py` maps the lyrics we SENT onto the audio, and that drifts: Suno repeats lines, and the onset-based karaoke times were up to 0.43 s off (police-bars). So `run_episode.py` runs `scripts/gorgai/sync_lines.py <slug>` right after it (Korean; Thai episodes are left alone):
 - It finds every real occurrence of line 1 and line 2 in Suno's word alignment (`alignment.json`, each Hangul letter = one syllable) and rebuilds the hook (H*) and chant (C*) lines with Suno's own syllable times, so a line Suno sings three times gets three subtitles. English cues (Q1, E1, Q2, END) are retimed to the sung phrase; drop lines show the English verse; cards never overlap.

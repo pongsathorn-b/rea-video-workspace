@@ -106,7 +106,8 @@ def dsp_analyse(song_path, bpm_hint=135.0):
            0.6 * np.maximum(0.0, np.diff(hat_r[:m_len], prepend=0))
     flux = smooth(flux, 3)
     best_bpm, best_score = float(bpm_hint or 135.0), -1.0
-    for bpm_x10 in range(1260, 1441, 2):
+    lo, hi = min(126.0, (bpm_hint or 135.0) - 6), max(144.0, (bpm_hint or 135.0) + 6)
+    for bpm_x10 in range(int(lo * 10), int(hi * 10) + 1, 2):
         bpm_c = bpm_x10 / 10.0
         lag = int(round(60.0 / bpm_c * fb))
         if lag <= 0 or lag * 4 >= len(flux):

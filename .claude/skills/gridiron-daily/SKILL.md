@@ -16,6 +16,12 @@ Reply to the owner in Thai; everything published (script, title, description, co
 If `composio_account` is null or the connection is not ACTIVE (`python3 scripts/gridiron/composio.py COMPOSIO_MANAGE_CONNECTIONS '{"toolkits":["youtube"],"action":"list"}'`),
 still make the episode, commit it with status "rendered", and tell the owner one line: the connection needs a click (give the fresh link).
 
+## 0b. Backlog first
+
+If `gridiron/episodes.json` has an episode with status "rendered" and no `episodes/<ep>/upload.json` (made while YouTube was not connected),
+and the connection is now active: rebuild it (`codefilm/films/gridiron/build.sh <ep>`, renders are deterministic), upload it, and count it
+as today's episode (one upload per day; the next run makes the next one).
+
 ## 1. Numbers first (2 min)
 
 `python3 scripts/gridiron/stats.py` -> episodes.json. On Mondays (or if the last weekly entry in REPORT.md is > 7 days old) write the weekly

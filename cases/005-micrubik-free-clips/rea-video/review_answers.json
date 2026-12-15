@@ -1,0 +1,1475 @@
+{
+ "by": "claude",
+ "shots": [
+  {
+   "id": "shot_001",
+   "time": "0.00-2.53",
+   "label_probs": {
+    "live_action": 0.9,
+    "ai_video": 0.05,
+    "screen_capture": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "real room, natural window light, slow handheld push/pull",
+    "sensor noise on wall, real fabric folds on green hoodie"
+   ],
+   "description": "Creator in green hoodie typing on a laptop in an armchair; camera pulls out. Caption \"จะหาเงิน 100,000 / ในแค่ 1 เดือน\" (second line red).",
+   "narrative": {
+    "role": "hook",
+    "point": "money + time promise: 100,000 baht in 1 month"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_002",
+   "time": "2.53-4.00",
+   "label_probs": {
+    "live_action": 0.6,
+    "screen_capture": 0.4
+   },
+   "image_source": "photo",
+   "evidence": [
+    "phone camera filming a laptop screen: moire, keyboard and real hand on trackpad"
+   ],
+   "description": "Over-shoulder phone shot of a MacBook showing youtube.com/@micrubik/shorts (his main Thai channel: sports facts Shorts with 6M+ views). Caption \"จากการลง / คลิปสั้นบน YouTube\".",
+   "narrative": {
+    "role": "setup",
+    "point": "proof he already runs a big Shorts channel"
+   },
+   "embedded_assets": [
+    {
+     "kind": "screen_recording",
+     "what": "YouTube channel page @micrubik/shorts",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_003",
+   "time": "4.00-6.03",
+   "label_probs": {
+    "still_motion": 0.7,
+    "live_action": 0.3
+   },
+   "image_source": "photo",
+   "evidence": [
+    "photo of a monitor, slow zoom, blurred copy of itself as 9:16 fill"
+   ],
+   "description": "Photo of a monitor showing YouTube Studio \"Channel dashboard\" of the new channel \"True.\" (1 subscriber, first Short \"This Is Why You Should Never Dance On Another Team's Logo\", 346 views). Caption \"1 พฤศจิกายน 2025\".",
+   "narrative": {
+    "role": "setup",
+    "point": "day 0: new faceless English NFL channel"
+   },
+   "embedded_assets": [
+    {
+     "kind": "screenshot",
+     "what": "YouTube Studio dashboard of channel True. (@true.touchdown)",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_004",
+   "time": "6.03-7.43",
+   "label_probs": {
+    "film_footage": 0.85,
+    "live_action": 0.1,
+    "screen_capture": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "TV broadcast NFL game footage: pro multi-camera, network scorebug",
+    "English word-by-word captions burned in (from the True. Short)"
+   ],
+   "description": "A True. Short playing inside a smaller frame over a blurred enlarged copy: NFL broadcast clip (Jaguars vs Panthers) with burned-in white word captions \"of disrespect\". Thai caption on top \"ช่องอเมริกันฟุตบอล\".",
+   "narrative": {
+    "role": "setup",
+    "point": "what the channel posts: NFL broadcast clips + AI voice + word captions"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "what": "NFL TV broadcast footage (scorebug JAX 0 CAR 0 1ST 9:26), re-used inside the True. Short",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_005",
+   "time": "7.43-9.23",
+   "label_probs": {
+    "film_footage": 0.85,
+    "live_action": 0.1,
+    "screen_capture": 0.05
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "same broadcast clip, scorebug visible, captions \"mocking their\" / \"entire team\""
+   ],
+   "description": "Continuation of the True. Short sample: player celebration on the field, burned-in captions \"mocking their\", \"entire team\"; frame floats over blurred green fill.",
+   "narrative": {
+    "role": "setup",
+    "point": "sample of the faceless format"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "what": "NFL broadcast footage",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_006",
+   "time": "9.23-12.63",
+   "label_probs": {
+    "live_action": 0.85,
+    "screen_capture": 0.15
+   },
+   "image_source": "photo",
+   "evidence": [
+    "talking head: creator in navy hoodie, grey seamless backdrop, key light front-left, locked-off camera, jump-cut A-roll",
+    "top third: photo of Studio analytics monitor"
+   ],
+   "description": "Split: top = photo of Studio video analytics (362 views); bottom = talking head: creator in navy hoodie, grey seamless backdrop, key light front-left, locked-off camera, jump-cut A-roll. Captions \"ช่วงแรกไม่มีคนดูเลย / แต่ผมก็ไม่ยอมแพ้ / ลงคลิปใหม่ทุกวัน\".",
+   "narrative": {
+    "role": "struggle",
+    "point": "no views at first, posted daily anyway"
+   },
+   "embedded_assets": [
+    {
+     "kind": "screenshot",
+     "what": "Studio video analytics",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_007",
+   "time": "12.63-15.43",
+   "label_probs": {
+    "still_motion": 0.85,
+    "screen_capture": 0.15
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "phone screenshot with slow push-in, drop shadow on grey"
+   ],
+   "description": "iPhone YouTube Studio Realtime screenshot: 46,632 views in 60 min, top videos \"He Made the NFL But Never Kn...\" 38.7K. Caption \"วันที่ 6:\".",
+   "narrative": {
+    "role": "turn",
+    "point": "first breakout on day 6"
+   },
+   "embedded_assets": [
+    {
+     "kind": "screenshot",
+     "what": "YouTube Studio app Realtime",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_008",
+   "time": "15.43-18.07",
+   "label_probs": {
+    "still_motion": 0.8,
+    "code_render": 0.2
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "screenshot + animated red arrow sticker pointing at 443.9K"
+   ],
+   "description": "Screenshot \"This Short has gotten 443,929 views since it was published\", red arrow onto the graph, retention curve below (35 s Short). Captions \"พุ่งเกิน 3 แสนวิว / ภายใน 12 ชั่วโมง\".",
+   "narrative": {
+    "role": "turn",
+    "point": "one Short 300K+ in 12 h"
+   },
+   "embedded_assets": [
+    {
+     "kind": "screenshot",
+     "what": "Studio Short analytics",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   }
+  },
+  {
+   "id": "shot_009",
+   "time": "18.07-20.93",
+   "label_probs": {
+    "live_action": 0.95,
+    "ai_video": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "talking head: creator in navy hoodie, grey seamless backdrop, key light front-left, locked-off camera, jump-cut A-roll"
+   ],
+   "description": "talking head: creator in navy hoodie, grey seamless backdrop, key light front-left, locked-off camera, jump-cut A-roll. Captions \"ในจังหวะนั้น / ผมต้องทุ่มสุดตัวแล้ว\".",
+   "narrative": {
+    "role": "build",
+    "point": "decides to go all in"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_010",
+   "time": "20.93-22.07",
+   "label_probs": {
+    "live_action": 0.7,
+    "screen_capture": 0.3
+   },
+   "image_source": "photo",
+   "evidence": [
+    "handheld phone filming monitor, shallow DOF, red arrow sticker"
+   ],
+   "description": "Handheld close shot of a monitor with Studio analytics, red arrow. Caption \"พอถึงวันที่ 7\".",
+   "narrative": {
+    "role": "build",
+    "point": "day 7"
+   },
+   "embedded_assets": [
+    {
+     "kind": "screen_recording",
+     "what": "Studio analytics on monitor",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_011",
+   "time": "22.07-23.93",
+   "label_probs": {
+    "live_action": 0.65,
+    "screen_capture": 0.35
+   },
+   "image_source": "photo",
+   "evidence": [
+    "same monitor footage, rack/pan, red arrow"
+   ],
+   "description": "Monitor footage: views in last 28 days, arrow on 1M. Caption \"ยอดวิวก็แตะ 1 ล้าน\".",
+   "narrative": {
+    "role": "build",
+    "point": "1M views on day 7"
+   },
+   "embedded_assets": [
+    {
+     "kind": "screen_recording",
+     "what": "Studio analytics",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_012",
+   "time": "23.93-26.13",
+   "label_probs": {
+    "still_motion": 0.85,
+    "screen_capture": 0.15
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "phone screenshot, red arrow, slow zoom"
+   ],
+   "description": "Realtime 48 HRS: 9,044,314 views; top videos list (Is this the dumbest NFL rule 2.1M, This Celebration Almost Ruin.. 1.6M, He Made the NFL.. 1.3M, This NFL Cleat Was Banned.. 895.8K, This Catch Made Him Enough.. 785K). Captions \"วันที่ 10 ผมมี / ทุกๆ 48 ชั่วโมง\".",
+   "narrative": {
+    "role": "build",
+    "point": "9M views per 48 h on day 10"
+   },
+   "embedded_assets": [
+    {
+     "kind": "screenshot",
+     "what": "Studio Realtime 48h",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   }
+  },
+  {
+   "id": "shot_013",
+   "time": "26.13-29.33",
+   "label_probs": {
+    "live_action": 0.95,
+    "ai_video": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "talking head: creator in navy hoodie, grey seamless backdrop, key light front-left, locked-off camera, jump-cut A-roll"
+   ],
+   "description": "talking head: creator in navy hoodie, grey seamless backdrop, key light front-left, locked-off camera, jump-cut A-roll. Captions \"ผมตื่นมาตอนตี 5 / แล้วก็ได้สังเกตว่า / ช่อง YT ของผมได้\".",
+   "narrative": {
+    "role": "build",
+    "point": "woke at 5 am and noticed..."
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_014",
+   "time": "29.33-32.63",
+   "label_probs": {
+    "still_motion": 0.85,
+    "screen_capture": 0.15
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "app screenshot, slow push"
+   ],
+   "description": "YouTube Studio \"Congrats! You're a YouTube Partner\" screen with confetti horn illustration.",
+   "narrative": {
+    "role": "payoff",
+    "point": "monetized (YPP)"
+   },
+   "embedded_assets": [
+    {
+     "kind": "screenshot",
+     "what": "YPP acceptance screen",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_015",
+   "time": "32.63-34.83",
+   "label_probs": {
+    "live_action": 0.6,
+    "film_footage": 0.4
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "top: cartoon meme clip (crab character showered in money); bottom talking head"
+   ],
+   "description": "Top half: cartoon money-shower meme; bottom: talking head: creator in navy hoodie, grey seamless backdrop, key light front-left, locked-off camera, jump-cut A-roll. Captions \"นั่นหมายถึงว่า / ผมเริ่มทำเงิน\".",
+   "narrative": {
+    "role": "payoff",
+    "point": "starts earning"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "what": "TV cartoon meme clip",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_016",
+   "time": "34.83-36.33",
+   "label_probs": {
+    "film_footage": 0.8,
+    "live_action": 0.2
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "meme reaction clip: streamer screaming, hands on head, motion blur"
+   ],
+   "description": "Reaction meme of a man screaming in shock. Caption \"วันที่ 16:\".",
+   "narrative": {
+    "role": "payoff",
+    "point": "shock reaction"
+   },
+   "embedded_assets": [
+    {
+     "kind": "real_footage",
+     "what": "internet reaction meme",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_017",
+   "time": "36.33-38.70",
+   "label_probs": {
+    "still_motion": 0.75,
+    "live_action": 0.25
+   },
+   "image_source": "photo",
+   "evidence": [
+    "photo of monitor, red arrow"
+   ],
+   "description": "Monitor photo: last 28 days 2.88M views, +9.9K subscribers, estimated revenue ฿12,498.71 on Nov 16, arrow on revenue.",
+   "narrative": {
+    "role": "payoff",
+    "point": "first big revenue day"
+   },
+   "embedded_assets": [
+    {
+     "kind": "screenshot",
+     "what": "Studio revenue",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_018",
+   "time": "38.70-41.03",
+   "label_probs": {
+    "live_action": 0.95,
+    "ai_video": 0.05
+   },
+   "image_source": "photo",
+   "evidence": [
+    "talking head: creator in navy hoodie, grey seamless backdrop, key light front-left, locked-off camera, jump-cut A-roll"
+   ],
+   "description": "talking head: creator in navy hoodie, grey seamless backdrop, key light front-left, locked-off camera, jump-cut A-roll. Captions \"แต่วันที่พีคที่สุดคือ / วันที่ 25\".",
+   "narrative": {
+    "role": "climax",
+    "point": "set up the peak day"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_019",
+   "time": "41.03-44.10",
+   "label_probs": {
+    "live_action": 0.6,
+    "screen_capture": 0.4
+   },
+   "image_source": "photo",
+   "evidence": [
+    "split: revenue chart screenshot top, talking head bottom, finger raised"
+   ],
+   "description": "Top: revenue chart Tue Nov 25 2025 ฿32,996.97 with red arrow; bottom talking head raising one finger.",
+   "narrative": {
+    "role": "climax",
+    "point": "฿32,996 in one day"
+   },
+   "embedded_assets": [
+    {
+     "kind": "screenshot",
+     "what": "Studio revenue chart",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_020",
+   "time": "44.10-45.97",
+   "label_probs": {
+    "live_action": 0.7,
+    "screen_capture": 0.3
+   },
+   "image_source": "photo",
+   "evidence": [
+    "handheld monitor footage, blurred background"
+   ],
+   "description": "Monitor footage of analytics graphs. Caption \"พอครบ 1 เดือน\".",
+   "narrative": {
+    "role": "climax",
+    "point": "after one month"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_021",
+   "time": "45.97-49.20",
+   "label_probs": {
+    "still_motion": 0.8,
+    "screen_capture": 0.2
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "screenshot over blurred copy, red arrow"
+   ],
+   "description": "Studio summary: 52.7M views, 280.3K watch hours, +17.4K subscribers, estimated revenue ฿198,000.52; arrow on revenue.",
+   "narrative": {
+    "role": "climax",
+    "point": "52.7M views, ฿198K in a month"
+   },
+   "embedded_assets": [
+    {
+     "kind": "screenshot",
+     "what": "Studio 28-day summary",
+     "is_real_material": true
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_022",
+   "time": "49.20-51.17",
+   "label_probs": {
+    "anim_2d": 0.9,
+    "code_render": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "flat 2D cartoon, thick black outlines, flat fills, puppet animation"
+   ],
+   "description": "Course ad: 2D stick-figure mascot (red shirt with \"M\") at a desk with a big YouTube-style monitor (three coloured cards), mic and glass. Caption \"ทำช่องไร้หน้าแบบนี้\" (\"ไร้หน้า\" in red).",
+   "narrative": {
+    "role": "CTA",
+    "point": "sell the faceless-channel course"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_023",
+   "time": "51.17-58.17",
+   "label_probs": {
+    "anim_2d": 0.9,
+    "code_render": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "same 2D style, whiteboard checklist ticks animate in"
+   ],
+   "description": "Mascot at a whiteboard checklist that ticks off: create YouTube channel, find ideas, write scripts, AI voice-over, editing. Captions \"ผมสอนตั้งแต่ / สร้างช่อง YouTube / วิธีหาไอเดีย / วิธีเขียนสคริปต์ / วิธีพากย์เสียงด้วย AI / และวิธีตัดต่อ\".",
+   "narrative": {
+    "role": "CTA",
+    "point": "course syllabus = the method: idea, script, AI voice, edit"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_024",
+   "time": "58.17-63.10",
+   "label_probs": {
+    "anim_2d": 0.9,
+    "code_render": 0.1
+   },
+   "image_source": "graphic",
+   "evidence": [
+    "2D mascot, % tag drops in, yellow arrow pointing down"
+   ],
+   "description": "Mascot at desk, red \"%\" discount tag swings in, yellow arrow bouncing down. Captions \"ใครที่สนใจ / ตอนนี้มีส่วนลดพิเศษอยู่ / รีบกดลิงก์ด้านล่าง / ก่อนส่วนลดหมดนะครับ\".",
+   "narrative": {
+    "role": "CTA",
+    "point": "discount + link below (comments say \"สนใจ\")"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  }
+ ],
+ "aspects": {
+  "camera": {
+   "setups": "A-roll talking head on grey seamless (locked off); handheld phone shots of a laptop/monitor; phone screenshots",
+   "gear_guess": "phone or mirrorless for A-roll, phone for monitor B-roll"
+  },
+  "lighting": {
+   "lighting_overall": "soft key front-left, grey backdrop, no hair light"
+  },
+  "grade": {
+   "grade_overall": "neutral, slightly cool"
+  },
+  "editing": {
+   "editing": "jump cuts every 1.5-3.5 s; every proof shot = screenshot over a blurred enlarged copy of itself + slow push-in + red arrow sticker; Thai captions white with black outline, one short phrase at a time, key word red; whoosh/pop SFX on every caption and arrow"
+  },
+  "format": {
+   "format": "9:16 Reel, 63 s: 49 s success story (day 0 -> 1 -> 6 -> 7 -> 10 -> 16 -> 25 -> 30) + 14 s 2D cartoon course ad"
+  }
+ },
+ "story": {
+  "summary": "MicRubik shows how his new faceless English NFL Shorts channel \"True.\" (@true.touchdown, started 1 Nov 2025) went from 0 views to YPP in ~25 days and 52.7M views / ฿198,000 in a month, then sells a course (idea, script, AI voice-over, editing).",
+  "hook": "\"จะหาเงิน 100,000 ในแค่ 1 เดือน\" over a shot of him working on a laptop",
+  "highlights": [
+   "Day 6: 443,929 views on one Short in 12 h",
+   "Day 10: 9,044,314 views per 48 h",
+   "Day 25: ฿32,996.97 revenue in one day",
+   "Month: 52.7M views, ฿198,000.52"
+  ]
+ },
+ "cast": {
+  "style": "",
+  "characters": [
+   {
+    "id": "A",
+    "name": "",
+    "kind": "",
+    "look": "",
+    "role": "",
+    "voice": "",
+    "shots": []
+   }
+  ],
+  "scenes": [
+   {
+    "id": "S1",
+    "where": "",
+    "when": "",
+    "look": "",
+    "shots": []
+   }
+  ],
+  "props": [
+   {
+    "name": "",
+    "note": "",
+    "shots": []
+   }
+  ]
+ },
+ "packaging": {
+  "stickers": [
+   {
+    "id": "sticker_01",
+    "is_overlay": null,
+    "what": ""
+   }
+  ],
+  "text": [
+   {
+    "id": "text_002",
+    "kind": ""
+   },
+   {
+    "id": "text_003",
+    "kind": ""
+   },
+   {
+    "id": "text_004",
+    "kind": ""
+   },
+   {
+    "id": "text_005",
+    "kind": ""
+   },
+   {
+    "id": "text_006",
+    "kind": ""
+   },
+   {
+    "id": "text_007",
+    "kind": ""
+   },
+   {
+    "id": "text_008",
+    "kind": ""
+   },
+   {
+    "id": "text_009",
+    "kind": ""
+   },
+   {
+    "id": "text_010",
+    "kind": ""
+   },
+   {
+    "id": "text_011",
+    "kind": ""
+   },
+   {
+    "id": "text_012",
+    "kind": ""
+   },
+   {
+    "id": "text_013",
+    "kind": ""
+   },
+   {
+    "id": "text_014",
+    "kind": ""
+   },
+   {
+    "id": "text_015",
+    "kind": ""
+   },
+   {
+    "id": "text_016",
+    "kind": ""
+   },
+   {
+    "id": "text_017",
+    "kind": ""
+   },
+   {
+    "id": "text_018",
+    "kind": ""
+   },
+   {
+    "id": "text_019",
+    "kind": ""
+   },
+   {
+    "id": "text_020",
+    "kind": ""
+   },
+   {
+    "id": "text_021",
+    "kind": ""
+   },
+   {
+    "id": "text_022",
+    "kind": ""
+   },
+   {
+    "id": "text_023",
+    "kind": ""
+   },
+   {
+    "id": "text_024",
+    "kind": ""
+   },
+   {
+    "id": "text_025",
+    "kind": ""
+   },
+   {
+    "id": "text_026",
+    "kind": ""
+   },
+   {
+    "id": "text_027",
+    "kind": ""
+   },
+   {
+    "id": "text_028",
+    "kind": ""
+   },
+   {
+    "id": "text_029",
+    "kind": ""
+   },
+   {
+    "id": "text_030",
+    "kind": ""
+   },
+   {
+    "id": "text_031",
+    "kind": ""
+   },
+   {
+    "id": "text_032",
+    "kind": ""
+   },
+   {
+    "id": "text_033",
+    "kind": ""
+   },
+   {
+    "id": "text_034",
+    "kind": ""
+   },
+   {
+    "id": "text_035",
+    "kind": ""
+   },
+   {
+    "id": "text_036",
+    "kind": ""
+   },
+   {
+    "id": "text_037",
+    "kind": ""
+   },
+   {
+    "id": "text_038",
+    "kind": ""
+   },
+   {
+    "id": "text_039",
+    "kind": ""
+   },
+   {
+    "id": "text_040",
+    "kind": ""
+   },
+   {
+    "id": "text_041",
+    "kind": ""
+   },
+   {
+    "id": "text_042",
+    "kind": ""
+   },
+   {
+    "id": "text_043",
+    "kind": ""
+   },
+   {
+    "id": "text_044",
+    "kind": ""
+   },
+   {
+    "id": "text_045",
+    "kind": ""
+   },
+   {
+    "id": "text_046",
+    "kind": ""
+   },
+   {
+    "id": "text_047",
+    "kind": ""
+   },
+   {
+    "id": "text_048",
+    "kind": ""
+   },
+   {
+    "id": "text_049",
+    "kind": ""
+   },
+   {
+    "id": "text_050",
+    "kind": ""
+   },
+   {
+    "id": "text_051",
+    "kind": ""
+   },
+   {
+    "id": "text_052",
+    "kind": ""
+   },
+   {
+    "id": "text_053",
+    "kind": ""
+   },
+   {
+    "id": "text_054",
+    "kind": ""
+   },
+   {
+    "id": "text_055",
+    "kind": ""
+   },
+   {
+    "id": "text_056",
+    "kind": ""
+   },
+   {
+    "id": "text_057",
+    "kind": ""
+   },
+   {
+    "id": "text_058",
+    "kind": ""
+   },
+   {
+    "id": "text_059",
+    "kind": ""
+   },
+   {
+    "id": "text_060",
+    "kind": ""
+   },
+   {
+    "id": "text_061",
+    "kind": ""
+   },
+   {
+    "id": "text_062",
+    "kind": ""
+   },
+   {
+    "id": "text_063",
+    "kind": ""
+   },
+   {
+    "id": "text_064",
+    "kind": ""
+   },
+   {
+    "id": "text_065",
+    "kind": ""
+   },
+   {
+    "id": "text_066",
+    "kind": ""
+   },
+   {
+    "id": "text_067",
+    "kind": ""
+   },
+   {
+    "id": "text_068",
+    "kind": ""
+   },
+   {
+    "id": "text_069",
+    "kind": ""
+   },
+   {
+    "id": "text_070",
+    "kind": ""
+   },
+   {
+    "id": "text_071",
+    "kind": ""
+   },
+   {
+    "id": "text_072",
+    "kind": ""
+   },
+   {
+    "id": "text_073",
+    "kind": ""
+   },
+   {
+    "id": "text_074",
+    "kind": ""
+   },
+   {
+    "id": "text_075",
+    "kind": ""
+   },
+   {
+    "id": "text_076",
+    "kind": ""
+   },
+   {
+    "id": "text_077",
+    "kind": ""
+   },
+   {
+    "id": "text_078",
+    "kind": ""
+   },
+   {
+    "id": "text_079",
+    "kind": ""
+   },
+   {
+    "id": "text_080",
+    "kind": ""
+   },
+   {
+    "id": "text_081",
+    "kind": ""
+   }
+  ],
+  "missed": []
+ }
+}

@@ -1,0 +1,43 @@
+{
+  "title": "A kids' movie made millions miss the craziest minute in NFL history #shorts",
+  "voice": "en_US-ryan-high (Piper, open-source local TTS)",
+  "length_scale": 0.86,
+  "lines": [
+    {
+      "id": "hook",
+      "shot": "tv",
+      "text": "What would you do if your TV cut away with one minute left in the game?"
+    },
+    {
+      "id": "setup",
+      "shot": "score",
+      "text": "November 1968. The Jets lead the Raiders 32 to 29, with just 65 seconds to go.",
+      "say": "November, nineteen sixty-eight. The Jets lead the Raiders 32 to 29, with just 65 seconds to go."
+    },
+    {
+      "id": "cut",
+      "shot": "movie",
+      "text": "And then, NBC switches to a kids' movie. Heidi."
+    },
+    {
+      "id": "missed",
+      "shot": "movie",
+      "text": "Millions of fans never saw what happened next."
+    },
+    {
+      "id": "td",
+      "shot": "field",
+      "text": "The Raiders scored two touchdowns in nine seconds, and won 43 to 32."
+    },
+    {
+      "id": "calls",
+      "shot": "phones",
+      "text": "So many angry fans called NBC, the switchboard crashed."
+    },
+    {
+      "id": "end",
+      "shot": "final",
+      "text": "And that is why, to this day, NFL games are shown until the very last second."
+    }
+  ]
+}

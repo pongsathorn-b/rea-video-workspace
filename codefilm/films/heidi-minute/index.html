@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>heidi-minute: a True.-style NFL story Short made only with code</title>
+<style>
+  @font-face { font-family: 'Kanit'; font-weight: 500; src: url('../../fonts/Kanit-Medium.ttf'); }
+  @font-face { font-family: 'Kanit'; font-weight: 600; src: url('../../fonts/Kanit-SemiBold.ttf'); }
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #stage svg { display: block; }
+  #ui { position: fixed; left: 8px; bottom: 8px; font: 12px monospace; color: #9ab; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="ui"></div>
+<script src="../../engine/lib.js"></script>
+<script>
+(function () {
+  const { g, rect, el, key, clamp, prog, lerp, rng, mix, ease, circle, ellipse, line, path, poly, T } = CF;
+  const W = 1080, H = 1920;
+  const stage = document.getElementById('stage');
+  let TL, C, FR = 0;
+  const txt = (x, y, s, o = {}) => el('text', { x, y, fontFamily: 'Kanit', fontWeight: 600, textAnchor: 'middle', ...o }, s);
+  const capAt = (re) => (TL.captions.find((c) => re.test(c.text)) || {}).start;
+  const pulse = (t, at, len = 0.35) => { const k = (t - at) / len; return k < 0 || k > 1 ? 0 : Math.sin(Math.PI * k); };
+  const shake = (t, at, amp, len = 0.5, seed = 1) => { const k = clamp((t - at) / len); if (t < at || k >= 1) return [0, 0];
+    const a = amp * (1 - k) * (1 - k); return [a * CF.noise1(t * 40, seed), a * CF.noise1(t * 40 + 9, seed + 3)]; };
+
+  // ---------- shared pieces ----------
+  function defs() {
+    return `<defs>
+      <radialGradient id="vig" cx="50%" cy="45%" r="75%"><stop offset="0.55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.75"/></radialGradient>
+      <radialGradient id="crtVig" cx="50%" cy="50%" r="70%"><stop offset="0.6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.65"/></radialGradient>
+      <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#9fc4ff" stop-opacity="0.55"/><stop offset="1" stop-color="#9fc4ff" stop-opacity="0"/></radialGradient>
+      <radialGradient id="warmGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffcf7a" stop-opacity="0.5"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>
+      <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a4a25"/><stop offset="1" stop-color="#4a2a12"/></linearGradient>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fb2e8"/><stop offset="1" stop-color="#d7ecf7"/></linearGradient>
+      <linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070b1c"/><stop offset="1" stop-color="#1b2342"/></linearGradient>
+      <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="2" fill="#000" opacity="0.28"/></pattern>
+      <filter id="static" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9 0.35" numOctaves="1" seed="${FR % 23}"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0" intercept="1"/></feComponentTransfer></filter>
+      <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="${FR % 12}"/><feColorMatrix type="saturate" values="0"/></filter>
+      <filter id="blur6" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1480" height="2320"><feGaussianBlur stdDeviation="6"/></filter>
+      <filter id="blur18" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1480" height="2320"><feGaussianBlur stdDeviation="18"/></filter>
+    </defs>`;
+  }
+
+  // what the CRT shows: 'game' | 'static' | 'movie' ; drawn in a 600x450 box
+  function screenGame(t, clock, final = false) {
+    const r = rng(5);
+    let crowd = '';
+    for (let i = 0; i < 260; i++) { const x = r() * 600, y = r() * 92 + 4, c = ['#c9c2b0', '#7d7466', '#e7dfcc', '#a33', '#3a6'][Math.floor(r() * 5)];
+      crowd += rect(x, y + Math.sin(t * 6 + i) * 1.2, 4, 5, { fill: c, opacity: 0.85 }); }
+    let field = rect(0, 100, 600, 350, { fill: '#3f8a3c' });
+    for (let i = -6; i <= 6; i++) { const xb = 300 + i * 110 + (t * 18) % 110, xt = 300 + i * 52 + (t * 8.5) % 52;
+      field += line(xt, 100, xb, 450, { stroke: '#e8f3e0', strokeWidth: 3, opacity: 0.7 }); }
+    let players = '';
+    const rr = rng(9);
+    for (let i = 0; i < 22; i++) { const team = i < 11, bx = 120 + rr() * 360, by = 200 + rr() * 180, ph = rr() * 6;
+      const x = bx + Math.sin(t * 1.3 + ph) * 22 + (team ? 1 : -1) * Math.sin(t * 0.7) * 10, y = by + Math.cos(t * 1.1 + ph) * 8;
+      players += g({ transform: T(x, y) }, ellipse(0, 0, 9, 13, { fill: team ? '#1f6b45' : '#c9ccd2', stroke: '#111', strokeWidth: 1.5 }), circle(0, -14, 6, { fill: team ? '#1f6b45' : '#d9dbe0' })); }
+    const bug = g({ transform: T(300, 410) },
+      rect(-250, -26, 500, 52, { rx: 6, fill: '#0d1626', opacity: 0.92 }),
+      rect(-250, -26, 120, 52, { rx: 6, fill: '#1f6b45' }), txt(-190, 12, 'NYJ 32', { fill: '#fff', fontSize: 28 }),
+      rect(-125, -26, 120, 52, { fill: '#555b66' }), txt(-65, 12, 'OAK 29', { fill: '#fff', fontSize: 28 }),
+      txt(55, 12, final ? 'FINAL' : '4TH', { fill: '#ffd400', fontSize: 28 }),
+      txt(175, 12, clock, { fill: '#fff', fontSize: 30 }));
+    return rect(0, 0, 600, 100, { fill: '#2a2f3a' }) + crowd + field + players + bug;
+  }
+  function screenMovie(t, title = 0) {
+    const sun = circle(470, 90, 40, { fill: '#fff3c4' });
+    const m1 = poly([[-20, 300], [120, 120], [200, 210], [320, 70], [470, 250], [620, 160], [640, 300]], { fill: '#8aa1c4' });
+    const snow = poly([[290, 110], [320, 70], [352, 112], [335, 104], [320, 118], [305, 104]], { fill: '#fff' });
+    const m2 = poly([[-20, 330], [90, 240], [230, 330], [380, 230], [520, 320], [640, 260], [640, 360], [-20, 360]], { fill: '#5d8a58' });
+    let meadow = rect(0, 330, 600, 120, { fill: '#7fbf5a' });
+    const r = rng(3);
+    for (let i = 0; i < 50; i++) meadow += circle(r() * 600, 340 + r() * 110, 3, { fill: ['#fff', '#ffd84a', '#f48ab0'][i % 3] });
+    const chalet = g({ transform: T(120, 300) }, rect(0, 0, 90, 60, { fill: '#a0612e' }), poly([[-12, 2], [45, -40], [102, 2]], { fill: '#6b3a17' }),
+      rect(35, 25, 20, 35, { fill: '#4a2a12' }), rect(10, 15, 18, 14, { fill: '#ffe9a8' }));
+    let goats = '';
+    for (let i = 0; i < 3; i++) { const x = 330 + i * 70 + Math.sin(t * 0.8 + i) * 6, y = 395 + (i % 2) * 18, b = Math.abs(Math.sin(t * 3 + i)) * 3;
+      goats += g({ transform: T(x, y - b) }, ellipse(0, 0, 22, 12, { fill: '#f4f1ea' }), circle(22, -10, 8, { fill: '#f4f1ea' }),
+        line(-12, 8, -12, 22, { stroke: '#f4f1ea', strokeWidth: 4 }), line(12, 8, 12, 22, { stroke: '#f4f1ea', strokeWidth: 4 }), line(24, -18, 30, -26, { stroke: '#8b7d6b', strokeWidth: 3 })); }
+    const tt = title > 0 ? g({ opacity: title }, rect(0, 0, 600, 450, { fill: '#000', opacity: 0.25 }),
+      txt(300, 210, 'Heidi', { fill: '#fff7dc', fontSize: 118, fontFamily: 'Georgia, serif', fontStyle: 'italic', fontWeight: 700, stroke: '#3b2a10', strokeWidth: 4, paintOrder: 'stroke' }),
+      txt(300, 262, 'TONIGHT’S FEATURE PRESENTATION', { fill: '#fff7dc', fontSize: 22, letterSpacing: 4, fontWeight: 500 })) : '';
+    return rect(0, 0, 600, 450, { fill: 'url(#sky)' }) + sun + m1 + snow + m2 + meadow + chalet + goats + tt;
+  }
+  function crt(t, content, { x = 0, y = 0, s = 1, roll = 0, glowA = 1 } = {}) {
+    // content(t) draws into 600x450; roll = vertical-hold offset in px
+    return g({ transform: T(x, y, s) },
+      el('clipPath', { id: 'scr' }, rect(0, 0, 600, 450, { rx: 46 })),
+      g({ clipPath: 'url(#scr)' }, rect(0, 0, 600, 450, { fill: '#000' }),
+        g({ transform: T(0, roll % 450) }, content), roll ? g({ transform: T(0, (roll % 450) - 450) }, content) : '',
+        roll ? rect(0, (roll % 450) - 14, 600, 14, { fill: '#000' }) : '',
+        rect(0, 0, 600, 450, { fill: 'url(#scan)' }), rect(0, 0, 600, 450, { fill: 'url(#crtVig)' }),
+        ellipse(170, 90, 190, 70, { fill: '#fff', opacity: 0.07, transform: 'rotate(-12 170 90)' })),
+      rect(0, 0, 600, 450, { rx: 46, fill: 'none', stroke: '#111', strokeWidth: 10 }));
+  }
+  function staticBox(a = 1) { return g({ opacity: a }, rect(0, 0, 600, 450, { fill: '#888' }), rect(0, 0, 600, 450, { filter: 'url(#static)', opacity: 0.95 })); }
+  function tvSet(t, screen, { glow = '#9fc4ff' } = {}) {
+    // cabinet 860x620 around a 600x450 screen; origin = cabinet top-left
+    const knobs = [0, 1].map((i) => g({ transform: T(760, 120 + i * 120) }, circle(0, 0, 34, { fill: '#2b1a0c' }), circle(0, 0, 26, { fill: '#c9b48a' }),
+      line(0, 0, 0, -22, { stroke: '#2b1a0c', strokeWidth: 5, transform: `rotate(${i * 70 - 30})` }))).join('');
+    let grille = ''; for (let i = 0; i < 9; i++) grille += rect(712, 330 + i * 22, 96, 8, { rx: 4, fill: '#2b1a0c' });
+    return g({},
+      line(330, -10, 220, -230, { stroke: '#bbb', strokeWidth: 6 }), line(430, -10, 560, -220, { stroke: '#bbb', strokeWidth: 6 }),
+      ellipse(380, -6, 70, 22, { fill: '#2a2a2a' }),
+      rect(0, 0, 860, 620, { rx: 34, fill: 'url(#wood)', stroke: '#24140a', strokeWidth: 6 }),
+      rect(30, 30, 660, 560, { rx: 40, fill: '#1c1009' }),
+      g({ transform: T(60, 85) }, screen),
+      knobs, grille,
+      rect(110, 620, 30, 120, { fill: '#2b1a0c' }), rect(720, 620, 30, 120, { fill: '#2b1a0c' }));
+  }
+  function room(t, glowCol = '#9fc4ff', glowA = 0.7) {
+    let stripes = ''; for (let i = 0; i < 14; i++) stripes += rect(i * 80, 0, 36, 1500, { fill: '#000', opacity: 0.08 });
+    return rect(0, 0, W, H, { fill: '#2a1d16' }) + stripes + rect(0, 1500, W, 420, { fill: '#3b2618' }) +
+      ellipse(540, 900, 760, 680, { fill: glowCol === '#9fc4ff' ? 'url(#glow)' : 'url(#warmGlow)', opacity: glowA });
+  }
+  function viewer(t, armsUp = 0) {
+    // back of an armchair + head, foreground silhouette
+    const a = lerp(10, -150, armsUp);
+    const arm = (sx) => path(`M${540 + sx * 120} 1640 Q${540 + sx * 200} ${1560 + a * 0.4} ${540 + sx * 170} ${1520 + a}`, { stroke: '#0c0806', strokeWidth: 46, fill: 'none', strokeLinecap: 'round' });
+    return g({}, armsUp > 0.02 ? arm(-1) + arm(1) : '',
+      ellipse(540, 1560, 120, 140, { fill: '#0c0806' }),
+      rect(250, 1640, 580, 330, { rx: 90, fill: '#140d09' }), rect(180, 1700, 140, 260, { rx: 60, fill: '#140d09' }), rect(760, 1700, 140, 260, { rx: 60, fill: '#140d09' }));
+  }
+
+  // ---------- shots ----------
+  const SHOTS = {
+    tv(t) {
+      const s = 1 + 0.05 * prog(t, 0, 3.85), c = C.static1;
+      const clock = '1:0' + Math.max(0, 5 - Math.floor(t * 1.4));
+      let scr = screenGame(t, clock);
+      if (t > c && t < c + 0.55) scr = staticBox();
+      else if (t >= c + 0.55) scr = screenMovie(t);
+      const roll = t > c && t < c + 0.55 ? (t - c) * 1400 : 0;
+      return g({ transform: `translate(540 860) scale(${s}) translate(-540 -860)` },
+        room(t, t >= c + 0.55 ? '#ffcf7a' : '#9fc4ff', 0.7 + 0.25 * pulse(t, c, 0.5)),
+        g({ transform: T(110, 520) }, tvSet(t, crt(t, scr, { roll }))),
+        viewer(t, key(t, [[c, 0], [c + 0.25, 1, 'outBack']])));
+    },
+    score(t) {
+      const u = t - C.shotStart.score, tS = capAt(/^32 to 29/) || 6.5, tC = capAt(/^with just 65/) || 8.3;
+      let bg = rect(0, 0, W, H, { fill: '#2f6e31' });
+      for (let i = -2; i < 14; i++) { const y = i * 170 + (u * 40) % 170; bg += rect(0, y, W, 85, { fill: '#2a652c' }) + line(0, y, W, y, { stroke: '#e8f3e0', strokeWidth: 6, opacity: 0.5 }); }
+      const inK = key(t, [[C.shotStart.score, 0], [C.shotStart.score + 0.45, 1, 'outBack']]);
+      const flip = (at, v) => { const k = prog(t, at, at + 0.25); return k <= 0 ? '0' : String(Math.round(v * ease.outCubic(k))); };
+      const row = (y, col, name, abbr, sc, at) => g({ transform: T(0, y) },
+        rect(110, 0, 860, 190, { rx: 24, fill: '#0d1626', stroke: '#fff', strokeWidth: 4 }),
+        rect(110, 0, 230, 190, { rx: 24, fill: col }), rect(310, 0, 30, 190, { fill: col }),
+        txt(225, 125, abbr, { fill: '#fff', fontSize: 80 }),
+        txt(560, 122, name, { fill: '#fff', fontSize: 70, fontWeight: 500 }),
+        txt(860, 140, flip(at, sc), { fill: '#ffd400', fontSize: 130 }));
+      const clockOn = prog(t, tC, tC + 0.2), secs = Math.max(0, 65 - Math.floor(Math.max(0, t - tC) * 0.6));
+      const clockTxt = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`;
+      const red = 0.5 + 0.5 * Math.sin(t * 9);
+      return g({}, bg, rect(0, 0, W, H, { fill: '#000', opacity: 0.35 }),
+        g({ transform: T(540, 330, inK) }, rect(-230, -60, 460, 100, { rx: 50, fill: '#ffd400' }), txt(0, 14, 'NOV 17, 1968', { fill: '#111', fontSize: 52 })),
+        g({ transform: T(0, lerp(500, 0, inK)), opacity: inK }, row(470, '#1f6b45', 'Jets', 'NYJ', 32, tS), row(700, '#555b66', 'Raiders', 'OAK', 29, tS + 0.2)),
+        g({ opacity: clockOn, transform: T(540, 1080, 1 + 0.08 * pulse(t, tC, 0.3)) },
+          rect(-250, -40, 500, 190, { rx: 26, fill: '#120d0d', stroke: mix('#ffffff', '#ff3b30', red), strokeWidth: 6 }),
+          txt(-120, 30, '4TH QTR', { fill: '#ccc', fontSize: 44, fontWeight: 500, textAnchor: 'middle' }),
+          txt(0, 120, clockTxt, { fill: mix('#ffffff', '#ff3b30', red), fontSize: 120 })));
+    },
+    movie(t) {
+      const z0 = C.zoomout, a = C.static2, h = C.heidi;
+      let scr = screenGame(t, '1:05');
+      if (t > a && t < a + 0.5) scr = staticBox();
+      else if (t >= a + 0.5) scr = screenMovie(t, key(t, [[h - 0.05, 0], [h + 0.25, 1]]));
+      const roll = t > a && t < a + 0.6 ? (t - a) * 1600 : 0;
+      // part A: TV close-up; part B: pull back to a night neighbourhood full of TVs showing the same movie
+      const k = key(t, [[z0, 0], [z0 + 1.6, 1, 'inOutCubic']]);
+      const close = g({ transform: `translate(540 860) scale(${lerp(1.55, 0.05, k)}) translate(-540 -860)`, opacity: 1 - prog(t, z0 + 0.9, z0 + 1.4) },
+        room(t, t >= a + 0.5 ? '#ffcf7a' : '#9fc4ff'), g({ transform: T(110, 520) }, tvSet(t, crt(t, scr, { roll }))));
+      if (t < z0) return close;
+      // neighbourhood
+      const r = rng(21); let city = rect(0, 0, W, H, { fill: 'url(#night)' });
+      for (let i = 0; i < 90; i++) city += circle(r() * W, r() * 700, r() * 2 + 0.6, { fill: '#fff', opacity: 0.6 });
+      const rows = 7, cols = 4;
+      for (let row = 0; row < rows; row++) for (let col = 0; col < cols; col++) {
+        const bx = 40 + col * 255, by = 640 + row * 175, bw = 230, bh = 160, rr = rng(row * 10 + col);
+        city += rect(bx, by, bw, bh, { fill: mix('#1d2238', '#2b2f45', rr()) });
+        for (let wy = 0; wy < 2; wy++) for (let wx = 0; wx < 3; wx++) {
+          const on = rr() < 0.86, fl = 0.75 + 0.25 * Math.sin(t * (5 + rr() * 6) + rr() * 9);
+          const x = bx + 18 + wx * 72, y = by + 22 + wy * 70;
+          city += rect(x, y, 54, 50, { fill: on ? mix('#ffd98a', '#9fd0ff', rr() * 0.7) : '#0e1222', opacity: on ? fl : 1 });
+          if (on) city += poly([[x + 6, y + 46], [x + 20, y + 26], [x + 30, y + 36], [x + 40, y + 22], [x + 50, y + 46]], { fill: '#6d8f5a', opacity: 0.8 });
+        }
+      }
+      const sc = lerp(5, 1, ease.outCubic(k));
+      return g({}, g({ transform: `translate(540 1020) scale(${sc}) translate(-540 -1020)` }, city), close);
+    },
+    field(t) {
+      const t0 = C.shotStart.field, t1 = C.td1, t2 = C.td2;
+      const Y = 30; // px per yard; world: y=0 top back line, top goal line at 10*Y, bottom goal at 110*Y
+      const camY = key(t, [[t0, 18 * Y], [t1, 4 * Y], [t1 + 0.35, 4 * Y], [t2 - 0.25, 86 * Y], [t2 + 1, 86 * Y]], 'inOutCubic');
+      let f = rect(0, 0, W, 120 * Y, { fill: '#3c8a3a' });
+      for (let yd = 10; yd <= 110; yd += 5) f += rect(0, yd * Y, W, 5 * Y, { fill: (yd / 5) % 2 ? '#418f3e' : '#3c8a3a' }) + line(0, yd * Y, W, yd * Y, { stroke: '#f2f7ee', strokeWidth: yd % 10 ? 3 : 7 });
+      for (let yd = 20; yd <= 100; yd += 10) { const n = yd <= 60 ? yd - 10 : 110 - yd; f += txt(110, yd * Y + 24, String(n), { fill: '#f2f7ee', fontSize: 64, opacity: 0.85 }) + txt(970, yd * Y + 24, String(n), { fill: '#f2f7ee', fontSize: 64, opacity: 0.85 }); }
+      f += rect(0, 0, W, 10 * Y, { fill: '#555b66' }) + txt(540, 6 * Y + 20, 'END ZONE', { fill: '#fff', fontSize: 110, letterSpacing: 14, opacity: 0.9 });
+      f += rect(0, 110 * Y, W, 10 * Y, { fill: '#1f6b45' }) + txt(540, 116 * Y + 20, 'END ZONE', { fill: '#fff', fontSize: 110, letterSpacing: 14, opacity: 0.9 });
+      const O = (x, y, hot) => g({ transform: T(x, y) }, circle(0, 0, 34, { fill: 'none', stroke: hot ? '#ffd400' : '#e6e9ef', strokeWidth: 11 }));
+      const X = (x, y) => g({ transform: T(x, y) }, path('M-28 -28L28 28M28 -28L-28 28', { stroke: '#0f3d26', strokeWidth: 12, strokeLinecap: 'round' }));
+      // play 1: QB at the 25 throws to a receiver who scores (top end zone)
+      const p1 = prog(t, t0 + 0.2, t1);
+      const rx = lerp(820, 760, p1), ry = lerp(23 * Y, 7 * Y, ease.inOutSine(p1));
+      let play = '';
+      if (t < t1 + 0.35) {
+        play += O(540, 26 * Y, false) + O(rx, ry, true) + X(lerp(700, 790, p1), lerp(18 * Y, 9 * Y, p1)) + X(380, 20 * Y) + X(560, 17 * Y);
+        const bk = prog(t, t0 + 0.6, t1 - 0.35);
+        if (bk > 0) { const bx = lerp(540, 790, bk), by = lerp(26 * Y, 10.5 * Y, bk) - Math.sin(Math.PI * bk) * 120;
+          play += path(`M540 ${26 * Y} Q665 ${18 * Y - 260} 790 ${10.5 * Y}`, { stroke: '#ffd400', strokeWidth: 9, fill: 'none', strokeDasharray: '26 18', opacity: 0.9 });
+          if (bk < 1) play += ellipse(bx, by, 16, 26, { fill: '#7a3e17', stroke: '#fff', strokeWidth: 3 }); }
+      }
+      // play 2: kickoff from the Raiders' 35 (top), Jets returner near his 10 fumbles, Raiders fall on it in the bottom end zone
+      if (t >= t1 + 0.35) {
+        const kk = prog(t, t1 + 0.35, t2 - 0.7), ky = lerp(45 * Y, 101 * Y, kk);
+        const fum = prog(t, t2 - 0.7, t2);
+        const bx = fum > 0 ? lerp(540, 600, fum) + Math.sin(fum * 18) * 30 * (1 - fum) : 540, by = fum > 0 ? lerp(101 * Y, 113 * Y, fum) : ky - Math.sin(Math.PI * kk) * 200;
+        play += path(`M540 ${45 * Y} Q500 ${73 * Y} 540 ${101 * Y}`, { stroke: '#ffd400', strokeWidth: 9, fill: 'none', strokeDasharray: '26 18', opacity: 0.7 });
+        play += X(lerp(560, 520, fum), 102 * Y - fum * 40) + O(lerp(380, 590, clamp(kk * 1.2 + fum)), lerp(88 * Y, 113 * Y, clamp(kk * 0.7 + fum * 0.6)), fum > 0.6);
+        play += O(lerp(700, 640, fum), lerp(92 * Y, 108 * Y, clamp(kk * 0.6 + fum)), false) + X(300, 104 * Y) + X(760, 99 * Y);
+        play += ellipse(bx, by, 16, 26, { fill: '#7a3e17', stroke: '#fff', strokeWidth: 3, transform: `rotate(${fum * 720} ${bx} ${by})` });
+        if (fum > 0 && fum < 1) play += txt(bx + 110, by - 40, 'FUMBLE!', { fill: '#ff3b30', fontSize: 58, stroke: '#fff', strokeWidth: 6, paintOrder: 'stroke' });
+      }
+      const world = g({ transform: T(0, 960 - camY) }, rect(0, -1200, W, 1200, { fill: '#2a2f3a' }), rect(0, 120 * Y, W, 1200, { fill: '#2a2f3a' }), f, play);
+      const sJ = 32, sR = t < t1 ? 29 : t < t2 ? 36 : 43;
+      const bump = Math.max(pulse(t, t1, 0.45), pulse(t, t2, 0.45));
+      const board = g({ transform: T(540, 170) }, rect(-420, -70, 840, 140, { rx: 30, fill: '#0d1626', opacity: 0.94 }),
+        rect(-420, -70, 210, 140, { rx: 30, fill: '#1f6b45' }), txt(-315, 24, 'NYJ', { fill: '#fff', fontSize: 60 }), txt(-130, 28, String(sJ), { fill: '#fff', fontSize: 80 }),
+        rect(30, -70, 210, 140, { fill: '#555b66' }), txt(135, 24, 'OAK', { fill: '#fff', fontSize: 60 }),
+        g({ transform: T(330, 6, 1 + 0.35 * bump) }, txt(0, 22, String(sR), { fill: '#ffd400', fontSize: 80 })));
+      const sw = prog(t, t1, t2), watch = t >= t1 ? g({ transform: T(540, 360, 1 + 0.15 * pulse(t, t2, 0.4)) },
+        rect(-170, -55, 340, 110, { rx: 55, fill: '#ff3b30' }), txt(0, 26, `${Math.round(9 * sw)} SEC`, { fill: '#fff', fontSize: 74 })) : '';
+      const td = (at) => { const k = prog(t, at, at + 0.9); if (k <= 0 || k >= 1) return '';
+        return g({ opacity: Math.sin(Math.PI * k), transform: T(540, 760, 0.7 + 0.5 * ease.outBack(clamp(k * 3))) },
+          txt(0, 0, 'TOUCHDOWN!', { fill: '#ffd400', fontSize: 132, stroke: '#111', strokeWidth: 14, paintOrder: 'stroke', strokeLinejoin: 'round' })); };
+      const [sx, sy] = shake(t, t1, 16, 0.5, 2), [sx2, sy2] = shake(t, t2, 22, 0.6, 4);
+      return g({ transform: T(sx + sx2, sy + sy2) }, world, rect(0, 0, W, H, { fill: '#fff', opacity: 0.35 * Math.max(pulse(t, t1, 0.25), pulse(t, t2, 0.25)) }), board, watch, td(t1), td(t2));
+    },
+    phones(t) {
+      const t0 = C.shotStart.phones, cr = C.crash, lit = prog(t, t0, cr);
+      const dead = t >= cr, r = rng(17);
+      let panel = rect(60, 170, 960, 1080, { rx: 26, fill: '#4a2c16', stroke: '#24140a', strokeWidth: 8 }) + rect(90, 200, 900, 1020, { rx: 14, fill: '#1e1510' });
+      for (let row = 0; row < 9; row++) for (let col = 0; col < 7; col++) {
+        const x = 165 + col * 125, y = 260 + row * 108, th = r(), on = !dead && th < lit * 1.15 && Math.sin(t * (7 + th * 9) + th * 20) > -0.3;
+        panel += circle(x, y, 22, { fill: on ? '#ff3b30' : '#3a1a14' }) + (on ? circle(x, y, 44, { fill: '#ff3b30', opacity: 0.18 }) : '');
+        panel += circle(x, y + 46, 11, { fill: '#0a0705', stroke: '#8c7a62', strokeWidth: 4 });
+      }
+      let cords = ''; const rc = rng(4);
+      for (let i = 0; i < 9; i++) { const x1 = 165 + Math.floor(rc() * 7) * 125, y1 = 306 + Math.floor(rc() * 9) * 108, x2 = 165 + Math.floor(rc() * 7) * 125, y2 = 306 + Math.floor(rc() * 9) * 108;
+        cords += path(`M${x1} ${y1} C${x1} ${y1 + 260} ${x2} ${y2 + 260} ${x2} ${y2}`, { stroke: ['#c23', '#e9c46a', '#2a9d8f'][i % 3], strokeWidth: 9, fill: 'none', opacity: 0.85 }); }
+      // ringing rotary phone in front
+      const ring = !dead ? Math.sin(t * 70) * 7 * (0.5 + 0.5 * Math.sign(Math.sin(t * 6))) : 0;
+      const phone = g({ transform: `translate(540 1560) rotate(${ring})` },
+        ellipse(0, 150, 300, 40, { fill: '#000', opacity: 0.4 }),
+        path('M-260 140 Q-240 -10 0 -20 Q240 -10 260 140 Z', { fill: '#141414' }),
+        circle(0, 50, 105, { fill: '#e8e2d3' }), circle(0, 50, 40, { fill: '#141414' }),
+        ...Array.from({ length: 10 }, (_, i) => { const a = (-60 + i * 28) * Math.PI / 180; return circle(Math.cos(a) * 75, 50 + Math.sin(a) * 75, 15, { fill: '#141414' }); }),
+        g({ transform: `translate(0 ${-70 - (dead ? 0 : Math.abs(ring) * 3)})` }, path('M-250 0 Q0 -60 250 0 L230 50 Q0 10 -230 50 Z', { fill: '#141414' }), ellipse(-230, 30, 50, 34, { fill: '#141414' }), ellipse(230, 30, 50, 34, { fill: '#141414' })));
+      const lines = !dead ? [0, 1, 2].map((i) => path(`M${-330 - i * 40} ${-60 + i * 50} q-30 -20 -60 0`, { stroke: '#ffd400', strokeWidth: 10, fill: 'none', strokeLinecap: 'round', opacity: 0.5 + 0.5 * Math.sin(t * 30 + i) })).join('') +
+        [0, 1, 2].map((i) => path(`M${330 + i * 40} ${-60 + i * 50} q30 -20 60 0`, { stroke: '#ffd400', strokeWidth: 10, fill: 'none', strokeLinecap: 'round', opacity: 0.5 + 0.5 * Math.cos(t * 30 + i) })).join('') : '';
+      // sparks + smoke at the crash
+      let fx = '';
+      if (t >= cr) { const k = t - cr, rs = rng(8);
+        for (let i = 0; i < 60; i++) { const a = rs() * Math.PI * 2, v = 500 + rs() * 1100, x = 540 + Math.cos(a) * v * k, y = 700 + Math.sin(a) * v * k + 900 * k * k, life = clamp(1 - k / (0.4 + rs() * 0.5));
+          if (life > 0) fx += line(x, y, x - Math.cos(a) * 30, y - Math.sin(a) * 30, { stroke: rs() < 0.5 ? '#ffe28a' : '#fff', strokeWidth: 6, strokeLinecap: 'round', opacity: life }); }
+        for (let i = 0; i < 7; i++) { const sk = clamp(k / 0.9 - i * 0.05); fx += circle(420 + i * 45 + Math.sin(i) * 60, 700 - sk * 420 - i * 20, 70 + sk * 90, { fill: '#5b5b5b', opacity: 0.45 * (1 - clamp((k - 0.5) / 0.6)) * (sk > 0 ? 1 : 0), filter: 'url(#blur18)' }); }
+        fx += rect(0, 0, W, H, { fill: '#fff', opacity: 0.8 * pulse(t, cr, 0.18) });
+      }
+      const [sx, sy] = shake(t, cr, 30, 0.7, 6);
+      return g({ transform: T(sx, sy) }, rect(0, 0, W, H, { fill: dead ? '#0d0a08' : '#1a120d' }), panel, cords, g({}, lines), phone,
+        txt(540, 125, 'NBC SWITCHBOARD', { fill: '#e9dcc4', fontSize: 58, letterSpacing: 6, opacity: 0.9 }), fx,
+        dead ? rect(0, 0, W, H, { fill: '#000', opacity: 0.35 * prog(t, cr + 0.2, cr + 0.6) }) : '');
+    },
+    final(t) {
+      const t0 = C.shotStart.final, z = C.zero, wh = C.whistle;
+      const secs = Math.max(0, Math.ceil(lerp(5, 0, prog(t, t0 + 0.6, z))));
+      const isFinal = t >= z;
+      const s = lerp(1.18, 1.0, ease.outCubic(prog(t, t0, t0 + 1.2)));
+      const scr = screenGame(t, `0:0${secs}`, isFinal);
+      const banner = g({ transform: T(540, 1430, 0.6 + 0.4 * ease.outBack(prog(t, z, z + 0.35))), opacity: prog(t, z, z + 0.15) },
+        rect(-330, -70, 660, 130, { rx: 26, fill: '#ffd400' }), txt(0, 22, 'PLAYED TO 0:00', { fill: '#111', fontSize: 70 }));
+      return g({ transform: `translate(540 860) scale(${s}) translate(-540 -860)` }, room(t, '#9fc4ff', 0.75 + 0.2 * pulse(t, wh, 0.4)),
+        g({ transform: T(110, 520) }, tvSet(t, crt(t, scr))), viewer(t, key(t, [[wh - 0.1, 0], [wh + 0.25, 1, 'outBack']])), banner);
+    },
+  };
+
+  // True.-style captions: 1-3 words, centre-low, white with a heavy black outline, numbers / key words yellow, quick pop
+  function captions(t) {
+    const c = TL.captions.find((x) => t >= x.start && t < x.end);
+    if (!c) return '';
+    const k = clamp((t - c.start) / 0.09), s = lerp(0.82, 1, ease.outBack(k));
+    const words = c.text.split(' ');
+    const spans = words.map((w) => `<tspan fill="${c.hot.includes(w) ? '#ffd400' : '#ffffff'}">${w.replace(/&/g, '&amp;')}</tspan>`).join(' ');
+    const fs = c.text.length > 13 ? 86 : 100;
+    return g({ transform: `translate(540 1290) scale(${s})` },
+      el('text', { x: 0, y: 0, fontFamily: 'Kanit', fontWeight: 600, fontSize: fs, textAnchor: 'middle', stroke: '#000', strokeWidth: 18, strokeLinejoin: 'round', paintOrder: 'stroke' }, spans));
+  }
+
+  function frame(t) {
+    FR = Math.floor(t * TL.fps);
+    const shot = TL.shots.find((s) => t >= s.start && t < s.end) || TL.shots[TL.shots.length - 1];
+    const pic = SHOTS[shot.id](t);
+    const flash = Math.max(...TL.shots.slice(1).map((s) => pulse(t, s.start - 0.04, 0.16)));
+    const fadeOut = prog(t, TL.duration - 0.5, TL.duration);
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${defs()}
+      ${pic}
+      ${rect(0, 0, W, H, { fill: 'url(#vig)' })}
+      ${rect(0, 0, W, H, { filter: 'url(#grain)', opacity: 0.06, style: 'mix-blend-mode:overlay' })}
+      ${rect(0, 0, W, H, { fill: '#fff', opacity: 0.22 * flash })}
+      ${captions(t)}
+      ${rect(0, 0, W, H, { fill: '#000', opacity: fadeOut * 0.9 })}
+    </svg>`;
+  }
+
+  window.FILM_READY = (async () => {
+    TL = await (await fetch('timeline.json')).json();
+    C = { ...TL.cues, shotStart: Object.fromEntries(TL.shots.map((s) => [s.id, s.start])) };
+    await Promise.all([500, 600].map((w) => document.fonts.load(`${w} 40px Kanit`, 'TOUCHDOWN 0123')));
+    await document.fonts.ready;
+    window.FILM = { duration: TL.duration, fps: TL.fps, width: W, height: H, seek(t) { stage.innerHTML = frame(t); },
+      events() { return TL.cues; } };
+    if (!navigator.webdriver) {
+      const q = new URLSearchParams(location.search);
+      if (q.has('t')) FILM.seek(+q.get('t'));
+      else { const t0 = performance.now(); const loop = () => { const t = ((performance.now() - t0) / 1000) % TL.duration; FILM.seek(t); document.getElementById('ui').textContent = t.toFixed(2); requestAnimationFrame(loop); }; loop(); }
+    }
+    return true;
+  })();
+})();
+</script>
+</body>
+</html>

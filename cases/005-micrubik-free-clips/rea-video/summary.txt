@@ -1,0 +1,53 @@
+ref.mp4 | 63.1s 1080x1920 30.0fps
+Verdict: Mixed production: live action 38% + 2D animation 22% + still image + pan/zoom 22% + film / TV footage 7% + screen recording / screenshot 6% + code / template render 4%; overlays: styled text, text labels, static graphics, static sticker, subtitles, title (composited in code / an editor); real material used: live footage (24.1s), UI screenshot (18.6s), clip from a film / series (4.7s), photo (4.4s), screen recording (1.9s); audio: voice + 21 sound effects; packaging: 8 subtitle lines, styled text ×2, text labels ×276, stickers / GIFs ×1, 10 sound effects land on text / sticker pops
+Confidence: 0.666
+VLM: claude reviewed 24/24 shots by eye; merged into the verdict
+Narrative: #1 grab attention → #2 proof he already → #3 day 0: new facel → #4 what the channel → #5 sample of the fa → #6 no views at firs → #7-8 turn → #9 decides to go al → #10 day 7 → #11 1M views on day  → #12 9M views per 48  → #13 woke at 5 am and → #14-17 deliver the conclusion → #18 set up the peak  → #19 ฿32,996 in one d → #20 after one month → #21 52.7M views, ฿19 → #22-24 call to action
+
+# 1    0.00-   2.53 live_action    0.65 (runner-up ai_video 0.14) | material:the user's real material | overlays:title | smooth_move | medium shot; moving camera; three-quarter key + fill (standard set-up)
+# 2    2.53-   4.00 live_action    0.47 (runner-up screen_capture 0.36) | material:the user's real material | overlays:subtitle | smooth_move  ← low confidence, review it | medium close-up; moving camera; night / low-light ambient, no dedicated fill
+# 3    4.00-   6.03 still_motion   0.84 (runner-up ai_video 0.03) | material:the user's real material | overlays:subtitle | planar_zoom_pan
+# 4    6.03-   7.43 film_footage   0.70 (runner-up live_action 0.08) | material:film / TV source (rights belong to the studio) | overlays:static_graphic,subtitle | smooth_move  ← open question ①
+# 5    7.43-   9.23 film_footage   0.70 (runner-up live_action 0.09) | material:film / TV source (rights belong to the studio) | overlays:static_graphic,subtitle | static_with_subject_motion  ← open question ①
+# 6    9.23-  12.63 live_action    0.59 (runner-up screen_capture 0.16) | material:the user's real material | overlays:subtitle,title | static  ← low confidence, review it | close-up; fixed camera; night / low-light ambient, no dedicated fill
+# 7   12.63-  15.43 still_motion   0.81 (runner-up screen_capture 0.10) | material:the user's real material | overlays:subtitle,title | planar_zoom_pan
+# 8   15.43-  18.07 code_render    0.52 (runner-up screen_capture 0.37) | material:mixed (includes real material) | overlays:- | smooth_move  ← low confidence, review it | 3 motion events, element crops shots/shot_008_elements.jpg
+# 9   18.07-  20.93 live_action    0.67 (runner-up ai_video 0.16) | material:the user's real material | overlays:- | smooth_move | close-up; moving camera; three-quarter key + fill (standard set-up)
+#10   20.93-  22.07 live_action    0.58 (runner-up screen_capture 0.15) | material:the user's real material | overlays:subtitle | smooth_move  ← low confidence, review it | medium close-up; moving camera; soft frontal light (flat light)
+#11   22.07-  23.93 screen_capture 0.32 (runner-up cg_3d 0.30) | material:the user's real material | overlays:- | smooth_move  ← low confidence, review it  ← disputed: Tools say screen recording / screenshot, the image review says live action; on the AI / live-action axis the fusion follows the tools (eval-calibrated): check the frames to see whether the review's evidence is really visible | 2 motion events, element crops shots/shot_011_elements.jpg
+#12   23.93-  26.13 screen_capture 0.49 (runner-up code_render 0.24) | material:the user's real material | overlays:- | smooth_move  ← low confidence, review it | 2 motion events, element crops shots/shot_012_elements.jpg
+#13   26.13-  29.33 live_action    0.64 (runner-up ai_video 0.17) | material:the user's real material | overlays:label | smooth_move | close-up; moving camera; three-quarter key + fill (standard set-up)
+#14   29.33-  32.63 still_motion   0.82 (runner-up screen_capture 0.09) | material:the user's real material | overlays:label,subtitle,title | planar_zoom_pan
+#15   32.63-  34.83 live_action    0.73 (runner-up film_footage 0.29) | material:the user's real material | overlays:static_graphic,subtitle | static_with_subject_motion | close-up; fixed camera; backlit / background brighter than subject
+#16   34.83-  36.33 film_footage   0.70 (runner-up live_action 0.17) | material:film / TV source (rights belong to the studio) | overlays:title | smooth_move  ← open question ①
+#17   36.33-  38.70 still_motion   0.84 (runner-up ai_video 0.03) | material:the user's real material | overlays:huazi,static_graphic,subtitle | planar_zoom_pan
+#18   38.70-  41.03 live_action    0.72 (runner-up ai_video 0.12) | material:the user's real material | overlays:subtitle | handheld_like | close-up; handheld; low key (subject lit on its own, background held black)
+#19   41.03-  44.10 live_action    0.52 (runner-up screen_capture 0.19) | material:the user's real material | overlays:subtitle,title | static_with_subject_motion  ← low confidence, review it | close-up; fixed camera; single side key, very little fill (high contrast)
+#20   44.10-  45.97 live_action    0.43 (runner-up screen_capture 0.35) | material:the user's real material | overlays:subtitle | handheld_like  ← low confidence, review it | medium shot; handheld; three-quarter key + fill (standard set-up)
+#21   45.97-  49.20 still_motion   0.81 (runner-up screen_capture 0.11) | material:the user's real material | overlays:static_sticker,subtitle | planar_zoom_pan
+#22   49.20-  51.17 anim_2d        0.70 (runner-up code_render 0.13) | material:to confirm | overlays:static_sticker | smooth_move  ← open question ②
+#23   51.17-  58.17 anim_2d        0.70 (runner-up code_render 0.14) | material:to confirm | overlays:label,subtitle | smooth_move  ← open question ②
+#24   58.17-  63.10 anim_2d        0.70 (runner-up code_render 0.13) | material:to confirm | overlays:huazi,subtitle | smooth_move  ← open question ②
+open question ①: film / TV footage rests on a single image reader (the tools cannot measure this class): film / TV footage is easily confused with AI dramas and self-shot footage, take another look
+open question ②: 2D animation rests on a single image reader (the tools cannot measure this class): 2D animation is easily confused with code-driven motion graphics and AI video, take another look
+
+Framing: shot size close-up 71%, medium shot 18%, medium close-up 11%; subject is a face (shot size from face height)
+Camera: moving camera (gimbal / handheld pan) 46%, fixed camera (tripod / mount / on the desk) 36%, handheld 18%; typical move push-in
+Lighting: three-quarter key + fill (standard set-up). Key light frame left, three-quarter front, at subject height; lighting ratio about 2.4:1 (1.3 stops); soft light (wide lit-to-shadow ramp); colour temperature neutral (about 5000K); subject and background differ in colour temperature: mixed sources (e.g. warm lamp + cool window light / screen); background clearly blurred (shallow depth of field / portrait mode)
+Grade: dark and desaturated (cinematic); low saturation, normal contrast, normal blacks, overall cool
+Editing: 21.9 cuts per minute, 2.41s average live-action shot; 7 camera set-up(s) / location(s); 0 jump cut(s) and 0 punch-in(s) within the same set-up; inserts (screenshots / screen recordings / cards / stock) take 62%; 50% of cuts land in pauses of the speech
+Format: talking head (face as subject 71%, objects / hands as subject 29%, handheld 64%); image readers: 9:16 Reel, 63 s: 49 s success story (day 0 -> 1 -> 6 -> 7 -> 10 -> 16 -> 25 -> 30) + 14 s 2D cartoon course ad
+
+Voice: True (0.664) | Music: False   | SFX: 24 | beat-synced: False
+Sound sources: Video type: voice-over / talking head + music → voice: TTS voice-over (leaning, to confirm); SFX: added in post from an SFX library / editor (leaning, to confirm)
+Stems: stems/original.wav (original) stems/vocals.wav (voice) stems/music.wav (music)
+
+Packaging: 8 subtitle lines (bottom/middle/top, up to 1 rows): white text, black outline, line height 4.9%; entrance: hard in×6, fade in×1, scale pop×1
+Packaging: styled text ×2 (large size, tilted, multi-colour / gradient, thick outline): "28 days", "BC"
+Packaging: text label ×276 (3 of them follow an object): "Tn1 lu", "Wedow", "4", "Profies", "Tab", "Help" …
+Packaging: counter ×3: "18.8%", "81.24", "984"
+Packaging: Stickers / GIFs: static sticker / image ×1
+Packaging: SFX hits on: text label in ×10, cut ×1
+Packaging: Placed by spoken line ×1 (with new wording they follow the line, not the old second): styled text "BC" → 1.1s into "M"
+Packaging: 1 persistent layers (unchanged across cuts: lay each on once for its span, not per shot): static sticker / image 46.1–51.1s
+Packaging files: packaging/subtitles.srt packaging/overlays.ass packaging/timeline.json

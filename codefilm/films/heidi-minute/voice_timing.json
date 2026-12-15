@@ -1,0 +1,505 @@
+{
+ "sr": 22050,
+ "duration": 28.689,
+ "lines": [
+  {
+   "id": "hook",
+   "shot": "tv",
+   "text": "What would you do if your TV cut away with one minute left in the game?",
+   "start": 0.35,
+   "end": 3.531,
+   "words": [
+    {
+     "w": "What",
+     "start": 0.35,
+     "end": 0.56
+    },
+    {
+     "w": "would",
+     "start": 0.56,
+     "end": 0.804
+    },
+    {
+     "w": "you",
+     "start": 0.804,
+     "end": 0.979
+    },
+    {
+     "w": "do",
+     "start": 0.979,
+     "end": 1.119
+    },
+    {
+     "w": "if",
+     "start": 1.119,
+     "end": 1.259
+    },
+    {
+     "w": "your",
+     "start": 1.259,
+     "end": 1.469
+    },
+    {
+     "w": "TV",
+     "start": 1.469,
+     "end": 1.608
+    },
+    {
+     "w": "cut",
+     "start": 1.608,
+     "end": 1.783
+    },
+    {
+     "w": "away",
+     "start": 1.783,
+     "end": 1.993
+    },
+    {
+     "w": "with",
+     "start": 1.993,
+     "end": 2.203
+    },
+    {
+     "w": "one",
+     "start": 2.203,
+     "end": 2.378
+    },
+    {
+     "w": "minute",
+     "start": 2.378,
+     "end": 2.657
+    },
+    {
+     "w": "left",
+     "start": 2.657,
+     "end": 2.867
+    },
+    {
+     "w": "in",
+     "start": 2.867,
+     "end": 3.007
+    },
+    {
+     "w": "the",
+     "start": 3.007,
+     "end": 3.182
+    },
+    {
+     "w": "game?",
+     "start": 3.182,
+     "end": 3.531
+    }
+   ]
+  },
+  {
+   "id": "setup",
+   "shot": "score",
+   "text": "November 1968. The Jets lead the Raiders 32 to 29, with just 65 seconds to go.",
+   "say": "November, nineteen sixty-eight. The Jets lead the Raiders 32 to 29, with just 65 seconds to go.",
+   "start": 3.851,
+   "end": 9.795,
+   "words": [
+    {
+     "w": "November",
+     "start": 3.851,
+     "end": 4.423
+    },
+    {
+     "w": "1968.",
+     "start": 4.423,
+     "end": 4.994
+    },
+    {
+     "w": "The",
+     "start": 4.994,
+     "end": 5.28
+    },
+    {
+     "w": "Jets",
+     "start": 5.28,
+     "end": 5.623
+    },
+    {
+     "w": "lead",
+     "start": 5.623,
+     "end": 5.966
+    },
+    {
+     "w": "the",
+     "start": 5.966,
+     "end": 6.252
+    },
+    {
+     "w": "Raiders",
+     "start": 6.252,
+     "end": 6.766
+    },
+    {
+     "w": "32",
+     "start": 6.766,
+     "end": 6.995
+    },
+    {
+     "w": "to",
+     "start": 6.995,
+     "end": 7.223
+    },
+    {
+     "w": "29,",
+     "start": 7.223,
+     "end": 7.681
+    },
+    {
+     "w": "with",
+     "start": 7.681,
+     "end": 8.024
+    },
+    {
+     "w": "just",
+     "start": 8.024,
+     "end": 8.367
+    },
+    {
+     "w": "65",
+     "start": 8.367,
+     "end": 8.595
+    },
+    {
+     "w": "seconds",
+     "start": 8.595,
+     "end": 9.11
+    },
+    {
+     "w": "to",
+     "start": 9.11,
+     "end": 9.338
+    },
+    {
+     "w": "go.",
+     "start": 9.338,
+     "end": 9.795
+    }
+   ]
+  },
+  {
+   "id": "cut",
+   "shot": "movie",
+   "text": "And then, NBC switches to a kids' movie. Heidi.",
+   "start": 10.115,
+   "end": 12.913,
+   "words": [
+    {
+     "w": "And",
+     "start": 10.115,
+     "end": 10.331
+    },
+    {
+     "w": "then,",
+     "start": 10.331,
+     "end": 10.761
+    },
+    {
+     "w": "NBC",
+     "start": 10.761,
+     "end": 10.976
+    },
+    {
+     "w": "switches",
+     "start": 10.976,
+     "end": 11.407
+    },
+    {
+     "w": "to",
+     "start": 11.407,
+     "end": 11.579
+    },
+    {
+     "w": "a",
+     "start": 11.579,
+     "end": 11.708
+    },
+    {
+     "w": "kids'",
+     "start": 11.708,
+     "end": 11.966
+    },
+    {
+     "w": "movie.",
+     "start": 11.966,
+     "end": 12.44
+    },
+    {
+     "w": "Heidi.",
+     "start": 12.44,
+     "end": 12.913
+    }
+   ]
+  },
+  {
+   "id": "missed",
+   "shot": "movie",
+   "text": "Millions of fans never saw what happened next.",
+   "start": 13.233,
+   "end": 15.66,
+   "words": [
+    {
+     "w": "Millions",
+     "start": 13.233,
+     "end": 13.652
+    },
+    {
+     "w": "of",
+     "start": 13.652,
+     "end": 13.819
+    },
+    {
+     "w": "fans",
+     "start": 13.819,
+     "end": 14.07
+    },
+    {
+     "w": "never",
+     "start": 14.07,
+     "end": 14.363
+    },
+    {
+     "w": "saw",
+     "start": 14.363,
+     "end": 14.572
+    },
+    {
+     "w": "what",
+     "start": 14.572,
+     "end": 14.823
+    },
+    {
+     "w": "happened",
+     "start": 14.823,
+     "end": 15.242
+    },
+    {
+     "w": "next.",
+     "start": 15.242,
+     "end": 15.66
+    }
+   ]
+  },
+  {
+   "id": "td",
+   "shot": "field",
+   "text": "The Raiders scored two touchdowns in nine seconds, and won 43 to 32.",
+   "start": 15.98,
+   "end": 20.113,
+   "words": [
+    {
+     "w": "The",
+     "start": 15.98,
+     "end": 16.215
+    },
+    {
+     "w": "Raiders",
+     "start": 16.215,
+     "end": 16.637
+    },
+    {
+     "w": "scored",
+     "start": 16.637,
+     "end": 17.013
+    },
+    {
+     "w": "two",
+     "start": 17.013,
+     "end": 17.248
+    },
+    {
+     "w": "touchdowns",
+     "start": 17.248,
+     "end": 17.812
+    },
+    {
+     "w": "in",
+     "start": 17.812,
+     "end": 18.0
+    },
+    {
+     "w": "nine",
+     "start": 18.0,
+     "end": 18.281
+    },
+    {
+     "w": "seconds,",
+     "start": 18.281,
+     "end": 18.892
+    },
+    {
+     "w": "and",
+     "start": 18.892,
+     "end": 19.127
+    },
+    {
+     "w": "won",
+     "start": 19.127,
+     "end": 19.362
+    },
+    {
+     "w": "43",
+     "start": 19.362,
+     "end": 19.549
+    },
+    {
+     "w": "to",
+     "start": 19.549,
+     "end": 19.737
+    },
+    {
+     "w": "32.",
+     "start": 19.737,
+     "end": 20.113
+    }
+   ]
+  },
+  {
+   "id": "calls",
+   "shot": "phones",
+   "text": "So many angry fans called NBC, the switchboard crashed.",
+   "start": 20.433,
+   "end": 23.881,
+   "words": [
+    {
+     "w": "So",
+     "start": 20.433,
+     "end": 20.627
+    },
+    {
+     "w": "many",
+     "start": 20.627,
+     "end": 20.919
+    },
+    {
+     "w": "angry",
+     "start": 20.919,
+     "end": 21.259
+    },
+    {
+     "w": "fans",
+     "start": 21.259,
+     "end": 21.55
+    },
+    {
+     "w": "called",
+     "start": 21.55,
+     "end": 21.939
+    },
+    {
+     "w": "NBC,",
+     "start": 21.939,
+     "end": 22.376
+    },
+    {
+     "w": "the",
+     "start": 22.376,
+     "end": 22.619
+    },
+    {
+     "w": "switchboard",
+     "start": 22.619,
+     "end": 23.25
+    },
+    {
+     "w": "crashed.",
+     "start": 23.25,
+     "end": 23.881
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "shot": "final",
+   "text": "And that is why, to this day, NFL games are shown until the very last second.",
+   "start": 24.201,
+   "end": 28.369,
+   "words": [
+    {
+     "w": "And",
+     "start": 24.201,
+     "end": 24.404
+    },
+    {
+     "w": "that",
+     "start": 24.404,
+     "end": 24.646
+    },
+    {
+     "w": "is",
+     "start": 24.646,
+     "end": 24.808
+    },
+    {
+     "w": "why,",
+     "start": 24.808,
+     "end": 25.172
+    },
+    {
+     "w": "to",
+     "start": 25.172,
+     "end": 25.334
+    },
+    {
+     "w": "this",
+     "start": 25.334,
+     "end": 25.577
+    },
+    {
+     "w": "day,",
+     "start": 25.577,
+     "end": 25.941
+    },
+    {
+     "w": "NFL",
+     "start": 25.941,
+     "end": 26.144
+    },
+    {
+     "w": "games",
+     "start": 26.144,
+     "end": 26.427
+    },
+    {
+     "w": "are",
+     "start": 26.427,
+     "end": 26.629
+    },
+    {
+     "w": "shown",
+     "start": 26.629,
+     "end": 26.912
+    },
+    {
+     "w": "until",
+     "start": 26.912,
+     "end": 27.196
+    },
+    {
+     "w": "the",
+     "start": 27.196,
+     "end": 27.398
+    },
+    {
+     "w": "very",
+     "start": 27.398,
+     "end": 27.641
+    },
+    {
+     "w": "last",
+     "start": 27.641,
+     "end": 27.884
+    },
+    {
+     "w": "second.",
+     "start": 27.884,
+     "end": 28.369
+    }
+   ]
+  }
+ ]
+}

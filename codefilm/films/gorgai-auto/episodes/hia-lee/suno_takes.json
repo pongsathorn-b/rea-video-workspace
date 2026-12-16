@@ -115,6 +115,168 @@
       "checked_at": "2026-12-16T11:41:55+00:00"
     },
     {
+      "id": "b754e605-de49-4849-b657-c005c702d176",
+      "created_at": "2026-12-16T11:47:12Z",
+      "source": "composio",
+      "account": "suno_mcp_teem-gad",
+      "song_url": "https://suno.com/song/b754e605-de49-4849-b657-c005c702d176",
+      "status": "complete",
+      "duration": 86.8,
+      "model": "v6-mini",
+      "lyrics_chars": 888,
+      "alignment": {
+        "status": "complete",
+        "words": 286,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.054
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 146,
+        "key": "Ab major",
+        "uk_garage": 0.0,
+        "singing": 0.89
+      },
+      "listen": {
+        "thai_clarity_score": 8,
+        "trap_words_distinct": false,
+        "energy_groove_score": 8,
+        "hook_start_sec": 0.0,
+        "issues": [
+          "The full hook was reported as 9 syllables rather than the specified 8.",
+          "Around 0:05–0:10, ‘เฮียหลี’ is fragmented into repeated stutter/ad-libs instead of the full hook."
+        ]
+      },
+      "intro_sec": 0.054,
+      "composite_score": 4.0,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-16T11:48:17+00:00"
+    },
+    {
+      "id": "ceb0dbd7-2277-479c-88b0-35667fc3a19e",
+      "created_at": "2026-12-16T11:45:56Z",
+      "source": "composio",
+      "account": "suno_mcp_teem-gad",
+      "song_url": "https://suno.com/song/ceb0dbd7-2277-479c-88b0-35667fc3a19e",
+      "status": "complete",
+      "duration": 172.4,
+      "model": "v6-mini",
+      "lyrics_chars": 888,
+      "alignment": {
+        "status": "complete",
+        "words": 346,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 1.073
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 148.1,
+        "key": "G minor",
+        "uk_garage": 0.0,
+        "singing": 0.94
+      },
+      "listen": {
+        "thai_clarity_score": 7,
+        "trap_words_distinct": false,
+        "energy_groove_score": 8,
+        "hook_start_sec": 0.0,
+        "issues": [
+          "Occasional swallowed ไป around 1:05",
+          "Contrast between เฮียหลี and หลีเฮีย blurs in later repetitions",
+          "Deliberate pause/call-and-response break around 1:18"
+        ]
+      },
+      "intro_sec": 1.073,
+      "composite_score": 3.35,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-16T11:47:04+00:00"
+    },
+    {
+      "id": "9fba5219-a908-4595-b044-aacd0f933b50",
+      "created_at": "2026-12-16T11:45:56Z",
+      "source": "composio",
+      "account": "suno_mcp_teem-gad",
+      "song_url": "https://suno.com/song/9fba5219-a908-4595-b044-aacd0f933b50",
+      "status": "complete",
+      "duration": 162.4,
+      "model": "v6-mini",
+      "lyrics_chars": 888,
+      "alignment": {
+        "status": "complete",
+        "words": 379,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.919
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 149.6,
+        "key": "G minor",
+        "uk_garage": 0.0,
+        "singing": 0.94
+      },
+      "listen": {
+        "thai_clarity_score": 6,
+        "trap_words_distinct": false,
+        "energy_groove_score": 8,
+        "hook_start_sec": 0.92,
+        "issues": [
+          "Fast hook repetitions blur syllable boundaries, so all eight syllables cannot be verified in every repetition",
+          "Some consonants are obscured by vocal effects and rapid delivery"
+        ]
+      },
+      "intro_sec": 0.919,
+      "composite_score": 2.7,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-16T11:47:04+00:00"
+    },
+    {
+      "id": "b3972e6b-71e4-4060-9ca4-732dbaed5b4e",
+      "created_at": "2026-12-16T11:47:12Z",
+      "source": "composio",
+      "account": "suno_mcp_teem-gad",
+      "song_url": "https://suno.com/song/b3972e6b-71e4-4060-9ca4-732dbaed5b4e",
+      "status": "complete",
+      "duration": 84.8,
+      "model": "v6-mini",
+      "lyrics_chars": 888,
+      "alignment": {
+        "status": "complete",
+        "words": 298,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.195
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 146.1,
+        "key": "F major",
+        "uk_garage": 0.0,
+        "singing": 0.9
+      },
+      "listen": {
+        "thai_clarity_score": 6,
+        "trap_words_distinct": false,
+        "energy_groove_score": 8,
+        "hook_start_sec": 0.2,
+        "issues": [
+          "Wrong/reordered ‘หลีเฮีย’ heard as ‘เลียหลี’ in the hook",
+          "‘อาหลีเฮีย’ is often expanded as ‘อาอาหลีเฮีย’, changing the requested syllable sequence",
+          "Rapid delivery blurs syllable boundaries"
+        ]
+      },
+      "intro_sec": 0.195,
+      "composite_score": 2.7,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-16T11:48:17+00:00"
+    },
+    {
       "id": "17bbb5b9-a3a6-4ea9-8552-c17a955f81bd",
       "created_at": "2026-12-16T11:39:57Z",
       "source": "composio",

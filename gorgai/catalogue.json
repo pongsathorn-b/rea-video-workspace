@@ -2870,6 +2870,129 @@
     "Lii",
     "Hia"
    ]
+  },
+  {
+   "slug": "namamugi",
+   "lang": "ja",
+   "line_th": "なまむぎなまごめなまたまご",
+   "line_kanji": "生麦生米生卵",
+   "line_rom": "Nama mugi, nama gome, nama tamago",
+   "line_en": "Raw wheat, raw rice, raw egg!",
+   "emoji": "🌾🍚🥚",
+   "syllables": [
+    "な",
+    "ま",
+    "む",
+    "ぎ",
+    "な",
+    "ま",
+    "ご",
+    "め",
+    "な",
+    "ま",
+    "た",
+    "ま",
+    "ご"
+   ],
+   "rom_syllables": [
+    "na",
+    "ma",
+    "mu",
+    "gi",
+    "na",
+    "ma",
+    "go",
+    "me",
+    "na",
+    "ma",
+    "ta",
+    "ma",
+    "go"
+   ],
+   "words": [
+    {
+     "rom": "Nama",
+     "th": "なま",
+     "en": "Raw",
+     "syl": [
+      0,
+      1
+     ],
+     "sep": " "
+    },
+    {
+     "rom": "mugi",
+     "th": "むぎ",
+     "en": "Wheat",
+     "syl": [
+      2,
+      3
+     ],
+     "sep": ", "
+    },
+    {
+     "rom": "nama",
+     "th": "なま",
+     "en": "Raw",
+     "syl": [
+      4,
+      5
+     ],
+     "sep": " "
+    },
+    {
+     "rom": "gome",
+     "th": "ごめ",
+     "en": "Rice",
+     "syl": [
+      6,
+      7
+     ],
+     "sep": ", "
+    },
+    {
+     "rom": "nama",
+     "th": "なま",
+     "en": "Raw",
+     "syl": [
+      8,
+      9
+     ],
+     "sep": " "
+    },
+    {
+     "rom": "tamago",
+     "th": "たまご",
+     "en": "Egg",
+     "syl": [
+      10,
+      11,
+      12
+     ],
+     "sep": "!"
+    }
+   ],
+   "trap": {
+    "q": "Wheat? Rice? Egg?!",
+    "rom": "mugi · gome · tamago",
+    "th": "むぎ · ごめ · たまご",
+    "explain": "むぎ = wheat, ごめ (こめ) = rice, たまご = egg. Three なま (raw) in a row and the third one always slips.",
+    "comment": "Say it 3x fast: did your raw rice (なまごめ) turn into raw garbage (なまごみ)? 🍚🗑️"
+   },
+   "fail_line": {
+    "rom": "Nama mugi, nama gomi, nama tama... go?!",
+    "th": "なまむぎ なまごみ なまたま… ご?!"
+   },
+   "verse": [
+    "Midnight sushi bar and the chef is going fast",
+    "Raw egg on the rice, can your tongue last?"
+   ],
+   "theme": "namamugi",
+   "scene": {
+    "sign": "生麦生米生卵",
+    "accent": "#ff3b3b"
+   },
+   "source": "生麦生米生卵: the most famous Japanese tongue twister (hayakuchi-kotoba.com, myhome-style.com 早口言葉70選)"
   }
  ]
 }

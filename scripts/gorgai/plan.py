@@ -27,7 +27,7 @@ def build_lyrics(ep):
             unique_gloss.append(f'{w["en"]}? {w["th"]}')
     trap_parts = [p.strip() for p in ep["trap"]["th"].replace("≠", " ").replace("·", " ").split() if p.strip()][:2]
     trap_line = f"{'... '.join(trap_parts)}... Easy?" if len(trap_parts) >= 2 else f'{ep["trap"]["th"]}... Easy?'
-    verse = "\n".join(ep["verse"])
+    verse = "\n".join(ep["verse"][:2])  # short: 4 rap lines left ~30 s with no hook (samlee, user 2026-12-15)
     fail_th = ep["fail_line"]["th"]
     chant_block = f"{line}\n{line2}\n{line}\n{line2}" if line2 else f"{line}\n{line}\n{line}"
     return f"""[Intro: vocals start immediately, hook, no instrumental]
@@ -46,9 +46,10 @@ Can you say it three times fast?
 Say it three times fast. Go!
 {chant_block}
 
-[Drop]
+[Drop, full beat, everyone chants the hook]
 (Gor Gai on the decks!)
-[Verse, UK garage rap]
+{full_hook}
+[Verse, UK garage rap, short]
 {verse}
 
 [Spoken, confused, stumbling]

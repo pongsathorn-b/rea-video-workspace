@@ -175,7 +175,7 @@ def dsp_analyse(song_path, bpm_hint=135.0):
 
 def _norm(s):
     """Everything the aligner and the lyrics can be compared on: Thai letters, ascii letters, digits."""
-    return re.sub(r"[^0-9a-z฀-๿가-힣]", "", str(s or "").lower())
+    return re.sub(r"[^0-9a-z฀-๿가-힣ぁ-ゟ゠-ヿ一-龯]", "", str(s or "").lower())
 
 
 def _sections(lyrics):

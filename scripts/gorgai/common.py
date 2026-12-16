@@ -29,6 +29,11 @@ LANGS = {
                           ("Thai phin lute riff, ranat xylophone fills", "gayageum riff, janggu drum fills")],
            "drop_tags": ["#learnthai", "#thailanguage", "#thaitonguetwister", "#ภาษาไทย"],
            "add_tags": ["#learnkorean", "#koreanlanguage", "#koreantonguetwister", "#한국어", "#잰말놀이"]},
+    "ja": {"name": "Japanese", "easy": "Japanese is easy, innit?", "no": "ちがう",
+           "style_swap": [("Thai-English bilingual", "Japanese-English bilingual, Japanese lines sung in clear native Japanese pronunciation"),
+                          ("Thai phin lute riff, ranat xylophone fills", "shamisen riff, taiko drum fills, koto plucks")],
+           "drop_tags": ["#learnthai", "#thailanguage", "#thaitonguetwister", "#ภาษาไทย"],
+           "add_tags": ["#learnjapanese", "#japaneselanguage", "#japanesetonguetwister", "#早口言葉", "#日本語", "#ภาษาญี่ปุ่น"]},
 }
 
 

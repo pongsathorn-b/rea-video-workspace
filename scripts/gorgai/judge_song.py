@@ -28,7 +28,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from auto_script import dsp_analyse
 from common import EPISODES_DIR, config, find_cat, load_json, now_utc, save_json
 
-NOT_THAI = re.compile(r"[^฀-๿가-힣]")  # Thai or Hangul (lang "ko" episodes)
+NOT_THAI = re.compile(r"[^฀-๿가-힣ぁ-ゟ゠-ヿ一-龯]")  # Thai, Hangul (lang "ko"), kana/kanji (lang "ja")
 MIN_DURATION = 20.0
 MAX_SILENCE = 3.0
 

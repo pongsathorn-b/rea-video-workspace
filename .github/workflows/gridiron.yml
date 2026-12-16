@@ -2,6 +2,8 @@
 #
 #   daily 19:47 UTC (02:47 Bangkok)   read stats (Mondays: Gemini's weekly review) -> publish the next queued episode (if none was uploaded in the last 20 h)
 #                                     -> queue empty? Gemini makes one (gemini_episode.py) and it is published
+#   daily 08:23 UTC (15:23 Bangkok)   stats only, right after YouTube's daily quota resets (midnight Pacific): by the evening runs
+#                                     the shared quota is often used up, and Analytics (avg % viewed, retention) never arrived
 #   Actions tab -> gridiron -> Run workflow   the same by hand (make=1 forces a Gemini episode into the queue, publish=0 skips upload,
 #                                             review=1 runs the weekly review now)
 #
@@ -14,6 +16,7 @@ name: gridiron
 on:
   schedule:
     - cron: "47 19 * * *"
+    - cron: "23 8 * * *"
   workflow_dispatch:
     inputs:
       make:
@@ -44,7 +47,31 @@ env:
   WORKERS: "4"
 
 jobs:
+  stats:
+    if: github.event.schedule == '23 8 * * *'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CHANNEL_BRANCH }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Stats (views, Analytics, retention) and insights
+        run: |
+          python3 scripts/gridiron/stats.py || echo "::warning::stats.py failed"
+          python3 scripts/gridiron/analyze.py > /dev/null
+      - name: Commit
+        run: |
+          git config user.name "gridiron-bot"; git config user.email "gridiron-bot@users.noreply.github.com"
+          git add -A gridiron; git diff --cached --quiet && exit 0
+          git commit -q -m "gridiron: stats $(date -u +%F)"
+          for i in 1 2 3 4; do git pull -q --rebase origin "$CHANNEL_BRANCH" && git push -q origin "HEAD:$CHANNEL_BRANCH" && exit 0; sleep $((i * 10)); done
+          exit 1
+
   daily:
+    if: github.event.schedule != '23 8 * * *'
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     steps:

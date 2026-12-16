@@ -1,0 +1,295 @@
+{
+ "title": "Why did the NFL fine a player for drinking juice?",
+ "mood": "funny",
+ "length_scale": 0.86,
+ "people": [
+  "Kyle Juszczyk",
+  "Jake Ferguson"
+ ],
+ "teams": [
+  "49ers",
+  "Cowboys"
+ ],
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Why did the NFL fine a player for drinking juice?",
+   "scene": {
+    "type": "object",
+    "icon": "juicebox",
+    "color": "#f2a33a",
+    "label": "FINED?",
+    "sub": "a juice box"
+   },
+   "fx": [
+    {
+     "type": "stamp",
+     "word": "fine",
+     "text": "FINED",
+     "y": 560,
+     "dur": 1.6
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whistle",
+     "word": "fine"
+    }
+   ],
+   "hot": [
+    "fine",
+    "juice?"
+   ]
+  },
+  {
+   "id": "who",
+   "text": "2026: 49ers fullback Kyle Juszczyk makes a catch...",
+   "say": "Twenty twenty-six: forty-niners fullback Kyle Juszczyk makes a catch...",
+   "scene": {
+    "type": "photo",
+    "asset": "juszcatch",
+    "zoom": [
+     1.0,
+     1.15
+    ],
+    "focus": 0.6,
+    "focus_y": 0.35,
+    "full": true,
+    "label": "KYLE JUSZCZYK (2020)",
+    "shows": "Kyle Juszczyk, 49ers #44, catching a pass vs Washington, Dec 13 2020",
+    "fallback": {
+     "type": "object",
+     "icon": "jersey",
+     "color": "#aa0000",
+     "number": "44",
+     "label": "KYLE JUSZCZYK"
+    }
+   },
+   "sfx": [
+    {
+     "type": "crowd",
+     "word": "catch..."
+    }
+   ],
+   "hot": [
+    "Juszczyk"
+   ]
+  },
+  {
+   "id": "chug",
+   "text": "...and pretends to chug a drink.",
+   "scene": {
+    "type": "object",
+    "icon": "juicebox",
+    "color": "#f2a33a",
+    "label": "THE CELEBRATION"
+   },
+   "fx": [
+    {
+     "type": "flash",
+     "word": "chug"
+    }
+   ],
+   "hot": [
+    "chug"
+   ]
+  },
+  {
+   "id": "nick",
+   "text": "His nickname is literally Juice. Fans yell it when he catches the ball.",
+   "scenes": [
+    {
+     "type": "photo",
+     "asset": "juszsmile",
+     "zoom": [
+      1.05,
+      1.2
+     ],
+     "focus": 0.45,
+     "focus_y": 0.35,
+     "full": true,
+     "label": "NICKNAME: JUICE",
+     "shows": "Kyle Juszczyk smiling at Super Bowl LIV opening night, Feb 2020",
+     "fallback": {
+      "type": "object",
+      "icon": "juicebox",
+      "label": "NICKNAME: JUICE"
+     }
+    },
+    {
+     "type": "object",
+     "icon": "mic",
+     "label": "\"JUICE!\"",
+     "sub": "the whole stadium",
+     "from": "Fans"
+    }
+   ],
+   "hot": [
+    "Juice."
+   ]
+  },
+  {
+   "id": "fine",
+   "text": "The league said it looked like beer, and fined him $14,926.",
+   "say": "The league said it looked like beer, and fined him fourteen thousand, nine hundred twenty-six dollars.",
+   "scenes": [
+    {
+     "type": "rule",
+     "title": "NFL RULE 12",
+     "text": "No offensive gestures.",
+     "stamp": "BEER?",
+     "stamp_at": 0.9
+    },
+    {
+     "type": "bignum",
+     "value": "$14.9K",
+     "label": "FINE",
+     "sub": "for a pretend drink",
+     "icon": "money",
+     "from": "fined"
+    }
+   ],
+   "fx": [
+    {
+     "type": "money",
+     "word": "fined"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "boom",
+     "word": "fined"
+    }
+   ],
+   "hot": [
+    "beer,"
+   ]
+  },
+  {
+   "id": "ferg",
+   "text": "Then Cowboys tight end Jake Ferguson: $13,611 for a Gatorade chug.",
+   "say": "Then Cowboys tight end Jake Ferguson: thirteen thousand, six hundred eleven dollars, for a Gatorade chug.",
+   "scenes": [
+    {
+     "type": "photo",
+     "asset": "fergrun",
+     "zoom": [
+      1.0,
+      1.15
+     ],
+     "focus": 0.65,
+     "focus_y": 0.35,
+     "full": true,
+     "label": "JAKE FERGUSON (2025)",
+     "shows": "Jake Ferguson, Cowboys #87, running with the ball vs Washington, Oct 19 2025",
+     "fallback": {
+      "type": "object",
+      "icon": "jersey",
+      "color": "#041e42",
+      "number": "87",
+      "label": "JAKE FERGUSON"
+     }
+    },
+    {
+     "type": "bignum",
+     "value": "$13.6K",
+     "label": "FINE",
+     "sub": "\"it was Gatorade\"",
+     "icon": "bottle",
+     "from": "for"
+    }
+   ],
+   "fx": [],
+   "hot": [
+    "Ferguson:",
+    "Gatorade"
+   ],
+   "sfx": [
+    {
+     "type": "boom",
+     "word": "$13,611"
+    }
+   ]
+  },
+  {
+   "id": "sponsor",
+   "text": "Even the NFL's own official beer sponsor mocked the fines.",
+   "scene": {
+    "type": "versus",
+    "left": {
+     "icon": "gavel",
+     "label": "NFL FINES"
+    },
+    "right": {
+     "icon": "bottle",
+     "label": "ITS BEER SPONSOR"
+    },
+    "winner": "right"
+   },
+   "sfx": [
+    {
+     "type": "scratch",
+     "word": "mocked"
+    }
+   ],
+   "hot": [
+    "beer",
+    "sponsor"
+   ]
+  },
+  {
+   "id": "wiped",
+   "text": "In October, the fines were wiped out.",
+   "scene": {
+    "type": "rule",
+    "title": "APPEAL",
+    "text": "Both fines rescinded, Oct 2026.",
+    "stamp": "VOID",
+    "stamp_at": 0.8
+   },
+   "sfx": [
+    {
+     "type": "ding",
+     "word": "wiped"
+    }
+   ],
+   "hot": [
+    "wiped",
+    "out."
+   ]
+  },
+  {
+   "id": "legal",
+   "text": "And now drinking celebrations are officially allowed.",
+   "scene": {
+    "type": "object",
+    "icon": "juicebox",
+    "color": "#f2a33a",
+    "label": "ALLOWED",
+    "sub": "NFL + players' union"
+   },
+   "fx": [
+    {
+     "type": "touchdown",
+     "word": "allowed.",
+     "text": "LEGAL"
+    }
+   ],
+   "hot": [
+    "allowed."
+   ]
+  },
+  {
+   "id": "loop",
+   "text": "Which still leaves one question...",
+   "scene": {
+    "type": "object",
+    "icon": "juicebox",
+    "color": "#f2a33a",
+    "label": "FINED?",
+    "sub": "a juice box"
+   },
+   "gap_after": 0.0
+  }
+ ]
+}

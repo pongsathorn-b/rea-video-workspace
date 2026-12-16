@@ -1,0 +1,605 @@
+{
+ "width": 1080,
+ "height": 1920,
+ "fps": 30,
+ "duration": 32.74,
+ "mood": "funny",
+ "shots": [
+  {
+   "line": "hook",
+   "start": 0,
+   "end": 2.834,
+   "scene": {
+    "type": "object",
+    "icon": "juicebox",
+    "color": "#f2a33a",
+    "label": "FINED?",
+    "sub": "a juice box"
+   }
+  },
+  {
+   "line": "who",
+   "start": 2.834,
+   "end": 6.92,
+   "scene": {
+    "type": "photo",
+    "asset": "juszcatch",
+    "zoom": [
+     1.0,
+     1.15
+    ],
+    "focus": 0.6,
+    "focus_y": 0.35,
+    "full": true,
+    "label": "KYLE JUSZCZYK (2020)",
+    "shows": "Kyle Juszczyk, 49ers #44, catching a pass vs Washington, Dec 13 2020",
+    "fallback": {
+     "type": "object",
+     "icon": "jersey",
+     "color": "#aa0000",
+     "number": "44",
+     "label": "KYLE JUSZCZYK"
+    }
+   }
+  },
+  {
+   "line": "chug",
+   "start": 6.92,
+   "end": 8.568,
+   "scene": {
+    "type": "object",
+    "icon": "juicebox",
+    "color": "#f2a33a",
+    "label": "THE CELEBRATION"
+   }
+  },
+  {
+   "line": "nick",
+   "start": 8.568,
+   "end": 10.033,
+   "scene": {
+    "type": "photo",
+    "asset": "juszsmile",
+    "zoom": [
+     1.05,
+     1.2
+    ],
+    "focus": 0.45,
+    "focus_y": 0.35,
+    "full": true,
+    "label": "NICKNAME: JUICE",
+    "shows": "Kyle Juszczyk smiling at Super Bowl LIV opening night, Feb 2020",
+    "fallback": {
+     "type": "object",
+     "icon": "juicebox",
+     "label": "NICKNAME: JUICE"
+    }
+   }
+  },
+  {
+   "line": "nick",
+   "start": 10.033,
+   "end": 12.039,
+   "scene": {
+    "type": "object",
+    "icon": "mic",
+    "label": "\"JUICE!\"",
+    "sub": "the whole stadium"
+   }
+  },
+  {
+   "line": "fine",
+   "start": 12.039,
+   "end": 15.082,
+   "scene": {
+    "type": "rule",
+    "title": "NFL RULE 12",
+    "text": "No offensive gestures.",
+    "stamp": "BEER?",
+    "stamp_at": 0.9
+   }
+  },
+  {
+   "line": "fine",
+   "start": 15.082,
+   "end": 16.706,
+   "scene": {
+    "type": "bignum",
+    "value": "$14.9K",
+    "label": "FINE",
+    "sub": "for a pretend drink",
+    "icon": "money"
+   }
+  },
+  {
+   "line": "ferg",
+   "start": 16.706,
+   "end": 20.629,
+   "scene": {
+    "type": "photo",
+    "asset": "fergrun",
+    "zoom": [
+     1.0,
+     1.15
+    ],
+    "focus": 0.65,
+    "focus_y": 0.35,
+    "full": true,
+    "label": "JAKE FERGUSON (2025)",
+    "shows": "Jake Ferguson, Cowboys #87, running with the ball vs Washington, Oct 19 2025",
+    "fallback": {
+     "type": "object",
+     "icon": "jersey",
+     "color": "#041e42",
+     "number": "87",
+     "label": "JAKE FERGUSON"
+    }
+   }
+  },
+  {
+   "line": "ferg",
+   "start": 20.629,
+   "end": 22.847,
+   "scene": {
+    "type": "bignum",
+    "value": "$13.6K",
+    "label": "FINE",
+    "sub": "\"it was Gatorade\"",
+    "icon": "bottle"
+   }
+  },
+  {
+   "line": "sponsor",
+   "start": 22.847,
+   "end": 26.155,
+   "scene": {
+    "type": "versus",
+    "left": {
+     "icon": "gavel",
+     "label": "NFL FINES"
+    },
+    "right": {
+     "icon": "bottle",
+     "label": "ITS BEER SPONSOR"
+    },
+    "winner": "right"
+   }
+  },
+  {
+   "line": "wiped",
+   "start": 26.155,
+   "end": 28.186,
+   "scene": {
+    "type": "rule",
+    "title": "APPEAL",
+    "text": "Both fines rescinded, Oct 2026.",
+    "stamp": "VOID",
+    "stamp_at": 0.8
+   }
+  },
+  {
+   "line": "legal",
+   "start": 28.186,
+   "end": 30.81,
+   "scene": {
+    "type": "object",
+    "icon": "juicebox",
+    "color": "#f2a33a",
+    "label": "ALLOWED",
+    "sub": "NFL + players' union"
+   }
+  },
+  {
+   "line": "loop",
+   "start": 30.81,
+   "end": 32.74,
+   "scene": {
+    "type": "object",
+    "icon": "juicebox",
+    "color": "#f2a33a",
+    "label": "FINED?",
+    "sub": "a juice box"
+   }
+  }
+ ],
+ "captions": [
+  {
+   "text": "Why did the",
+   "start": 0.12,
+   "end": 0.728,
+   "line": "hook",
+   "hot": []
+  },
+  {
+   "text": "NFL fine a",
+   "start": 0.728,
+   "end": 1.296,
+   "line": "hook",
+   "hot": [
+    "fine"
+   ]
+  },
+  {
+   "text": "player for",
+   "start": 1.296,
+   "end": 1.823,
+   "line": "hook",
+   "hot": []
+  },
+  {
+   "text": "drinking juice?",
+   "start": 1.823,
+   "end": 2.874,
+   "line": "hook",
+   "hot": [
+    "juice?"
+   ]
+  },
+  {
+   "text": "2026:",
+   "start": 2.894,
+   "end": 3.498,
+   "line": "who",
+   "hot": [
+    "2026:"
+   ]
+  },
+  {
+   "text": "49ers fullback",
+   "start": 3.498,
+   "end": 4.525,
+   "line": "who",
+   "hot": [
+    "49ers"
+   ]
+  },
+  {
+   "text": "Kyle Juszczyk",
+   "start": 4.525,
+   "end": 5.492,
+   "line": "who",
+   "hot": [
+    "Juszczyk"
+   ]
+  },
+  {
+   "text": "makes a",
+   "start": 5.492,
+   "end": 6.096,
+   "line": "who",
+   "hot": []
+  },
+  {
+   "text": "catch...",
+   "start": 6.096,
+   "end": 6.96,
+   "line": "who",
+   "hot": []
+  },
+  {
+   "text": "...and pretends",
+   "start": 6.98,
+   "end": 7.53,
+   "line": "chug",
+   "hot": []
+  },
+  {
+   "text": "to chug a",
+   "start": 7.53,
+   "end": 8.006,
+   "line": "chug",
+   "hot": [
+    "chug"
+   ]
+  },
+  {
+   "text": "drink.",
+   "start": 8.006,
+   "end": 8.608,
+   "line": "chug",
+   "hot": []
+  },
+  {
+   "text": "His nickname is",
+   "start": 8.628,
+   "end": 9.307,
+   "line": "nick",
+   "hot": []
+  },
+  {
+   "text": "literally",
+   "start": 9.307,
+   "end": 9.7,
+   "line": "nick",
+   "hot": []
+  },
+  {
+   "text": "Juice.",
+   "start": 9.7,
+   "end": 10.093,
+   "line": "nick",
+   "hot": [
+    "Juice."
+   ]
+  },
+  {
+   "text": "Fans yell it",
+   "start": 10.093,
+   "end": 10.665,
+   "line": "nick",
+   "hot": []
+  },
+  {
+   "text": "when he catches",
+   "start": 10.665,
+   "end": 11.343,
+   "line": "nick",
+   "hot": []
+  },
+  {
+   "text": "the ball.",
+   "start": 11.343,
+   "end": 12.079,
+   "line": "nick",
+   "hot": []
+  },
+  {
+   "text": "The league said",
+   "start": 12.099,
+   "end": 13.211,
+   "line": "fine",
+   "hot": []
+  },
+  {
+   "text": "it looked like",
+   "start": 13.211,
+   "end": 14.264,
+   "line": "fine",
+   "hot": []
+  },
+  {
+   "text": "beer,",
+   "start": 14.264,
+   "end": 14.849,
+   "line": "fine",
+   "hot": [
+    "beer,"
+   ]
+  },
+  {
+   "text": "and fined him",
+   "start": 14.849,
+   "end": 15.844,
+   "line": "fine",
+   "hot": []
+  },
+  {
+   "text": "$14,926.",
+   "start": 15.844,
+   "end": 16.746,
+   "line": "fine",
+   "hot": [
+    "$14,926."
+   ]
+  },
+  {
+   "text": "Then Cowboys",
+   "start": 16.766,
+   "end": 17.836,
+   "line": "ferg",
+   "hot": []
+  },
+  {
+   "text": "tight end Jake",
+   "start": 17.836,
+   "end": 19.12,
+   "line": "ferg",
+   "hot": []
+  },
+  {
+   "text": "Ferguson:",
+   "start": 19.12,
+   "end": 20.119,
+   "line": "ferg",
+   "hot": [
+    "Ferguson:"
+   ]
+  },
+  {
+   "text": "$13,611 for a",
+   "start": 20.119,
+   "end": 21.26,
+   "line": "ferg",
+   "hot": [
+    "$13,611"
+   ]
+  },
+  {
+   "text": "Gatorade chug.",
+   "start": 21.26,
+   "end": 22.887,
+   "line": "ferg",
+   "hot": [
+    "Gatorade"
+   ]
+  },
+  {
+   "text": "Even the NFL's",
+   "start": 22.907,
+   "end": 23.646,
+   "line": "sponsor",
+   "hot": []
+  },
+  {
+   "text": "own official",
+   "start": 23.646,
+   "end": 24.299,
+   "line": "sponsor",
+   "hot": []
+  },
+  {
+   "text": "beer sponsor",
+   "start": 24.299,
+   "end": 24.951,
+   "line": "sponsor",
+   "hot": [
+    "beer",
+    "sponsor"
+   ]
+  },
+  {
+   "text": "mocked the",
+   "start": 24.951,
+   "end": 25.517,
+   "line": "sponsor",
+   "hot": []
+  },
+  {
+   "text": "fines.",
+   "start": 25.517,
+   "end": 26.195,
+   "line": "sponsor",
+   "hot": []
+  },
+  {
+   "text": "In October,",
+   "start": 26.215,
+   "end": 26.819,
+   "line": "wiped",
+   "hot": []
+  },
+  {
+   "text": "the fines were",
+   "start": 26.819,
+   "end": 27.458,
+   "line": "wiped",
+   "hot": []
+  },
+  {
+   "text": "wiped out.",
+   "start": 27.458,
+   "end": 28.226,
+   "line": "wiped",
+   "hot": [
+    "wiped",
+    "out."
+   ]
+  },
+  {
+   "text": "And now",
+   "start": 28.246,
+   "end": 28.622,
+   "line": "legal",
+   "hot": []
+  },
+  {
+   "text": "drinking",
+   "start": 28.622,
+   "end": 28.997,
+   "line": "legal",
+   "hot": []
+  },
+  {
+   "text": "celebrations",
+   "start": 28.997,
+   "end": 29.523,
+   "line": "legal",
+   "hot": []
+  },
+  {
+   "text": "are officially",
+   "start": 29.523,
+   "end": 30.161,
+   "line": "legal",
+   "hot": []
+  },
+  {
+   "text": "allowed.",
+   "start": 30.161,
+   "end": 30.85,
+   "line": "legal",
+   "hot": [
+    "allowed."
+   ]
+  },
+  {
+   "text": "Which still",
+   "start": 30.87,
+   "end": 31.353,
+   "line": "loop",
+   "hot": []
+  },
+  {
+   "text": "leaves one",
+   "start": 31.353,
+   "end": 31.802,
+   "line": "loop",
+   "hot": []
+  },
+  {
+   "text": "question...",
+   "start": 31.802,
+   "end": 32.486,
+   "line": "loop",
+   "hot": []
+  }
+ ],
+ "fx": [
+  {
+   "type": "stamp",
+   "word": "fine",
+   "text": "FINED",
+   "y": 560,
+   "dur": 1.6,
+   "at": 0.931
+  },
+  {
+   "type": "flash",
+   "word": "chug",
+   "at": 7.676
+  },
+  {
+   "type": "money",
+   "word": "fined",
+   "at": 15.142
+  },
+  {
+   "type": "touchdown",
+   "word": "allowed.",
+   "text": "LEGAL",
+   "at": 30.161
+  }
+ ],
+ "sfx": [
+  {
+   "type": "whistle",
+   "word": "fine",
+   "at": 0.931
+  },
+  {
+   "type": "crowd",
+   "word": "catch...",
+   "at": 6.096
+  },
+  {
+   "type": "boom",
+   "word": "fined",
+   "at": 15.142
+  },
+  {
+   "type": "boom",
+   "word": "$13,611",
+   "at": 20.119
+  },
+  {
+   "type": "scratch",
+   "word": "mocked",
+   "at": 24.951
+  },
+  {
+   "type": "ding",
+   "word": "wiped",
+   "at": 27.458
+  }
+ ]
+}

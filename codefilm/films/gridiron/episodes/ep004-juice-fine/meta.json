@@ -1,0 +1,28 @@
+{
+ "title": "Why did the NFL fine a player for drinking juice?",
+ "description": "In 2026 the NFL fined 49ers fullback Kyle \"Juice\" Juszczyk $14,926 and Cowboys tight end Jake Ferguson $13,611 for pretend-drinking celebrations. After the backlash, the fines were rescinded and drinking celebrations are now officially allowed.\n\nWas this the silliest fine of the season?\n\nNew weird football story every day: subscribe to Gridiron Oddities.\n\nFootage/photos:\n- All-Pro Reels, CC BY-SA 2.0: https://commons.wikimedia.org/wiki/File:Kyle_Juszczyk_49ers-WFT_2020.jpg\n- Time2Football, CC BY 3.0: https://commons.wikimedia.org/wiki/File:49ers_FB_Kyle_Juszczyk_Super_Bowl_LIV_Interview_(cropped).png\n- All-Pro Reels, CC BY-SA 4.0: https://commons.wikimedia.org/wiki/File:Commanders_at_Cowboys_-_54871433486.jpg\n\n#shorts #nfl #football #49ers #cowboys",
+ "tags": [
+  "nfl",
+  "football",
+  "kyle juszczyk",
+  "jake ferguson",
+  "49ers",
+  "cowboys",
+  "nfl fines",
+  "celebration",
+  "touchdown celebration",
+  "shorts"
+ ],
+ "categoryId": "17",
+ "first_comment": "It wasn't just them: the players' union said about 20 celebration fines went out in Weeks 2 and 3, and every one of those players appealed. The league ended up agreeing Juszczyk's 'drink' was a juice box.",
+ "topic_formula": "fined-for-the-stupidest-reason",
+ "hook": "why did the NFL fine a player for drinking juice?",
+ "experiment": {
+  "id": "E1",
+  "arm": "question"
+ },
+ "hook_form": "question",
+ "source_type": "news",
+ "ending": "loop",
+ "lesson_applied": "E1 question arm (claim 2 vs question 1). Fined formula had the best early score (EP3 +0.27) -> another fine, 2026 news. Kept EP3's pace (every line <= ~3.5 s, mid-line cuts) and 3 real photos (EP3, the real-media clip, led)."
+}

@@ -1,0 +1,526 @@
+{
+ "sr": 22050,
+ "duration": 32.286,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Why did the NFL fine a player for drinking juice?",
+   "start": 0.12,
+   "end": 2.674,
+   "words": [
+    {
+     "w": "Why",
+     "start": 0.12,
+     "end": 0.323
+    },
+    {
+     "w": "did",
+     "start": 0.323,
+     "end": 0.525
+    },
+    {
+     "w": "the",
+     "start": 0.525,
+     "end": 0.728
+    },
+    {
+     "w": "NFL",
+     "start": 0.728,
+     "end": 0.931
+    },
+    {
+     "w": "fine",
+     "start": 0.931,
+     "end": 1.174
+    },
+    {
+     "w": "a",
+     "start": 1.174,
+     "end": 1.296
+    },
+    {
+     "w": "player",
+     "start": 1.296,
+     "end": 1.62
+    },
+    {
+     "w": "for",
+     "start": 1.62,
+     "end": 1.823
+    },
+    {
+     "w": "drinking",
+     "start": 1.823,
+     "end": 2.228
+    },
+    {
+     "w": "juice?",
+     "start": 2.228,
+     "end": 2.674
+    }
+   ]
+  },
+  {
+   "id": "who",
+   "text": "2026: 49ers fullback Kyle Juszczyk makes a catch...",
+   "start": 2.894,
+   "end": 6.76,
+   "words": [
+    {
+     "w": "2026:",
+     "start": 2.894,
+     "end": 3.498
+    },
+    {
+     "w": "49ers",
+     "start": 3.498,
+     "end": 3.921
+    },
+    {
+     "w": "fullback",
+     "start": 3.921,
+     "end": 4.525
+    },
+    {
+     "w": "Kyle",
+     "start": 4.525,
+     "end": 4.888
+    },
+    {
+     "w": "Juszczyk",
+     "start": 4.888,
+     "end": 5.492
+    },
+    {
+     "w": "makes",
+     "start": 5.492,
+     "end": 5.915
+    },
+    {
+     "w": "a",
+     "start": 5.915,
+     "end": 6.096
+    },
+    {
+     "w": "catch...",
+     "start": 6.096,
+     "end": 6.76
+    }
+   ]
+  },
+  {
+   "id": "chug",
+   "text": "...and pretends to chug a drink.",
+   "start": 6.98,
+   "end": 8.408,
+   "words": [
+    {
+     "w": "...and",
+     "start": 6.98,
+     "end": 7.163
+    },
+    {
+     "w": "pretends",
+     "start": 7.163,
+     "end": 7.53
+    },
+    {
+     "w": "to",
+     "start": 7.53,
+     "end": 7.676
+    },
+    {
+     "w": "chug",
+     "start": 7.676,
+     "end": 7.896
+    },
+    {
+     "w": "a",
+     "start": 7.896,
+     "end": 8.006
+    },
+    {
+     "w": "drink.",
+     "start": 8.006,
+     "end": 8.408
+    }
+   ]
+  },
+  {
+   "id": "nick",
+   "text": "His nickname is literally Juice. Fans yell it when he catches the ball.",
+   "start": 8.628,
+   "end": 11.879,
+   "words": [
+    {
+     "w": "His",
+     "start": 8.628,
+     "end": 8.807
+    },
+    {
+     "w": "nickname",
+     "start": 8.807,
+     "end": 9.164
+    },
+    {
+     "w": "is",
+     "start": 9.164,
+     "end": 9.307
+    },
+    {
+     "w": "literally",
+     "start": 9.307,
+     "end": 9.7
+    },
+    {
+     "w": "Juice.",
+     "start": 9.7,
+     "end": 10.093
+    },
+    {
+     "w": "Fans",
+     "start": 10.093,
+     "end": 10.307
+    },
+    {
+     "w": "yell",
+     "start": 10.307,
+     "end": 10.522
+    },
+    {
+     "w": "it",
+     "start": 10.522,
+     "end": 10.665
+    },
+    {
+     "w": "when",
+     "start": 10.665,
+     "end": 10.879
+    },
+    {
+     "w": "he",
+     "start": 10.879,
+     "end": 11.022
+    },
+    {
+     "w": "catches",
+     "start": 11.022,
+     "end": 11.343
+    },
+    {
+     "w": "the",
+     "start": 11.343,
+     "end": 11.522
+    },
+    {
+     "w": "ball.",
+     "start": 11.522,
+     "end": 11.879
+    }
+   ]
+  },
+  {
+   "id": "fine",
+   "text": "The league said it looked like beer, and fined him $14,926.",
+   "start": 12.099,
+   "end": 16.546,
+   "words": [
+    {
+     "w": "The",
+     "start": 12.099,
+     "end": 12.392
+    },
+    {
+     "w": "league",
+     "start": 12.392,
+     "end": 12.86
+    },
+    {
+     "w": "said",
+     "start": 12.86,
+     "end": 13.211
+    },
+    {
+     "w": "it",
+     "start": 13.211,
+     "end": 13.445
+    },
+    {
+     "w": "looked",
+     "start": 13.445,
+     "end": 13.913
+    },
+    {
+     "w": "like",
+     "start": 13.913,
+     "end": 14.264
+    },
+    {
+     "w": "beer,",
+     "start": 14.264,
+     "end": 14.849
+    },
+    {
+     "w": "and",
+     "start": 14.849,
+     "end": 15.142
+    },
+    {
+     "w": "fined",
+     "start": 15.142,
+     "end": 15.551
+    },
+    {
+     "w": "him",
+     "start": 15.551,
+     "end": 15.844
+    },
+    {
+     "w": "$14,926.",
+     "start": 15.844,
+     "end": 16.546
+    }
+   ]
+  },
+  {
+   "id": "ferg",
+   "text": "Then Cowboys tight end Jake Ferguson: $13,611 for a Gatorade chug.",
+   "start": 16.766,
+   "end": 22.687,
+   "words": [
+    {
+     "w": "Then",
+     "start": 16.766,
+     "end": 17.194
+    },
+    {
+     "w": "Cowboys",
+     "start": 17.194,
+     "end": 17.836
+    },
+    {
+     "w": "tight",
+     "start": 17.836,
+     "end": 18.335
+    },
+    {
+     "w": "end",
+     "start": 18.335,
+     "end": 18.692
+    },
+    {
+     "w": "Jake",
+     "start": 18.692,
+     "end": 19.12
+    },
+    {
+     "w": "Ferguson:",
+     "start": 19.12,
+     "end": 20.119
+    },
+    {
+     "w": "$13,611",
+     "start": 20.119,
+     "end": 20.689
+    },
+    {
+     "w": "for",
+     "start": 20.689,
+     "end": 21.046
+    },
+    {
+     "w": "a",
+     "start": 21.046,
+     "end": 21.26
+    },
+    {
+     "w": "Gatorade",
+     "start": 21.26,
+     "end": 21.973
+    },
+    {
+     "w": "chug.",
+     "start": 21.973,
+     "end": 22.687
+    }
+   ]
+  },
+  {
+   "id": "sponsor",
+   "text": "Even the NFL's own official beer sponsor mocked the fines.",
+   "start": 22.907,
+   "end": 25.995,
+   "words": [
+    {
+     "w": "Even",
+     "start": 22.907,
+     "end": 23.168
+    },
+    {
+     "w": "the",
+     "start": 23.168,
+     "end": 23.385
+    },
+    {
+     "w": "NFL's",
+     "start": 23.385,
+     "end": 23.646
+    },
+    {
+     "w": "own",
+     "start": 23.646,
+     "end": 23.864
+    },
+    {
+     "w": "official",
+     "start": 23.864,
+     "end": 24.299
+    },
+    {
+     "w": "beer",
+     "start": 24.299,
+     "end": 24.56
+    },
+    {
+     "w": "sponsor",
+     "start": 24.56,
+     "end": 24.951
+    },
+    {
+     "w": "mocked",
+     "start": 24.951,
+     "end": 25.299
+    },
+    {
+     "w": "the",
+     "start": 25.299,
+     "end": 25.517
+    },
+    {
+     "w": "fines.",
+     "start": 25.517,
+     "end": 25.995
+    }
+   ]
+  },
+  {
+   "id": "wiped",
+   "text": "In October, the fines were wiped out.",
+   "start": 26.215,
+   "end": 28.026,
+   "words": [
+    {
+     "w": "In",
+     "start": 26.215,
+     "end": 26.357
+    },
+    {
+     "w": "October,",
+     "start": 26.357,
+     "end": 26.819
+    },
+    {
+     "w": "the",
+     "start": 26.819,
+     "end": 26.996
+    },
+    {
+     "w": "fines",
+     "start": 26.996,
+     "end": 27.245
+    },
+    {
+     "w": "were",
+     "start": 27.245,
+     "end": 27.458
+    },
+    {
+     "w": "wiped",
+     "start": 27.458,
+     "end": 27.707
+    },
+    {
+     "w": "out.",
+     "start": 27.707,
+     "end": 28.026
+    }
+   ]
+  },
+  {
+   "id": "legal",
+   "text": "And now drinking celebrations are officially allowed.",
+   "start": 28.246,
+   "end": 30.65,
+   "words": [
+    {
+     "w": "And",
+     "start": 28.246,
+     "end": 28.434
+    },
+    {
+     "w": "now",
+     "start": 28.434,
+     "end": 28.622
+    },
+    {
+     "w": "drinking",
+     "start": 28.622,
+     "end": 28.997
+    },
+    {
+     "w": "celebrations",
+     "start": 28.997,
+     "end": 29.523
+    },
+    {
+     "w": "are",
+     "start": 29.523,
+     "end": 29.711
+    },
+    {
+     "w": "officially",
+     "start": 29.711,
+     "end": 30.161
+    },
+    {
+     "w": "allowed.",
+     "start": 30.161,
+     "end": 30.65
+    }
+   ]
+  },
+  {
+   "id": "loop",
+   "text": "Which still leaves one question...",
+   "start": 30.87,
+   "end": 32.286,
+   "words": [
+    {
+     "w": "Which",
+     "start": 30.87,
+     "end": 31.111
+    },
+    {
+     "w": "still",
+     "start": 31.111,
+     "end": 31.353
+    },
+    {
+     "w": "leaves",
+     "start": 31.353,
+     "end": 31.63
+    },
+    {
+     "w": "one",
+     "start": 31.63,
+     "end": 31.802
+    },
+    {
+     "w": "question...",
+     "start": 31.802,
+     "end": 32.286
+    }
+   ]
+  }
+ ]
+}

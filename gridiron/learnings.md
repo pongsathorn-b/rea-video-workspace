@@ -31,6 +31,14 @@ Observations (not rules):
 - Engine: added `cap` and `bottle` icons. bignum values wider than ~6 characters clip at 1080 px ("$10,000" did): write "$10K".
   Stamp text on `rule` must be short ("FINED"), "$100,000" overflowed the card.
 - TODO next run: post EP3's first comment (meta.json first_comment) - it failed on quota (episodes.json first_comment_posted false).
+- 2026-12-16 (run 4, 17:20 UTC): YouTube quota was already 403 at the start of the run (before any upload today), so channel_setup and
+  Analytics failed; the views read still came back. Channel: 7 subs, 2,802 views. At ~24 h: EP1 stickum 944, EP2 snowplow 1,049,
+  EP3 urlacher-hat 1,262 (score +0.27, best). All three within 1.35x of each other: no real signal yet, as expected at n=3.
+  Weak observation: EP3 is the one with a money number in the hook + title, the "fined" formula and 2 real photos. Today (EP4) keeps all
+  three of those and varies only the E1 arm (question). No avg %/hook hold yet: Analytics still missing, check on the next run.
+- Quota is now exhausted before our run starts. Suspect: the GitHub Actions publisher (19:47 UTC) or yesterday's 3 uploads; the
+  daily quota resets at midnight Pacific (08:00 UTC). If it keeps happening, move stats.py to the start of the day or cut its calls.
+- Engine: added `juicebox` icon (ep004).
 
 ## Rejected
 

@@ -25,6 +25,13 @@
      "views": 118,
      "likes": 1,
      "comments": 1
+    },
+    {
+     "at": "2026-12-16T17:18Z",
+     "age_h": 27.9,
+     "views": 1079,
+     "likes": 25,
+     "comments": 1
     }
    ],
    "url": "https://youtube.com/shorts/0QaKIDzXwY8",
@@ -47,7 +54,15 @@
    "uploaded_at": "2026-12-15T13:48:33Z",
    "made_for_kids": false,
    "privacy": "public",
-   "stats": []
+   "stats": [
+    {
+     "at": "2026-12-16T17:18Z",
+     "age_h": 27.5,
+     "views": 1049,
+     "likes": 27,
+     "comments": 1
+    }
+   ]
   },
   {
    "id": "ep003-urlacher-hat",
@@ -64,9 +79,35 @@
    "uploaded_at": "2026-12-15T17:37:06Z",
    "made_for_kids": false,
    "privacy": "public",
-   "stats": [],
+   "stats": [
+    {
+     "at": "2026-12-16T17:18Z",
+     "age_h": 23.7,
+     "views": 1262,
+     "likes": 24,
+     "comments": 0
+    }
+   ],
    "first_comment_posted": false,
    "note": "first comment failed: YouTube quota exhausted; post it next run"
+  },
+  {
+   "id": "ep004-juice-fine",
+   "title": "Why did the NFL fine a player for drinking juice?",
+   "topic": "why did the NFL fine a player for drinking juice?",
+   "formula": "fined-for-the-stupidest-reason",
+   "mood": "funny",
+   "media": "3 real",
+   "status": "uploaded",
+   "made_by": "claude",
+   "queued_at": "2026-12-16T17:29:27Z",
+   "video_id": "cMF0ZuPb27Q",
+   "url": "https://youtube.com/shorts/cMF0ZuPb27Q",
+   "uploaded_at": "2026-12-16T17:33:01Z",
+   "privacy": "public",
+   "date": "2026-12-16",
+   "duration": 32.74,
+   "stats": []
   }
  ],
  "channel": [
@@ -81,6 +122,12 @@
    "subscriberCount": 6,
    "videoCount": 2,
    "viewCount": 9593
+  },
+  {
+   "at": "2026-12-16T17:18Z",
+   "subscriberCount": 7,
+   "videoCount": 3,
+   "viewCount": 2802
   }
  ]
 }

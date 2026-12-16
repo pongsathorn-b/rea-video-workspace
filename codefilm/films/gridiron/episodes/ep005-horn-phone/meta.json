@@ -1,0 +1,28 @@
+{
+ "title": "This phone call cost an NFL star $30,000",
+ "description": "In December 2003, Saints receiver Joe Horn scored 4 touchdowns against the Giants and celebrated one by making a call on a cellphone hidden in the goalpost padding. The NFL fined him $30,000. Fifteen years later Michael Thomas did it again, and paid the exact same price.\n\nWho would you have called?\n\nNew weird football story every day: subscribe to Gridiron Oddities.\n\nFootage/photos:\n- Daniel Schwen, CC BY-SA 4.0: https://commons.wikimedia.org/wiki/File:Superdome_night.jpg\n\n#shorts #nfl #football #saints #nflhistory",
+ "tags": [
+  "nfl",
+  "football",
+  "joe horn",
+  "saints",
+  "michael thomas",
+  "cell phone celebration",
+  "nfl fines",
+  "touchdown celebration",
+  "nfl history",
+  "shorts"
+ ],
+ "categoryId": "17",
+ "first_comment": "A teammate got fined too: Michael Lewis paid $5,000 for helping set it up. And Giants star Michael Strahan called the whole thing \"bush league\".",
+ "topic_formula": "fined-for-the-stupidest-reason",
+ "hook": "this phone call cost an NFL star $30,000",
+ "experiment": {
+  "id": "E1",
+  "arm": "claim"
+ },
+ "hook_form": "claim",
+ "source_type": "evergreen",
+ "ending": "loop",
+ "lesson_applied": "E1 claim arm (2-2 after EP4). Copies EP3's best-scoring title shape (object + 'cost an NFL star $X'), money in the hook, fined formula; mostly drawn (only 1 real photo exists) - useful contrast for E5."
+}

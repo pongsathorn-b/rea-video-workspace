@@ -1,0 +1,300 @@
+{
+ "title": "This phone call cost an NFL star $30,000",
+ "mood": "funny",
+ "length_scale": 0.86,
+ "people": [
+  "Joe Horn",
+  "Michael Thomas"
+ ],
+ "teams": [
+  "Saints",
+  "Giants"
+ ],
+ "lines": [
+  {
+   "id": "hook",
+   "text": "This phone call cost an NFL star $30,000.",
+   "say": "This phone call cost an NFL star thirty thousand dollars.",
+   "scene": {
+    "type": "object",
+    "icon": "flipphone",
+    "color": "#9aa3ad",
+    "label": "$30,000 CALL"
+   },
+   "fx": [
+    {
+     "type": "money",
+     "word": "$30,000."
+    }
+   ],
+   "sfx": [
+    {
+     "type": "ring",
+     "word": "phone",
+     "until": "cost"
+    }
+   ],
+   "hot": [
+    "phone",
+    "call"
+   ]
+  },
+  {
+   "id": "when",
+   "text": "December 2003, the Superdome.",
+   "say": "December two thousand three, the Superdome.",
+   "scene": {
+    "type": "photo",
+    "asset": "superdome",
+    "zoom": [
+     1.0,
+     1.12
+    ],
+    "focus": 0.5,
+    "focus_y": 0.5,
+    "full": true,
+    "label": "SUPERDOME (2009 PHOTO)",
+    "shows": "The Louisiana Superdome at night, New Orleans, 2009",
+    "fallback": {
+     "type": "city"
+    }
+   },
+   "sfx": [
+    {
+     "type": "crowd",
+     "word": "Superdome."
+    }
+   ],
+   "hot": [
+    "Superdome."
+   ]
+  },
+  {
+   "id": "who",
+   "text": "Saints receiver Joe Horn catches 4 touchdowns against the Giants.",
+   "say": "Saints receiver Joe Horn catches four touchdowns against the Giants.",
+   "scenes": [
+    {
+     "type": "object",
+     "icon": "jersey",
+     "color": "#d3bc8d",
+     "number": "87",
+     "label": "JOE HORN",
+     "sub": "Saints receiver"
+    },
+    {
+     "type": "scoreboard",
+     "date": "DEC 14, 2003",
+     "teams": [
+      {
+       "abbr": "NYG",
+       "name": "Giants",
+       "score": 7,
+       "color": "#0b2265"
+      },
+      {
+       "abbr": "NO",
+       "name": "Saints",
+       "score": 45,
+       "color": "#9f8958"
+      }
+     ],
+     "clock": "FINAL",
+     "from": "catches"
+    }
+   ],
+   "hot": [
+    "Horn"
+   ]
+  },
+  {
+   "id": "hidden",
+   "text": "But before the game, a cellphone was hidden in the goalpost padding.",
+   "scene": {
+    "type": "object",
+    "icon": "flipphone",
+    "color": "#9aa3ad",
+    "label": "HIDDEN",
+    "sub": "inside the goalpost pad"
+   },
+   "fx": [
+    {
+     "type": "flash",
+     "word": "goalpost"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "riser",
+     "word": "hidden"
+    }
+   ],
+   "hot": [
+    "cellphone",
+    "hidden"
+   ]
+  },
+  {
+   "id": "call",
+   "text": "After touchdown number 2, out comes the phone...",
+   "say": "After touchdown number two, out comes the phone...",
+   "scene": {
+    "type": "play",
+    "kind": "pass",
+    "td_at": 1.0,
+    "score": "TD #2"
+   },
+   "fx": [
+    {
+     "type": "touchdown",
+     "word": "touchdown",
+     "text": "TD"
+    }
+   ],
+   "hot": [
+    "phone..."
+   ]
+  },
+  {
+   "id": "dial",
+   "text": "...and he makes a call, right in the end zone.",
+   "scene": {
+    "type": "object",
+    "icon": "flipphone",
+    "color": "#9aa3ad",
+    "label": "HELLO?",
+    "sub": "in the end zone"
+   },
+   "sfx": [
+    {
+     "type": "ring",
+     "word": "call,",
+     "until": "end"
+    }
+   ],
+   "hot": [
+    "call,"
+   ]
+  },
+  {
+   "id": "flag",
+   "text": "15-yard penalty. Then the NFL fined him $30,000.",
+   "say": "Fifteen yard penalty. Then the NFL fined him thirty thousand dollars.",
+   "scenes": [
+    {
+     "type": "object",
+     "icon": "flag",
+     "label": "15 YARDS",
+     "sub": "unsportsmanlike conduct"
+    },
+    {
+     "type": "bignum",
+     "value": "$30K",
+     "label": "FINE",
+     "sub": "for one phone call",
+     "icon": "money",
+     "from": "Then"
+    }
+   ],
+   "fx": [],
+   "sfx": [
+    {
+     "type": "whistle",
+     "word": "15-yard"
+    },
+    {
+     "type": "boom",
+     "word": "fined"
+    }
+   ],
+   "hot": [
+    "penalty."
+   ]
+  },
+  {
+   "id": "thomas",
+   "text": "15 years later, Saints star Michael Thomas does the exact same thing.",
+   "say": "Fifteen years later, Saints star Michael Thomas does the exact same thing.",
+   "scenes": [
+    {
+     "type": "timeline",
+     "items": [
+      {
+       "year": "2003",
+       "label": "JOE HORN"
+      },
+      {
+       "year": "2018",
+       "label": "MICHAEL THOMAS"
+      }
+     ]
+    },
+    {
+     "type": "object",
+     "icon": "flipphone",
+     "color": "#9aa3ad",
+     "label": "THE TRIBUTE",
+     "sub": "same goalpost, same phone trick",
+     "from": "does"
+    }
+   ],
+   "hot": [
+    "Thomas",
+    "exact"
+   ]
+  },
+  {
+   "id": "same",
+   "text": "His fine? The exact same $30,000.",
+   "say": "His fine? The exact same thirty thousand dollars.",
+   "scene": {
+    "type": "bignum",
+    "value": "$30K",
+    "label": "FINE AGAIN",
+    "sub": "15 years later",
+    "icon": "money"
+   },
+   "fx": [
+    {
+     "type": "money",
+     "word": "$30,000."
+    }
+   ],
+   "sfx": [
+    {
+     "type": "boom",
+     "word": "same"
+    }
+   ],
+   "hot": [
+    "same"
+   ]
+  },
+  {
+   "id": "hero",
+   "text": "And Horn? He bought Thomas's jersey and called him his hero.",
+   "scene": {
+    "type": "object",
+    "icon": "jersey",
+    "color": "#d3bc8d",
+    "number": "13",
+    "label": "HORN'S NEW JERSEY",
+    "sub": "Michael Thomas #13"
+   },
+   "hot": [
+    "hero."
+   ]
+  },
+  {
+   "id": "loop",
+   "text": "Not bad for one phone call...",
+   "scene": {
+    "type": "object",
+    "icon": "flipphone",
+    "color": "#9aa3ad",
+    "label": "$30,000 CALL"
+   },
+   "gap_after": 0.0
+  }
+ ]
+}

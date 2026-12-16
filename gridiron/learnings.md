@@ -38,7 +38,9 @@ Observations (not rules):
   three of those and varies only the E1 arm (question). No avg %/hook hold yet: Analytics still missing, check on the next run.
 - Quota is now exhausted before our run starts. Suspect: the GitHub Actions publisher (19:47 UTC) or yesterday's 3 uploads; the
   daily quota resets at midnight Pacific (08:00 UTC). If it keeps happening, move stats.py to the start of the day or cut its calls.
-- Engine: added `juicebox` icon (ep004).
+- Engine: added `juicebox` (ep004) and `flipphone` (ep005) icons. A `stamp` fx at y 560 collides with a `bignum` value: no stamp on bignum shots.
+- EP4 uploaded 17:33 UTC even though stats 403'd at 17:20: uploads and reads seem to hit different limits; keep one upload/day anyway.
+- EP5 (horn-phone, claim arm, mostly drawn: no free photo of Horn or Thomas exists on Commons) queued as buffer for 2026-12-17.
 
 ## Rejected
 

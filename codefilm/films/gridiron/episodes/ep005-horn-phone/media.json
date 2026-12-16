@@ -1,0 +1,27 @@
+{
+ "items": [
+  {
+   "id": "superdome",
+   "kind": "photo",
+   "file": "superdome.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Superdome_night.jpg/3840px-Superdome_night.jpg",
+   "licence": "CC BY-SA 4.0",
+   "author": "Daniel Schwen",
+   "source": "https://commons.wikimedia.org/wiki/File:Superdome_night.jpg",
+   "title": "Superdome night.jpg",
+   "provider": "commons",
+   "date": "2009-06-11",
+   "desc": "Louisiana Superdome by night",
+   "tags": [
+    "Taken with Canon EOS 5D",
+    "Self-published work",
+    "Louisiana Superdome in 2009",
+    "Illuminated buildings in New Orleans",
+    "June 2009 in New Orleans Central Business District",
+    "Files by User:Dschwen"
+   ],
+   "focus_x": 0.5,
+   "trim": 0.0
+  }
+ ]
+}

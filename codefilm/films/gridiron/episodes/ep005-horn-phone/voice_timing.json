@@ -1,0 +1,569 @@
+{
+ "sr": 22050,
+ "duration": 33.028,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "This phone call cost an NFL star $30,000.",
+   "start": 0.12,
+   "end": 3.069,
+   "words": [
+    {
+     "w": "This",
+     "start": 0.12,
+     "end": 0.46
+    },
+    {
+     "w": "phone",
+     "start": 0.46,
+     "end": 0.857
+    },
+    {
+     "w": "call",
+     "start": 0.857,
+     "end": 1.197
+    },
+    {
+     "w": "cost",
+     "start": 1.197,
+     "end": 1.538
+    },
+    {
+     "w": "an",
+     "start": 1.538,
+     "end": 1.765
+    },
+    {
+     "w": "NFL",
+     "start": 1.765,
+     "end": 2.048
+    },
+    {
+     "w": "star",
+     "start": 2.048,
+     "end": 2.388
+    },
+    {
+     "w": "$30,000.",
+     "start": 2.388,
+     "end": 3.069
+    }
+   ]
+  },
+  {
+   "id": "when",
+   "text": "December 2003, the Superdome.",
+   "start": 3.289,
+   "end": 5.344,
+   "words": [
+    {
+     "w": "December",
+     "start": 3.289,
+     "end": 3.803
+    },
+    {
+     "w": "2003,",
+     "start": 3.803,
+     "end": 4.316
+    },
+    {
+     "w": "the",
+     "start": 4.316,
+     "end": 4.573
+    },
+    {
+     "w": "Superdome.",
+     "start": 4.573,
+     "end": 5.344
+    }
+   ]
+  },
+  {
+   "id": "who",
+   "text": "Saints receiver Joe Horn catches 4 touchdowns against the Giants.",
+   "start": 5.564,
+   "end": 9.0,
+   "words": [
+    {
+     "w": "Saints",
+     "start": 5.564,
+     "end": 5.912
+    },
+    {
+     "w": "receiver",
+     "start": 5.912,
+     "end": 6.347
+    },
+    {
+     "w": "Joe",
+     "start": 6.347,
+     "end": 6.564
+    },
+    {
+     "w": "Horn",
+     "start": 6.564,
+     "end": 6.825
+    },
+    {
+     "w": "catches",
+     "start": 6.825,
+     "end": 7.217
+    },
+    {
+     "w": "4",
+     "start": 7.217,
+     "end": 7.347
+    },
+    {
+     "w": "touchdowns",
+     "start": 7.347,
+     "end": 7.869
+    },
+    {
+     "w": "against",
+     "start": 7.869,
+     "end": 8.261
+    },
+    {
+     "w": "the",
+     "start": 8.261,
+     "end": 8.478
+    },
+    {
+     "w": "Giants.",
+     "start": 8.478,
+     "end": 9.0
+    }
+   ]
+  },
+  {
+   "id": "hidden",
+   "text": "But before the game, a cellphone was hidden in the goalpost padding.",
+   "start": 9.22,
+   "end": 12.158,
+   "words": [
+    {
+     "w": "But",
+     "start": 9.22,
+     "end": 9.389
+    },
+    {
+     "w": "before",
+     "start": 9.389,
+     "end": 9.659
+    },
+    {
+     "w": "the",
+     "start": 9.659,
+     "end": 9.828
+    },
+    {
+     "w": "game,",
+     "start": 9.828,
+     "end": 10.166
+    },
+    {
+     "w": "a",
+     "start": 10.166,
+     "end": 10.267
+    },
+    {
+     "w": "cellphone",
+     "start": 10.267,
+     "end": 10.638
+    },
+    {
+     "w": "was",
+     "start": 10.638,
+     "end": 10.807
+    },
+    {
+     "w": "hidden",
+     "start": 10.807,
+     "end": 11.077
+    },
+    {
+     "w": "in",
+     "start": 11.077,
+     "end": 11.212
+    },
+    {
+     "w": "the",
+     "start": 11.212,
+     "end": 11.381
+    },
+    {
+     "w": "goalpost",
+     "start": 11.381,
+     "end": 11.719
+    },
+    {
+     "w": "padding.",
+     "start": 11.719,
+     "end": 12.158
+    }
+   ]
+  },
+  {
+   "id": "call",
+   "text": "After touchdown number 2, out comes the phone...",
+   "start": 12.378,
+   "end": 14.909,
+   "words": [
+    {
+     "w": "After",
+     "start": 12.378,
+     "end": 12.668
+    },
+    {
+     "w": "touchdown",
+     "start": 12.668,
+     "end": 13.125
+    },
+    {
+     "w": "number",
+     "start": 13.125,
+     "end": 13.457
+    },
+    {
+     "w": "2,",
+     "start": 13.457,
+     "end": 13.747
+    },
+    {
+     "w": "out",
+     "start": 13.747,
+     "end": 13.954
+    },
+    {
+     "w": "comes",
+     "start": 13.954,
+     "end": 14.245
+    },
+    {
+     "w": "the",
+     "start": 14.245,
+     "end": 14.452
+    },
+    {
+     "w": "phone...",
+     "start": 14.452,
+     "end": 14.909
+    }
+   ]
+  },
+  {
+   "id": "dial",
+   "text": "...and he makes a call, right in the end zone.",
+   "start": 15.129,
+   "end": 17.3,
+   "words": [
+    {
+     "w": "...and",
+     "start": 15.129,
+     "end": 15.31
+    },
+    {
+     "w": "he",
+     "start": 15.31,
+     "end": 15.454
+    },
+    {
+     "w": "makes",
+     "start": 15.454,
+     "end": 15.708
+    },
+    {
+     "w": "a",
+     "start": 15.708,
+     "end": 15.816
+    },
+    {
+     "w": "call,",
+     "start": 15.816,
+     "end": 16.178
+    },
+    {
+     "w": "right",
+     "start": 16.178,
+     "end": 16.431
+    },
+    {
+     "w": "in",
+     "start": 16.431,
+     "end": 16.576
+    },
+    {
+     "w": "the",
+     "start": 16.576,
+     "end": 16.757
+    },
+    {
+     "w": "end",
+     "start": 16.757,
+     "end": 16.938
+    },
+    {
+     "w": "zone.",
+     "start": 16.938,
+     "end": 17.3
+    }
+   ]
+  },
+  {
+   "id": "flag",
+   "text": "15-yard penalty. Then the NFL fined him $30,000.",
+   "start": 17.52,
+   "end": 20.945,
+   "words": [
+    {
+     "w": "15-yard",
+     "start": 17.52,
+     "end": 17.969
+    },
+    {
+     "w": "penalty.",
+     "start": 17.969,
+     "end": 18.699
+    },
+    {
+     "w": "Then",
+     "start": 18.699,
+     "end": 19.036
+    },
+    {
+     "w": "the",
+     "start": 19.036,
+     "end": 19.317
+    },
+    {
+     "w": "NFL",
+     "start": 19.317,
+     "end": 19.597
+    },
+    {
+     "w": "fined",
+     "start": 19.597,
+     "end": 19.99
+    },
+    {
+     "w": "him",
+     "start": 19.99,
+     "end": 20.271
+    },
+    {
+     "w": "$30,000.",
+     "start": 20.271,
+     "end": 20.945
+    }
+   ]
+  },
+  {
+   "id": "thomas",
+   "text": "15 years later, Saints star Michael Thomas does the exact same thing.",
+   "start": 21.165,
+   "end": 25.275,
+   "words": [
+    {
+     "w": "15",
+     "start": 21.165,
+     "end": 21.352
+    },
+    {
+     "w": "years",
+     "start": 21.352,
+     "end": 21.679
+    },
+    {
+     "w": "later,",
+     "start": 21.679,
+     "end": 22.192
+    },
+    {
+     "w": "Saints",
+     "start": 22.192,
+     "end": 22.566
+    },
+    {
+     "w": "star",
+     "start": 22.566,
+     "end": 22.846
+    },
+    {
+     "w": "Michael",
+     "start": 22.846,
+     "end": 23.266
+    },
+    {
+     "w": "Thomas",
+     "start": 23.266,
+     "end": 23.64
+    },
+    {
+     "w": "does",
+     "start": 23.64,
+     "end": 23.92
+    },
+    {
+     "w": "the",
+     "start": 23.92,
+     "end": 24.154
+    },
+    {
+     "w": "exact",
+     "start": 24.154,
+     "end": 24.481
+    },
+    {
+     "w": "same",
+     "start": 24.481,
+     "end": 24.761
+    },
+    {
+     "w": "thing.",
+     "start": 24.761,
+     "end": 25.275
+    }
+   ]
+  },
+  {
+   "id": "same",
+   "text": "His fine? The exact same $30,000.",
+   "start": 25.495,
+   "end": 28.095,
+   "words": [
+    {
+     "w": "His",
+     "start": 25.495,
+     "end": 25.784
+    },
+    {
+     "w": "fine?",
+     "start": 25.784,
+     "end": 26.362
+    },
+    {
+     "w": "The",
+     "start": 26.362,
+     "end": 26.651
+    },
+    {
+     "w": "exact",
+     "start": 26.651,
+     "end": 27.055
+    },
+    {
+     "w": "same",
+     "start": 27.055,
+     "end": 27.402
+    },
+    {
+     "w": "$30,000.",
+     "start": 27.402,
+     "end": 28.095
+    }
+   ]
+  },
+  {
+   "id": "hero",
+   "text": "And Horn? He bought Thomas's jersey and called him his hero.",
+   "start": 28.315,
+   "end": 31.276,
+   "words": [
+    {
+     "w": "And",
+     "start": 28.315,
+     "end": 28.508
+    },
+    {
+     "w": "Horn?",
+     "start": 28.508,
+     "end": 28.892
+    },
+    {
+     "w": "He",
+     "start": 28.892,
+     "end": 29.046
+    },
+    {
+     "w": "bought",
+     "start": 29.046,
+     "end": 29.353
+    },
+    {
+     "w": "Thomas's",
+     "start": 29.353,
+     "end": 29.699
+    },
+    {
+     "w": "jersey",
+     "start": 29.699,
+     "end": 30.007
+    },
+    {
+     "w": "and",
+     "start": 30.007,
+     "end": 30.199
+    },
+    {
+     "w": "called",
+     "start": 30.199,
+     "end": 30.507
+    },
+    {
+     "w": "him",
+     "start": 30.507,
+     "end": 30.699
+    },
+    {
+     "w": "his",
+     "start": 30.699,
+     "end": 30.891
+    },
+    {
+     "w": "hero.",
+     "start": 30.891,
+     "end": 31.276
+    }
+   ]
+  },
+  {
+   "id": "loop",
+   "text": "Not bad for one phone call...",
+   "start": 31.496,
+   "end": 33.028,
+   "words": [
+    {
+     "w": "Not",
+     "start": 31.496,
+     "end": 31.703
+    },
+    {
+     "w": "bad",
+     "start": 31.703,
+     "end": 31.91
+    },
+    {
+     "w": "for",
+     "start": 31.91,
+     "end": 32.117
+    },
+    {
+     "w": "one",
+     "start": 32.117,
+     "end": 32.324
+    },
+    {
+     "w": "phone",
+     "start": 32.324,
+     "end": 32.614
+    },
+    {
+     "w": "call...",
+     "start": 32.614,
+     "end": 33.028
+    }
+   ]
+  }
+ ]
+}

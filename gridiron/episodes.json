@@ -108,6 +108,17 @@
    "date": "2026-12-16",
    "duration": 32.74,
    "stats": []
+  },
+  {
+   "id": "ep005-horn-phone",
+   "title": "This phone call cost an NFL star $30,000",
+   "topic": "this phone call cost an NFL star $30,000",
+   "formula": "fined-for-the-stupidest-reason",
+   "mood": "funny",
+   "media": "1 real",
+   "status": "queued",
+   "made_by": "claude",
+   "queued_at": "2026-12-16T17:47:14Z"
   }
  ],
  "channel": [

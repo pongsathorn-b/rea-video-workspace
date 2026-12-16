@@ -47,12 +47,17 @@ The point of the daily run is not only to post: each clip must be better than th
    Only claim what the numbers show; with < 3 comparable episodes, write observations, not rules.
 4. Decide today's levers from it: the formula that scores best (or least tested), the arm of the running experiment with the fewest
    episodes, and one concrete fix for the last clip's worst line (e.g. cut that beat shorter, change the picture, put the number earlier).
-5. Mondays: a weekly entry in `gridiron/REPORT.md` (views and subs for the week, best/worst episode with why, what changed in learnings).
+5. Hits and streaks (insights.md, "Hits and streaks"): a hit = 3x the channel median at the same age. After a hit, make the next
+   5 episodes with its recipe (formula, hook form, first-frame look) and a new story each; after a run of flops change the idea,
+   not the posting time (posting time, day, daily frequency and short breaks made no difference in the 3,098-Short study).
+   Do not judge the format before ~10 episodes; 25+ episodes with no hit means change the format.
+6. Mondays: a weekly entry in `gridiron/REPORT.md` (views and subs for the week, best/worst episode with why, what changed in learnings).
 
 ## 2. Pick today's topic (10 min)
 
 1. News check, 2-3 WebSearch queries (standard mode) for the last 7 days: "NFL fined", "NFL rule controversy", "NFL viral moment", "NFL weird".
    A fresh story wins if it fits a strong formula (banned / fined / rule / celebration / money / unbelievable) and is confirmed by 2 outlets.
+   Prefer stories most people have not heard: a famous story "everyone has heard 100 times" is a death sentence in the study.
 2. Otherwise take the highest-weighted `idea` in `gridiron/topics.json` whose formula scores best in insights.md (or is least tested), not used in 60 days
    (check `episodes.json`). Add any good leads found while searching to topics.json.
 3. Avoid: injury/tragedy bait, gambling promotion, mocking real people, anything you cannot confirm.
@@ -68,6 +73,13 @@ Episode id: `epNNN-<slug>` (next number in episodes.json, hyphens only).
 Copy the shape of `episodes/ep001-stickum/script.json`. 7-10 lines:
 - Apply learnings.md best practice, today's experiment arm, and the fix decided in step 1.4. Record in meta.json:
   `experiment` {id, arm}, `hook_form` claim|question, `source_type` news|evergreen, `ending` loop|question, `lesson_applied` (one line).
+- `headline` (top level, <= 42 chars, required by QA): the whole oddity in a few words, on screen from frame 0 until the hook line ends
+  ("NFL fined him for a juice box", "NFL fined him $30,000 for a phone call"). Sound-off test: from frame 0 alone, with no sound,
+  a non-fan must see what happened and why it is strange. A study of 3,098 Shorts (gridiron/research/1k-wall.md) found ~1 in 10
+  Shorts stuck at ~1,000 views: the first test audience swipes away when the first second does not explain itself. EP1-EP4 all
+  stalled at ~1K with a dim icon and no text in frame 0; the engine now starts the first shot fully formed with the headline.
+- The hook's picture is the strange thing itself (the juice box, the phone, the player's face), never a setup shot (a stadium, a date).
+  Put the craziest moment first and explain it after.
 - `hook` (<= 2.8 s): the payoff as a claim (or a question, if that is today's arm), the title's idea ("This NFL player was so good, they banned his glue."). Its scene shows the object.
 - setup -> escalation (numbers!) -> twist/consequence -> a last line that flows back into the hook when the video loops ("All because...").
 - Numbers as digits in `text` and as words in `say` ("13" / "thirteen"). `hot` lists key words (numbers are hot automatically).
@@ -116,6 +128,9 @@ In script.json list every real person the episode names in `"people": ["Patrick 
 Never use NFL broadcast footage, NFL Films, team logos as the subject, or anything not clearly free.
 
 ## 5. Build + look (10 min)
+
+The first still of the sheet is frame 0: cover the captions with your hand and ask the sound-off question. If it fails, fix the
+headline or the hook picture before anything else.
 
 `codefilm/films/gridiron/build.sh <ep> --stills` then Read `episodes/<ep>/out/stills_sheet.jpg`: text inside the green box, nothing under the
 captions, labels not clipped, every scene says what the narration says. Fix and repeat. Then `codefilm/films/gridiron/build.sh <ep>`

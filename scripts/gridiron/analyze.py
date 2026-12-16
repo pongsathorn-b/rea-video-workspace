@@ -70,6 +70,22 @@ for k in rows[0]['f'] if rows else []:
     for val, rs in sorted(groups.items(), key=lambda kv: str(kv[0])):
         sc = [r['score'] for r in rs if r['score'] is not None]; av = [r['o']['avp'] for r in rs if r['o']['avp']]
         out.append(f"| {k} | {val} | {len(rs)} | {st.median(sc) if sc else ''} | {round(st.median(av), 1) if av else ''} |")
+# hits and streaks (a study of 3,098 Shorts, gridiron/research/1k-wall.md): a hit = >= 3x the channel median at the same age;
+# after a hit the next shorts are ~2x as likely to hit too -> copy its recipe; after a run of flops change the IDEA, not the timing
+HIT = math.log2(3)
+scored = [r for r in rows if r['score'] is not None]
+hits = [r for r in scored if r['score'] >= HIT]
+out += ["\n## Hits and streaks\n", f"A hit = score >= {HIT:.2f} (3x the channel median at the same age). {len(scored)} scored episodes, {len(hits)} hits."]
+for r in hits:
+    out.append(f"- HIT {r['id']} ({r['title']}): formula {r['f']['formula']}, hook {r['f']['hook_form']}, media {r['f']['media']}, mood {r['f']['mood']}. "
+               "Make the next 5 episodes with this recipe (same formula, hook form, first-frame look), a new story each.")
+last = scored[-5:]
+if len(last) >= 5 and not any(r['score'] >= HIT for r in last) and all(r['score'] < 0 for r in last[-3:]):
+    out.append("- STREAK OF FLOPS: the last 3 scored below the median and none of the last 5 hit. Change the idea (formula, kind of story, "
+               "first frame), not the posting time.")
+if len(rows) >= 25 and not hits:
+    out.append(f"- {len(rows)} episodes and no hit yet: per the study, change the format itself (not posting harder).")
+elif not hits: out.append("- No hit yet. Do not judge the format before ~10 episodes (a channel's first 10 do a little worse anyway).")
 out += ["\n## Experiments\n"]
 for x in X['experiments']:
     arms = {a: [r for r in rows if r['exp'].get('id') == x['id'] and r['exp'].get('arm') == a] for a in x['arms']}

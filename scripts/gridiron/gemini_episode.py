@@ -190,6 +190,8 @@ def validate(S, M):
     if not isinstance(S.get('lines'), list) or not 6 <= len(S['lines']) <= 12: err.append('need 6-12 lines')
     if S.get('mood') not in MOODS: err.append(f'mood must be one of {sorted(MOODS)}')
     if not S.get('people') and not S.get('teams'): err.append('script needs "people" (every real person named) and "teams"')
+    hl = str(S.get('headline', ''))
+    if not hl or len(hl) > 42: err.append('script needs "headline": the oddity in <= 42 chars, shown from frame 0 (e.g. "NFL fined him for a juice box")')
     ids, words = set(), 0
     for L in S.get('lines', []):
         lid = L.get('id', '?')
@@ -262,7 +264,7 @@ SOURCES:
 
 Return JSON:
 {{"slug": "<2-3 word slug>",
-  "script": {{"title": "...", "mood": "...", "length_scale": 0.86, "people": ["Full Name", ...], "teams": ["Nickname", ...], "lines": [...]}},
+  "script": {{"title": "...", "headline": "<the oddity in <= 42 chars, on screen from frame 0, must make sense with the sound off>", "mood": "...", "length_scale": 0.86, "people": ["Full Name", ...], "teams": ["Nickname", ...], "lines": [...]}},
   "meta": {{"title": "...", "description": "... #shorts #nfl ...", "tags": [...], "categoryId": "17", "first_comment": "<one more true fact from the sources>",
            "first_comment_quote": "<exact words from a source that prove first_comment>", "topic": "...", "topic_formula": "...", "hook": "...", "experiment": {{"id": "...", "arm": "..."}}, "hook_form": "claim|question",
            "source_type": "evergreen|news", "ending": "loop|question", "lesson_applied": "..."}},
@@ -460,7 +462,8 @@ def critique(ep, S, M, srcs):
     tips = (GD / 'review_gemini.md').read_text()[:2500] if (GD / 'review_gemini.md').exists() else ''
     try:
         r = G.ask('This sheet shows one still per shot of a vertical YouTube Short (left to right, in order), the script is below. '
-                  'Rate it 1-10 as a viewer who does not know football, then list concrete fixes: a first frame that does not explain itself, '
+                  'Rate it 1-10 as a viewer who does not know football, then list concrete fixes. Most important: the FIRST still (frame 0, sound off) '
+                  'must show what is strange about this story before a word is said, or people swipe away at ~1,000 views. Other fixes: '
                   'two shots in a row that look the same, on-screen text that is cut off or too small, a key number/name never shown on '
                   'screen, a slow or confusing line, a weak last line. Fixes must not add facts.\nTIPS FROM THE NUMBERS:\n' + tips +
                   '\nSCRIPT:\n' + json.dumps(S)[:9000] + '\n\nReturn JSON {"score": <1-10>, "fixes": ["..."]}', images=[sheet], temperature=0.1)

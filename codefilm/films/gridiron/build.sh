@@ -13,7 +13,7 @@ if [ -f "$D/media.json" ]; then python3 tools/media.py "$EP" --fetch || python3 
 python3 tools/credits_to_meta.py "$EP"
 python3 tools/audio.py "$EP"
 cd "$CF"
-STILLS=$(python3 -c "import json;t=json.load(open('$D/timeline.json'));print(','.join(str(round((s['start']+s['end'])/2,2)) for s in t['shots']))")
+STILLS=$(python3 -c "import json;t=json.load(open('$D/timeline.json'));print(','.join(['0.0']+[str(round((s['start']+s['end'])/2,2)) for s in t['shots']]))")   # 0.0 = frame 0 (sound-off test)
 node engine/render.mjs films/gridiron --query "ep=$EP" --prefix "$EP" --stills "$STILLS"
 python3 "$CF/../scripts/shorts/safe_zone.py" "$D/out/stills_sheet.jpg" $(ls films/gridiron/out/${EP}_*.png | sort -t_ -k2 -n)
 if [ -f "$D/media.json" ]; then (cd "$HERE" && python3 tools/media_fit.py "$EP") || { echo "media fit: FAIL (fix the shots above)"; [ "$MODE" = "--stills" ] || exit 1; }; fi

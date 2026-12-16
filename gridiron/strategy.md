@@ -59,3 +59,11 @@ when no Claude run did, and when the queue is empty Gemini makes an episode with
 fetched source) and picture review. Gemini clips are tagged `made_by: gemini`; compare them to Claude's in insights.md and fix
 the Gemini prompt where they lose. Without Google Search, Gemini finds news in free RSS feeds (2 outlets must report it; their
 article texts are the sources), reviews the numbers every Monday (review_gemini.md), and writes two drafts + a stills critique.
+
+## The 1K wall (2026-12-17)
+
+EP1-EP4 all stopped at ~1,000 views: the "first jail" of a 3,098-Short study (`gridiron/research/1k-wall.md`), where the first test
+audience swipes away because the first second does not explain itself. Our frame 0 was a dim icon with a small label. From EP5:
+a `headline` stating the oddity is on screen from frame 0 (QA requires it), the first shot starts fully formed, the hook picture is
+the strange thing itself. Format stays one thing, repeated: the NFL punished someone for something absurd. Posting time does not
+matter; hits come in streaks (copy a hit's recipe for 5 episodes; after flops change the idea).

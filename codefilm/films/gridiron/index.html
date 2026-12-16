@@ -30,17 +30,22 @@
     const i = Math.max(0, TL.shots.findIndex((s) => t >= s.start && t < s.end)), shot = TL.shots[i] || TL.shots[TL.shots.length - 1];
     const fn = SCENES[shot.scene.type] || SCENES.object;
     const { over, dx, dy } = GX.fx(t, TL.fx);
-    const pic = fn(t, { u: t - shot.start, d: shot.end - shot.start, spec: shot.scene, t0: shot.start });
+    // the first shot starts fully formed (no grow-in): a viewer decides in the first second, with the sound off
+    const skip = i === 0 ? 0.6 : 0, head = TL.headline && t < TL.headline_end;
+    const spec = head && i === 0 && shot.scene.type === 'object' ? { ...shot.scene, label: '' } : shot.scene;
+    const pic = fn(t, { u: t - shot.start + skip, d: shot.end - shot.start + skip, spec, t0: shot.start });
+    // while the headline is up the picture sits 120 px lower; a copy underneath fills the strip it leaves at the top
     const flash = Math.max(0, ...TL.shots.slice(1).map((s) => GX.pulse(t, s.start - 0.04, 0.16)));
-    const fadeIn = 1 - clamp(t / 0.1);   // no fade-out: the last line hands straight back to the hook (Shorts loop)
+    // no fade-in, no fade-out: frame 0 must already show the story, and the last line hands straight back to the hook (Shorts loop)
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${GX.defs(GX.FR)}
-      ${g({ transform: `translate(${dx} ${dy})` }, pic)}
+      ${head ? g({ transform: `translate(${dx} ${dy})` }, pic) : ''}
+      ${g({ transform: `translate(${dx} ${dy + (head ? Math.max(0, GX.headlineBox(TL).h - 140) : 0)})` }, pic)}
       ${rect(0, 0, W, H, { fill: 'url(#vig)' })}
       ${rect(0, 0, W, H, { filter: 'url(#grain)', opacity: 0.06, style: 'mix-blend-mode:overlay' })}
       ${rect(0, 0, W, H, { fill: '#fff', opacity: 0.2 * flash })}
       ${over}
+      ${GX.headline(t, TL)}
       ${GX.captions(t, TL.captions)}
-      ${rect(0, 0, W, H, { fill: '#000', opacity: fadeIn * 0.6 })}
     </svg>`;
   }
 

@@ -1,5 +1,5 @@
 """Checks a finished episode before upload. Usage: python3 tools/qa.py <ep>   (exit 1 on a hard failure)
-Hard: video 1080x1920 30 fps with audio, 15-59 s, loudness -16..-12 LUFS, first word < 0.5 s, sources.md with >= 2 links,
+Hard: video 1080x1920 30 fps with audio, 15-59 s, a headline (<= 42 chars) on screen from frame 0, loudness -16..-12 LUFS, first word < 0.5 s, sources.md with >= 2 links,
 meta.json title <= 100 chars, credits in the description when free media was used, no shot longer than 6 s,
 every real photo/clip passes tools/media_fit.py and has an ok in media_review.json.
 Soft (warnings): 25-45 s sweet spot, caption chunk <= 16 chars, shots <= 4 s.  Also writes out/qa_sheet.jpg (safe-zone overlay)."""
@@ -21,6 +21,9 @@ if vid.exists():
     chk(-16 <= lufs <= -12, f'loudness {lufs} LUFS outside -16..-12')
     print(f'video {dur:.2f}s {vs["width"]}x{vs["height"]} {lufs} LUFS')
 chk(TL['captions'][0]['start'] < 0.5, f"first word at {TL['captions'][0]['start']}s (hook must start at once)")
+# sound-off test: frame 0 must already say what is strange (headline shown from frame 0 to the end of the hook line)
+hl = TL.get('headline', ''); chk(bool(hl), 'no "headline" in script.json (the oddity in a few words, on screen from frame 0)')
+chk(len(hl) <= 42, f'headline too long ({len(hl)} chars, max 42): {hl}')
 for c in TL['captions']: chk(len(c['text']) <= 16, f"long caption: {c['text']}", False)
 for s in TL['shots']:
     d = s['end'] - s['start']; chk(d <= 6, f"shot {s['line']}/{s['scene']['type']} is {d:.1f}s (> 6 s)"); chk(d <= 4.2, f"shot {s['line']}/{s['scene']['type']} is {d:.1f}s (> 4.2 s)", False)
@@ -38,7 +41,7 @@ sys.path.insert(0, str(HERE / 'tools')); import media_fit
 for b in media_fit.review_state(sys.argv[1]): chk(False, 'media fit: ' + b)
 # contact sheet: one frame per shot, with the Shorts UI overlay
 if vid.exists():
-    ts = [round((s['start'] + s['end']) / 2, 2) for s in TL['shots']][:10]; fr = []
+    ts = [0.0] + [round((s['start'] + s['end']) / 2, 2) for s in TL['shots']][:10]; fr = []   # frame 0 first (sound-off test)
     for i, t in enumerate(ts):
         p = EP / 'out' / f'qa_{i:02d}.png'; subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(t), '-i', str(vid), '-frames:v', '1', str(p)], check=True); fr.append(str(p))
     subprocess.run([sys.executable, str(ROOT / 'scripts/shorts/safe_zone.py'), str(EP / 'out' / 'qa_sheet.jpg'), *fr], check=True)

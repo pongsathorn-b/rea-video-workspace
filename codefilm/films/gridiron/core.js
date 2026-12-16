@@ -110,6 +110,22 @@
     return { over, dx, dy };
   };
 
+  // ---------- headline: the whole oddity in a few words, on screen from frame 0 until the hook line ends ----------
+  // (the "sound-off test": a viewer must see what is strange before a word is said; no grow-in, it is simply there)
+  GX.headlineBox = (TL) => {
+    const lines = GX.wrap(String(TL.headline).toUpperCase(), 16).slice(0, 3), fs = Math.min(96, 760 / (0.6 * Math.max(...lines.map((l) => l.length))));
+    const lh = fs * 1.08; return { lines, fs, lh, h: lines.length * lh + 56, y0: SAFE.y0 + 30 };
+  };
+  GX.headline = (t, TL) => {
+    if (!TL.headline || t >= TL.headline_end) return '';
+    const { lines, fs, lh, h, y0 } = GX.headlineBox(TL), a = 1 - clamp((t - (TL.headline_end - 0.15)) / 0.15);
+    const w = Math.min(SAFE.x1 - SAFE.x0, Math.max(...lines.map((l) => l.length)) * fs * 0.62 + 90);
+    return g({ opacity: a, transform: `rotate(-2 ${SAFE.cx} ${y0 + h / 2})` },
+      rect(SAFE.cx - w / 2 + 8, y0 + 10, w, h, { rx: 22, fill: '#000', opacity: 0.45 }),
+      rect(SAFE.cx - w / 2, y0, w, h, { rx: 22, fill: '#ffd400', stroke: '#111', strokeWidth: 8 }),
+      ...lines.map((l, i) => GX.txt(SAFE.cx, y0 + 28 + (i + 0.8) * lh, GX.esc(l), { fill: '#111', fontSize: fs, letterSpacing: 1 })));
+  };
+
   // ---------- captions: 1-3 words, centre of the safe area, white + heavy outline, numbers / hot words yellow ----------
   GX.captions = (t, caps, y = 990) => {
     const c = caps.find((x) => t >= x.start && t < x.end);

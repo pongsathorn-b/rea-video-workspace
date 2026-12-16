@@ -50,7 +50,9 @@ for L in lines:
                          'hot': [c['w'] for c in cur if hotre.search(c['w']) or norm(c['w']) in hot]})
             cur = []
 TL = {'width': 1080, 'height': 1920, 'fps': 30, 'duration': DUR, 'mood': S.get('mood', 'tension'),
-      'shots': shots, 'captions': caps, 'fx': fx, 'sfx': sfx}
+      'shots': shots, 'captions': caps, 'fx': fx, 'sfx': sfx,
+      # headline: the oddity in a few words, shown from frame 0 to the end of the hook line (sound-off test)
+      'headline': S.get('headline', ''), 'headline_end': round(VL[lines[1]['id']]['start'] - 0.06, 3) if len(lines) > 1 else DUR}
 json.dump(TL, open(EP / 'timeline.json', 'w'), indent=1)
 for s in shots: print(f"{s['start']:6.2f}-{s['end']:6.2f} {s['line']:8s} {s['scene']['type']}")
 print('fx:', [(f['type'], f['at']) for f in fx]); print('sfx:', [(f['type'], f['at']) for f in sfx])

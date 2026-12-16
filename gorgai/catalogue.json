@@ -1075,19 +1075,33 @@
     "th": "ระยองระลายะนอง?!"
    },
    "verse": [
-    "Six tiny syllables across the Thai map",
-    "Ranong to Rayong then Yala in a snap",
-    "Looks so innocent until the bassline hits",
-    "Tried it three times fast and my tongue lost the fight"
+    "ขึ้นรถทัวร์ไปใต้แล้ววนกลับไปตะวันออก",
+    "พูดชื่อจังหวัดสามรอบ ลิ้นพันจนรถหลงทาง"
    ],
-   "theme": "market-stage",
+   "theme": "ranong-rayong",
    "scene": {
     "sign": "ระนอง-ระยอง-ยะลา",
     "accent": "#20c4b4",
     "actor_color": "#2f6fd0",
     "prop_a": "#ffd23f",
     "prop_b": "#20c4b4"
-   }
+   },
+   "syllables": [
+    "ระ",
+    "นอง",
+    "ระ",
+    "ยอง",
+    "ยะ",
+    "ลา"
+   ],
+   "rom_syllables": [
+    "Ra",
+    "nong",
+    "Ra",
+    "yong",
+    "Ya",
+    "la"
+   ]
   },
   {
    "slug": "moo-muek-kung",

@@ -1,0 +1,166 @@
+{
+  "slug": "ranong-rayong",
+  "takes": [
+    {
+      "id": "bce39e2a-78a5-4cec-b351-5b7019d19d1d",
+      "created_at": "2026-12-16T13:13:58Z",
+      "source": "composio",
+      "account": "suno_mcp_teem-gad",
+      "song_url": "https://suno.com/song/bce39e2a-78a5-4cec-b351-5b7019d19d1d",
+      "status": "complete",
+      "duration": 100.16,
+      "model": "v6-mini",
+      "lyrics_chars": 738,
+      "alignment": {
+        "status": "complete",
+        "words": 194,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.263
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 136,
+        "key": "Bb minor",
+        "uk_garage": 0.92,
+        "singing": 0.93
+      },
+      "listen": {
+        "thai_clarity_score": 8,
+        "trap_words_distinct": true,
+        "energy_groove_score": 8,
+        "hook_start_sec": 0.264,
+        "issues": [
+          "Around 1:05, a deliberate scrambled phrase replaces the correct place-name order before the correction."
+        ]
+      },
+      "intro_sec": 0.263,
+      "composite_score": 10.0,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-16T13:15:58+00:00"
+    },
+    {
+      "id": "e4b36fe9-7e4a-4b3c-9228-400aae8a8ac4",
+      "created_at": "2026-12-16T13:13:39Z",
+      "source": "composio",
+      "account": "suno_mcp_teem-gad",
+      "song_url": "https://suno.com/song/e4b36fe9-7e4a-4b3c-9228-400aae8a8ac4",
+      "status": "complete",
+      "duration": 96.96,
+      "model": "v6-mini",
+      "lyrics_chars": 738,
+      "alignment": {
+        "status": "complete",
+        "words": 190,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.185
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 136.1,
+        "key": "Bb minor",
+        "uk_garage": 0.81,
+        "singing": 0.93
+      },
+      "listen": {
+        "thai_clarity_score": 7,
+        "trap_words_distinct": false,
+        "energy_groove_score": 8,
+        "hook_start_sec": 0.0,
+        "issues": [
+          "Around 0:20, the chant expands into repeated names rather than the exact six-syllable hook.",
+          "ร and ย are blurred in some repetitions."
+        ]
+      },
+      "intro_sec": 0.185,
+      "composite_score": 3.35,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-16T13:15:58+00:00"
+    },
+    {
+      "id": "fe3c4f16-67a6-4bb9-9cb8-a0a88e280e18",
+      "created_at": "2026-12-16T13:13:58Z",
+      "source": "composio",
+      "account": "suno_mcp_teem-gad",
+      "song_url": "https://suno.com/song/fe3c4f16-67a6-4bb9-9cb8-a0a88e280e18",
+      "status": "complete",
+      "duration": 98.4,
+      "model": "v6-mini",
+      "lyrics_chars": 738,
+      "alignment": {
+        "status": "complete",
+        "words": 192,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.179
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 135.9,
+        "key": "Bb minor",
+        "uk_garage": 0.95,
+        "singing": 0.94
+      },
+      "listen": {
+        "thai_clarity_score": 6,
+        "trap_words_distinct": false,
+        "energy_groove_score": 9,
+        "hook_start_sec": 0.0,
+        "issues": [
+          "Around 0:27 and 0:36, the ‘Ra’ in Rayong is swallowed, reducing the hook to five syllables.",
+          "Rapid delivery makes the Thai less distinct in places."
+        ]
+      },
+      "intro_sec": 0.179,
+      "composite_score": 3.05,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-16T13:15:58+00:00"
+    },
+    {
+      "id": "e61ab2d5-5cb4-40b9-82b3-34a366531029",
+      "created_at": "2026-12-16T13:13:39Z",
+      "source": "composio",
+      "account": "suno_mcp_teem-gad",
+      "song_url": "https://suno.com/song/e61ab2d5-5cb4-40b9-82b3-34a366531029",
+      "status": "complete",
+      "duration": 63.8,
+      "model": "v6-mini",
+      "lyrics_chars": 738,
+      "alignment": {
+        "status": "complete",
+        "words": 195,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.172
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 135.1,
+        "key": "Bb minor",
+        "uk_garage": 0.91,
+        "singing": 0.97
+      },
+      "listen": {
+        "thai_clarity_score": 5,
+        "trap_words_distinct": false,
+        "energy_groove_score": 7,
+        "hook_start_sec": 0.0,
+        "issues": [
+          "The initial ระ syllables are swallowed or skipped in faster repetitions, leaving the six-syllable hook unclear.",
+          "Rapid, processed delivery blurs the distinctions among the Thai words.",
+          "Some repetitions feel rushed against the beat."
+        ]
+      },
+      "intro_sec": 0.172,
+      "composite_score": 1.7,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-16T13:15:58+00:00"
+    }
+  ],
+  "best": "bce39e2a-78a5-4cec-b351-5b7019d19d1d"
+}

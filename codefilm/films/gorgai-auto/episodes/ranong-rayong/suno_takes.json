@@ -39,6 +39,43 @@
       "checked_at": "2026-12-16T13:41:53+00:00"
     },
     {
+      "id": "d9a62531-c790-451b-b667-8c564dbcd020",
+      "created_at": "2026-12-16T13:58:34Z",
+      "source": "composio",
+      "account": "suno_mcp_tig-torch",
+      "song_url": "https://suno.com/song/d9a62531-c790-451b-b667-8c564dbcd020",
+      "status": "complete",
+      "duration": 82.36,
+      "model": "v6-mini",
+      "lyrics_chars": 772,
+      "alignment": {
+        "status": "complete",
+        "words": 202,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.201
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 148,
+        "key": "F minor",
+        "uk_garage": 0.0,
+        "singing": 0.95
+      },
+      "listen": {
+        "thai_clarity_score": 8,
+        "trap_words_distinct": true,
+        "energy_groove_score": 9,
+        "hook_start_sec": 0.0,
+        "issues": []
+      },
+      "intro_sec": 0.201,
+      "composite_score": 10.35,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-16T14:01:47+00:00"
+    },
+    {
       "id": "bce39e2a-78a5-4cec-b351-5b7019d19d1d",
       "created_at": "2026-12-16T13:13:58Z",
       "source": "composio",
@@ -240,6 +277,47 @@
       "checked_at": "2026-12-16T13:15:58+00:00"
     },
     {
+      "id": "05ba19c1-98eb-4b21-8ce7-89bfead96cc2",
+      "created_at": "2026-12-16T13:58:34Z",
+      "source": "composio",
+      "account": "suno_mcp_tig-torch",
+      "song_url": "https://suno.com/song/05ba19c1-98eb-4b21-8ce7-89bfead96cc2",
+      "status": "complete",
+      "duration": 75,
+      "model": "v6-mini",
+      "lyrics_chars": 772,
+      "alignment": {
+        "status": "complete",
+        "words": 139,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 5.637
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 147.1,
+        "key": "G minor",
+        "uk_garage": 0.0,
+        "singing": 0.95
+      },
+      "listen": {
+        "thai_clarity_score": 7,
+        "trap_words_distinct": false,
+        "energy_groove_score": 8,
+        "hook_start_sec": 0.0,
+        "issues": [
+          "A faster repetition clips or swallows the opening ระ in ระนอง, reducing the six-syllable hook."
+        ]
+      },
+      "intro_sec": 5.637,
+      "composite_score": 2.8,
+      "fails": [],
+      "pass": true,
+      "warnings": [
+        "intro 5.6s before first vocal (rule: hook on the first second)"
+      ],
+      "checked_at": "2026-12-16T14:01:47+00:00"
+    },
+    {
       "id": "b04f5528-b27b-4ee7-bc20-0423c1143f33",
       "created_at": "2026-12-16T13:39:58Z",
       "source": "composio",
@@ -281,6 +359,48 @@
       "checked_at": "2026-12-16T13:41:53+00:00"
     },
     {
+      "id": "7b97b5ae-b0a5-49bc-b984-7788415ce8a8",
+      "created_at": "2026-12-16T13:58:31Z",
+      "source": "composio",
+      "account": "suno_mcp_tig-torch",
+      "song_url": "https://suno.com/song/7b97b5ae-b0a5-49bc-b984-7788415ce8a8",
+      "status": "complete",
+      "duration": 80.72,
+      "model": "v6-mini",
+      "lyrics_chars": 772,
+      "alignment": {
+        "status": "complete",
+        "words": 242,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.186
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 148.1,
+        "key": "G minor",
+        "uk_garage": 0.0,
+        "singing": 0.96
+      },
+      "listen": {
+        "thai_clarity_score": 6,
+        "trap_words_distinct": false,
+        "energy_groove_score": 8,
+        "hook_start_sec": 0.187,
+        "issues": [
+          "Rapid delivery blends syllables around 0:08–0:12 and 1:05–1:08.",
+          "Yala ending is slightly swallowed around 0:20–0:26; Ranong sounds clipped around 0:32.",
+          "Deliberate wrong-word sequence at 0:57: ระยอง ระลา ยะนอง replaces the expected hook.",
+          "Rayong is rushed around 0:43, blurring its middle syllable."
+        ]
+      },
+      "intro_sec": 0.186,
+      "composite_score": 2.7,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-16T14:01:47+00:00"
+    },
+    {
       "id": "e61ab2d5-5cb4-40b9-82b3-34a366531029",
       "created_at": "2026-12-16T13:13:39Z",
       "source": "composio",
@@ -320,6 +440,41 @@
       "pass": true,
       "warnings": [],
       "checked_at": "2026-12-16T13:15:58+00:00"
+    },
+    {
+      "id": "61e3fe1f-2c90-4b57-8ade-722d6a02c26c",
+      "created_at": "2026-12-16T13:58:31Z",
+      "source": "composio",
+      "account": "suno_mcp_tig-torch",
+      "song_url": "https://suno.com/song/61e3fe1f-2c90-4b57-8ade-722d6a02c26c",
+      "status": "complete",
+      "duration": 83.2,
+      "model": "v6-mini",
+      "lyrics_chars": 772,
+      "alignment": {
+        "status": "complete",
+        "words": 222,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.363
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 146.3,
+        "key": "F major",
+        "uk_garage": 0.0,
+        "singing": 0.94
+      },
+      "listen": {
+        "error": "could not answer the question about this audio"
+      },
+      "intro_sec": 0.363,
+      "composite_score": -4.0,
+      "fails": [
+        "thai clarity 0 < 5"
+      ],
+      "pass": false,
+      "warnings": [],
+      "checked_at": "2026-12-16T14:01:47+00:00"
     }
   ],
   "best": "06b2bf9f-0392-47ad-94c8-6636c7ebdf2c"

@@ -28,7 +28,7 @@
     "views": 5209,
     "likes": 48,
     "comments": 2,
-    "updated": "2026-12-16T05:11:34+00:00",
+    "updated": "2026-12-16T14:49:40+00:00",
     "views_48h": 4968
    },
    "thumb_final": "2026-12-06T14:51:10+00:00"
@@ -59,7 +59,7 @@
     "views": 1321,
     "likes": 16,
     "comments": 1,
-    "updated": "2026-12-16T05:11:34+00:00",
+    "updated": "2026-12-16T14:49:40+00:00",
     "views_48h": 1306
    },
    "comment_id": "UgwNhzUhyrBhX0OAEjp4AaABAg",
@@ -105,7 +105,7 @@
     "views": 1528,
     "likes": 16,
     "comments": 2,
-    "updated": "2026-12-16T05:11:34+00:00",
+    "updated": "2026-12-16T14:49:40+00:00",
     "views_48h": 1508
    },
    "thumb_final": "2026-12-06T14:51:19+00:00",
@@ -155,10 +155,10 @@
    "title": "I Cut an Amethyst Crystal into 28 Million Pieces 💎",
    "thumbnail": true,
    "stats": {
-    "views": 1910,
+    "views": 1911,
     "likes": 36,
     "comments": 2,
-    "updated": "2026-12-16T05:11:34+00:00",
+    "updated": "2026-12-16T14:49:40+00:00",
     "views_48h": 1886
    },
    "thumb_final": "2026-12-06T14:51:22+00:00",
@@ -189,10 +189,10 @@
    "title": "A Kiwi vs 3,424 Knife Cuts 🥝",
    "thumbnail": true,
    "stats": {
-    "views": 45,
+    "views": 46,
     "likes": 2,
     "comments": 1,
-    "updated": "2026-12-16T05:11:34+00:00",
+    "updated": "2026-12-16T14:49:40+00:00",
     "views_48h": 31
    },
    "thumb_final": "2026-12-06T19:28:30+00:00",
@@ -227,7 +227,7 @@
     "views": 1342,
     "likes": 15,
     "comments": 1,
-    "updated": "2026-12-16T05:11:34+00:00",
+    "updated": "2026-12-16T14:49:40+00:00",
     "views_48h": 1332
    },
    "thumb_final": "2026-12-08T00:44:38+00:00",
@@ -261,7 +261,7 @@
     "views": 1244,
     "likes": 9,
     "comments": 1,
-    "updated": "2026-12-16T05:11:34+00:00",
+    "updated": "2026-12-16T14:49:40+00:00",
     "views_48h": 1200
    },
    "thumb_final": "2026-12-09T17:19:59+00:00",
@@ -292,10 +292,10 @@
    "title": "Wait Until Cut #1 on This Mango… 🍰",
    "thumbnail": true,
    "stats": {
-    "views": 1393,
+    "views": 1404,
     "likes": 11,
     "comments": 1,
-    "updated": "2026-12-16T05:11:34+00:00",
+    "updated": "2026-12-16T14:49:40+00:00",
     "views_48h": 1359
    },
    "thumb_final": "2026-12-10T01:42:38+00:00",
@@ -326,10 +326,10 @@
    "title": "3,589 Chops Into Pluto — Wait for Round 5 🤍",
    "thumbnail": true,
    "stats": {
-    "views": 1111,
+    "views": 1113,
     "likes": 7,
     "comments": 1,
-    "updated": "2026-12-16T05:11:34+00:00",
+    "updated": "2026-12-16T14:49:40+00:00",
     "views_48h": 1110
    },
    "thumb_final": "2026-12-11T04:39:58+00:00",
@@ -361,10 +361,11 @@
    "title": "What's Inside a Meteorite? 116 Million Cubes Later ☄️",
    "thumbnail": true,
    "stats": {
-    "views": 1543,
+    "views": 1548,
     "likes": 12,
     "comments": 2,
-    "updated": "2026-12-16T05:11:34+00:00"
+    "updated": "2026-12-16T14:49:40+00:00",
+    "views_48h": 1548
    },
    "thumb_final": "2026-12-13T18:23:57+00:00",
    "comment_id": "UgxuB3YDpyrJiY3myQZ4AaABAg"
@@ -396,10 +397,10 @@
    "title": "What's Inside a Rubik's Cube? 476 Million Cubes Later 🧩",
    "thumbnail": true,
    "stats": {
-    "views": 1037,
+    "views": 1066,
     "likes": 5,
     "comments": 1,
-    "updated": "2026-12-16T05:11:34+00:00"
+    "updated": "2026-12-16T14:49:40+00:00"
    },
    "thumb_final": "2026-12-13T18:24:03+00:00",
    "comment_id": "UgxdDquufZhzzCulOGp4AaABAg"
@@ -411,7 +412,7 @@
    "seed": 261156,
    "mode": "standard",
    "scale_fact": "One standard 12.4 kg gold bar is worth ~$1 Million!",
-   "status": "scheduled",
+   "status": "published",
    "planned_at": "2026-12-13T16:12:52+00:00",
    "why": [
     "category gems drawn from food 10%, gems 29%, materials 24%, space 37% (learned)",
@@ -430,12 +431,13 @@
    "title": "2,055 Chops Into a $1M Gold Bar — Wait for Round 5 🪙",
    "thumbnail": true,
    "stats": {
-    "views": 0,
-    "likes": 0,
+    "views": 78,
+    "likes": 1,
     "comments": 0,
-    "updated": "2026-12-16T05:11:34+00:00"
+    "updated": "2026-12-16T14:49:40+00:00"
    },
-   "thumb_final": "2026-12-14T02:38:06+00:00"
+   "thumb_final": "2026-12-14T02:38:06+00:00",
+   "comment_id": "Ugx_EDugRJn2PRSnjv54AaABAg"
   },
   {
    "date": "2026-12-17",
@@ -466,7 +468,7 @@
     "views": 0,
     "likes": 0,
     "comments": 0,
-    "updated": "2026-12-16T05:11:34+00:00"
+    "updated": "2026-12-16T14:49:40+00:00"
    },
    "thumb_final": "2026-12-15T08:54:27+00:00"
   },
@@ -499,7 +501,7 @@
     "views": 0,
     "likes": 0,
     "comments": 0,
-    "updated": "2026-12-16T05:11:34+00:00"
+    "updated": "2026-12-16T14:49:40+00:00"
    },
    "thumb_final": "2026-12-16T05:11:43+00:00"
   },

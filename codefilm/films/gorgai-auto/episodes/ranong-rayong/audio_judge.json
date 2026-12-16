@@ -1,0 +1,53 @@
+{
+  "slug": "ranong-rayong",
+  "judged_at": "2026-12-16T14:04:38+00:00",
+  "judge": "code (dsp + suno alignment)",
+  "passed": true,
+  "winner": "/home/user/rea-video-workspace/codefilm/films/gorgai-auto/episodes/ranong-rayong/takes/d9a62531.mp3",
+  "takes": [
+    {
+      "file": "/home/user/rea-video-workspace/codefilm/films/gorgai-auto/episodes/ranong-rayong/takes/d9a62531.mp3",
+      "issues": [],
+      "duration": 82.42,
+      "max_silence": 0.0,
+      "estimated_bpm": 141.6,
+      "bar": 1.6949,
+      "origin": 0.0,
+      "vocal_activity": 0.987,
+      "drum_cover": 0.938,
+      "first_onset_sec": 0.15,
+      "clip_id": "d9a62531-c790-451b-b667-8c564dbcd020",
+      "account": "suno_mcp_tig-torch",
+      "lyrics": {
+        "words": 202,
+        "placed_ratio": 1.0,
+        "longest_line_run": 1.0,
+        "hook_exact_hits": 11,
+        "traps": {
+          "ร": {
+            "in_line": 2,
+            "sung": 31
+          },
+          "ย": {
+            "in_line": 2,
+            "sung": 27
+          },
+          "ล": {
+            "in_line": 1,
+            "sung": 17
+          }
+        },
+        "trap_words_distinct": true,
+        "first_vocal_sec": 0.2
+      },
+      "thai_clarity_score": 10,
+      "trap_words_distinct": true,
+      "intro_instrumental_sec": 0.2,
+      "hook_start_sec": 0.2,
+      "energy_groove_score": 10,
+      "recommended_end_sec": 77.97,
+      "composite_score": 12.0,
+      "gate_fails": []
+    }
+  ]
+}

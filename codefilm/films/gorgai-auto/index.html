@@ -116,7 +116,7 @@ function lightAt(n) {
 
 // ------------------------------------------------------------------ Bangkok soi backdrop (hidden for custom-world themes like cool-duck)
 const soiGroup = grp(scene);
-soiGroup.visible = THEME !== 'cool-duck' && THEME !== 'giraffe-art' && THEME !== 'jail-bars' && THEME !== 'palm-fall' && THEME !== 'palm-saga' && THEME !== 'monkey-longan' && THEME !== 'samlee-samruay' && THEME !== 'namamugi';
+soiGroup.visible = THEME !== 'cool-duck' && THEME !== 'giraffe-art' && THEME !== 'jail-bars' && THEME !== 'palm-fall' && THEME !== 'palm-saga' && THEME !== 'monkey-longan' && THEME !== 'samlee-samruay' && THEME !== 'namamugi' && THEME !== 'ranong-rayong';
 const KO = /[가-힣]/.test(S.line_th);
 const JA = /[ぁ-ゟ゠-ヿ一-龯]/.test(S.line_th); // Japanese episodes (namamugi) // Korean episodes: spaced subtitles, Korean tagline
 const groundTex = canvasTex(256, 256, (g, w, h) => {
@@ -178,7 +178,7 @@ for (let i = 0; i <= 28; i++) {
 }
 
 // ------------------------------------------------------------------ DJ Gor Gai (resident host — in every clip, no neon sign above!)
-const DJX = (THEME === 'chase-ring' || THEME === 'clam-bear' || THEME === 'bear-pig' || THEME === 'giraffe-art' || THEME === 'jail-bars' || THEME === 'palm-fall' || THEME === 'palm-saga' || THEME === 'monkey-longan' || THEME === 'samlee-samruay' || THEME === 'namamugi') ? 0 : 1.15;
+const DJX = (THEME === 'chase-ring' || THEME === 'clam-bear' || THEME === 'bear-pig' || THEME === 'giraffe-art' || THEME === 'jail-bars' || THEME === 'palm-fall' || THEME === 'palm-saga' || THEME === 'monkey-longan' || THEME === 'samlee-samruay' || THEME === 'namamugi' || THEME === 'ranong-rayong') ? 0 : 1.15;
 const decks = makeDecks(scene); decks.root.position.set(DJX, 0, 0.48);
 const DJ = makeGorGai(scene); DJ.root.position.set(DJX, 0, -0.15);
 
@@ -1131,6 +1131,345 @@ if (THEME === 'samlee-samruay') {
       chef.root.position.set(-2.05, 0, -0.55); chef.root.rotation.y = 0.3; chef.armL.rotation.x = -2.4; chef.armR.rotation.x = -2.0;
       salary.root.position.set(2.05, 0, -0.55); salary.root.rotation.y = -0.3; salary.armR.rotation.x = -2.5; salary.armL.rotation.x = -1.2;
       gEgg.position.set(0, -9, 0);
+    }
+  });
+} else if (THEME === 'ranong-rayong') {
+  // ระนองระยองยะลา: road-trip slapstick, frantic cuts on every bar, beat punch-ins.
+  // Set 1 (x = 0): roadside tour-bus stop (decorated Thai tour bus, giant map with 3 pins, green highway signs,
+  //   bus conductor with a ticket tin, a lost backpacker). Gloss props: Ranong rain cloud (rainiest province),
+  //   Rayong durian, Yala zebra dove in a cage (Yala's dove-singing contests).
+  // Set 2 (x = SX): night highway party: neon tour bus as the stage backdrop, crowd, flying road signs.
+  // Fail: "ระยองระลายะนอง?!" -> the bus is lost: a giant map drops over DJ Gor Gai, signs spin, ? marks, cone hat stays on.
+  const SX = 40;
+  const T_DROP = S.drop_t ?? 34.2;
+  const [T_FAIL, T_FAIL_END] = S.fail || [49.0, 51.6];
+  const CARD = Object.fromEntries((S.cards || []).map((c) => [c.id, c]));
+  const countAt = (t) => { const l = (S.lines || []).find((x) => x.count && t >= x.t0 && t < x.t1); return l ? ({ '1x': 1, '2x': 2, '3x': 3, DROP: 3 }[l.count] || 0) : 0; };
+  const pulse = (t) => { const b = (t - ORG) / BEAT; return Math.exp(-7 * (b - Math.floor(b)) * BEAT); };
+  const thTex = (txt, o = {}) => textTex(txt, { size: 52, weight: 700, ...o });
+  const PROV = [['ระนอง', 'RANONG', '#2a9df4'], ['ระยอง', 'RAYONG', '#ff8a3d'], ['ยะลา', 'YALA', '#7bc96f']];
+
+  // ---------------------------------------------------------------- shared: Thai tour bus (รถทัวร์) builder
+  const makeBus = (parent, x, z, neon) => {
+    const b = grp(parent, x, 0, z);
+    const body = canvasTex(256, 96, (g, w, h) => {
+      g.fillStyle = neon ? '#1b1030' : '#ffffff'; g.fillRect(0, 0, w, h);
+      const cols = ['#ff3b8d', '#ffd23f', '#20c4b4', '#7a5cff'];
+      for (let i = 0; i < 9; i++) { g.fillStyle = cols[i % 4]; g.beginPath(); g.moveTo(i * 34 - 20, h); g.lineTo(i * 34 + 10, h); g.lineTo(i * 34 + 60, 40); g.lineTo(i * 34 + 30, 40); g.fill(); }
+      g.fillStyle = '#1d2a44'; for (let i = 0; i < 7; i++) g.fillRect(10 + i * 35, 8, 28, 26);
+      g.fillStyle = '#ffd23f'; g.font = '700 22px Kanit'; g.textAlign = 'center'; g.fillText('ระนอง·ระยอง·ยะลา', w / 2, 70);
+    });
+    const bm = [mat('#e9e4f2'), mat('#e9e4f2'), mat('#e9e4f2'), mat('#e9e4f2'), new THREE.MeshLambertMaterial({ map: body }), mat('#e9e4f2')];
+    const hull = new THREE.Mesh(new THREE.BoxGeometry(7.2, 2.7, 2.2), bm); hull.position.y = 1.75; hull.castShadow = true; b.add(hull);
+    box(7.3, 0.25, 2.3, '#ff3b8d', 0, 3.2, 0, b, false);                       // roof trim
+    box(0.08, 1.2, 2.0, '#1d2a44', 3.62, 2.3, 0, b, false);                    // windscreen
+    const wheels = [];
+    for (const wx of [-2.4, 2.3]) for (const wz of [-1.1, 1.1]) {
+      const w = new THREE.Mesh(new THREE.CylinderGeometry(0.48, 0.48, 0.3, 12), mat('#15121a')); w.rotation.x = Math.PI / 2; w.position.set(wx, 0.48, wz); b.add(w);
+      const hub = box(0.28, 0.28, 0.32, '#cfd6e2', 0, 0, 0, w, false); wheels.push(w);
+    }
+    const lights = [];
+    for (let i = 0; i < 16; i++) lights.push(box(0.16, 0.16, 0.06, ['#ff3b8d', '#ffd23f', '#20c4b4', '#7a5cff'][i % 4], -3.4 + i * 0.45, 3.42, 1.12, b, false));
+    return { b, wheels, lights };
+  };
+  const greenSign = (txt, sub, parent, x, y, z, w = 1.9) => {
+    const s = new THREE.Mesh(new THREE.PlaneGeometry(w, w * 0.42), tmat(canvasTex(256, 108, (g, W, H) => {
+      g.fillStyle = '#0f7a43'; g.fillRect(0, 0, W, H); g.strokeStyle = '#ffffff'; g.lineWidth = 6; g.strokeRect(6, 6, W - 12, H - 12);
+      g.fillStyle = '#ffffff'; g.textAlign = 'center'; g.font = '700 46px Kanit'; g.fillText(txt, W / 2, 56); g.font = '700 22px Kanit'; g.fillText(sub, W / 2, 90);
+    })));
+    s.position.set(x, y, z); parent.add(s); return s;
+  };
+
+  // ---------------------------------------------------------------- SET 1: roadside bus stop
+  const set1 = grp(scene, 0, 0, 0);
+  const roadTex = canvasTex(128, 128, (g, w, h) => { g.fillStyle = '#3a3a44'; g.fillRect(0, 0, w, h); g.fillStyle = '#45454f'; for (let i = 0; i < 50; i++) g.fillRect((i * 37) % w, (i * 61) % h, 4, 4); }, [10, 10]);
+  const rd = new THREE.Mesh(new THREE.PlaneGeometry(60, 40), tmat(roadTex)); rd.rotation.x = -Math.PI / 2; rd.receiveShadow = true; set1.add(rd);
+  const dashes = [];
+  for (let i = 0; i < 14; i++) dashes.push(box(1.2, 0.02, 0.18, '#ffd23f', 0, 0.012, 2.6, set1, false));
+  box(30, 0.2, 2.2, '#c9c2b0', 0, 0.1, -1.6, set1);                         // sidewalk under the stop
+  // the tour bus parked behind
+  const bus1 = makeBus(set1, 0.6, -5.0, false);
+  // giant map billboard (Thailand with 3 pins) above the bus
+  const mapTex = (lost) => canvasTex(256, 384, (g, w, h) => {
+    g.fillStyle = '#7fd3ff'; g.fillRect(0, 0, w, h);
+    g.strokeStyle = '#ffffff'; g.lineWidth = 10; g.strokeRect(5, 5, w - 10, h - 10);
+    const P = [[60, 20], [110, 10], [150, 40], [140, 80], [190, 90], [195, 150], [160, 175], [140, 190], [120, 200], [125, 215], [100, 205], [95, 230], [85, 260], [80, 300], [95, 340], [115, 370], [130, 385], [118, 392], [100, 370], [80, 340], [70, 300], [72, 260], [78, 230], [70, 200], [50, 150], [40, 100], [45, 60]];
+    g.save(); g.translate(20, -20); g.scale(1.05, 0.98);
+    g.fillStyle = '#ffe9a8'; g.strokeStyle = '#2a1c3a'; g.lineWidth = 4; g.beginPath(); P.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.fill(); g.stroke();
+    const pins = lost ? [[128, 208], [120, 385], [75, 280]] : [[75, 280], [128, 208], [120, 385]];
+    pins.forEach(([x, y], i) => { g.fillStyle = PROV[i][2]; g.beginPath(); g.arc(x, y, 11, 0, 7); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 3; g.stroke(); });
+    g.restore();
+    g.font = '700 30px Kanit'; g.textAlign = 'left';
+    PROV.forEach(([th], i) => { g.fillStyle = PROV[i][2]; g.fillRect(14, 300 + i * 26 - 18, 14, 14); g.fillStyle = '#1d1726'; g.font = '700 22px Kanit'; g.fillText(th, 32, 300 + i * 26 - 5); });
+    if (lost) { g.fillStyle = '#ff3b3b'; g.font = '700 60px Kanit'; g.textAlign = 'center'; g.fillText('???', w / 2, 120); }
+  });
+  const mapMat = new THREE.MeshBasicMaterial({ map: mapTex(false) }), mapLostMat = new THREE.MeshBasicMaterial({ map: mapTex(true) });
+  const board = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 3.9), mapMat); board.position.set(-5.2, 4.0, -3.2); board.rotation.y = 0.25; set1.add(board);
+  box(0.2, 2.2, 0.2, '#555b66', -5.2, 1.1, -3.3, set1);
+  // three green highway signs on posts, they spin faster with each count
+  const signs = PROV.map(([th, en], i) => {
+    const p = grp(set1, 3.4 + i * 1.5, 0, -2.6 - i * 0.6);
+    box(0.12, 3.4, 0.12, '#9aa3b0', 0, 1.7, 0, p);
+    const pv = grp(p, 0, 3.6, 0); greenSign(th, en + ' ' + [574, 179, 1084][i] + ' km', pv, 0, 0, 0.02, 1.5);
+    const back = greenSign(th, '?', pv, 0, 0, -0.02, 1.5); back.rotation.y = Math.PI;
+    return { p, pv };
+  });
+  // bus stop shelter (left/right counters equivalent)
+  const shelter = grp(set1, -2.05, 0, -1.2);
+  box(2.4, 0.12, 1.4, '#20c4b4', 0, 2.95, 0.1, shelter); box(0.1, 2.9, 0.1, '#e9e4f2', -1.1, 1.45, 0.6, shelter); box(0.1, 2.9, 0.1, '#e9e4f2', 1.1, 1.45, 0.6, shelter);
+  const stopSign = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 0.5), tmat(thTex('ป้ายรถทัวร์', { w: 256, h: 68, bg: '#ffd23f', fg: '#1d1726', size: 44 })));
+  stopSign.position.set(0, 3.3, 0.5); shelter.add(stopSign);
+
+  // cast: bus conductor (ticket tin) + lost backpacker (paper map)
+  const cond = makeChar({ shirt: '#2a62c9', sleeve: '#2a62c9', pants: '#2a2433', skin: '#c98d62', hair: '#1c1620' });
+  const tin = grp(cond.handR, 0, -0.12, 0.1);
+  const tinM = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.42, 10), mat('#c9ced8')); tin.add(tinM);
+  box(0.24, 0.05, 0.24, '#ffd23f', 0, 0.23, 0, tin, false);
+  const tickets = [];
+  for (let i = 0; i < 8; i++) tickets.push(box(0.16, 0.08, 0.02, ['#ff6fae', '#ffd23f', '#5ce1ff'][i % 3], 0, -9, 0, scene, false));
+  const back = makeChar({ shirt: '#ff8a3d', sleeve: '#ff8a3d', pants: '#3d5aa8', skin: '#f0c49a', hair: '#e8c45a' });
+  box(0.6, 0.7, 0.34, '#2f8f5a', 0, 0.5, -0.32, back.hips, false);         // backpack
+  box(0.7, 0.12, 0.7, '#e8d6a0', 0, 0.62, 0, back.head, false);            // straw hat
+  const paper = grp(back.handL, 0.25, -0.1, 0.2);
+  const pm = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.5), new THREE.MeshBasicMaterial({ map: mapTex(false), side: THREE.DoubleSide })); paper.add(pm);
+
+  // gloss props: Ranong rain cloud + rain, Rayong giant durian, Yala zebra dove in a cage
+  const cloud = grp(set1, -2.05, -9, 0.4);
+  for (const [x, y, s] of [[-0.5, 0, 0.7], [0.2, 0.15, 0.85], [0.8, 0, 0.6], [0.1, -0.15, 0.7]]) box(s, s * 0.7, s * 0.8, '#b8c4d6', x, y, 0, cloud);
+  const drops = [];
+  for (let i = 0; i < 26; i++) drops.push(box(0.04, 0.22, 0.04, '#5ce1ff', 0, -9, 0, scene, false));
+  const durian = grp(set1, 2.05, -9, 0.5);
+  const dm = new THREE.Mesh(new THREE.IcosahedronGeometry(0.62, 1), mat('#8fb83a')); dm.scale.y = 1.2; durian.add(dm);
+  for (let i = 0; i < 18; i++) { const a = i * 2.39, y = ((i % 6) - 2.5) * 0.22; const sp = box(0.1, 0.1, 0.24, '#6a8a22', Math.cos(a) * 0.58, y, Math.sin(a) * 0.58, durian, false); sp.lookAt(0, y, 0); }
+  box(0.08, 0.3, 0.08, '#5c3519', 0, 0.85, 0, durian, false);
+  const cage = grp(set1, 0, -9, 1.3);
+  for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2; box(0.04, 1.0, 0.04, '#d9a866', Math.cos(a) * 0.45, 0.5, Math.sin(a) * 0.45, cage, false); }
+  box(1.0, 0.08, 1.0, '#a8743e', 0, 0, 0, cage); const dome = new THREE.Mesh(new THREE.ConeGeometry(0.55, 0.5, 10), mat('#d9a866')); dome.position.y = 1.25; cage.add(dome);
+  const dove = grp(cage, 0, 0.45, 0);
+  box(0.3, 0.26, 0.42, '#b8b0a6', 0, 0, 0, dove); box(0.2, 0.2, 0.2, '#8c96a8', 0, 0.2, 0.2, dove); box(0.08, 0.05, 0.1, '#ffb000', 0, 0.2, 0.33, dove, false);
+  for (let i = 0; i < 4; i++) box(0.31, 0.03, 0.3, '#3a3a44', 0, -0.06 + i * 0.07, -0.02, dove, false);  // zebra stripes
+  const notes = [];
+  for (let i = 0; i < 5; i++) notes.push(new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.3), new THREE.MeshBasicMaterial({ map: thTex('♪', { w: 64, h: 64, bg: '#7bc96f', fg: '#ffffff', size: 50 }) })));
+  notes.forEach((n) => { n.position.y = -9; scene.add(n); });
+  // trap letters ร ย ล bounce
+  const letters = ['ร', 'ย', 'ล'].map((c, i) => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.9, 0.3), [mat('#ffffff'), mat('#ffffff'), mat('#ffffff'), mat('#ffffff'), new THREE.MeshBasicMaterial({ map: thTex(c, { w: 128, h: 128, bg: PROV[i][2], fg: '#ffffff', size: 96 }) }), mat('#ffffff')]); m.position.y = -9; scene.add(m); return m; });
+
+  // ---------------------------------------------------------------- SET 2: night highway party
+  const set2 = grp(scene, SX, 0, 0);
+  const hw = new THREE.Mesh(new THREE.PlaneGeometry(60, 40), tmat(roadTex)); hw.rotation.x = -Math.PI / 2; hw.receiveShadow = true; set2.add(hw);
+  const dashes2 = [];
+  for (let i = 0; i < 14; i++) dashes2.push(box(1.2, 0.02, 0.18, '#ffffff', 0, 0.012, 3.4, set2, false));
+  box(6.4, 0.3, 3.6, '#1c1726', 0, 0.15, -0.2, set2); box(6.55, 0.08, 3.75, '#20c4b4', 0, 0.31, -0.2, set2, false);
+  const bus2 = makeBus(set2, 0, -4.4, true);
+  // neon highway gantry with 3 green signs
+  const gantry = grp(set2, 0, 0, -7.2);
+  for (const x of [-5.5, 5.5]) box(0.3, 6.2, 0.3, '#9aa3b0', x, 3.1, 0, gantry);
+  box(11.4, 0.3, 0.3, '#9aa3b0', 0, 6.1, 0, gantry);
+  const gSigns = PROV.map(([th, en], i) => greenSign(th, en, gantry, -3.5 + i * 3.5, 5.3, 0.2, 2.8));
+  // palm trees + neon pillars
+  const neonMats = [];
+  for (const [x, z, col] of [[-7.5, -3, '#ff3b8d'], [7.5, -3, '#20c4b4'], [-9.5, 0.5, '#ffd23f'], [9.5, 0.5, '#7a5cff']]) {
+    const m = new THREE.MeshBasicMaterial({ color: col }); neonMats.push(m);
+    const p = new THREE.Mesh(new THREE.BoxGeometry(0.4, 5, 0.4), m); p.position.set(x, 2.5, z); set2.add(p);
+  }
+  for (const [x, z] of [[-5.6, -2.2], [5.8, -2.0]]) {
+    const pt = grp(set2, x, 0, z); box(0.3, 4.2, 0.3, '#8a5a2b', 0, 2.1, 0, pt);
+    for (let i = 0; i < 6; i++) { const f = grp(pt, 0, 4.2, 0); f.rotation.set(0.9, i * 1.05, 0); box(0.3, 0.06, 1.6, '#2f8f5a', 0, 0, 0.8, f, false); }
+  }
+  // crowd
+  const crowd = [];
+  const CROWD = [{ shirt: '#ff3b8d', pants: '#2a2433' }, { shirt: '#20c4b4', pants: '#3d5aa8' }, { shirt: '#ffd23f', pants: '#2a2433' }, { shirt: '#ffffff', sleeve: '#2a62c9', pants: '#2a62c9' }, { shirt: '#7a5cff', pants: '#2c3550' }, { shirt: '#ff8a3d', pants: '#2a2433' }];
+  CROWD.forEach((o, i) => crowd.push(makeChar({ ...o, skin: ['#c98d62', '#e2b089', '#f0c49a'][i % 3] })));
+  // flying road signs + confetti tornado
+  const flyers = [];
+  for (let i = 0; i < 15; i++) {
+    const p = grp(set2, 0, -9, 0); const pr = PROV[i % 3];
+    greenSign(pr[0], pr[1], p, 0, 0, 0, 0.9);
+    flyers.push({ p, a: i * 0.9, r: 2.4 + (i % 5) * 0.6, h: 1.4 + (i % 6) * 0.5, sp: 1.0 + (i % 4) * 0.3 });
+  }
+  const conf = [];
+  for (let i = 0; i < 30; i++) conf.push(box(0.1, 0.02, 0.1, ['#ff3b8d', '#ffd23f', '#20c4b4', '#7a5cff'][i % 4], 0, -9, 0, set2, false));
+
+  // ---------------------------------------------------------------- fail props
+  const bigMap = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 2.25), mapLostMat); bigMap.position.y = -9; scene.add(bigMap);
+  const qMarks = [];
+  for (let i = 0; i < 6; i++) { const q = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.5), new THREE.MeshBasicMaterial({ map: thTex('?', { w: 64, h: 64, bg: '#ff3b3b', fg: '#ffffff', size: 54 }) })); q.position.y = -9; scene.add(q); qMarks.push(q); }
+  const cone = grp(scene, 0, -9, 0);
+  const cm = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.75, 10), mat('#ff6a1a')); cm.position.y = 0.38; cone.add(cm);
+  box(0.66, 0.06, 0.66, '#ff6a1a', 0, 0.02, 0, cone, false);
+  const st1 = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.26, 0.12, 10), mat('#ffffff')); st1.position.y = 0.4; cone.add(st1);
+
+  window.ytFlash = (t) => {
+    const d1 = Math.abs(t - T_DROP); if (d1 < 0.25) return (1 - d1 / 0.25) * 0.9;
+    const d2 = Math.abs(t - T_FAIL); if (d2 < 0.2) return (1 - d2 / 0.2) * 0.75;
+    return 0;
+  };
+
+  // ---------------------------------------------------------------- cameras: a cut every bar, beat punch-ins
+  const barIdx = (t) => Math.floor((t - ORG) / BAR);
+  const punch = (o, t, k = 1) => ({ ...o, fov: o.fov - 3.2 * k * pulse(t) });
+  const shake = (t, a) => [Math.sin(t * 41) * a, Math.sin(t * 37 + 1) * a * 0.6];
+  const fixL = (S.lines || []).find((l) => l.id === 'FIX');
+  const q2 = (S.lines || []).find((l) => l.id === 'Q2') || { t0: 19.1 };
+  const e1 = (S.lines || []).find((l) => l.id === 'Q1') || { t0: 6.25 };
+  window.rrCam = (t) => {
+    if (COVER) return { p: [0, 2.6, 12.6], l: [0, 2.0, -0.6], fov: 46 };
+    const b = barIdx(t), u = clamp(((t - ORG) / BAR) - b);
+    if (t >= T_FAIL && t < T_FAIL_END) { const [sx, sy] = shake(t, 0.16); return { p: [SX + sx, 2.3 + sy, lerp(7.2, 5.8, clamp((t - T_FAIL) / 1.2))], l: [SX, 2.0, 0], fov: 44 }; }
+    if (t >= T_DROP) {
+      if (t >= (S.duration - 2.3)) { const v = clamp((t - (S.duration - 2.3)) / 2.3); return { p: [SX, lerp(2.2, 3.6, v), lerp(4.8, 13.5, ease.outCubic(v))], l: [SX, 2.0, -0.5], fov: 44 }; }
+      if (fixL && t >= fixL.t0 && t < fixL.t1) { const v = clamp((t - fixL.t0) / (fixL.t1 - fixL.t0)); return punch({ p: [SX + lerp(-2.5, 2.5, v), 2.3, 7.6], l: [SX, 1.9, -0.5], fov: 44 }, t, 1.5); }
+      const k = ((b % 6) + 6) % 6, [sx] = shake(t, 0.05);
+      const C2 = [
+        () => { const a = lerp(-0.6, 0.6, u); return { p: [SX + Math.sin(a) * 11.5, 3.1, Math.cos(a) * 11.5], l: [SX, 2.2, -1], fov: 48 }; },
+        () => ({ p: [SX + sx, 0.9, lerp(7.5, 6.2, u)], l: [SX, 2.4, 0], fov: 46 }),                         // low hero
+        () => ({ p: [SX - 4.0, 2.4, lerp(6.4, 5.6, u)], l: [SX - 1.8, 1.9, -0.6], fov: 44 }),              // conductor + DJ
+        () => ({ p: [SX + lerp(-2, 2, u), 5.4, 10.5], l: [SX, 2.6, -4], fov: 46 }),                       // over the bus to the gantry
+        () => ({ p: [SX + 4.0, 2.4, lerp(6.2, 5.4, u)], l: [SX + 1.8, 1.9, -0.6], fov: 44 }),              // backpacker + DJ
+        () => ({ p: [SX + 0.4, 2.2, lerp(4.6, 3.9, u)], l: [SX, 1.9, 0], fov: 40 }),                       // DJ close
+      ];
+      return punch(C2[k](), t);
+    }
+    if (t < e1.t0) {
+      const C = [
+        () => ({ p: [lerp(-0.8, 0.8, u), 2.7, lerp(12.6, 11.0, u)], l: [0, 2.0, -0.6], fov: 46 }),
+        () => ({ p: [-2.05 + 0.8, 2.2, lerp(5.6, 4.8, u)], l: [-2.05, 1.85, 0], fov: 42 }),
+        () => ({ p: [2.05 - 0.8, 2.2, lerp(5.6, 4.8, u)], l: [2.05, 1.85, 0], fov: 42 }),
+        () => ({ p: [0.3, 2.2, lerp(4.8, 4.0, u)], l: [0, 1.85, 0], fov: 40 }),
+      ];
+      return punch(C[((b % 4) + 4) % 4](), t);
+    }
+    if (t < 11.1) { const v = clamp((t - e1.t0) / (11.1 - e1.t0)); return punch({ p: [lerp(0.6, -0.4, v), 2.2, lerp(5.6, 4.1, v)], l: [0, 1.85, 0], fov: 40 }, t, 0.6); }
+    const G = (id) => CARD[id] && t >= CARD[id].t0 && t < CARD[id].t1;
+    if (G('G0')) return { p: [-1.5, 2.3, 6.2], l: [-1.5, 2.0, 0.3], fov: 46 };
+    if (G('G1')) return { p: [1.5, 2.2, 6.0], l: [1.5, 1.85, 0.4], fov: 46 };
+    if (G('G2')) return { p: [0.6, 2.0, 5.6], l: [0.5, 1.7, 0.8], fov: 46 };
+    if (G('G_TRAP')) return { p: [0, 2.6, 8.8], l: [0, 2.0, 0.6], fov: 46 };
+    if (t < q2.t0 + 0.01) return { p: [0, 2.6, 9], l: [0, 1.9, 0], fov: 44 };
+    const n = countAt(t), [sx, sy] = shake(t, 0.03 + n * 0.035);
+    const C3 = [
+      () => ({ p: [sx, 2.5 + sy, lerp(9.8, 8.4, u)], l: [0, 1.9, -0.5], fov: 45 }),
+      () => ({ p: [-2.05 + 0.9 + sx, 1.3, 4.8], l: [-2.05, 2.3, 0], fov: 44 }),                       // low on the conductor
+      () => ({ p: [lerp(-4, 4, u), 3.6, 9.5], l: [0.6, 1.8, -4.5], fov: 46 }),                       // the bus revs
+      () => ({ p: [2.05 - 0.6 + sx, 2.2 + sy, 4.6], l: [2.05, 1.85, 0], fov: 42 }),                   // backpacker
+      () => ({ p: [5.6, 2.2, 3.4], l: [4.9, 3.0, -3.2], fov: 46 }),                                    // spinning signs
+      () => ({ p: [0.3 + sx, 2.15 + sy, lerp(4.6, 3.8, u)], l: [0, 1.85, 0], fov: 40 }),               // DJ
+    ];
+    return punch(C3[((b % 6) + 6) % 6](), t, 1 + n * 0.4);
+  };
+
+  // ---------------------------------------------------------------- animation
+  animHooks.push((t, bt, g) => {
+    const cov = COVER;
+    const in2 = !cov && t >= T_DROP;
+    const failing = !cov && t >= T_FAIL && t < T_FAIL_END;
+    const post = !cov && t >= T_FAIL;
+    const bS = Math.sin(bt * Math.PI * 2), bA = Math.abs(bS), p = pulse(t);
+    const n = cov ? 1 : countAt(t);
+    set1.visible = !in2; set2.visible = in2;
+    DJ.root.position.set(in2 ? SX : 0, in2 ? 0.32 : 0, -0.15); decks.root.position.set(in2 ? SX : 0, in2 ? 0.32 : 0, 0.48);
+
+    // road dashes race by (speed grows with the count), bus bounces and its wheels spin
+    const speed = in2 ? 9 : 1.5 + n * 3;
+    (in2 ? dashes2 : dashes).forEach((d, i) => { d.position.x = 14 - ((i * 2.2 + t * speed) % 30.8); });
+    for (const bus of [bus1, bus2]) {
+      bus.b.position.y = Math.abs(Math.sin(t * (8 + n * 4))) * 0.06 * (1 + n);
+      bus.b.rotation.z = Math.sin(t * (6 + n * 3)) * 0.012 * (1 + n);
+      bus.wheels.forEach((w) => { w.rotation.y = -t * speed * 2; });
+      bus.lights.forEach((l, i) => { l.visible = (Math.floor(bt * 2) + i) % 2 === 0; });
+    }
+    signs.forEach((s, i) => { s.pv.rotation.y = n ? t * (2 + n * 2.5) * (i % 2 ? -1 : 1) : Math.sin(bt * Math.PI + i) * 0.15; });
+
+    // ---- set 1 cast
+    if (!in2) {
+      cond.root.position.set(-2.05, bA * 0.14 * g, -0.4); cond.root.rotation.y = 0.3 + Math.sin(bt * Math.PI) * 0.15;
+      back.root.position.set(2.05, bA * 0.14 * g, -0.4); back.root.rotation.y = -0.3 - Math.sin(bt * Math.PI) * 0.2;
+      // conductor: clacks the ticket tin on every beat, faster with the count
+      cond.armR.rotation.x = -1.6 + Math.sin(t * (9 + n * 6)) * 0.5; cond.armL.rotation.x = -0.6 + bS * 0.4;
+      // backpacker: turns the map round and round, head shakes (lost)
+      back.armL.rotation.x = -1.5; back.armR.rotation.x = -1.3 + bS * 0.2;
+      paper.rotation.z = t * (1.5 + n * 2.5);
+      back.head.rotation.y = Math.sin(t * (4 + n * 4)) * 0.5;
+      tickets.forEach((tk, i) => {
+        const on = n > 0 || cov; tk.visible = on; if (!on) return;
+        const ph = ((t * (1.2 + n * 0.4)) + i / 8) % 1;
+        tk.position.set(-2.05 + 0.4 + ph * 1.6 * Math.cos(i), 2.0 + ph * 2.2 - ph * ph * 2.4, 0.2 + ph * Math.sin(i * 2));
+        tk.rotation.set(t * 6 + i, t * 4, 0);
+      });
+    } else tickets.forEach((tk) => { tk.visible = false; });
+
+    // ---- gloss props
+    const on = (id, extra = 0) => CARD[id] && !cov && t >= CARD[id].pop - 0.1 && t < CARD[id].t1 + extra;
+    if (on('G0')) {
+      const v = clamp((t - CARD.G0.pop + 0.1) / 0.3);
+      cloud.position.set(-1.0 + Math.sin(t * 3) * 0.1, lerp(6, 2.75, ease.outBack(v)), 0.6);
+      drops.forEach((d, i) => { d.visible = true; const ph = (t * 2.2 + i * 0.137) % 1; d.position.set(-1.2 + ((i * 0.37) % 1.6) - 0.8, 2.6 - ph * 2.6, 0.2 + ((i * 0.53) % 0.8)); });
+      cond.armL.rotation.x = -2.9;                                   // umbrella pose: hand over the head
+    } else { cloud.position.y = -9; drops.forEach((d) => { d.visible = false; }); }
+    if (on('G1')) {
+      const v = clamp((t - CARD.G1.pop + 0.1) / 0.35);
+      durian.position.set(1.05, 2.05 + Math.sin(t * 9) * 0.08, 0.7); durian.scale.setScalar(Math.max(0.01, ease.outBack(v)) * (1 + p * 0.12)); durian.rotation.y = t * 3;
+      back.head.rotation.x = -0.3;                                   // sniff... recoil
+      back.root.position.z = -0.4 - clamp((t - CARD.G1.pop) / 0.4) * 0.5;
+    } else durian.position.y = -9;
+    if (on('G2')) {
+      const v = clamp((t - CARD.G2.pop + 0.1) / 0.3);
+      cage.position.set(0.9, lerp(5, 1.55, ease.outBack(v)), 1.4); cage.rotation.y = Math.sin(t * 4) * 0.4;
+      dove.rotation.x = Math.sin(t * 16) * 0.25; dove.position.y = 0.45 + Math.abs(Math.sin(t * 8)) * 0.1;
+      notes.forEach((nt, i) => { const ph = (t * 0.9 + i * 0.2) % 1; nt.visible = true; nt.position.set(0.9 + ph * (i % 2 ? 1 : -1) * 1.0, 2.5 + ph * 0.6, 1.6); nt.material.opacity = 1; });
+    } else { cage.position.y = -9; notes.forEach((nt) => { nt.visible = false; }); }
+    if (on('G_TRAP') || (cov && false)) {
+      letters.forEach((m, i) => { m.visible = true; const v = clamp((t - CARD.G_TRAP.pop - i * 0.15) / 0.35); m.position.set(-1.6 + i * 1.6, lerp(6, 3.2, ease.outBack(v)) + Math.abs(Math.sin(t * 7 + i)) * 0.25, 1.4); m.rotation.set(0, Math.sin(t * 5 + i) * 0.5, Math.sin(t * 9 + i) * 0.2); });
+    } else letters.forEach((m) => { m.visible = false; });
+
+    // ---- set 2
+    if (in2) {
+      cond.root.position.set(SX - 2.4, 0.32 + bA * 0.25, -0.3); cond.root.rotation.y = 0.4 + Math.sin(t * 5) * 0.3;
+      cond.armL.rotation.x = -2.6 + Math.sin(t * 13) * 0.5; cond.armR.rotation.x = -2.2 - Math.sin(t * 13) * 0.6;
+      back.root.position.set(SX + 2.4, 0.32 + bA * 0.3, -0.4); back.root.rotation.y = -0.4 - Math.sin(t * 6) * 0.4;
+      back.armL.rotation.x = -2.6 - Math.sin(t * 14) * 0.5; back.armR.rotation.x = -2.6 + Math.sin(t * 14) * 0.5; back.head.rotation.y = 0;
+      paper.rotation.z = t * 8;
+      if (fixL && t >= fixL.t0 && t < fixL.t1) { cond.armR.rotation.x = -2.9; back.armR.rotation.x = -2.9; }   // "ไม่ใช่!" both point
+      neonMats.forEach((m, i) => m.color.setScalar(0.55 + 0.45 * (Math.floor(bt * 2 + i) % 2)));
+      gSigns.forEach((s, i) => { s.scale.setScalar(1 + p * 0.1 * (Math.floor(bt) % 3 === i ? 1 : 0)); });
+      crowd.forEach((c, i) => {
+        const SPOT = [[-2.8, -2.3], [0, -2.6], [2.8, -2.3], [-4.8, 1.4], [4.8, 1.4], [-4.2, -1.2]];
+        const [x0, z] = SPOT[i];
+        c.root.position.set(SX + x0, bA * (0.25 + (i % 2) * 0.12), z);
+        c.root.rotation.y = Math.sin(t * 3 + i) * 0.4;
+        const ph = (Math.floor(bt / 2) + i) % 3;
+        c.armL.rotation.x = ph === 0 ? -2.8 + bS * 0.3 : -1.0 - bA; c.armR.rotation.x = ph === 1 ? -2.8 - bS * 0.3 : -1.0 - bA;
+        c.armL.rotation.z = ph === 2 ? 0.6 + bS * 0.4 : 0; c.armR.rotation.z = ph === 2 ? -0.6 - bS * 0.4 : 0;
+        c.root.visible = true;
+      });
+      flyers.forEach((f, i) => {
+        const a = f.a + t * f.sp * (failing ? 2.8 : 1);
+        f.p.position.set(Math.cos(a) * f.r, f.h + 1.2 + Math.sin(t * 3 + i) * 0.4, Math.sin(a) * f.r * 0.6 - 1.2);
+        f.p.rotation.set(Math.sin(t + i) * 0.4, -a + Math.PI / 2, Math.sin(t * 2 + i) * 0.3);
+      });
+      conf.forEach((c, i) => { const ph = ((t * 0.3 + i * 0.137) % 1); c.position.set(((i * 1.37) % 12) - 6 + Math.sin(t * 2 + i) * 0.5, 7 - ph * 7, ((i * 0.73) % 6) - 2.5); c.rotation.set(t * 3 + i, t * 2, 0); });
+    } else crowd.forEach((c) => { c.root.visible = false; });
+
+    // ---- fail: the giant lost map drops over the DJ, ? marks, the signs spin wild; a traffic cone hat stays on
+    if (post) {
+      const fu = t - T_FAIL, dj = DJ.root.position;
+      if (failing) {
+        const v = clamp(fu / 0.45);
+        bigMap.position.set(dj.x + 0.9, lerp(7, dj.y + 2.5, ease.outCubic(v)), dj.z + 0.55); bigMap.rotation.set(-0.15, 0, Math.sin(t * 16) * 0.12 * (1 - v * 0.6));
+        qMarks.forEach((q, i) => { q.visible = true; const a = i / 6 * Math.PI * 2 + t * 3; q.position.set(dj.x + Math.cos(a) * 1.6, dj.y + 3.3 + Math.sin(t * 6 + i) * 0.25, dj.z + 0.6 + Math.sin(a) * 0.4); q.scale.setScalar(0.8 + p * 0.4); });
+        gSigns.forEach((s, i) => { s.rotation.y = t * 9 * (i % 2 ? -1 : 1); });
+        cond.armL.rotation.x = cond.armR.rotation.x = -2.9; back.armL.rotation.x = back.armR.rotation.x = -2.9;
+        cond.head.rotation.z = Math.sin(t * 30) * 0.2; back.head.rotation.z = -Math.sin(t * 30) * 0.2;
+      } else {
+        bigMap.position.y = -9; qMarks.forEach((q) => { q.visible = false; }); gSigns.forEach((s) => { s.rotation.y = 0; });
+        cond.head.rotation.z = 0; back.head.rotation.z = 0;
+      }
+      cone.position.set(dj.x, dj.y + 2.3 + (failing ? clamp(1 - fu / 0.5) * 3 : 0), dj.z); cone.rotation.z = failing ? Math.sin(t * 20) * 0.1 : 0.12;
+    } else { bigMap.position.y = -9; qMarks.forEach((q) => { q.visible = false; }); cone.position.y = -9; }
+
+    if (cov) {
+      cond.root.position.set(-2.05, 0, -0.4); cond.root.rotation.y = 0.3; cond.armR.rotation.x = -2.6; cond.armL.rotation.x = -1.2;
+      back.root.position.set(2.05, 0, -0.4); back.root.rotation.y = -0.3; back.armL.rotation.x = -2.0; back.head.rotation.y = 0;
     }
   });
 } else if (THEME === 'cool-duck') {
@@ -3326,6 +3665,7 @@ function poseDJ(t) {
 
 function cam(t) {
   if (THEME === 'namamugi' && window.nmCam) { const o = window.nmCam(t); if (o) return o; }
+  if (THEME === 'ranong-rayong' && window.rrCam) { const o = window.rrCam(t); if (o) return o; }
   if (THEME === 'samlee-samruay') { if (COVER) return { p: [0.0, 2.35, 13.0], l: [0.0, 2.05, 0.2], fov: 45 }; if (window.ssCam) { const o = window.ssCam(t); if (o) return o; } }
   if (THEME === 'cool-duck' && window.cdCam) return window.cdCam(t);
   if (COVER) return { p: [0.0, 2.35, THEME === 'clam-bear' ? 11.4 : THEME === 'bear-pig' ? 10.6 : THEME === 'giraffe-art' ? 10.8 : THEME === 'jail-bars' ? 11.2 : THEME === 'palm-fall' || THEME === 'palm-saga' ? 11.4 : THEME === 'monkey-longan' ? 8.6 : 9.6], l: [0.0, THEME === 'giraffe-art' ? 3.05 : THEME === 'jail-bars' ? 2.7 : THEME === 'palm-fall' || THEME === 'palm-saga' ? 3.1 : THEME === 'monkey-longan' ? 1.75 : 2.05, 0.2], fov: 44 };

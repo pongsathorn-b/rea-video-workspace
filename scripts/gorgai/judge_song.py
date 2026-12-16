@@ -265,6 +265,14 @@ def main():
                   {"clip_id": best["clip_id"], "account": best["account"],
                    "fetched_at": now_utc(), "words": words})
 
+    # Suno's own tempo for the winning take: close_gaps.py and auto_script.py read it as their BPM hint, so the
+    # cuts and the film share one grid (ranong-rayong: DSP read 141.6/145, Suno 148, the cuts used 148).
+    tk_path = os.path.join(ep_dir, "suno_takes.json")
+    tk = load_json(tk_path) or {}
+    win = next((x for x in tk.get("takes", []) if x.get("id") == best.get("clip_id")), None)
+    if win and (win.get("analysis") or {}).get("bpm"):
+        tk["bpm"] = float(win["analysis"]["bpm"])
+        save_json(tk_path, tk)
     dst = os.path.join(ep_dir, "song.mp3")
     if os.path.abspath(best["file"]) != os.path.abspath(dst):
         shutil.copy2(best["file"], dst)

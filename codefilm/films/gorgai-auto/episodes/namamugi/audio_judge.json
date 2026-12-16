@@ -1,0 +1,53 @@
+{
+  "slug": "namamugi",
+  "judged_at": "2026-12-16T07:57:30+00:00",
+  "judge": "code (dsp + suno alignment)",
+  "passed": true,
+  "winner": "/home/user/rea-video-workspace/codefilm/films/gorgai-auto/episodes/namamugi/takes/4d92fb61.mp3",
+  "takes": [
+    {
+      "file": "/home/user/rea-video-workspace/codefilm/films/gorgai-auto/episodes/namamugi/takes/4d92fb61.mp3",
+      "issues": [],
+      "duration": 80.81,
+      "max_silence": 0.0,
+      "estimated_bpm": 135.0,
+      "bar": 1.7778,
+      "origin": 0.7,
+      "vocal_activity": 0.983,
+      "drum_cover": 0.844,
+      "first_onset_sec": 0.24,
+      "clip_id": "4d92fb61-13f0-4848-8050-b91c008107f0",
+      "account": "suno_mcp_tig-torch",
+      "lyrics": {
+        "words": 226,
+        "placed_ratio": 1.0,
+        "longest_line_run": 1.0,
+        "hook_exact_hits": 12,
+        "traps": {
+          "むぎ": {
+            "in_line": 1,
+            "sung": 15
+          },
+          "ごめ": {
+            "in_line": 1,
+            "sung": 14
+          },
+          "たまご": {
+            "in_line": 1,
+            "sung": 14
+          }
+        },
+        "trap_words_distinct": true,
+        "first_vocal_sec": 0.36
+      },
+      "thai_clarity_score": 10,
+      "trap_words_distinct": true,
+      "intro_instrumental_sec": 0.36,
+      "hook_start_sec": 0.36,
+      "energy_groove_score": 9,
+      "recommended_end_sec": 77.15,
+      "composite_score": 11.65,
+      "gate_fails": []
+    }
+  ]
+}

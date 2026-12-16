@@ -1,0 +1,1589 @@
+{
+  "clip_id": "4d92fb61-13f0-4848-8050-b91c008107f0",
+  "account": "suno_mcp_tig-torch",
+  "fetched_at": "2026-12-16T07:57:30+00:00",
+  "words": [
+    {
+      "end_s": 0.48,
+      "p_align": 1,
+      "start_s": 0.363,
+      "success": true,
+      "word": "な"
+    },
+    {
+      "end_s": 0.64,
+      "p_align": 1,
+      "start_s": 0.534,
+      "success": true,
+      "word": "ま"
+    },
+    {
+      "end_s": 0.74,
+      "p_align": 1,
+      "start_s": 0.66,
+      "success": true,
+      "word": "む"
+    },
+    {
+      "end_s": 0.917,
+      "p_align": 1,
+      "start_s": 0.75,
+      "success": true,
+      "word": "ぎ"
+    },
+    {
+      "end_s": 1.52,
+      "p_align": 1,
+      "start_s": 1.382,
+      "success": true,
+      "word": "な"
+    },
+    {
+      "end_s": 1.832,
+      "p_align": 1,
+      "start_s": 1.539,
+      "success": true,
+      "word": "ま"
+    },
+    {
+      "end_s": 2.074,
+      "p_align": 1,
+      "start_s": 1.994,
+      "success": true,
+      "word": "ご"
+    },
+    {
+      "end_s": 2.428,
+      "p_align": 1,
+      "start_s": 2.254,
+      "success": true,
+      "word": "め"
+    },
+    {
+      "end_s": 3.158,
+      "p_align": 1,
+      "start_s": 3.095,
+      "success": true,
+      "word": "な"
+    },
+    {
+      "end_s": 3.28,
+      "p_align": 1,
+      "start_s": 3.158,
+      "success": true,
+      "word": "ま"
+    },
+    {
+      "end_s": 3.44,
+      "p_align": 1,
+      "start_s": 3.312,
+      "success": true,
+      "word": "た"
+    },
+    {
+      "end_s": 3.6,
+      "p_align": 1,
+      "start_s": 3.47,
+      "success": true,
+      "word": "ま"
+    },
+    {
+      "end_s": 3.718,
+      "p_align": 1,
+      "start_s": 3.608,
+      "success": true,
+      "word": "ご"
+    },
+    {
+      "end_s": 4.068,
+      "p_align": 1,
+      "start_s": 3.988,
+      "success": true,
+      "word": "\nな"
+    },
+    {
+      "end_s": 4.368,
+      "p_align": 1,
+      "start_s": 4.244,
+      "success": true,
+      "word": "まむ"
+    },
+    {
+      "end_s": 4.48,
+      "p_align": 1,
+      "start_s": 4.368,
+      "success": true,
+      "word": "ぎ"
+    },
+    {
+      "end_s": 4.604,
+      "p_align": 1,
+      "start_s": 4.524,
+      "success": true,
+      "word": "な"
+    },
+    {
+      "end_s": 4.72,
+      "p_align": 1,
+      "start_s": 4.607,
+      "success": true,
+      "word": "ま"
+    },
+    {
+      "end_s": 4.831,
+      "p_align": 1,
+      "start_s": 4.751,
+      "success": true,
+      "word": "ご"
+    },
+    {
+      "end_s": 4.98,
+      "p_align": 1,
+      "start_s": 4.856,
+      "success": true,
+      "word": "めな"
+    },
+    {
+      "end_s": 5.12,
+      "p_align": 1,
+      "start_s": 4.98,
+      "success": true,
+      "word": "ま"
+    },
+    {
+      "end_s": 5.226,
+      "p_align": 1,
+      "start_s": 5.146,
+      "success": true,
+      "word": "た"
+    },
+    {
+      "end_s": 5.36,
+      "p_align": 1,
+      "start_s": 5.239,
+      "success": true,
+      "word": "ま"
+    },
+    {
+      "end_s": 5.513,
+      "p_align": 1,
+      "start_s": 5.362,
+      "success": true,
+      "word": "ご"
+    },
+    {
+      "end_s": 6.065,
+      "p_align": 1,
+      "start_s": 5.861,
+      "success": true,
+      "word": "\nCan"
+    },
+    {
+      "end_s": 6.195,
+      "p_align": 1,
+      "start_s": 6.065,
+      "success": true,
+      "word": " you"
+    },
+    {
+      "end_s": 6.435,
+      "p_align": 1,
+      "start_s": 6.195,
+      "success": true,
+      "word": " say"
+    },
+    {
+      "end_s": 6.596,
+      "p_align": 1,
+      "start_s": 6.436,
+      "success": true,
+      "word": " it"
+    },
+    {
+      "end_s": 6.868,
+      "p_align": 1,
+      "start_s": 6.608,
+      "success": true,
+      "word": " three"
+    },
+    {
+      "end_s": 7.142,
+      "p_align": 1,
+      "start_s": 6.868,
+      "success": true,
+      "word": " times"
+    },
+    {
+      "end_s": 7.462,
+      "p_align": 1,
+      "start_s": 7.142,
+      "success": true,
+      "word": " fast"
+    },
+    {
+      "end_s": 11.44,
+      "p_align": 1,
+      "start_s": 11.273,
+      "success": true,
+      "word": "?\n\nJ"
+    },
+    {
+      "end_s": 11.601,
+      "p_align": 1,
+      "start_s": 11.468,
+      "success": true,
+      "word": "apan"
+    },
+    {
+      "end_s": 11.687,
+      "p_align": 1,
+      "start_s": 11.601,
+      "success": true,
+      "word": "es"
+    },
+    {
+      "end_s": 11.921,
+      "p_align": 1,
+      "start_s": 11.687,
+      "success": true,
+      "word": "e"
+    },
+    {
+      "end_s": 12.49,
+      "p_align": 1,
+      "start_s": 12.33,
+      "success": true,
+      "word": " is"
+    },
+    {
+      "end_s": 12.891,
+      "p_align": 1,
+      "start_s": 12.567,
+      "success": true,
+      "word": " easy"
+    },
+    {
+      "end_s": 13.143,
+      "p_align": 1,
+      "start_s": 12.995,
+      "success": true,
+      "word": ", inn"
+    },
+    {
+      "end_s": 13.303,
+      "p_align": 1,
+      "start_s": 13.143,
+      "success": true,
+      "word": "it"
+    },
+    {
+      "end_s": 14.098,
+      "p_align": 1,
+      "start_s": 13.833,
+      "success": true,
+      "word": "?\n\nRaw"
+    },
+    {
+      "end_s": 14.451,
+      "p_align": 1,
+      "start_s": 14.371,
+      "success": true,
+      "word": "? な"
+    },
+    {
+      "end_s": 14.638,
+      "p_align": 1,
+      "start_s": 14.529,
+      "success": true,
+      "word": "ま"
+    },
+    {
+      "end_s": 14.83,
+      "p_align": 1,
+      "start_s": 14.744,
+      "success": true,
+      "word": "\nWhe"
+    },
+    {
+      "end_s": 15.013,
+      "p_align": 1,
+      "start_s": 14.83,
+      "success": true,
+      "word": "at"
+    },
+    {
+      "end_s": 15.36,
+      "p_align": 1,
+      "start_s": 15.229,
+      "success": true,
+      "word": "? む"
+    },
+    {
+      "end_s": 15.508,
+      "p_align": 1,
+      "start_s": 15.397,
+      "success": true,
+      "word": "ぎ"
+    },
+    {
+      "end_s": 15.754,
+      "p_align": 1,
+      "start_s": 15.659,
+      "success": true,
+      "word": "\nR"
+    },
+    {
+      "end_s": 15.84,
+      "p_align": 1,
+      "start_s": 15.754,
+      "success": true,
+      "word": "i"
+    },
+    {
+      "end_s": 16.013,
+      "p_align": 1,
+      "start_s": 15.853,
+      "success": true,
+      "word": "ce"
+    },
+    {
+      "end_s": 16.24,
+      "p_align": 1,
+      "start_s": 16.094,
+      "success": true,
+      "word": "? ご"
+    },
+    {
+      "end_s": 16.404,
+      "p_align": 1,
+      "start_s": 16.282,
+      "success": true,
+      "word": "め"
+    },
+    {
+      "end_s": 16.831,
+      "p_align": 1,
+      "start_s": 16.591,
+      "success": true,
+      "word": "\nEgg"
+    },
+    {
+      "end_s": 17.04,
+      "p_align": 1,
+      "start_s": 16.911,
+      "success": true,
+      "word": "? た"
+    },
+    {
+      "end_s": 17.187,
+      "p_align": 1,
+      "start_s": 17.059,
+      "success": true,
+      "word": "ま"
+    },
+    {
+      "end_s": 17.286,
+      "p_align": 1,
+      "start_s": 17.187,
+      "success": true,
+      "word": "ご"
+    },
+    {
+      "end_s": 17.6,
+      "p_align": 1,
+      "start_s": 17.457,
+      "success": true,
+      "word": "\nむ"
+    },
+    {
+      "end_s": 17.755,
+      "p_align": 1,
+      "start_s": 17.641,
+      "success": true,
+      "word": "ぎ"
+    },
+    {
+      "end_s": 18.08,
+      "p_align": 1,
+      "start_s": 17.869,
+      "success": true,
+      "word": "... ご"
+    },
+    {
+      "end_s": 18.235,
+      "p_align": 1,
+      "start_s": 18.112,
+      "success": true,
+      "word": "め"
+    },
+    {
+      "end_s": 18.713,
+      "p_align": 1,
+      "start_s": 18.393,
+      "success": true,
+      "word": "... Easy"
+    },
+    {
+      "end_s": 20.755,
+      "p_align": 1,
+      "start_s": 20.559,
+      "success": true,
+      "word": "?\n\nSay"
+    },
+    {
+      "end_s": 20.905,
+      "p_align": 1,
+      "start_s": 20.755,
+      "success": true,
+      "word": " it"
+    },
+    {
+      "end_s": 21.168,
+      "p_align": 1,
+      "start_s": 20.905,
+      "success": true,
+      "word": " three"
+    },
+    {
+      "end_s": 21.391,
+      "p_align": 1,
+      "start_s": 21.168,
+      "success": true,
+      "word": " times"
+    },
+    {
+      "end_s": 21.674,
+      "p_align": 1,
+      "start_s": 21.391,
+      "success": true,
+      "word": " fast"
+    },
+    {
+      "end_s": 21.834,
+      "p_align": 1,
+      "start_s": 21.674,
+      "success": true,
+      "word": ". Go"
+    },
+    {
+      "end_s": 22.044,
+      "p_align": 1,
+      "start_s": 21.964,
+      "success": true,
+      "word": "!\nな"
+    },
+    {
+      "end_s": 22.134,
+      "p_align": 1,
+      "start_s": 22.049,
+      "success": true,
+      "word": "ま"
+    },
+    {
+      "end_s": 22.245,
+      "p_align": 1,
+      "start_s": 22.165,
+      "success": true,
+      "word": "む"
+    },
+    {
+      "end_s": 22.373,
+      "p_align": 1,
+      "start_s": 22.262,
+      "success": true,
+      "word": "ぎ"
+    },
+    {
+      "end_s": 22.611,
+      "p_align": 1,
+      "start_s": 22.417,
+      "success": true,
+      "word": "な"
+    },
+    {
+      "end_s": 22.754,
+      "p_align": 1,
+      "start_s": 22.611,
+      "success": true,
+      "word": "まご"
+    },
+    {
+      "end_s": 22.834,
+      "p_align": 1,
+      "start_s": 22.754,
+      "success": true,
+      "word": "め"
+    },
+    {
+      "end_s": 23.039,
+      "p_align": 1,
+      "start_s": 22.879,
+      "success": true,
+      "word": "なま"
+    },
+    {
+      "end_s": 23.123,
+      "p_align": 1,
+      "start_s": 23.043,
+      "success": true,
+      "word": "た"
+    },
+    {
+      "end_s": 23.253,
+      "p_align": 1,
+      "start_s": 23.131,
+      "success": true,
+      "word": "ま"
+    },
+    {
+      "end_s": 23.351,
+      "p_align": 1,
+      "start_s": 23.26,
+      "success": true,
+      "word": "ご"
+    },
+    {
+      "end_s": 23.653,
+      "p_align": 1,
+      "start_s": 23.486,
+      "success": true,
+      "word": "\nな"
+    },
+    {
+      "end_s": 23.893,
+      "p_align": 1,
+      "start_s": 23.711,
+      "success": true,
+      "word": "まむ"
+    },
+    {
+      "end_s": 24.534,
+      "p_align": 1,
+      "start_s": 23.945,
+      "success": true,
+      "word": "ぎ"
+    },
+    {
+      "end_s": 24.642,
+      "p_align": 1,
+      "start_s": 24.595,
+      "success": true,
+      "word": "な"
+    },
+    {
+      "end_s": 24.773,
+      "p_align": 1,
+      "start_s": 24.642,
+      "success": true,
+      "word": "ま"
+    },
+    {
+      "end_s": 25.217,
+      "p_align": 1,
+      "start_s": 24.794,
+      "success": true,
+      "word": "ご"
+    },
+    {
+      "end_s": 25.973,
+      "p_align": 1,
+      "start_s": 25.487,
+      "success": true,
+      "word": "め"
+    },
+    {
+      "end_s": 26.445,
+      "p_align": 1,
+      "start_s": 25.979,
+      "success": true,
+      "word": "な"
+    },
+    {
+      "end_s": 26.693,
+      "p_align": 1,
+      "start_s": 26.445,
+      "success": true,
+      "word": "また"
+    },
+    {
+      "end_s": 26.829,
+      "p_align": 1,
+      "start_s": 26.711,
+      "success": true,
+      "word": "ま"
+    },
+    {
+      "end_s": 27.334,
+      "p_align": 1,
+      "start_s": 26.829,
+      "success": true,
+      "word": "ご"
+    },
+    {
+      "end_s": 29.174,
+      "p_align": 1,
+      "start_s": 29.038,
+      "success": true,
+      "word": "\nな"
+    },
+    {
+      "end_s": 29.295,
+      "p_align": 1,
+      "start_s": 29.219,
+      "success": true,
+      "word": "ま"
+    },
+    {
+      "end_s": 29.413,
+      "p_align": 1,
+      "start_s": 29.295,
+      "success": true,
+      "word": "む"
+    },
+    {
+      "end_s": 29.507,
+      "p_align": 1,
+      "start_s": 29.438,
+      "success": true,
+      "word": "ぎ"
+    },
+    {
+      "end_s": 29.654,
+      "p_align": 1,
+      "start_s": 29.507,
+      "success": true,
+      "word": "な"
+    },
+    {
+      "end_s": 29.741,
+      "p_align": 1,
+      "start_s": 29.682,
+      "success": true,
+      "word": "ま"
+    },
+    {
+      "end_s": 29.893,
+      "p_align": 1,
+      "start_s": 29.741,
+      "success": true,
+      "word": "ご"
+    },
+    {
+      "end_s": 29.977,
+      "p_align": 1,
+      "start_s": 29.897,
+      "success": true,
+      "word": "め"
+    },
+    {
+      "end_s": 30.222,
+      "p_align": 1,
+      "start_s": 29.982,
+      "success": true,
+      "word": "なまた"
+    },
+    {
+      "end_s": 30.356,
+      "p_align": 1,
+      "start_s": 30.244,
+      "success": true,
+      "word": "ま"
+    },
+    {
+      "end_s": 30.613,
+      "p_align": 1,
+      "start_s": 30.356,
+      "success": true,
+      "word": "ご"
+    },
+    {
+      "end_s": 30.824,
+      "p_align": 1,
+      "start_s": 30.634,
+      "success": true,
+      "word": "\n\n(Gor Gai on the decks!)\nな"
+    },
+    {
+      "end_s": 30.868,
+      "p_align": 1,
+      "start_s": 30.824,
+      "success": true,
+      "word": "ま"
+    },
+    {
+      "end_s": 31.014,
+      "p_align": 1,
+      "start_s": 30.868,
+      "success": true,
+      "word": "む"
+    },
+    {
+      "end_s": 31.098,
+      "p_align": 1,
+      "start_s": 31.03,
+      "success": true,
+      "word": "ぎ"
+    },
+    {
+      "end_s": 32.053,
+      "p_align": 1,
+      "start_s": 31.098,
+      "success": true,
+      "word": "な"
+    },
+    {
+      "end_s": 32.188,
+      "p_align": 1,
+      "start_s": 32.072,
+      "success": true,
+      "word": "ま"
+    },
+    {
+      "end_s": 32.614,
+      "p_align": 1,
+      "start_s": 32.188,
+      "success": true,
+      "word": "ご"
+    },
+    {
+      "end_s": 34.892,
+      "p_align": 1,
+      "start_s": 34.444,
+      "success": true,
+      "word": "め"
+    },
+    {
+      "end_s": 35.28,
+      "p_align": 1,
+      "start_s": 34.904,
+      "success": true,
+      "word": "な"
+    },
+    {
+      "end_s": 35.574,
+      "p_align": 1,
+      "start_s": 35.338,
+      "success": true,
+      "word": "ま"
+    },
+    {
+      "end_s": 35.727,
+      "p_align": 1,
+      "start_s": 35.601,
+      "success": true,
+      "word": "た"
+    },
+    {
+      "end_s": 35.757,
+      "p_align": 1,
+      "start_s": 35.727,
+      "success": true,
+      "word": "ま"
+    },
+    {
+      "end_s": 36.049,
+      "p_align": 1,
+      "start_s": 35.757,
+      "success": true,
+      "word": "ご"
+    },
+    {
+      "end_s": 36.373,
+      "p_align": 1,
+      "start_s": 36.232,
+      "success": true,
+      "word": "\nな"
+    },
+    {
+      "end_s": 36.469,
+      "p_align": 1,
+      "start_s": 36.428,
+      "success": true,
+      "word": "ま"
+    },
+    {
+      "end_s": 36.613,
+      "p_align": 1,
+      "start_s": 36.469,
+      "success": true,
+      "word": "む"
+    },
+    {
+      "end_s": 36.698,
+      "p_align": 1,
+      "start_s": 36.631,
+      "success": true,
+      "word": "ぎ"
+    },
+    {
+      "end_s": 36.853,
+      "p_align": 1,
+      "start_s": 36.698,
+      "success": true,
+      "word": "な"
+    },
+    {
+      "end_s": 36.925,
+      "p_align": 1,
+      "start_s": 36.883,
+      "success": true,
+      "word": "ま"
+    },
+    {
+      "end_s": 37.014,
+      "p_align": 1,
+      "start_s": 36.925,
+      "success": true,
+      "word": "ご"
+    },
+    {
+      "end_s": 37.163,
+      "p_align": 1,
+      "start_s": 37.034,
+      "success": true,
+      "word": "め"
+    },
+    {
+      "end_s": 37.413,
+      "p_align": 1,
+      "start_s": 37.163,
+      "success": true,
+      "word": "なまた"
+    },
+    {
+      "end_s": 37.539,
+      "p_align": 1,
+      "start_s": 37.438,
+      "success": true,
+      "word": "ま"
+    },
+    {
+      "end_s": 37.758,
+      "p_align": 1,
+      "start_s": 37.539,
+      "success": true,
+      "word": "ご"
+    },
+    {
+      "end_s": 37.94,
+      "p_align": 1,
+      "start_s": 37.83,
+      "success": true,
+      "word": "\n\n(Gor Gai on the decks!)\nな"
+    },
+    {
+      "end_s": 38.053,
+      "p_align": 1,
+      "start_s": 37.94,
+      "success": true,
+      "word": "ま"
+    },
+    {
+      "end_s": 38.141,
+      "p_align": 1,
+      "start_s": 38.061,
+      "success": true,
+      "word": "む"
+    },
+    {
+      "end_s": 38.293,
+      "p_align": 1,
+      "start_s": 38.158,
+      "success": true,
+      "word": "ぎ"
+    },
+    {
+      "end_s": 39.254,
+      "p_align": 1,
+      "start_s": 38.305,
+      "success": true,
+      "word": "な"
+    },
+    {
+      "end_s": 39.371,
+      "p_align": 1,
+      "start_s": 39.268,
+      "success": true,
+      "word": "ま"
+    },
+    {
+      "end_s": 39.67,
+      "p_align": 1,
+      "start_s": 39.371,
+      "success": true,
+      "word": "ご"
+    },
+    {
+      "end_s": 40.765,
+      "p_align": 1,
+      "start_s": 40.3,
+      "success": true,
+      "word": "めな"
+    },
+    {
+      "end_s": 41.014,
+      "p_align": 1,
+      "start_s": 40.765,
+      "success": true,
+      "word": "また"
+    },
+    {
+      "end_s": 41.151,
+      "p_align": 1,
+      "start_s": 41.036,
+      "success": true,
+      "word": "ま"
+    },
+    {
+      "end_s": 41.855,
+      "p_align": 1,
+      "start_s": 41.151,
+      "success": true,
+      "word": "ご"
+    },
+    {
+      "end_s": 43.493,
+      "p_align": 1,
+      "start_s": 43.357,
+      "success": true,
+      "word": "\nな"
+    },
+    {
+      "end_s": 43.615,
+      "p_align": 1,
+      "start_s": 43.535,
+      "success": true,
+      "word": "ま"
+    },
+    {
+      "end_s": 43.733,
+      "p_align": 1,
+      "start_s": 43.616,
+      "success": true,
+      "word": "む"
+    },
+    {
+      "end_s": 43.893,
+      "p_align": 1,
+      "start_s": 43.749,
+      "success": true,
+      "word": "ぎ"
+    },
+    {
+      "end_s": 43.983,
+      "p_align": 1,
+      "start_s": 43.903,
+      "success": true,
+      "word": "な"
+    },
+    {
+      "end_s": 44.07,
+      "p_align": 1,
+      "start_s": 44.001,
+      "success": true,
+      "word": "ま"
+    },
+    {
+      "end_s": 44.213,
+      "p_align": 1,
+      "start_s": 44.07,
+      "success": true,
+      "word": "ご"
+    },
+    {
+      "end_s": 44.366,
+      "p_align": 1,
+      "start_s": 44.221,
+      "success": true,
+      "word": "め"
+    },
+    {
+      "end_s": 44.614,
+      "p_align": 1,
+      "start_s": 44.366,
+      "success": true,
+      "word": "なまた"
+    },
+    {
+      "end_s": 45.64,
+      "p_align": 1,
+      "start_s": 44.641,
+      "success": true,
+      "word": "ま"
+    },
+    {
+      "end_s": 47.053,
+      "p_align": 1,
+      "start_s": 45.64,
+      "success": true,
+      "word": "ご"
+    },
+    {
+      "end_s": 50.256,
+      "p_align": 1,
+      "start_s": 49.875,
+      "success": true,
+      "word": "\n\nMidnight"
+    },
+    {
+      "end_s": 50.424,
+      "p_align": 1,
+      "start_s": 50.256,
+      "success": true,
+      "word": " sus"
+    },
+    {
+      "end_s": 50.611,
+      "p_align": 1,
+      "start_s": 50.424,
+      "success": true,
+      "word": "hi"
+    },
+    {
+      "end_s": 50.773,
+      "p_align": 1,
+      "start_s": 50.611,
+      "success": true,
+      "word": " ba"
+    },
+    {
+      "end_s": 50.784,
+      "p_align": 1,
+      "start_s": 50.773,
+      "success": true,
+      "word": "r"
+    },
+    {
+      "end_s": 50.921,
+      "p_align": 1,
+      "start_s": 50.784,
+      "success": true,
+      "word": " and"
+    },
+    {
+      "end_s": 50.956,
+      "p_align": 1,
+      "start_s": 50.921,
+      "success": true,
+      "word": " the"
+    },
+    {
+      "end_s": 51.155,
+      "p_align": 1,
+      "start_s": 50.956,
+      "success": true,
+      "word": " chef"
+    },
+    {
+      "end_s": 51.255,
+      "p_align": 1,
+      "start_s": 51.155,
+      "success": true,
+      "word": " is"
+    },
+    {
+      "end_s": 51.466,
+      "p_align": 1,
+      "start_s": 51.255,
+      "success": true,
+      "word": " going"
+    },
+    {
+      "end_s": 51.687,
+      "p_align": 1,
+      "start_s": 51.466,
+      "success": true,
+      "word": " fast"
+    },
+    {
+      "end_s": 51.959,
+      "p_align": 1,
+      "start_s": 51.687,
+      "success": true,
+      "word": "\nRaw"
+    },
+    {
+      "end_s": 52.13,
+      "p_align": 1,
+      "start_s": 51.959,
+      "success": true,
+      "word": " egg"
+    },
+    {
+      "end_s": 52.255,
+      "p_align": 1,
+      "start_s": 52.13,
+      "success": true,
+      "word": " on"
+    },
+    {
+      "end_s": 52.328,
+      "p_align": 1,
+      "start_s": 52.255,
+      "success": true,
+      "word": " the"
+    },
+    {
+      "end_s": 52.401,
+      "p_align": 1,
+      "start_s": 52.328,
+      "success": true,
+      "word": " r"
+    },
+    {
+      "end_s": 52.65,
+      "p_align": 1,
+      "start_s": 52.401,
+      "success": true,
+      "word": "ice"
+    },
+    {
+      "end_s": 52.926,
+      "p_align": 1,
+      "start_s": 52.65,
+      "success": true,
+      "word": ", can"
+    },
+    {
+      "end_s": 53.074,
+      "p_align": 1,
+      "start_s": 52.926,
+      "success": true,
+      "word": " your"
+    },
+    {
+      "end_s": 53.275,
+      "p_align": 1,
+      "start_s": 53.074,
+      "success": true,
+      "word": " tongue"
+    },
+    {
+      "end_s": 53.595,
+      "p_align": 1,
+      "start_s": 53.275,
+      "success": true,
+      "word": " last"
+    },
+    {
+      "end_s": 53.813,
+      "p_align": 1,
+      "start_s": 53.679,
+      "success": true,
+      "word": "?\n\nな"
+    },
+    {
+      "end_s": 53.931,
+      "p_align": 1,
+      "start_s": 53.86,
+      "success": true,
+      "word": "ま"
+    },
+    {
+      "end_s": 54.053,
+      "p_align": 1,
+      "start_s": 53.931,
+      "success": true,
+      "word": "む"
+    },
+    {
+      "end_s": 54.154,
+      "p_align": 1,
+      "start_s": 54.074,
+      "success": true,
+      "word": "ぎ"
+    },
+    {
+      "end_s": 54.293,
+      "p_align": 1,
+      "start_s": 54.159,
+      "success": true,
+      "word": " な"
+    },
+    {
+      "end_s": 54.358,
+      "p_align": 1,
+      "start_s": 54.328,
+      "success": true,
+      "word": "ま"
+    },
+    {
+      "end_s": 54.526,
+      "p_align": 1,
+      "start_s": 54.358,
+      "success": true,
+      "word": "ご"
+    },
+    {
+      "end_s": 54.613,
+      "p_align": 1,
+      "start_s": 54.526,
+      "success": true,
+      "word": "み"
+    },
+    {
+      "end_s": 54.773,
+      "p_align": 1,
+      "start_s": 54.642,
+      "success": true,
+      "word": " な"
+    },
+    {
+      "end_s": 55.014,
+      "p_align": 1,
+      "start_s": 54.808,
+      "success": true,
+      "word": "また"
+    },
+    {
+      "end_s": 55.217,
+      "p_align": 1,
+      "start_s": 55.033,
+      "success": true,
+      "word": "ま"
+    },
+    {
+      "end_s": 55.663,
+      "p_align": 1,
+      "start_s": 55.39,
+      "success": true,
+      "word": "… ご"
+    },
+    {
+      "end_s": 56.009,
+      "p_align": 1,
+      "start_s": 55.847,
+      "success": true,
+      "word": "?!\n\nち"
+    },
+    {
+      "end_s": 56.269,
+      "p_align": 1,
+      "start_s": 56.009,
+      "success": true,
+      "word": "が"
+    },
+    {
+      "end_s": 56.445,
+      "p_align": 1,
+      "start_s": 56.269,
+      "success": true,
+      "word": "う"
+    },
+    {
+      "end_s": 56.853,
+      "p_align": 1,
+      "start_s": 56.729,
+      "success": true,
+      "word": "! な"
+    },
+    {
+      "end_s": 57.013,
+      "p_align": 1,
+      "start_s": 56.908,
+      "success": true,
+      "word": "ま"
+    },
+    {
+      "end_s": 57.173,
+      "p_align": 1,
+      "start_s": 57.032,
+      "success": true,
+      "word": "む"
+    },
+    {
+      "end_s": 57.267,
+      "p_align": 1,
+      "start_s": 57.187,
+      "success": true,
+      "word": "ぎ"
+    },
+    {
+      "end_s": 57.413,
+      "p_align": 1,
+      "start_s": 57.277,
+      "success": true,
+      "word": "な"
+    },
+    {
+      "end_s": 57.479,
+      "p_align": 1,
+      "start_s": 57.452,
+      "success": true,
+      "word": "ま"
+    },
+    {
+      "end_s": 57.643,
+      "p_align": 1,
+      "start_s": 57.479,
+      "success": true,
+      "word": "ご"
+    },
+    {
+      "end_s": 57.733,
+      "p_align": 1,
+      "start_s": 57.643,
+      "success": true,
+      "word": "め"
+    },
+    {
+      "end_s": 57.893,
+      "p_align": 1,
+      "start_s": 57.755,
+      "success": true,
+      "word": "な"
+    },
+    {
+      "end_s": 58.134,
+      "p_align": 1,
+      "start_s": 57.936,
+      "success": true,
+      "word": "また"
+    },
+    {
+      "end_s": 58.237,
+      "p_align": 1,
+      "start_s": 58.164,
+      "success": true,
+      "word": "ま"
+    },
+    {
+      "end_s": 58.432,
+      "p_align": 1,
+      "start_s": 58.237,
+      "success": true,
+      "word": "ご"
+    },
+    {
+      "end_s": 58.693,
+      "p_align": 1,
+      "start_s": 58.583,
+      "success": true,
+      "word": "!\n\nな"
+    },
+    {
+      "end_s": 58.853,
+      "p_align": 1,
+      "start_s": 58.746,
+      "success": true,
+      "word": "ま"
+    },
+    {
+      "end_s": 58.945,
+      "p_align": 1,
+      "start_s": 58.865,
+      "success": true,
+      "word": "む"
+    },
+    {
+      "end_s": 59.093,
+      "p_align": 1,
+      "start_s": 58.954,
+      "success": true,
+      "word": "ぎ"
+    },
+    {
+      "end_s": 59.186,
+      "p_align": 1,
+      "start_s": 59.106,
+      "success": true,
+      "word": "な"
+    },
+    {
+      "end_s": 59.321,
+      "p_align": 1,
+      "start_s": 59.207,
+      "success": true,
+      "word": "ま"
+    },
+    {
+      "end_s": 59.413,
+      "p_align": 1,
+      "start_s": 59.321,
+      "success": true,
+      "word": "ご"
+    },
+    {
+      "end_s": 59.504,
+      "p_align": 1,
+      "start_s": 59.424,
+      "success": true,
+      "word": "め"
+    },
+    {
+      "end_s": 59.594,
+      "p_align": 1,
+      "start_s": 59.516,
+      "success": true,
+      "word": "な"
+    },
+    {
+      "end_s": 59.814,
+      "p_align": 1,
+      "start_s": 59.594,
+      "success": true,
+      "word": "また"
+    },
+    {
+      "end_s": 59.935,
+      "p_align": 1,
+      "start_s": 59.849,
+      "success": true,
+      "word": "ま"
+    },
+    {
+      "end_s": 60.133,
+      "p_align": 1,
+      "start_s": 59.935,
+      "success": true,
+      "word": "ご"
+    },
+    {
+      "end_s": 60.293,
+      "p_align": 1,
+      "start_s": 60.169,
+      "success": true,
+      "word": "\nな"
+    },
+    {
+      "end_s": 60.412,
+      "p_align": 1,
+      "start_s": 60.34,
+      "success": true,
+      "word": "ま"
+    },
+    {
+      "end_s": 60.533,
+      "p_align": 1,
+      "start_s": 60.412,
+      "success": true,
+      "word": "む"
+    },
+    {
+      "end_s": 60.634,
+      "p_align": 1,
+      "start_s": 60.554,
+      "success": true,
+      "word": "ぎ"
+    },
+    {
+      "end_s": 60.773,
+      "p_align": 1,
+      "start_s": 60.641,
+      "success": true,
+      "word": "な"
+    },
+    {
+      "end_s": 60.85,
+      "p_align": 1,
+      "start_s": 60.802,
+      "success": true,
+      "word": "ま"
+    },
+    {
+      "end_s": 61.007,
+      "p_align": 1,
+      "start_s": 60.85,
+      "success": true,
+      "word": "ご"
+    },
+    {
+      "end_s": 61.173,
+      "p_align": 1,
+      "start_s": 61.007,
+      "success": true,
+      "word": "め"
+    },
+    {
+      "end_s": 61.333,
+      "p_align": 1,
+      "start_s": 61.211,
+      "success": true,
+      "word": "な"
+    },
+    {
+      "end_s": 61.574,
+      "p_align": 1,
+      "start_s": 61.361,
+      "success": true,
+      "word": "また"
+    },
+    {
+      "end_s": 61.711,
+      "p_align": 1,
+      "start_s": 61.599,
+      "success": true,
+      "word": "ま"
+    },
+    {
+      "end_s": 61.911,
+      "p_align": 1,
+      "start_s": 61.711,
+      "success": true,
+      "word": "ご"
+    },
+    {
+      "end_s": 62.242,
+      "p_align": 1,
+      "start_s": 62,
+      "success": true,
+      "word": "\nYour"
+    },
+    {
+      "end_s": 62.565,
+      "p_align": 1,
+      "start_s": 62.242,
+      "success": true,
+      "word": " turn"
+    },
+    {
+      "end_s": 63.729,
+      "p_align": 1,
+      "start_s": 63.478,
+      "success": true,
+      "word": "! Say"
+    },
+    {
+      "end_s": 63.924,
+      "p_align": 1,
+      "start_s": 63.729,
+      "success": true,
+      "word": " it"
+    },
+    {
+      "end_s": 64.324,
+      "p_align": 1,
+      "start_s": 63.924,
+      "success": true,
+      "word": " three"
+    },
+    {
+      "end_s": 64.61,
+      "p_align": 1,
+      "start_s": 64.418,
+      "success": true,
+      "word": " t"
+    },
+    {
+      "end_s": 64.719,
+      "p_align": 1,
+      "start_s": 64.61,
+      "success": true,
+      "word": "ime"
+    },
+    {
+      "end_s": 64.821,
+      "p_align": 1,
+      "start_s": 64.719,
+      "success": true,
+      "word": "s"
+    },
+    {
+      "end_s": 65.23,
+      "p_align": 1,
+      "start_s": 64.899,
+      "success": true,
+      "word": " fast!\n\n"
+    }
+  ]
+}

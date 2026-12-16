@@ -49,8 +49,8 @@ def plan_cuts(spans, total, bar, origin, max_gap, keep, tail):
     for g0, g1 in gaps(spans, total)[:-1]:
         if g1 - g0 <= max_gap:
             continue
-        # first bar line at least a quarter bar after the last word (let the word ring out)
-        k = np.ceil((g0 + 0.25 * bar - origin) / bar)
+        # first bar line at least 0.15 s after the last word (namamugi: a quarter bar left 3.8 s)
+        k = np.ceil((g0 + 0.15 - origin) / bar)
         a = origin + k * bar
         n = int(np.floor((g1 - 0.15 - a) / bar)) - keep  # whole bars that fit before the next word, minus kept bars
         if n >= 1:

@@ -6,6 +6,7 @@
 <style>
   @font-face { font-family: 'Kanit'; font-weight: 600; src: url('../../fonts/Kanit-SemiBold.ttf'); }
   @font-face { font-family: 'Kanit'; font-weight: 500; src: url('../../fonts/Kanit-Medium.ttf'); }
+  @font-face { font-family: 'NotoJP'; font-weight: 400 900; src: url('../../fonts/NotoSansJP-Bold.ttf'); }
   html, body { margin: 0; background: #000; overflow: hidden; }
   #wrap { position: relative; width: 1080px; height: 1920px; }
   canvas { display: block; position: absolute; left: 0; top: 0; }
@@ -31,6 +32,7 @@ const S = await (await fetch(`episodes/${EP}/script.json`)).json();
 
 await document.fonts.load('600 40px Kanit');
 await document.fonts.load('500 40px Kanit');
+await document.fonts.load('700 40px NotoJP', 'なまむぎ生麦');
 
 const { clamp, lerp, ease, rng } = CF;
 const LAND = params.has('land');   // ?land = 16:9 long-form render of the same film
@@ -69,8 +71,8 @@ function textTex(text, { w = 256, h = 96, bg = '#ffd23f', fg = '#2a1c3a', size =
     g.fillStyle = bg; g.fillRect(0, 0, w, h);
     if (border) { g.strokeStyle = border; g.lineWidth = 8; g.strokeRect(4, 4, w - 8, h - 8); }
     g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle';
-    let sz = size; g.font = `${weight} ${sz}px Kanit`;
-    while (g.measureText(text).width > w - 20 && sz > 18) { sz -= 2; g.font = `${weight} ${sz}px Kanit`; }
+    let sz = size; g.font = `${weight} ${sz}px Kanit, NotoJP`;
+    while (g.measureText(text).width > w - 20 && sz > 18) { sz -= 2; g.font = `${weight} ${sz}px Kanit, NotoJP`; }
     g.fillText(text, w / 2, h / 2 + 2);
   });
 }
@@ -114,8 +116,9 @@ function lightAt(n) {
 
 // ------------------------------------------------------------------ Bangkok soi backdrop (hidden for custom-world themes like cool-duck)
 const soiGroup = grp(scene);
-soiGroup.visible = THEME !== 'cool-duck' && THEME !== 'giraffe-art' && THEME !== 'jail-bars' && THEME !== 'palm-fall' && THEME !== 'palm-saga' && THEME !== 'monkey-longan' && THEME !== 'samlee-samruay';
-const KO = /[가-힣]/.test(S.line_th); // Korean episodes: spaced subtitles, Korean tagline
+soiGroup.visible = THEME !== 'cool-duck' && THEME !== 'giraffe-art' && THEME !== 'jail-bars' && THEME !== 'palm-fall' && THEME !== 'palm-saga' && THEME !== 'monkey-longan' && THEME !== 'samlee-samruay' && THEME !== 'namamugi';
+const KO = /[가-힣]/.test(S.line_th);
+const JA = /[ぁ-ゟ゠-ヿ一-龯]/.test(S.line_th); // Japanese episodes (namamugi) // Korean episodes: spaced subtitles, Korean tagline
 const groundTex = canvasTex(256, 256, (g, w, h) => {
   g.fillStyle = '#8d7f96'; g.fillRect(0, 0, w, h); g.strokeStyle = '#7a6d84'; g.lineWidth = 3;
   for (let i = 0; i <= 4; i++) { g.beginPath(); g.moveTo(i * 64, 0); g.lineTo(i * 64, h); g.stroke(); g.beginPath(); g.moveTo(0, i * 64); g.lineTo(w, i * 64); g.stroke(); }
@@ -175,7 +178,7 @@ for (let i = 0; i <= 28; i++) {
 }
 
 // ------------------------------------------------------------------ DJ Gor Gai (resident host — in every clip, no neon sign above!)
-const DJX = (THEME === 'chase-ring' || THEME === 'clam-bear' || THEME === 'bear-pig' || THEME === 'giraffe-art' || THEME === 'jail-bars' || THEME === 'palm-fall' || THEME === 'palm-saga' || THEME === 'monkey-longan' || THEME === 'samlee-samruay') ? 0 : 1.15;
+const DJX = (THEME === 'chase-ring' || THEME === 'clam-bear' || THEME === 'bear-pig' || THEME === 'giraffe-art' || THEME === 'jail-bars' || THEME === 'palm-fall' || THEME === 'palm-saga' || THEME === 'monkey-longan' || THEME === 'samlee-samruay' || THEME === 'namamugi') ? 0 : 1.15;
 const decks = makeDecks(scene); decks.root.position.set(DJX, 0, 0.48);
 const DJ = makeGorGai(scene); DJ.root.position.set(DJX, 0, -0.15);
 
@@ -770,6 +773,365 @@ if (THEME === 'samlee-samruay') {
       sp.m.position.set(SX + (sp.b - 1) * 2.4 + sp.dir[0] * e * 2.4, 3.8 + sp.dir[1] * e * 1.9 - e * e * 0.8, -2.0 + sp.dir[2] * e * 2.0);
       sp.m.scale.setScalar(1 - e * 0.65);
     });
+  });
+} else if (THEME === 'namamugi') {
+  // 生麦生米生卵 (namamugi): 2-set slapstick, frantic cuts on every bar, beat punch-ins.
+  // Set 1 (x = 0): Tokyo sushi bar (chef, salaryman, conveyor belt, lanterns, giant props per gloss word).
+  // Set 2 (x = SX): neon Tokyo night street (torii, neon kanji, taiko, giant lucky cat, crowd, sushi tornado).
+  // Fail: "nama GOMI" -> a garbage bag lands on DJ Gor Gai, a giant egg cracks on his head, rice explodes.
+  const SX = 40;
+  const T_DROP = S.drop_t ?? 36.05;
+  const [T_FAIL, T_FAIL_END] = S.fail || [52.05, 54.2];
+  const CARD = Object.fromEntries((S.cards || []).map((c) => [c.id, c]));
+  const hookLines = (S.lines || []).filter((l) => l.words);
+  const countAt = (t) => { const l = (S.lines || []).find((x) => x.count && t >= x.t0 && t < x.t1); return l ? ({ '1x': 1, '2x': 2, '3x': 3 }[l.count] || 0) : 0; };
+  const pulse = (t) => { const b = (t - ORG) / BEAT; return Math.exp(-7 * (b - Math.floor(b)) * BEAT); }; // 1 on each beat, decays
+  const egg = (r, col = '#fff4e2') => { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 1), mat(col)); m.scale.y = 1.28; m.castShadow = true; return m; };
+  const jpTex = (txt, o = {}) => textTex(txt, { size: 52, weight: 700, ...o });
+
+  // ---------------------------------------------------------------- SET 1: sushi bar
+  const set1 = grp(scene, 0, 0, 0);
+  const floorTex = canvasTex(128, 128, (g, w, h) => {
+    g.fillStyle = '#c99a63'; g.fillRect(0, 0, w, h); g.fillStyle = '#b8874f';
+    for (let i = 0; i < 8; i++) g.fillRect(0, i * 16, w, 2);
+    for (let i = 0; i < 8; i++) g.fillRect(((i * 37) % 8) * 16, i * 16, 2, 16);
+  }, [16, 16]);
+  const fl = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), tmat(floorTex)); fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; set1.add(fl);
+  // back wall: wood slats + shoji panels + menu boards
+  box(18, 6, 0.3, '#7a4a2a', 0, 3, -4.2, set1, false);
+  for (let i = -8; i <= 8; i++) box(0.12, 6, 0.34, '#5c3519', i, 3, -4.05, set1, false);
+  const shoji = canvasTex(64, 96, (g, w, h) => {
+    g.fillStyle = '#fbf3df'; g.fillRect(0, 0, w, h); g.fillStyle = '#6b4123';
+    for (let x = 0; x <= w; x += 16) g.fillRect(x - 1, 0, 3, h);
+    for (let y = 0; y <= h; y += 24) g.fillRect(0, y - 1, w, 3);
+  });
+  for (const x of [-6.2, -4.4, 4.4, 6.2]) { const p = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 2.4), new THREE.MeshBasicMaterial({ map: shoji })); p.position.set(x, 2.3, -3.88); set1.add(p); }
+  const MENU = [['まぐろ', '#c0303a'], ['サーモン', '#ff8a3d'], ['たまご', '#f2b705'], ['いくら', '#e0452b'], ['えび', '#ff6f8a']];
+  MENU.forEach(([txt, col], i) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 1.5), tmat(canvasTex(64, 160, (g, w, h) => {
+      g.fillStyle = '#f7ecd2'; g.fillRect(0, 0, w, h); g.strokeStyle = '#3a2412'; g.lineWidth = 4; g.strokeRect(2, 2, w - 4, h - 4);
+      g.fillStyle = col; g.font = '700 30px Kanit, NotoJP'; g.textAlign = 'center';
+      [...txt].forEach((c, k) => g.fillText(c, w / 2, 36 + k * 32));
+    })));
+    m.position.set(-2.6 + i * 1.3, 4.25, -3.85); set1.add(m);
+  });
+  const bigSign = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 0.95), tmat(jpTex(S.line_kanji || '生麦生米生卵', { w: 512, h: 104, bg: '#1c1424', fg: '#ffe9a8', border: '#ff3b3b', size: 76 })));
+  bigSign.position.set(0, 5.35, -3.8); set1.add(bigSign);
+  // noren curtain (doorway, left)
+  const noren = grp(set1, -6.8, 3.1, -3.7);
+  for (let i = 0; i < 4; i++) {
+    const n = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 1.1), tmat(jpTex(['す', 'し', '生', '卵'][i], { w: 64, h: 160, bg: '#283a8c', fg: '#ffffff', size: 44 })));
+    n.position.set(-0.66 + i * 0.44, 0, 0); noren.add(n);
+  }
+  // red paper lanterns (chochin), swing on the beat
+  const lanterns = [];
+  for (const [x, z] of [[-3.6, -2.2], [3.6, -2.2], [-5.4, -0.8], [5.4, -0.8]]) {
+    const L = grp(set1, x, 4.1, z);
+    box(0.04, 0.5, 0.04, '#2a1a10', 0, 0.25, 0, L, false);
+    const b = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.7, 10), new THREE.MeshBasicMaterial({ color: '#e8352b' })); b.position.y = -0.3; L.add(b);
+    box(0.5, 0.08, 0.5, '#1a1010', 0, 0.06, 0, L, false); box(0.5, 0.08, 0.5, '#1a1010', 0, -0.66, 0, L, false);
+    const lt = new THREE.Mesh(new THREE.PlaneGeometry(0.38, 0.38), new THREE.MeshBasicMaterial({ map: jpTex('生', { w: 64, h: 64, bg: '#e8352b', fg: '#fff3d6', size: 50 }), transparent: true }));
+    lt.position.set(0, -0.3, 0.37); L.add(lt);
+    lanterns.push(L);
+  }
+  // conveyor belt behind the DJ (plates race faster every "3x")
+  box(9.6, 0.9, 0.7, '#e8c48a', 0, 0.45, -2.2, set1);
+  box(9.6, 0.08, 0.62, '#9aa3b0', 0, 0.94, -2.2, set1);
+  const plates = [];
+  const SUSHI = ['#ff8a3d', '#c0303a', '#f2b705', '#ff6f8a', '#e0452b', '#7bc96f'];
+  for (let i = 0; i < 12; i++) {
+    const p = grp(set1, 0, 0.99, -2.2);
+    box(0.5, 0.05, 0.5, ['#ffffff', '#ffd23f', '#5cb3ff', '#ff6fae'][i % 4], 0, 0, 0, p, false);
+    box(0.32, 0.12, 0.16, '#fbf7ef', 0, 0.09, 0, p, false);
+    box(0.34, 0.06, 0.18, SUSHI[i % SUSHI.length], 0, 0.18, 0, p, false);
+    plates.push(p);
+  }
+  // chef counter (left) + customer counter (right)
+  const counterL = grp(set1, -2.05, 0, 0.45);
+  box(1.75, 1.05, 1.0, '#d9a866', 0, 0.525, 0, counterL); box(1.9, 0.1, 1.12, '#f3e2c2', 0, 1.08, 0, counterL);
+  const cl = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.5), tmat(jpTex('寿司', { w: 256, h: 84, bg: '#fff8ea', fg: '#c0303a', border: '#283a8c', size: 56 })));
+  cl.position.set(0, 0.56, 0.51); counterL.add(cl);
+  const counterR = grp(set1, 2.05, 0, 0.45);
+  box(1.75, 1.05, 1.0, '#d9a866', 0, 0.525, 0, counterR); box(1.9, 0.1, 1.12, '#f3e2c2', 0, 1.08, 0, counterR);
+  const cr2 = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.5), tmat(jpTex('ごはん', { w: 256, h: 84, bg: '#fff8ea', fg: '#283a8c', border: '#c0303a', size: 56 })));
+  cr2.position.set(0, 0.56, 0.51); counterR.add(cr2);
+  // rice bowl on the customer counter
+  const bowl = grp(counterR, 0, 1.13, 0.05);
+  box(0.62, 0.3, 0.62, '#283a8c', 0, 0.15, 0, bowl); box(0.56, 0.1, 0.56, '#fbf7ef', 0, 0.33, 0, bowl, false);
+  const chop = grp(bowl, 0.18, 0.5, 0); box(0.04, 0.7, 0.04, '#8a5a2b', -0.04, 0, 0, chop, false); box(0.04, 0.7, 0.04, '#8a5a2b', 0.04, 0, 0, chop, false);
+
+  // cast: itamae (chef) + salaryman
+  const chef = makeChar({ shirt: '#fbfbf6', sleeve: '#fbfbf6', pants: '#2b2b33', skin: '#e2b089', hair: '#1c1620' });
+  box(0.7, 0.1, 0.62, '#e8352b', 0, 0.62, 0, chef.head, false);           // hachimaki
+  box(0.12, 0.22, 0.06, '#e8352b', 0.3, 0.6, -0.3, chef.head, false);
+  box(0.7, 0.32, 0.6, '#fbfbf6', 0, 0.82, 0, chef.head, false);            // chef hat
+  const knifeFish = grp(chef.handR, 0, -0.08, 0.12); // a raw salmon he waves like a baton (no knife)
+  box(0.18, 0.12, 0.6, '#ff8a3d', 0, 0, 0.2, knifeFish, false); box(0.2, 0.18, 0.08, '#ff8a3d', 0, 0, 0.52, knifeFish, false);
+  const salary = makeChar({ shirt: '#ffffff', sleeve: '#2c3550', pants: '#2c3550', skin: '#d9a57a', hair: '#151018' });
+  box(0.74, 0.5, 0.44, '#2c3550', 0, 0.48, 0, salary.hips, false);          // jacket
+  box(0.1, 0.42, 0.04, '#c0303a', 0, 0.5, 0.23, salary.hips, false);       // tie
+  for (const sx of [-0.14, 0.14]) box(0.19, 0.16, 0.03, '#111111', sx, 0.64 * 0.55, 0.3, salary.head, false); // glasses
+
+  // juggling eggs above the chef (speed = hook count)
+  const jEggs = [0, 1, 2].map(() => { const e = egg(0.13); set1.add(e); return e; });
+
+  // giant gloss props: raw fish leap, wheat burst, rice volcano, giant egg drop
+  const gFish = grp(set1, -2.05, -9, 0.6);
+  box(0.5, 0.42, 1.5, '#ff8a3d', 0, 0, 0, gFish); box(0.52, 0.08, 1.4, '#ffd2b0', 0, 0.12, 0, gFish, false); box(0.1, 0.5, 0.42, '#ff8a3d', 0, 0, -0.9, gFish);
+  for (const sx of [-0.26, 0.26]) box(0.03, 0.12, 0.12, '#1d1726', sx, 0.08, 0.6, gFish, false);
+  const gWheat = grp(set1, 2.05, -9, 0.5);
+  for (let i = 0; i < 9; i++) {
+    const s = grp(gWheat, (i % 3 - 1) * 0.18, 0, (Math.floor(i / 3) - 1) * 0.18); s.rotation.set((i % 3 - 1) * 0.25, 0, (Math.floor(i / 3) - 1) * 0.25);
+    box(0.05, 1.3, 0.05, '#c9a227', 0, 0.65, 0, s, false); box(0.12, 0.38, 0.12, '#f2c94c', 0, 1.42, 0, s, false);
+  }
+  const riceBits = [];
+  for (let i = 0; i < 40; i++) riceBits.push(box(0.09, 0.05, 0.05, '#fffdf6', 0, -9, 0, scene, false));
+  const gEgg = egg(0.9); gEgg.position.set(0, -9, 1.2); scene.add(gEgg);
+
+  // ---------------------------------------------------------------- SET 2: neon Tokyo night
+  const set2 = grp(scene, SX, 0, 0);
+  const streetTex = canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#25202e'; g.fillRect(0, 0, w, h); g.fillStyle = '#2d2838'; for (let i = 0; i < 60; i++) g.fillRect((i * 97) % w, (i * 53) % h, 6, 6); }, [8, 8]);
+  const st = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), tmat(streetTex)); st.rotation.x = -Math.PI / 2; st.receiveShadow = true; set2.add(st);
+  for (let i = -6; i <= 6; i++) box(0.6, 0.02, 3.2, '#e9e4f2', i * 1.1, 0.012, 3.6, set2, false);   // zebra crossing
+  // stage riser
+  box(6.4, 0.3, 3.6, '#1c1726', 0, 0.15, -0.2, set2); box(6.55, 0.08, 3.75, '#ff3b3b', 0, 0.31, -0.2, set2, false);
+  // torii gate
+  const torii = grp(set2, 0, 0, -5.6);
+  for (const x of [-3.2, 3.2]) box(0.5, 6.0, 0.5, '#e8352b', x, 3.0, 0, torii);
+  box(8.6, 0.5, 0.7, '#e8352b', 0, 6.1, 0, torii); box(9.4, 0.32, 0.8, '#1a1010', 0, 6.5, 0, torii); box(7.4, 0.3, 0.5, '#e8352b', 0, 5.1, 0, torii);
+  const tp = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.7), tmat(jpTex('生卵', { w: 128, h: 80, bg: '#1a1010', fg: '#ffd23f', size: 50 }))); tp.position.set(0, 5.6, 0.36); torii.add(tp);
+  // neon buildings with vertical kanji signs
+  const NEON = [['生麦', '#ff4fa3'], ['生米', '#5ce1ff'], ['生卵', '#ffd23f'], ['寿司', '#7bff8a'], ['居酒屋', '#ff8a3d'], ['カラオケ', '#c08bff']];
+  const neonMats = [];
+  NEON.forEach(([txt, col], i) => {
+    const side = i % 2 ? 1 : -1, x = side * (5.2 + Math.floor(i / 2) * 2.6), hh = 7 + (i * 3) % 5;
+    box(2.4, hh, 2.4, ['#2d2547', '#352b56', '#2a2340'][i % 3], x, hh / 2, -3.8 - Math.floor(i / 2) * 1.5, set2, false);
+    const tex = canvasTex(64, 220, (g, w, h) => {
+      g.fillStyle = '#120e1a'; g.fillRect(0, 0, w, h); g.strokeStyle = col; g.lineWidth = 5; g.strokeRect(3, 3, w - 6, h - 6);
+      g.fillStyle = col; g.font = '700 44px Kanit, NotoJP'; g.textAlign = 'center';
+      [...txt].forEach((c, k) => g.fillText(c, w / 2, 52 + k * 50));
+    });
+    const m = new THREE.MeshBasicMaterial({ map: tex }); neonMats.push(m);
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 2.4), m); p.position.set(x - side * 1.25, 3.6, -3.8 - Math.floor(i / 2) * 1.5 + 1.25); p.rotation.y = side * -0.5; set2.add(p);
+  });
+  // taiko drums each side of the DJ (the chef hits them)
+  const taiko = [];
+  for (const x of [-3.05, 3.15]) { // drums sideways: the skin faces the player, the camera sees both in profile
+    const d = grp(set2, x, 0.32, -0.5); d.rotation.y = x < 0 ? Math.PI / 2 : -Math.PI / 2;
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 0.9, 14), mat('#8a3b1e')); body.rotation.x = Math.PI / 2; body.position.y = 0.95; body.castShadow = true; d.add(body);
+    const skin = new THREE.Mesh(new THREE.CircleGeometry(0.6, 14), mat('#f3e2c2')); skin.position.set(0, 0.95, 0.46); d.add(skin);
+    box(0.2, 0.5, 0.2, '#2a1a10', -0.4, 0.25, 0, d); box(0.2, 0.5, 0.2, '#2a1a10', 0.4, 0.25, 0, d);
+    taiko.push({ d, skin });
+  }
+  // giant lucky cat (maneki-neko) waving
+  const neko = grp(set2, -4.4, 0.0, -1.8); neko.rotation.y = 0.45;
+  box(1.6, 1.7, 1.2, '#fffaf0', 0, 0.85, 0, neko); box(1.5, 1.3, 1.2, '#fffaf0', 0, 2.3, 0, neko);
+  for (const sx of [-0.5, 0.5]) box(0.36, 0.4, 0.3, '#fffaf0', sx, 3.1, 0, neko);
+  for (const sx of [-0.3, 0.3]) box(0.24, 0.1, 0.04, '#1d1726', sx, 2.45, 0.62, neko, false);
+  box(0.16, 0.1, 0.04, '#ff6fae', 0, 2.25, 0.62, neko, false); box(1.62, 0.16, 1.22, '#e8352b', 0, 1.72, 0, neko, false); box(0.34, 0.34, 0.1, '#ffd23f', 0, 1.5, 0.62, neko, false);
+  const nekoArm = grp(neko, 0.82, 2.0, 0.1); box(0.36, 0.9, 0.36, '#fffaf0', 0, 0.4, 0, nekoArm);
+  // crowd (salarymen, schoolgirls, tourists) dancing on the street
+  const crowd = [];
+  const CROWD = [{ shirt: '#2c3550', pants: '#2c3550' }, { shirt: '#ffffff', sleeve: '#283a8c', pants: '#283a8c' }, { shirt: '#ff6fae', pants: '#3d5aa8' }, { shirt: '#ffd23f', pants: '#2a2433' }, { shirt: '#5ce1ff', pants: '#2c3550' }, { shirt: '#c08bff', pants: '#2a2433' }];
+  CROWD.forEach((o, i) => { const c = makeChar({ ...o, skin: ['#e2b089', '#d9a57a', '#f0c49a'][i % 3] }); crowd.push(c); });
+  // sushi tornado + sakura petals
+  const flyers = [];
+  for (let i = 0; i < 22; i++) {
+    const p = grp(set2, 0, -9, 0);
+    box(0.34, 0.14, 0.2, '#fbf7ef', 0, 0, 0, p, false); box(0.36, 0.07, 0.22, SUSHI[i % SUSHI.length], 0, 0.1, 0, p, false);
+    flyers.push({ p, a: i * 0.7, r: 2.2 + (i % 5) * 0.55, h: 1.0 + (i % 7) * 0.45, sp: 1.2 + (i % 4) * 0.35 });
+  }
+  const petals = [];
+  for (let i = 0; i < 26; i++) petals.push(box(0.1, 0.02, 0.1, i % 3 ? '#ffc2dc' : '#ff8fc0', 0, -9, 0, set2, false));
+
+  // ---------------------------------------------------------------- fail props
+  const trash = grp(scene, 0, -9, 0);
+  box(1.1, 1.0, 0.9, '#15121a', 0, 0.5, 0, trash); box(0.5, 0.3, 0.4, '#15121a', 0, 1.1, 0, trash); box(0.6, 0.08, 0.08, '#ffd23f', 0, 1.25, 0, trash, false);
+  const tTag = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.34), tmat(jpTex('ごみ', { w: 96, h: 52, bg: '#ffd23f', fg: '#15121a', size: 40 }))); tTag.position.set(0, 0.55, 0.46); trash.add(tTag);
+  const yolkHat = grp(scene, 0, -9, 0);
+  box(0.9, 0.1, 0.8, '#fffaf0', 0, 0, 0, yolkHat, false); box(0.5, 0.16, 0.46, '#ffb000', 0, 0.1, 0, yolkHat, false);
+  for (const [x, z] of [[-0.42, 0.2], [0.4, -0.1], [0.1, 0.42]]) box(0.12, 0.42, 0.1, '#ffb000', x, -0.2, z, yolkHat, false);
+  const shells = [];
+  for (let i = 0; i < 10; i++) shells.push({ m: box(0.22, 0.04, 0.16, '#fff4e2', 0, -9, 0, scene, false), vx: (i % 5 - 2) * 0.9, vy: 2 + (i % 3) * 0.8, vz: (i % 2 ? 1 : -1) * 0.6 });
+
+  window.ytFlash = (t) => {
+    const d1 = Math.abs(t - T_DROP); if (d1 < 0.25) return (1 - d1 / 0.25) * 0.9;
+    const d2 = Math.abs(t - T_FAIL); if (d2 < 0.2) return (1 - d2 / 0.2) * 0.75;
+    return 0;
+  };
+
+  // ---------------------------------------------------------------- cameras: a cut every bar, beat punch-ins
+  const barIdx = (t) => Math.floor((t - ORG) / BAR);
+  const punch = (o, t, k = 1) => ({ ...o, fov: o.fov - 3.2 * k * pulse(t) });
+  const shake = (t, a) => [Math.sin(t * 41) * a, Math.sin(t * 37 + 1) * a * 0.6];
+  window.nmCam = (t) => {
+    if (COVER) return { p: [0, 2.45, 12.4], l: [0, 1.8, 0.1], fov: 45 };
+    const b = barIdx(t), u = clamp(((t - ORG) / BAR) - b);
+    if (t >= T_FAIL && t < T_FAIL_END) { const [sx, sy] = shake(t, 0.16); return { p: [SX + sx, 2.1 + sy, lerp(5.6, 4.2, clamp((t - T_FAIL) / 1.2))], l: [SX, 1.95, 0], fov: 40 }; }
+    if (t >= T_DROP) {
+      if (t >= (S.duration - 2.6)) { const v = clamp((t - (S.duration - 2.6)) / 2.6); return { p: [SX, lerp(2.2, 3.2, v), lerp(4.8, 12.5, ease.outCubic(v))], l: [SX, 1.85, 0], fov: 42 }; }
+      const fixL = (S.lines || []).find((l) => l.id === 'FIX');
+      if (fixL && t >= fixL.t0 && t < fixL.t1) return punch({ p: [SX - 1.2, 2.0, 6.6], l: [SX - 1.4, 1.75, -0.3], fov: 42 }, t, 1.5);
+      const k = ((b % 6) + 6) % 6, [sx] = shake(t, 0.05);
+      const C2 = [
+        () => { const a = lerp(-0.6, 0.6, u); return { p: [SX + Math.sin(a) * 11, 3.0, Math.cos(a) * 11], l: [SX, 2.0, -0.5], fov: 46 }; },
+        () => ({ p: [SX + sx, 0.9, lerp(7.5, 6.2, u)], l: [SX, 2.3, 0], fov: 44 }),                       // low hero
+        () => ({ p: [SX - 2.3 + lerp(-0.3, 0.3, u), 2.0, 7.0], l: [SX - 2.3, 1.75, -0.4], fov: 42 }),     // taiko + chef
+        () => ({ p: [SX - 3.2, 2.9, lerp(5.2, 4.4, u)], l: [SX - 4.4, 2.4, -1.8], fov: 42 }),             // lucky cat
+        () => ({ p: [SX + lerp(2.5, -2.5, u), 4.6, 9.5], l: [SX, 1.4, 1.5], fov: 46 }),                  // crowd high
+        () => ({ p: [SX + 0.4, 2.15, lerp(4.4, 3.7, u)], l: [SX, 1.85, 0], fov: 38 }),                   // DJ close
+      ];
+      return punch(C2[k](), t);
+    }
+    if (t < 5.86) {
+      const C = [
+        () => ({ p: [lerp(-0.8, 0.8, u), 2.6, lerp(12.2, 10.8, u)], l: [0, 1.8, 0], fov: 45 }),
+        () => ({ p: [-2.05 + 0.6, 2.2, lerp(5.2, 4.4, u)], l: [-2.05, 1.85, 0.3], fov: 40 }),
+        () => ({ p: [2.05 - 0.6, 2.2, lerp(5.2, 4.4, u)], l: [2.05, 1.85, 0.3], fov: 40 }),
+        () => ({ p: [0.3, 2.15, lerp(4.6, 3.9, u)], l: [0, 1.85, 0], fov: 38 }),
+      ];
+      return punch(C[((b % 4) + 4) % 4](), t);
+    }
+    if (t < 12.3) { const v = clamp((t - 5.86) / 6.4); return punch({ p: [lerp(0.6, -0.4, v), 2.15, lerp(5.4, 3.9, v)], l: [0, 1.82, 0], fov: 38 }, t, 0.6); }
+    const G = (id) => CARD[id] && t >= CARD[id].t0 && t < CARD[id].t1;
+    if (G('G0')) return { p: [-2.05 + 0.4, 2.3, 5.2], l: [-2.05, 1.95, 0.4], fov: 42 };
+    if (G('G1')) return { p: [2.05 - 0.4, 2.4, 5.4], l: [2.05, 2.1, 0.4], fov: 43 };
+    if (G('G2')) return { p: [1.2, 2.2, 4.6], l: [1.6, 1.7, 0.4], fov: 42 };
+    if (G('G3') || G('G_TRAP')) return { p: [0, 2.6, 8.8], l: [0, 1.9, 0.6], fov: 44 };
+    if (t < (S.lines.find((l) => l.id === 'Q2') || { t0: 18.95 }).t0) { const v = clamp((t - 17) / 2); return { p: [lerp(-3, 3, v), 2.5, 9.5], l: [0, 1.7, 0], fov: 44 }; }
+    // build: every bar a new angle, shake grows with the 1x/2x/3x count
+    const n = countAt(t), [sx, sy] = shake(t, 0.03 + n * 0.035);
+    const C3 = [
+      () => ({ p: [sx, 2.4 + sy, lerp(9.6, 8.2, u)], l: [0, 1.8, 0], fov: 43 }),
+      () => ({ p: [-2.05 + 0.8 + sx, 1.3, 4.6], l: [-2.05, 2.3, 0.2], fov: 42 }),                     // low on the juggling chef
+      () => ({ p: [2.05 - 0.5 + sx, 2.2 + sy, 4.3], l: [2.05, 1.8, 0.3], fov: 40 }),                  // salaryman shovels rice
+      () => ({ p: [lerp(3.5, -3.5, u), 4.2, 7.8], l: [0, 1.2, -1.6], fov: 44 }),                      // high whip over the belt
+      () => ({ p: [0.3 + sx, 2.1 + sy, lerp(4.4, 3.6, u)], l: [0, 1.85, 0], fov: 38 }),               // DJ
+    ];
+    return punch(C3[((b % 5) + 5) % 5](), t, 1 + n * 0.4);
+  };
+
+  // ---------------------------------------------------------------- animation
+  animHooks.push((t, bt, g) => {
+    const cov = COVER;
+    const in2 = !cov && t >= T_DROP;
+    const failing = !cov && t >= T_FAIL && t < T_FAIL_END;
+    const post = !cov && t >= T_FAIL;
+    const bS = Math.sin(bt * Math.PI * 2), bA = Math.abs(bS), p = pulse(t);
+    const n = countAt(t);
+    set1.visible = !in2; set2.visible = in2;
+    DJ.root.position.set(in2 ? SX : 0, in2 ? 0.32 : 0, -0.15); decks.root.position.set(in2 ? SX : 0, in2 ? 0.32 : 0, 0.48);
+
+    // lanterns + conveyor
+    lanterns.forEach((L, i) => { L.rotation.z = Math.sin(bt * Math.PI + i) * (0.12 + n * 0.06); });
+    const speed = 0.8 + n * 1.1 + (t > 28.8 ? 1.5 : 0);
+    plates.forEach((pl, i) => { pl.position.x = ((i * 0.8 + t * speed) % 9.6) - 4.8; pl.position.y = 0.99 + (n ? Math.abs(Math.sin(t * 9 + i)) * 0.06 * n : 0); });
+
+    // ---- set 1 cast
+    const fixL = (S.lines || []).find((l) => l.id === 'FIX');
+    if (!in2) {
+      chef.root.position.set(-2.05, bA * 0.14 * g, -0.55); chef.root.rotation.y = 0.25 + Math.sin(bt * Math.PI) * 0.15;
+      salary.root.position.set(2.05, bA * 0.14 * g, -0.55); salary.root.rotation.y = -0.25 - Math.sin(bt * Math.PI) * 0.15;
+      const jug = cov || (t >= 5.8 && t < T_DROP && !(CARD.G0 && t >= CARD.G0.t0 && t < 17));
+      // chef: juggles eggs, faster with every hook count; otherwise waves the salmon on the beat
+      chef.armL.rotation.x = jug ? -2.2 + Math.sin(t * (8 + n * 4)) * 0.4 : -1.2 + bS * 0.6;
+      chef.armR.rotation.x = jug ? -2.2 - Math.sin(t * (8 + n * 4)) * 0.4 : -2.4 + Math.sin(t * 12) * 0.5;
+      // salaryman: shovels rice, frantic in the build
+      salary.armR.rotation.x = -1.6 + Math.sin(t * (10 + n * 6)) * 0.55;
+      salary.armL.rotation.x = -1.1 + bS * 0.3;
+      salary.head.rotation.x = Math.sin(t * (10 + n * 6)) * 0.12;
+      chop.rotation.z = Math.sin(t * (10 + n * 6)) * 0.4;
+      jEggs.forEach((e, i) => {
+        e.visible = jug;
+        if (!jug) return;
+        const a = t * (4 + n * 2.6) + i * (Math.PI * 2 / 3);
+        e.position.set(-2.05 + Math.cos(a) * 0.45, 2.75 + Math.abs(Math.sin(a)) * (0.7 + n * 0.25), -0.25);
+        e.rotation.z = a;
+      });
+    }
+
+    // ---- gloss props
+    const pop = (id, dur = 1.0) => { const c = CARD[id]; return c && !cov ? clamp((t - c.pop + 0.1) / 0.3) * (t < c.t1 + dur ? 1 : 0) : 0; };
+    const kF = pop('G0');
+    if (kF > 0) { const v = clamp((t - CARD.G0.pop) / 0.9); gFish.position.set(-2.05, 1.2 + Math.sin(v * Math.PI) * 1.6, 0.6); gFish.rotation.set(-v * Math.PI * 2, 0, Math.sin(t * 20) * 0.2); }
+    else gFish.position.y = -9;
+    const kW = pop('G1');
+    gWheat.position.set(2.05, kW > 0 ? 1.15 : -9, 0.5); gWheat.scale.setScalar(Math.max(0.01, ease.outBack(kW)));
+    const kR = pop('G2', 0.6), riceOn = kR > 0 || failing;
+    riceBits.forEach((r, i) => {
+      r.visible = riceOn; if (!riceOn) return;
+      const t0 = failing ? T_FAIL : CARD.G2.pop, dt = Math.max(0, t - t0 - (i % 8) * 0.03);
+      const ox = failing ? DJ.root.position.x : 2.05, oy = failing ? 2.2 : 1.5;
+      const a = i * 2.39, sp = 1.2 + (i % 5) * 0.4;
+      r.position.set(ox + Math.cos(a) * sp * dt, oy + (3 + (i % 4)) * dt - 4.9 * dt * dt, 0.5 + Math.sin(a) * sp * dt);
+      r.rotation.set(dt * 9, dt * 7, 0);
+    });
+    const kE = Math.max(pop('G3', 0.2), CARD.G_TRAP && !cov && t >= CARD.G_TRAP.t0 && t < CARD.G_TRAP.t1 ? 1 : 0);
+    if (kE > 0 && !in2) { const v = clamp((t - (CARD.G3 ? CARD.G3.t0 : 0)) / 0.45); gEgg.position.set(0, lerp(7, 2.3, ease.outBounce ? ease.outBounce(v) : v), 1.4); gEgg.rotation.z = Math.sin(t * 14) * 0.15; }
+    else gEgg.position.y = -9;
+
+    // ---- set 2
+    if (in2) {
+      chef.root.position.set(SX - 1.95, 0.32, -0.5); chef.root.rotation.y = -Math.PI / 2 + 0.35; // faces his drum
+      // chef drums the taiko: two arms alternate on the beat
+      chef.armL.rotation.x = -1.4 - (Math.floor(bt) % 2 ? p : 0) * 1.2; chef.armR.rotation.x = -1.4 - (Math.floor(bt) % 2 ? 0 : p) * 1.2;
+      salary.root.position.set(SX + 2.2, 0.32 + bA * 0.3, -0.7); salary.root.rotation.y = -0.3 + Math.sin(t * 6) * 0.4;
+      salary.armL.rotation.x = -2.6 + Math.sin(t * 14) * 0.5; salary.armR.rotation.x = -2.6 - Math.sin(t * 14) * 0.5;
+      salary.head.rotation.x = 0;
+      if (fixL && t >= fixL.t0 && t < fixL.t1) { chef.armR.rotation.x = -2.9; chef.root.rotation.y = 0.6; } // "ちがう!" point
+      taiko.forEach((d, i) => { d.skin.scale.setScalar(1 + p * 0.12 * (i === Math.floor(bt) % 2 ? 1 : 0.3)); });
+      nekoArm.rotation.x = -0.4 + Math.sin(t * 7) * 0.9;
+      neko.position.y = bA * 0.18;
+      neonMats.forEach((m, i) => m.color.setScalar(0.6 + 0.4 * (Math.floor(bt * 2 + i) % 2)));
+      crowd.forEach((c, i) => {
+        // behind the stage (a concert crowd over the DJ's shoulders) and out at the sides: never between camera and DJ
+        const SPOT = [[-2.6, -2.9], [0, -3.1], [2.6, -2.9], [-4.7, 1.3], [4.7, 1.3], [3.9, -1.5]];
+        const [x0, z] = SPOT[i]; const x = SX + x0;
+        c.root.position.set(x, bA * (0.25 + (i % 2) * 0.12), z);
+        c.root.rotation.y = Math.sin(t * 3 + i) * 0.4; // face the camera
+        const ph = (Math.floor(bt / 2) + i) % 3;
+        c.armL.rotation.x = ph === 0 ? -2.8 + bS * 0.3 : -1.0 - bA; c.armR.rotation.x = ph === 1 ? -2.8 - bS * 0.3 : -1.0 - bA;
+        c.armL.rotation.z = ph === 2 ? 0.6 + bS * 0.4 : 0; c.armR.rotation.z = ph === 2 ? -0.6 - bS * 0.4 : 0;
+        c.root.visible = true;
+      });
+      flyers.forEach((f, i) => {
+        const a = f.a + t * f.sp * (failing ? 2.6 : 1);
+        f.p.position.set(Math.cos(a) * f.r, f.h + Math.sin(t * 3 + i) * 0.4, Math.sin(a) * f.r * 0.6 - 0.5);
+        f.p.rotation.set(t * 2 + i, a, 0);
+      });
+      petals.forEach((pt, i) => {
+        const ph = ((t * 0.22 + i * 0.137) % 1);
+        pt.position.set(((i * 1.37) % 12) - 6 + Math.sin(t * 2 + i) * 0.5, 7 - ph * 7, ((i * 0.73) % 6) - 2);
+        pt.rotation.set(t * 3 + i, t * 2, 0);
+      });
+    } else crowd.forEach((c) => { c.root.visible = false; });
+
+    // ---- fail: garbage bag + giant egg crack + yolk hat (stays on) + shells
+    if (post) {
+      const fu = t - T_FAIL;
+      const dj = DJ.root.position;
+      trash.position.set(dj.x, failing ? lerp(6, dj.y + 2.0, ease.outBounce ? ease.outBounce(clamp(fu / 0.45)) : clamp(fu / 0.45)) : -9, dj.z + 0.1);
+      trash.rotation.z = Math.sin(t * 18) * 0.12;
+      yolkHat.position.set(dj.x, dj.y + 2.34 + (failing ? 1.1 : 0), dj.z);
+      yolkHat.visible = true;
+      shells.forEach((s, i) => {
+        const on = fu < 1.6; s.m.visible = on; if (!on) return;
+        const d = Math.max(0, fu - 0.1);
+        s.m.position.set(dj.x + s.vx * d, dj.y + 3.3 + s.vy * d - 4.9 * d * d, dj.z + s.vz * d); s.m.rotation.set(d * 8, d * 6, 0);
+      });
+      if (failing) {
+        chef.armL.rotation.x = chef.armR.rotation.x = -2.9; salary.armL.rotation.x = salary.armR.rotation.x = -2.9;
+        chef.head.rotation.z = Math.sin(t * 30) * 0.2; salary.head.rotation.z = -Math.sin(t * 30) * 0.2;
+      } else { chef.head.rotation.z = 0; salary.head.rotation.z = 0; }
+    } else {
+      trash.position.y = -9; yolkHat.visible = false; shells.forEach((s) => { s.m.visible = false; });
+    }
+
+    if (cov) {
+      chef.root.position.set(-2.05, 0, -0.55); chef.root.rotation.y = 0.3; chef.armL.rotation.x = -2.4; chef.armR.rotation.x = -2.0;
+      salary.root.position.set(2.05, 0, -0.55); salary.root.rotation.y = -0.3; salary.armR.rotation.x = -2.5; salary.armL.rotation.x = -1.2;
+      gEgg.position.set(0, -9, 0);
+    }
   });
 } else if (THEME === 'cool-duck') {
   // BRAND-NEW 2-SET THAI CANAL WORLD (0..54.8s = Tropical Thai Canal / Floating Market; 54.8s..end = Neon Floating Parade Boat at x=40!)
@@ -1464,7 +1826,7 @@ if (THEME === 'samlee-samruay') {
       L([[118, 62], [180, 40], [196, 86], [126, 92], [118, 62]], '#e07a20');
       for (const x of [78, 100, 130, 160]) L([[x, 234], [x + (x % 3) * 9 - 8, 292]]);
       L([[146, 56], [148, 60]]); L([[170, 66], [184, 56]]); L([[140, 80], [170, 86], [182, 74]], '#c0303a');
-      g.fillStyle = '#c0303a'; g.font = '700 46px Kanit'; g.fillText('?', 26, 70);
+      g.fillStyle = '#c0303a'; g.font = '700 46px Kanit, NotoJP'; g.fillText('?', 26, 70);
     }
   }, [1, 1]);
   const easel = (good, x) => {
@@ -2963,6 +3325,7 @@ function poseDJ(t) {
 }
 
 function cam(t) {
+  if (THEME === 'namamugi' && window.nmCam) { const o = window.nmCam(t); if (o) return o; }
   if (THEME === 'samlee-samruay') { if (COVER) return { p: [0.0, 2.35, 13.0], l: [0.0, 2.05, 0.2], fov: 45 }; if (window.ssCam) { const o = window.ssCam(t); if (o) return o; } }
   if (THEME === 'cool-duck' && window.cdCam) return window.cdCam(t);
   if (COVER) return { p: [0.0, 2.35, THEME === 'clam-bear' ? 11.4 : THEME === 'bear-pig' ? 10.6 : THEME === 'giraffe-art' ? 10.8 : THEME === 'jail-bars' ? 11.2 : THEME === 'palm-fall' || THEME === 'palm-saga' ? 11.4 : THEME === 'monkey-longan' ? 8.6 : 9.6], l: [0.0, THEME === 'giraffe-art' ? 3.05 : THEME === 'jail-bars' ? 2.7 : THEME === 'palm-fall' || THEME === 'palm-saga' ? 3.1 : THEME === 'monkey-longan' ? 1.75 : 2.05, 0.2], fov: 44 };
@@ -3000,10 +3363,10 @@ const scratch = document.createElement('canvas'); scratch.width = Math.round(LW 
 const ui = document.getElementById('ui').getContext('2d');
 const COL = { gold: '#ffd23f', light: '#ffe7a3', white: '#ffffff', pink: '#ff6fae', cyan: '#7ff2ff' };
 
-function measure(text, size, weight = 600) { sc.font = `${weight} ${size}px Kanit`; return sc.measureText(text).width; }
+function measure(text, size, weight = 600) { sc.font = `${weight} ${size}px Kanit, NotoJP`; return sc.measureText(text).width; }
 function pixRun(text, x, y, size, color, weight = 600) {
   const SW = scratch.width, SH = scratch.height;
-  sc.clearRect(0, 0, SW, SH); sc.font = `${weight} ${size * K}px Kanit`; sc.textBaseline = 'alphabetic'; sc.fillStyle = '#fff';
+  sc.clearRect(0, 0, SW, SH); sc.font = `${weight} ${size * K}px Kanit, NotoJP`; sc.textBaseline = 'alphabetic'; sc.fillStyle = '#fff';
   const w = Math.min(SW, Math.ceil(sc.measureText(text).width) + Math.ceil(4 * K)), base = Math.round(size * 1.25 * K);
   sc.fillText(text, Math.round(2 * K), base);
   const id = sc.getImageData(0, 0, Math.max(1, w), Math.min(SH, Math.round(size * 1.9 * K)));
@@ -3102,7 +3465,8 @@ function drawCover() {
   const cx = LW / 2, thSize = fitSize(S.line_th, 26, LW - 32);
   const rows = THEME === 'cool-duck'
     ? [['เป็ดแว่นดำ 152 BPM 🔥', 28, COL.gold], [S.line_th, thSize, COL.white], ['โคตรเท่ โคตรจ๊าบ 🦆🕶️', 22, COL.pink]]
-    : [['Say it 3x fast?', 32, COL.gold], [S.line_th, thSize, COL.white], ...(S.line2_th ? [[S.line2_th, fitSize(S.line2_th, 22, LW - 32), COL.light]] : []), [KO ? 'Korean is easy, innit?' : 'Thai is easy, innit?', 18, COL.pink]];
+    : JA ? [['Say it 3x fast?', 32, COL.gold], [S.line_kanji || S.line_th, 40, COL.white], [S.line_th, thSize, COL.light], ['Japanese is easy, innit?', 18, COL.pink]]
+    : [['Say it 3x fast?', 32, COL.gold], [S.line_th, thSize, COL.white], ...(S.line2_th ? [[S.line2_th, fitSize(S.line2_th, 22, LW - 32), COL.light]] : []), [KO ? 'Korean is easy, innit?' : JA ? 'Japanese is easy, innit?' : 'Thai is easy, innit?', 18, COL.pink]];
   let y = S.line2_th ? 96 : 112;
   for (const [text, size, color] of rows) {
     const w = measure(text, size), h = Math.round(size * 1.5);

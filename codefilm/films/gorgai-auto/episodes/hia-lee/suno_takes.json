@@ -2,6 +2,43 @@
   "slug": "hia-lee",
   "takes": [
     {
+      "id": "7450e1bb-55c9-4b5d-b693-0ab4ee53172a",
+      "created_at": "2026-12-16T11:39:54Z",
+      "source": "composio",
+      "account": "suno_mcp_teem-gad",
+      "song_url": "https://suno.com/song/7450e1bb-55c9-4b5d-b693-0ab4ee53172a",
+      "status": "complete",
+      "duration": 88,
+      "model": "v6-mini",
+      "lyrics_chars": 1066,
+      "alignment": {
+        "status": "complete",
+        "words": 392,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.16
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 145.1,
+        "key": "Bb minor",
+        "uk_garage": 0.0,
+        "singing": 0.91
+      },
+      "listen": {
+        "thai_clarity_score": 9,
+        "trap_words_distinct": true,
+        "energy_groove_score": 9,
+        "hook_start_sec": 0.0,
+        "issues": []
+      },
+      "intro_sec": 0.16,
+      "composite_score": 11.0,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-16T11:41:55+00:00"
+    },
+    {
       "id": "b0b7095d-0b3f-469a-998c-1ad90508925f",
       "created_at": "2026-12-15T11:38:07Z",
       "source": "composio",
@@ -39,6 +76,131 @@
       "checked_at": "2026-12-15T11:39:08+00:00"
     },
     {
+      "id": "f288a8ad-4a84-4a18-a3bf-92fa2fa60761",
+      "created_at": "2026-12-16T11:39:57Z",
+      "source": "composio",
+      "account": "suno_mcp_teem-gad",
+      "song_url": "https://suno.com/song/f288a8ad-4a84-4a18-a3bf-92fa2fa60761",
+      "status": "complete",
+      "duration": 81.44,
+      "model": "v6-mini",
+      "lyrics_chars": 1066,
+      "alignment": {
+        "status": "complete",
+        "words": 276,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.142
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 143.9,
+        "key": "Bb minor",
+        "uk_garage": 0.0,
+        "singing": 0.91
+      },
+      "listen": {
+        "thai_clarity_score": 8,
+        "trap_words_distinct": true,
+        "energy_groove_score": 9,
+        "hook_start_sec": 27.0,
+        "issues": [
+          "Some rapid deliveries shorten the vowel in เฮีย slightly; no syllables were skipped."
+        ]
+      },
+      "intro_sec": 0.142,
+      "composite_score": 10.35,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-16T11:41:55+00:00"
+    },
+    {
+      "id": "17bbb5b9-a3a6-4ea9-8552-c17a955f81bd",
+      "created_at": "2026-12-16T11:39:57Z",
+      "source": "composio",
+      "account": "suno_mcp_teem-gad",
+      "song_url": "https://suno.com/song/17bbb5b9-a3a6-4ea9-8552-c17a955f81bd",
+      "status": "complete",
+      "duration": 97.96,
+      "model": "v6-mini",
+      "lyrics_chars": 1066,
+      "alignment": {
+        "status": "complete",
+        "words": 395,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.15
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 144,
+        "key": "Bb minor",
+        "uk_garage": 0.0,
+        "singing": 0.91
+      },
+      "listen": {
+        "thai_clarity_score": 4,
+        "trap_words_distinct": false,
+        "energy_groove_score": 9,
+        "hook_start_sec": 0.0,
+        "issues": [
+          "Fast delivery blurs เฮียหลี and หลีเฮีย.",
+          "Some syllable boundaries, especially อา/หลี, are slurred or clipped; exact eight-syllable count is not consistently clear.",
+          "Minor rhythmic stumbles around 0:45 and 1:20."
+        ]
+      },
+      "intro_sec": 0.15,
+      "composite_score": 1.75,
+      "fails": [
+        "thai clarity 4 < 5"
+      ],
+      "pass": false,
+      "warnings": [],
+      "checked_at": "2026-12-16T11:41:55+00:00"
+    },
+    {
+      "id": "70634716-2156-4a60-af8c-90e4c8b83107",
+      "created_at": "2026-12-16T11:39:54Z",
+      "source": "composio",
+      "account": "suno_mcp_teem-gad",
+      "song_url": "https://suno.com/song/70634716-2156-4a60-af8c-90e4c8b83107",
+      "status": "complete",
+      "duration": 90.8,
+      "model": "v6-mini",
+      "lyrics_chars": 1066,
+      "alignment": {
+        "status": "complete",
+        "words": 273,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.208
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 142.7,
+        "key": "Bb minor",
+        "uk_garage": 0.83,
+        "singing": 0.95
+      },
+      "listen": {
+        "thai_clarity_score": 4,
+        "trap_words_distinct": false,
+        "energy_groove_score": 8,
+        "hook_start_sec": 0.0,
+        "issues": [
+          "The hook does not consistently match the required eight syllables; added/swapped syllables are audible.",
+          "เฮียหลี and หลีเฮีย blend together and are not clearly distinct from เมีย.",
+          "Pronunciation is stylized and difficult to understand; the intended Thai words are not consistently clear."
+        ]
+      },
+      "intro_sec": 0.208,
+      "composite_score": 1.4,
+      "fails": [
+        "thai clarity 4 < 5"
+      ],
+      "pass": false,
+      "warnings": [],
+      "checked_at": "2026-12-16T11:41:55+00:00"
+    },
+    {
       "id": "da38a474-1a98-4848-97c0-3e1af1382869",
       "created_at": "2026-12-15T11:38:07Z",
       "source": "composio",
@@ -74,5 +236,5 @@
       "checked_at": "2026-12-15T11:39:08+00:00"
     }
   ],
-  "best": "b0b7095d-0b3f-469a-998c-1ad90508925f"
+  "best": "7450e1bb-55c9-4b5d-b693-0ab4ee53172a"
 }

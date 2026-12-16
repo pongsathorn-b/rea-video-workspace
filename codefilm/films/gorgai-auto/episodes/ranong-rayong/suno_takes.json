@@ -2,6 +2,43 @@
   "slug": "ranong-rayong",
   "takes": [
     {
+      "id": "06b2bf9f-0392-47ad-94c8-6636c7ebdf2c",
+      "created_at": "2026-12-16T13:39:40Z",
+      "source": "composio",
+      "account": "suno_mcp_oromo-getae",
+      "song_url": "https://suno.com/song/06b2bf9f-0392-47ad-94c8-6636c7ebdf2c",
+      "status": "complete",
+      "duration": 88.76,
+      "model": "v6-mini",
+      "lyrics_chars": 772,
+      "alignment": {
+        "status": "complete",
+        "words": 194,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.18
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 140,
+        "key": "F minor",
+        "uk_garage": 0.0,
+        "singing": 0.94
+      },
+      "listen": {
+        "thai_clarity_score": 9,
+        "trap_words_distinct": true,
+        "energy_groove_score": 9,
+        "hook_start_sec": 0.0,
+        "issues": []
+      },
+      "intro_sec": 0.18,
+      "composite_score": 11.0,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-16T13:41:53+00:00"
+    },
+    {
       "id": "bce39e2a-78a5-4cec-b351-5b7019d19d1d",
       "created_at": "2026-12-16T13:13:58Z",
       "source": "composio",
@@ -39,6 +76,46 @@
       "pass": true,
       "warnings": [],
       "checked_at": "2026-12-16T13:15:58+00:00"
+    },
+    {
+      "id": "f9814d1e-349c-4bc1-b5d9-d8ab1594370d",
+      "created_at": "2026-12-16T13:39:40Z",
+      "source": "composio",
+      "account": "suno_mcp_oromo-getae",
+      "song_url": "https://suno.com/song/f9814d1e-349c-4bc1-b5d9-d8ab1594370d",
+      "status": "complete",
+      "duration": 96,
+      "model": "v6-mini",
+      "lyrics_chars": 772,
+      "alignment": {
+        "status": "complete",
+        "words": 233,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.21
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 140,
+        "key": "F major",
+        "uk_garage": 0.0,
+        "singing": 0.97
+      },
+      "listen": {
+        "thai_clarity_score": 7,
+        "trap_words_distinct": true,
+        "energy_groove_score": 6,
+        "hook_start_sec": 0.0,
+        "issues": [
+          "ร is sometimes softened into a quick tap in rapid repetitions",
+          "Groove leans dance-pop rather than a clear UK garage two-step"
+        ]
+      },
+      "intro_sec": 0.21,
+      "composite_score": 8.65,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-16T13:41:53+00:00"
     },
     {
       "id": "e4b36fe9-7e4a-4b3c-9228-400aae8a8ac4",
@@ -81,6 +158,48 @@
       "checked_at": "2026-12-16T13:15:58+00:00"
     },
     {
+      "id": "0fd03f8c-73d1-467e-aa80-5e163682bc1e",
+      "created_at": "2026-12-16T13:39:58Z",
+      "source": "composio",
+      "account": "suno_mcp_oromo-getae",
+      "song_url": "https://suno.com/song/0fd03f8c-73d1-467e-aa80-5e163682bc1e",
+      "status": "complete",
+      "duration": 99.16,
+      "model": "v6-mini",
+      "lyrics_chars": 772,
+      "alignment": {
+        "status": "complete",
+        "words": 199,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.23
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 140.1,
+        "key": "F minor",
+        "uk_garage": 0.0,
+        "singing": 0.94
+      },
+      "listen": {
+        "thai_clarity_score": 7,
+        "trap_words_distinct": false,
+        "energy_groove_score": 8,
+        "hook_start_sec": 0.23,
+        "issues": [
+          "Some fast syllables blend, especially around Rayong to Yala",
+          "One hook passage adds/repeats Rayong and Yala",
+          "Later line says ระลาย instead of the expected word",
+          "Repeated hook syllable counts are not consistently clean"
+        ]
+      },
+      "intro_sec": 0.23,
+      "composite_score": 3.35,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-16T13:41:53+00:00"
+    },
+    {
       "id": "fe3c4f16-67a6-4bb9-9cb8-a0a88e280e18",
       "created_at": "2026-12-16T13:13:58Z",
       "source": "composio",
@@ -119,6 +238,47 @@
       "pass": true,
       "warnings": [],
       "checked_at": "2026-12-16T13:15:58+00:00"
+    },
+    {
+      "id": "b04f5528-b27b-4ee7-bc20-0423c1143f33",
+      "created_at": "2026-12-16T13:39:58Z",
+      "source": "composio",
+      "account": "suno_mcp_oromo-getae",
+      "song_url": "https://suno.com/song/b04f5528-b27b-4ee7-bc20-0423c1143f33",
+      "status": "complete",
+      "duration": 72.44,
+      "model": "v6-mini",
+      "lyrics_chars": 772,
+      "alignment": {
+        "status": "complete",
+        "words": 226,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.819
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 140,
+        "key": "D minor",
+        "uk_garage": 0.0,
+        "singing": 0.94
+      },
+      "listen": {
+        "thai_clarity_score": 6,
+        "trap_words_distinct": false,
+        "energy_groove_score": 8,
+        "hook_start_sec": 0.0,
+        "issues": [
+          "Some hook repetitions swallow the ระ or ยะ syllable, falling short of six syllables.",
+          "ร, ย, and ล distinctions blur during fast delivery.",
+          "English phrases appear between hook repetitions."
+        ]
+      },
+      "intro_sec": 0.819,
+      "composite_score": 2.7,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-16T13:41:53+00:00"
     },
     {
       "id": "e61ab2d5-5cb4-40b9-82b3-34a366531029",
@@ -162,5 +322,5 @@
       "checked_at": "2026-12-16T13:15:58+00:00"
     }
   ],
-  "best": "bce39e2a-78a5-4cec-b351-5b7019d19d1d"
+  "best": "06b2bf9f-0392-47ad-94c8-6636c7ebdf2c"
 }

@@ -118,7 +118,8 @@
    "media": "1 real",
    "status": "queued",
    "made_by": "claude",
-   "queued_at": "2026-12-16T17:47:14Z"
+   "queued_at": "2026-12-16T17:47:14Z",
+   "last_error": "YouTube upload quota (shared Composio project) 2026-12-17T00:10Z"
   }
  ],
  "channel": [

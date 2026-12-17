@@ -3,9 +3,10 @@ and in Claude sessions alike; it uses no AI.
 
   python3 scripts/gridiron/publish_next.py add <ep> --by claude|gemini     put a finished episode folder in the queue
   python3 scripts/gridiron/publish_next.py status                         queue length, last upload
-  python3 scripts/gridiron/publish_next.py publish [--min-gap-h 20]       build + QA + upload the oldest queued episode
+  python3 scripts/gridiron/publish_next.py publish [--min-gap-h 12]       build + QA + upload the oldest queued episode
 
 publish exit codes: 0 published, 10 skipped (something went up less than --min-gap-h ago: one Short a day), 11 queue empty,
+  12 YouTube quota exhausted (the episode stays queued; the quota resets 08:00 UTC),
 1 every queued episode failed (each failure is written to the ledger, the episode marked failed).
 An episode in the queue = a folder codefilm/films/gridiron/episodes/<ep>/ with script.json, meta.json, sources.md
 (+ media.json and media_review.json when it uses real media), and a ledger entry with status "queued".
@@ -76,6 +77,8 @@ def publish(min_gap_h):
             print(u.stdout[-1500:], u.stderr[-1500:])
             if u.returncode != 2: break
             print('YouTube quota error, waiting 5 min'); time.sleep(300)
+        if u.returncode == 2:   # quota: not the episode's fault, keep it first in the queue for the next run
+            e.update(last_error='YouTube quota ' + iso(now())); save(L); print('YouTube quota still exhausted: stays queued'); return 12
         if u.returncode:
             e.update(status='failed', failed='upload: ' + (u.stdout + u.stderr)[-400:], failed_at=iso(now())); save(L); return 1
         up = json.load(open(EPD / ep / 'upload.json')); tl = json.load(open(EPD / ep / 'timeline.json'))
@@ -87,7 +90,7 @@ def publish(min_gap_h):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['add', 'status', 'publish']); ap.add_argument('ep', nargs='?')
-    ap.add_argument('--by', default='claude'); ap.add_argument('--min-gap-h', type=float, default=20); a = ap.parse_args()
+    ap.add_argument('--by', default='claude'); ap.add_argument('--min-gap-h', type=float, default=12); a = ap.parse_args()
     if a.cmd == 'add': add(a.ep, a.by)
     elif a.cmd == 'status': status()
     else: sys.exit(publish(a.min_gap_h))

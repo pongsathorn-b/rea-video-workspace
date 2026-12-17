@@ -45,3 +45,9 @@ Observations (not rules):
 ## Rejected
 
 (none yet)
+- 2026-12-17 00:10 UTC: owner asked to post EP5 at once; upload failed with 429 "Video Uploads per day" of Composio's shared Google
+  project 1068312718386 (limit 8000/day for all Composio users, window from 08:00 UTC). So late-UTC-day uploads and reads fail;
+  the daily run moved to 08:21 UTC (15:21 Bangkok), just after the reset, which also gives stats.py a fresh quota for Analytics.
+  upload.py now treats it as quota (exit 2) and publish_next keeps the episode queued (exit 12) instead of marking it failed.
+  EP5 (first episode with a frame-0 headline) is first in the queue for that run. Lasting fix: the owner's own Google Cloud OAuth
+  app in Composio (own quota).

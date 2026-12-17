@@ -152,11 +152,13 @@ credits from `credits.txt` if any, `#shorts #nfl #football` + 1-2 tags; tags lis
 
 ## 7. Queue + publish
 
-Episodes go through a queue so the channel keeps posting when no Claude session runs (GitHub Actions `gridiron.yml`, 19:47 UTC daily,
+Episodes go through a queue so the channel keeps posting when no Claude session runs (GitHub Actions `gridiron.yml`, 10:47 UTC daily,
 publishes the next queued episode and, if the queue is empty, has Gemini make one: `scripts/gridiron/gemini_episode.py`).
 1. `python3 scripts/gridiron/publish_next.py add <ep> --by claude` (checks script/meta/sources and a current media review; ledger status "queued").
 2. `python3 scripts/gridiron/publish_next.py publish`: builds and uploads the oldest queued episode unless something was uploaded in the last
-   20 h (exit 10 = skipped, fine; 11 = queue empty; 1 = failed: report one line to the owner). It retries quota errors and writes upload.json
+   12 h (exit 10 = skipped, fine; 11 = queue empty; 12 = YouTube quota exhausted, the episode stays queued and goes up next run;
+   1 = failed: report one line to the owner). This run starts at 08:21 UTC, right after the quota resets (08:00 UTC): Composio's
+   shared Google project runs out of uploads late in the UTC day. It retries quota errors and writes upload.json
    and the ledger. Never upload the same episode twice (upload.json exists = done). Every video stays `selfDeclaredMadeForKids: false`.
 3. Keep a buffer: if `publish_next.py status` shows fewer than 3 queued after publishing, make one more episode (steps 2-6) and `add` it
    (at most 2 episodes per run). A Claude-made buffer means a lapse in Claude runs is covered by Claude-quality clips before Gemini takes over.

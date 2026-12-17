@@ -32,6 +32,13 @@
      "views": 1079,
      "likes": 25,
      "comments": 1
+    },
+    {
+     "at": "2026-12-17T08:21Z",
+     "age_h": 43.0,
+     "views": 1182,
+     "likes": 27,
+     "comments": 2
     }
    ],
    "url": "https://youtube.com/shorts/0QaKIDzXwY8",
@@ -61,6 +68,13 @@
      "views": 1049,
      "likes": 27,
      "comments": 1
+    },
+    {
+     "at": "2026-12-17T08:21Z",
+     "age_h": 42.6,
+     "views": 1051,
+     "likes": 31,
+     "comments": 1
     }
    ]
   },
@@ -86,9 +100,16 @@
      "views": 1262,
      "likes": 24,
      "comments": 0
+    },
+    {
+     "at": "2026-12-17T08:21Z",
+     "age_h": 38.7,
+     "views": 1265,
+     "likes": 24,
+     "comments": 0
     }
    ],
-   "first_comment_posted": false,
+   "first_comment_posted": true,
    "note": "first comment failed: YouTube quota exhausted; post it next run"
   },
   {
@@ -107,7 +128,16 @@
    "privacy": "public",
    "date": "2026-12-16",
    "duration": 32.74,
-   "stats": []
+   "stats": [
+    {
+     "at": "2026-12-17T08:21Z",
+     "age_h": 14.8,
+     "views": 1129,
+     "likes": 14,
+     "comments": 1
+    }
+   ],
+   "made_for_kids": false
   },
   {
    "id": "ep005-horn-phone",
@@ -116,10 +146,29 @@
    "formula": "fined-for-the-stupidest-reason",
    "mood": "funny",
    "media": "1 real",
-   "status": "queued",
+   "status": "uploaded",
    "made_by": "claude",
    "queued_at": "2026-12-16T17:47:14Z",
-   "last_error": "YouTube upload quota (shared Composio project) 2026-12-17T00:10Z"
+   "last_error": "YouTube upload quota (shared Composio project) 2026-12-17T00:10Z",
+   "video_id": "7K_duRUo-5Q",
+   "url": "https://youtube.com/shorts/7K_duRUo-5Q",
+   "uploaded_at": "2026-12-17T08:24:54Z",
+   "privacy": "public",
+   "date": "2026-12-17",
+   "duration": 33.01,
+   "stats": [],
+   "first_comment_posted": true
+  },
+  {
+   "id": "ep006-charity-kettle",
+   "title": "Why did the NFL fine a player for giving to charity?",
+   "topic": "why did the NFL fine a player for giving to charity?",
+   "formula": "fined-for-the-stupidest-reason",
+   "mood": "funny",
+   "media": "3 real",
+   "status": "queued",
+   "made_by": "claude",
+   "queued_at": "2026-12-17T08:49:19Z"
   }
  ],
  "channel": [
@@ -140,6 +189,12 @@
    "subscriberCount": 7,
    "videoCount": 3,
    "viewCount": 2802
+  },
+  {
+   "at": "2026-12-17T08:21Z",
+   "subscriberCount": 7,
+   "videoCount": 4,
+   "viewCount": 4397
   }
  ]
 }

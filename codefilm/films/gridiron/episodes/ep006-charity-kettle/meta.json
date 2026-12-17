@@ -1,0 +1,28 @@
+{
+ "title": "Why did the NFL fine a player for giving to charity?",
+ "description": "Ezekiel Elliott jumped into a Salvation Army kettle in 2016 and got no fine. Two years later he dropped $21 in it and the NFL fined him $13,369. In 2024 Chase Brown jumped in too.\n\nShould kettle celebrations be legal?\n\nNew weird football story every day: subscribe to Gridiron Oddities.\n\nFootage/photos:\n- Keith Allison from Hanover, MD, USA, CC BY-SA 2.0: https://commons.wikimedia.org/wiki/File:Ezekiel_Elliott_(38027138731).jpg\n- All-Pro Reels from District of Columbia, USA, CC BY-SA 2.0: https://commons.wikimedia.org/wiki/File:Ezekiel_Elliott_(50120936153).jpg\n- All-Pro Reels, CC BY-SA 4.0: https://commons.wikimedia.org/wiki/File:2026_Commanders_vs_Cincinnati_Bengals_-_Sonny_Styles_%26_Chase_Brown.jpg\n\n#shorts #nfl #football #cowboys #nflhistory",
+ "tags": [
+  "nfl",
+  "football",
+  "ezekiel elliott",
+  "salvation army kettle",
+  "chase brown",
+  "cowboys",
+  "nfl fines",
+  "touchdown celebration",
+  "nfl history",
+  "shorts"
+ ],
+ "categoryId": "17",
+ "first_comment": "Happy ending: Chase Brown appealed his $5,481 kettle fine in 2024 and the NFL dropped it. And Elliott's 2016 jump brought the Salvation Army $182,000 online in about half a day.",
+ "topic_formula": "fined-for-the-stupidest-reason",
+ "hook": "why did the NFL fine a player for giving to charity?",
+ "experiment": {
+  "id": "E1",
+  "arm": "question"
+ },
+ "hook_form": "question",
+ "source_type": "evergreen",
+ "ending": "loop",
+ "lesson_applied": "1K wall: headline with the money + absurdity ('$13,369 for giving $21') on screen from frame 0 over the kettle itself; E1 question arm (3rd); seasonal (Christmas kettle week); 3 real photos (Elliott x2, Brown) all labelled with their real year."
+}

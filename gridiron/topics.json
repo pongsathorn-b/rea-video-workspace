@@ -162,6 +162,20 @@
    "formula": "fined-for-the-stupidest-reason",
    "status": "done",
    "note": "recent news, fits #2 formula; Juszczyk says it was juice"
+  },
+  {
+   "id": "salvation-kettle",
+   "lead": "Elliott kettle jump 2016 (flag, no fine, $182K donations), $21 drop Thanksgiving 2018 fined $13,369, Chase Brown 2024 fined $5,481 (rescinded)",
+   "formula": "fined-for-the-stupidest-reason",
+   "status": "done",
+   "ep": "ep006-charity-kettle"
+  },
+  {
+   "id": "nose-wipe-2026",
+   "lead": "Week 13-14 2026: Mayfield ($14,491) and Irving ($6,349) fined for a nose-wipe 'violent gesture'; Achane and Wright too (PFT, SI, Newsweek via search) - needs 2 fetched sources",
+   "formula": "fined-for-the-stupidest-reason",
+   "status": "idea",
+   "note": "news, fresh; check whether any fine was rescinded"
   }
  ]
 }

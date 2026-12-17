@@ -2,13 +2,13 @@
  "width": 1080,
  "height": 1920,
  "fps": 30,
- "duration": 33.61,
+ "duration": 33.01,
  "mood": "funny",
  "shots": [
   {
    "line": "hook",
    "start": 0,
-   "end": 3.612,
+   "end": 3.217,
    "scene": {
     "type": "object",
     "icon": "flipphone",
@@ -18,8 +18,8 @@
   },
   {
    "line": "when",
-   "start": 3.612,
-   "end": 5.864,
+   "start": 3.217,
+   "end": 5.516,
    "scene": {
     "type": "photo",
     "asset": "superdome",
@@ -39,8 +39,8 @@
   },
   {
    "line": "who",
-   "start": 5.864,
-   "end": 7.168,
+   "start": 5.516,
+   "end": 6.807,
    "scene": {
     "type": "object",
     "icon": "jersey",
@@ -52,8 +52,8 @@
   },
   {
    "line": "who",
-   "start": 7.168,
-   "end": 9.636,
+   "start": 6.807,
+   "end": 9.253,
    "scene": {
     "type": "scoreboard",
     "date": "DEC 14, 2003",
@@ -76,8 +76,8 @@
   },
   {
    "line": "hidden",
-   "start": 9.636,
-   "end": 12.829,
+   "start": 9.253,
+   "end": 12.411,
    "scene": {
     "type": "object",
     "icon": "flipphone",
@@ -88,8 +88,8 @@
   },
   {
    "line": "call",
-   "start": 12.829,
-   "end": 15.545,
+   "start": 12.411,
+   "end": 15.104,
    "scene": {
     "type": "play",
     "kind": "pass",
@@ -99,8 +99,8 @@
   },
   {
    "line": "dial",
-   "start": 15.545,
-   "end": 17.994,
+   "start": 15.104,
+   "end": 17.448,
    "scene": {
     "type": "object",
     "icon": "flipphone",
@@ -111,8 +111,8 @@
   },
   {
    "line": "flag",
-   "start": 17.994,
-   "end": 19.177,
+   "start": 17.448,
+   "end": 18.639,
    "scene": {
     "type": "object",
     "icon": "flag",
@@ -122,8 +122,8 @@
   },
   {
    "line": "flag",
-   "start": 19.177,
-   "end": 21.65,
+   "start": 18.639,
+   "end": 21.128,
    "scene": {
     "type": "bignum",
     "value": "$30K",
@@ -134,8 +134,8 @@
   },
   {
    "line": "thomas",
-   "start": 21.65,
-   "end": 23.93,
+   "start": 21.128,
+   "end": 23.421,
    "scene": {
     "type": "timeline",
     "items": [
@@ -152,8 +152,8 @@
   },
   {
    "line": "thomas",
-   "start": 23.93,
-   "end": 25.655,
+   "start": 23.421,
+   "end": 25.156,
    "scene": {
     "type": "object",
     "icon": "flipphone",
@@ -164,8 +164,8 @@
   },
   {
    "line": "same",
-   "start": 25.655,
-   "end": 28.36,
+   "start": 25.156,
+   "end": 27.861,
    "scene": {
     "type": "bignum",
     "value": "$30K",
@@ -176,8 +176,8 @@
   },
   {
    "line": "hero",
-   "start": 28.36,
-   "end": 31.61,
+   "start": 27.861,
+   "end": 31.076,
    "scene": {
     "type": "object",
     "icon": "jersey",
@@ -189,8 +189,8 @@
   },
   {
    "line": "loop",
-   "start": 31.61,
-   "end": 33.61,
+   "start": 31.076,
+   "end": 33.01,
    "scene": {
     "type": "object",
     "icon": "flipphone",
@@ -203,7 +203,7 @@
   {
    "text": "This phone call",
    "start": 0.12,
-   "end": 1.337,
+   "end": 1.193,
    "line": "hook",
    "hot": [
     "phone",
@@ -212,15 +212,15 @@
   },
   {
    "text": "cost an NFL",
-   "start": 1.337,
-   "end": 2.299,
+   "start": 1.193,
+   "end": 2.041,
    "line": "hook",
    "hot": []
   },
   {
    "text": "star $30,000.",
-   "start": 2.299,
-   "end": 3.652,
+   "start": 2.041,
+   "end": 3.257,
    "line": "hook",
    "hot": [
     "$30,000."
@@ -228,8 +228,8 @@
   },
   {
    "text": "December 2003,",
-   "start": 3.672,
-   "end": 4.688,
+   "start": 3.277,
+   "end": 4.316,
    "line": "when",
    "hot": [
     "2003,"
@@ -237,8 +237,8 @@
   },
   {
    "text": "the Superdome.",
-   "start": 4.688,
-   "end": 5.904,
+   "start": 4.316,
+   "end": 5.556,
    "line": "when",
    "hot": [
     "Superdome."
@@ -246,15 +246,15 @@
   },
   {
    "text": "Saints receiver",
-   "start": 5.924,
-   "end": 6.733,
+   "start": 5.576,
+   "end": 6.377,
    "line": "who",
    "hot": []
   },
   {
    "text": "Joe Horn",
-   "start": 6.733,
-   "end": 7.228,
+   "start": 6.377,
+   "end": 6.867,
    "line": "who",
    "hot": [
     "Horn"
@@ -262,8 +262,8 @@
   },
   {
    "text": "catches 4",
-   "start": 7.228,
-   "end": 7.768,
+   "start": 6.867,
+   "end": 7.401,
    "line": "who",
    "hot": [
     "4"
@@ -271,43 +271,43 @@
   },
   {
    "text": "touchdowns",
-   "start": 7.768,
-   "end": 8.307,
+   "start": 7.401,
+   "end": 7.936,
    "line": "who",
    "hot": []
   },
   {
    "text": "against the",
-   "start": 8.307,
-   "end": 8.937,
+   "start": 7.936,
+   "end": 8.559,
    "line": "who",
    "hot": []
   },
   {
    "text": "Giants.",
-   "start": 8.937,
-   "end": 9.676,
+   "start": 8.559,
+   "end": 9.293,
    "line": "who",
    "hot": []
   },
   {
    "text": "But before the",
-   "start": 9.696,
-   "end": 10.311,
+   "start": 9.313,
+   "end": 9.921,
    "line": "hidden",
    "hot": []
   },
   {
    "text": "game,",
-   "start": 10.311,
-   "end": 10.653,
+   "start": 9.921,
+   "end": 10.259,
    "line": "hidden",
    "hot": []
   },
   {
    "text": "a cellphone was",
-   "start": 10.653,
-   "end": 11.302,
+   "start": 10.259,
+   "end": 10.9,
    "line": "hidden",
    "hot": [
     "cellphone"
@@ -315,8 +315,8 @@
   },
   {
    "text": "hidden in the",
-   "start": 11.302,
-   "end": 11.883,
+   "start": 10.9,
+   "end": 11.474,
    "line": "hidden",
    "hot": [
     "hidden"
@@ -324,29 +324,29 @@
   },
   {
    "text": "goalpost",
-   "start": 11.883,
-   "end": 12.225,
+   "start": 11.474,
+   "end": 11.812,
    "line": "hidden",
    "hot": []
   },
   {
    "text": "padding.",
-   "start": 12.225,
-   "end": 12.869,
+   "start": 11.812,
+   "end": 12.451,
    "line": "hidden",
    "hot": []
   },
   {
    "text": "After touchdown",
-   "start": 12.889,
-   "end": 13.625,
+   "start": 12.471,
+   "end": 13.2,
    "line": "call",
    "hot": []
   },
   {
    "text": "number 2,",
-   "start": 13.625,
-   "end": 14.239,
+   "start": 13.2,
+   "end": 13.808,
    "line": "call",
    "hot": [
     "2,"
@@ -354,15 +354,15 @@
   },
   {
    "text": "out comes the",
-   "start": 14.239,
-   "end": 14.935,
+   "start": 13.808,
+   "end": 14.498,
    "line": "call",
    "hot": []
   },
   {
    "text": "phone...",
-   "start": 14.935,
-   "end": 15.585,
+   "start": 14.498,
+   "end": 15.144,
    "line": "call",
    "hot": [
     "phone..."
@@ -370,15 +370,15 @@
   },
   {
    "text": "...and he makes",
-   "start": 15.605,
-   "end": 16.199,
+   "start": 15.164,
+   "end": 15.73,
    "line": "dial",
    "hot": []
   },
   {
    "text": "a call,",
-   "start": 16.199,
-   "end": 16.682,
+   "start": 15.73,
+   "end": 16.19,
    "line": "dial",
    "hot": [
     "call,"
@@ -386,22 +386,22 @@
   },
   {
    "text": "right in the",
-   "start": 16.682,
-   "end": 17.277,
+   "start": 16.19,
+   "end": 16.757,
    "line": "dial",
    "hot": []
   },
   {
    "text": "end zone.",
-   "start": 17.277,
-   "end": 18.034,
+   "start": 16.757,
+   "end": 17.488,
    "line": "dial",
    "hot": []
   },
   {
    "text": "15-yard",
-   "start": 18.054,
-   "end": 18.505,
+   "start": 17.508,
+   "end": 17.962,
    "line": "flag",
    "hot": [
     "15-yard"
@@ -409,8 +409,8 @@
   },
   {
    "text": "penalty.",
-   "start": 18.505,
-   "end": 19.237,
+   "start": 17.962,
+   "end": 18.699,
    "line": "flag",
    "hot": [
     "penalty."
@@ -418,22 +418,22 @@
   },
   {
    "text": "Then the NFL",
-   "start": 19.237,
-   "end": 20.138,
+   "start": 18.699,
+   "end": 19.607,
    "line": "flag",
    "hot": []
   },
   {
    "text": "fined him",
-   "start": 20.138,
-   "end": 20.814,
+   "start": 19.607,
+   "end": 20.287,
    "line": "flag",
    "hot": []
   },
   {
    "text": "$30,000.",
-   "start": 20.814,
-   "end": 21.69,
+   "start": 20.287,
+   "end": 21.168,
    "line": "flag",
    "hot": [
     "$30,000."
@@ -441,8 +441,8 @@
   },
   {
    "text": "15 years later,",
-   "start": 21.71,
-   "end": 22.657,
+   "start": 21.188,
+   "end": 22.14,
    "line": "thomas",
    "hot": [
     "15"
@@ -450,15 +450,15 @@
   },
   {
    "text": "Saints star",
-   "start": 22.657,
-   "end": 23.259,
+   "start": 22.14,
+   "end": 22.746,
    "line": "thomas",
    "hot": []
   },
   {
    "text": "Michael Thomas",
-   "start": 23.259,
-   "end": 23.99,
+   "start": 22.746,
+   "end": 23.481,
    "line": "thomas",
    "hot": [
     "Thomas"
@@ -466,8 +466,8 @@
   },
   {
    "text": "does the exact",
-   "start": 23.99,
-   "end": 24.764,
+   "start": 23.481,
+   "end": 24.26,
    "line": "thomas",
    "hot": [
     "exact"
@@ -475,22 +475,22 @@
   },
   {
    "text": "same thing.",
-   "start": 24.764,
-   "end": 25.695,
+   "start": 24.26,
+   "end": 25.196,
    "line": "thomas",
    "hot": []
   },
   {
    "text": "His fine?",
-   "start": 25.715,
-   "end": 26.543,
+   "start": 25.216,
+   "end": 26.044,
    "line": "same",
    "hot": []
   },
   {
    "text": "The exact same",
-   "start": 26.543,
-   "end": 27.537,
+   "start": 26.044,
+   "end": 27.038,
    "line": "same",
    "hot": [
     "same"
@@ -498,8 +498,8 @@
   },
   {
    "text": "$30,000.",
-   "start": 27.537,
-   "end": 28.4,
+   "start": 27.038,
+   "end": 27.901,
    "line": "same",
    "hot": [
     "$30,000."
@@ -507,36 +507,36 @@
   },
   {
    "text": "And Horn?",
-   "start": 28.42,
-   "end": 29.01,
+   "start": 27.921,
+   "end": 28.504,
    "line": "hero",
    "hot": []
   },
   {
    "text": "He bought",
-   "start": 29.01,
-   "end": 29.482,
+   "start": 28.504,
+   "end": 28.971,
    "line": "hero",
    "hot": []
   },
   {
    "text": "Thomas's jersey",
-   "start": 29.482,
-   "end": 30.151,
+   "start": 28.971,
+   "end": 29.632,
    "line": "hero",
    "hot": []
   },
   {
    "text": "and called him",
-   "start": 30.151,
-   "end": 30.86,
+   "start": 29.632,
+   "end": 30.332,
    "line": "hero",
    "hot": []
   },
   {
    "text": "his hero.",
-   "start": 30.86,
-   "end": 31.65,
+   "start": 30.332,
+   "end": 31.116,
    "line": "hero",
    "hot": [
     "hero."
@@ -544,22 +544,22 @@
   },
   {
    "text": "Not bad for",
-   "start": 31.67,
-   "end": 32.272,
+   "start": 31.136,
+   "end": 31.715,
    "line": "loop",
    "hot": []
   },
   {
    "text": "one phone",
-   "start": 32.272,
-   "end": 32.754,
+   "start": 31.715,
+   "end": 32.178,
    "line": "loop",
    "hot": []
   },
   {
    "text": "call...",
-   "start": 32.754,
-   "end": 33.356,
+   "start": 32.178,
+   "end": 32.764,
    "line": "loop",
    "hot": []
   }
@@ -568,23 +568,23 @@
   {
    "type": "money",
    "word": "$30,000.",
-   "at": 2.683
+   "at": 2.379
   },
   {
    "type": "flash",
    "word": "goalpost",
-   "at": 11.883
+   "at": 11.474
   },
   {
    "type": "touchdown",
    "word": "touchdown",
    "text": "TD",
-   "at": 13.175
+   "at": 12.754
   },
   {
    "type": "money",
    "word": "$30,000.",
-   "at": 27.537
+   "at": 27.038
   }
  ],
  "sfx": [
@@ -592,42 +592,42 @@
    "type": "ring",
    "word": "phone",
    "until": "cost",
-   "at": 0.504,
-   "end": 1.337
+   "at": 0.459,
+   "end": 1.193
   },
   {
    "type": "crowd",
    "word": "Superdome.",
-   "at": 4.942
+   "at": 4.576
   },
   {
    "type": "riser",
    "word": "hidden",
-   "at": 11.302
+   "at": 10.9
   },
   {
    "type": "ring",
    "word": "call,",
    "until": "end",
-   "at": 16.311,
-   "end": 17.277
+   "at": 15.836,
+   "end": 16.757
   },
   {
    "type": "whistle",
    "word": "15-yard",
-   "at": 18.054
+   "at": 17.508
   },
   {
    "type": "boom",
    "word": "fined",
-   "at": 20.138
+   "at": 19.607
   },
   {
    "type": "boom",
    "word": "same",
-   "at": 27.206
+   "at": 26.707
   }
  ],
  "headline": "NFL fined him $30,000 for a phone call",
- "headline_end": 3.612
+ "headline_end": 3.217
 }

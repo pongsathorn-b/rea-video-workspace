@@ -1,0 +1,567 @@
+{
+ "width": 1080,
+ "height": 1920,
+ "fps": 30,
+ "duration": 32.24,
+ "mood": "funny",
+ "shots": [
+  {
+   "line": "hook",
+   "start": 0,
+   "end": 2.892,
+   "scene": {
+    "type": "object",
+    "icon": "kettle",
+    "label": "$21 FOR CHARITY",
+    "sub": "fine: $13,369"
+   }
+  },
+  {
+   "line": "rookie",
+   "start": 2.892,
+   "end": 6.491,
+   "scene": {
+    "type": "photo",
+    "asset": "elliott-run",
+    "zoom": [
+     1.05,
+     1.2
+    ],
+    "focus": 0.5,
+    "focus_y": 0.3,
+    "full": true,
+    "label": "ELLIOTT (2017 PHOTO)",
+    "shows": "Ezekiel Elliott, Cowboys #21, running with the ball at Washington, Oct 29 2017",
+    "fallback": {
+     "type": "object",
+     "icon": "jersey",
+     "number": "21",
+     "color": "#e8e8e8",
+     "label": "EZEKIEL ELLIOTT"
+    }
+   }
+  },
+  {
+   "line": "jump",
+   "start": 6.491,
+   "end": 9.056,
+   "scene": {
+    "type": "object",
+    "icon": "kettle",
+    "label": "GIANT RED KETTLE",
+    "sub": "behind the end zone"
+   }
+  },
+  {
+   "line": "flag",
+   "start": 9.056,
+   "end": 11.25,
+   "scene": {
+    "type": "object",
+    "icon": "flag",
+    "label": "15 YARDS",
+    "sub": "but no fine"
+   }
+  },
+  {
+   "line": "gifts",
+   "start": 11.25,
+   "end": 14.616,
+   "scene": {
+    "type": "bignum",
+    "value": "$182K",
+    "label": "DONATIONS",
+    "sub": "online, in about 12 hours",
+    "icon": "money"
+   }
+  },
+  {
+   "line": "thanks",
+   "start": 14.616,
+   "end": 16.263,
+   "scene": {
+    "type": "photo",
+    "asset": "elliott-was",
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "focus": 0.36,
+    "focus_y": 0.2,
+    "full": true,
+    "label": "ELLIOTT VS WASHINGTON, OCT 2018",
+    "shows": "Ezekiel Elliott running with the ball, Cowboys at Washington, Oct 21 2018",
+    "fallback": {
+     "type": "object",
+     "icon": "jersey",
+     "number": "21",
+     "color": "#e8e8e8",
+     "label": "ELLIOTT"
+    }
+   }
+  },
+  {
+   "line": "thanks",
+   "start": 16.263,
+   "end": 18.423,
+   "scene": {
+    "type": "object",
+    "icon": "money",
+    "label": "$21",
+    "sub": "his jersey number"
+   }
+  },
+  {
+   "line": "fined",
+   "start": 18.423,
+   "end": 21.546,
+   "scene": {
+    "type": "rule",
+    "title": "UNSPORTSMANLIKE",
+    "text": "Kettle celebration. Fine: $13,369.",
+    "stamp": "FINED",
+    "stamp_at": 0.9
+   }
+  },
+  {
+   "line": "answer",
+   "start": 21.546,
+   "end": 24.785,
+   "scene": {
+    "type": "bignum",
+    "value": "$21K",
+    "label": "EACH",
+    "sub": "Elliott and Prescott",
+    "icon": "money"
+   }
+  },
+  {
+   "line": "brown",
+   "start": 24.785,
+   "end": 28.209,
+   "scene": {
+    "type": "photo",
+    "asset": "chase-brown",
+    "zoom": [
+     1.0,
+     1.15
+    ],
+    "focus": 0.6,
+    "focus_y": 0.45,
+    "full": true,
+    "label": "CHASE BROWN (2026 PHOTO)",
+    "shows": "Chase Brown, Bengals #30, carrying the ball at Washington, Nov 23 2026",
+    "fallback": {
+     "type": "object",
+     "icon": "jersey",
+     "number": "30",
+     "color": "#fb4f14",
+     "label": "CHASE BROWN"
+    }
+   }
+  },
+  {
+   "line": "brownfine",
+   "start": 28.209,
+   "end": 29.741,
+   "scene": {
+    "type": "bignum",
+    "value": "$5,481",
+    "label": "FINE",
+    "sub": "for the kettle jump",
+    "icon": "money"
+   }
+  },
+  {
+   "line": "bait",
+   "start": 29.741,
+   "end": 31.087,
+   "scene": {
+    "type": "quote",
+    "text": "It's bait.",
+    "who": "Chase Brown, 2024"
+   }
+  },
+  {
+   "line": "loop",
+   "start": 31.087,
+   "end": 32.24,
+   "scene": {
+    "type": "object",
+    "icon": "kettle",
+    "label": "$21 FOR CHARITY"
+   }
+  }
+ ],
+ "captions": [
+  {
+   "text": "Why did the",
+   "start": 0.12,
+   "end": 0.705,
+   "line": "hook",
+   "hot": []
+  },
+  {
+   "text": "NFL fine a",
+   "start": 0.705,
+   "end": 1.251,
+   "line": "hook",
+   "hot": [
+    "fine"
+   ]
+  },
+  {
+   "text": "player for",
+   "start": 1.251,
+   "end": 1.758,
+   "line": "hook",
+   "hot": []
+  },
+  {
+   "text": "giving to",
+   "start": 1.758,
+   "end": 2.225,
+   "line": "hook",
+   "hot": []
+  },
+  {
+   "text": "charity?",
+   "start": 2.225,
+   "end": 2.932,
+   "line": "hook",
+   "hot": [
+    "charity?"
+   ]
+  },
+  {
+   "text": "2016.",
+   "start": 2.952,
+   "end": 3.428,
+   "line": "rookie",
+   "hot": [
+    "2016."
+   ]
+  },
+  {
+   "text": "Cowboys rookie",
+   "start": 3.428,
+   "end": 4.237,
+   "line": "rookie",
+   "hot": []
+  },
+  {
+   "text": "Ezekiel Elliott",
+   "start": 4.237,
+   "end": 5.094,
+   "line": "rookie",
+   "hot": [
+    "Elliott"
+   ]
+  },
+  {
+   "text": "scores a",
+   "start": 5.094,
+   "end": 5.617,
+   "line": "rookie",
+   "hot": []
+  },
+  {
+   "text": "touchdown...",
+   "start": 5.617,
+   "end": 6.531,
+   "line": "rookie",
+   "hot": []
+  },
+  {
+   "text": "...and jumps",
+   "start": 6.551,
+   "end": 7.044,
+   "line": "jump",
+   "hot": [
+    "jumps"
+   ]
+  },
+  {
+   "text": "into a giant",
+   "start": 7.044,
+   "end": 7.703,
+   "line": "jump",
+   "hot": []
+  },
+  {
+   "text": "Salvation Army",
+   "start": 7.703,
+   "end": 8.402,
+   "line": "jump",
+   "hot": []
+  },
+  {
+   "text": "kettle.",
+   "start": 8.402,
+   "end": 9.096,
+   "line": "jump",
+   "hot": [
+    "kettle."
+   ]
+  },
+  {
+   "text": "15-yard flag.",
+   "start": 9.116,
+   "end": 10.076,
+   "line": "flag",
+   "hot": [
+    "15-yard",
+    "flag."
+   ]
+  },
+  {
+   "text": "But no fine.",
+   "start": 10.076,
+   "end": 11.29,
+   "line": "flag",
+   "hot": [
+    "no"
+   ]
+  },
+  {
+   "text": "The charity?",
+   "start": 11.31,
+   "end": 12.465,
+   "line": "gifts",
+   "hot": [
+    "charity?"
+   ]
+  },
+  {
+   "text": "$182,000 in",
+   "start": 12.465,
+   "end": 13.3,
+   "line": "gifts",
+   "hot": [
+    "$182,000"
+   ]
+  },
+  {
+   "text": "half a day.",
+   "start": 13.3,
+   "end": 14.656,
+   "line": "gifts",
+   "hot": []
+  },
+  {
+   "text": "Thanksgiving",
+   "start": 14.676,
+   "end": 15.499,
+   "line": "thanks",
+   "hot": []
+  },
+  {
+   "text": "2018:",
+   "start": 15.499,
+   "end": 16.087,
+   "line": "thanks",
+   "hot": [
+    "2018:"
+   ]
+  },
+  {
+   "text": "he drops $21",
+   "start": 16.087,
+   "end": 17.028,
+   "line": "thanks",
+   "hot": [
+    "drops",
+    "$21"
+   ]
+  },
+  {
+   "text": "in the kettle.",
+   "start": 17.028,
+   "end": 18.463,
+   "line": "thanks",
+   "hot": []
+  },
+  {
+   "text": "This time?",
+   "start": 18.483,
+   "end": 19.81,
+   "line": "fined",
+   "hot": []
+  },
+  {
+   "text": "Fined $13,369.",
+   "start": 19.81,
+   "end": 21.586,
+   "line": "fined",
+   "hot": [
+    "Fined",
+    "$13,369."
+   ]
+  },
+  {
+   "text": "His answer?",
+   "start": 21.606,
+   "end": 22.395,
+   "line": "answer",
+   "hot": []
+  },
+  {
+   "text": "He and Dak",
+   "start": 22.395,
+   "end": 23.046,
+   "line": "answer",
+   "hot": []
+  },
+  {
+   "text": "Prescott gave",
+   "start": 23.046,
+   "end": 23.789,
+   "line": "answer",
+   "hot": [
+    "Prescott"
+   ]
+  },
+  {
+   "text": "$21,000 each.",
+   "start": 23.789,
+   "end": 24.825,
+   "line": "answer",
+   "hot": [
+    "$21,000"
+   ]
+  },
+  {
+   "text": "2024:",
+   "start": 24.845,
+   "end": 25.438,
+   "line": "brown",
+   "hot": [
+    "2024:"
+   ]
+  },
+  {
+   "text": "Bengals back",
+   "start": 25.438,
+   "end": 26.328,
+   "line": "brown",
+   "hot": []
+  },
+  {
+   "text": "Chase Brown",
+   "start": 26.328,
+   "end": 27.159,
+   "line": "brown",
+   "hot": [
+    "Brown"
+   ]
+  },
+  {
+   "text": "jumps in.",
+   "start": 27.159,
+   "end": 28.249,
+   "line": "brown",
+   "hot": [
+    "jumps"
+   ]
+  },
+  {
+   "text": "Fined $5,481.",
+   "start": 28.269,
+   "end": 29.781,
+   "line": "brownfine",
+   "hot": [
+    "Fined",
+    "$5,481."
+   ]
+  },
+  {
+   "text": "His verdict?",
+   "start": 29.801,
+   "end": 30.5,
+   "line": "bait",
+   "hot": []
+  },
+  {
+   "text": "\"It's bait.\"",
+   "start": 30.5,
+   "end": 31.127,
+   "line": "bait",
+   "hot": [
+    "bait.\""
+   ]
+  },
+  {
+   "text": "So tell me...",
+   "start": 31.147,
+   "end": 31.986,
+   "line": "loop",
+   "hot": []
+  }
+ ],
+ "fx": [
+  {
+   "type": "flash",
+   "word": "fine",
+   "at": 0.9
+  },
+  {
+   "type": "shake",
+   "word": "jumps",
+   "at": 6.756
+  },
+  {
+   "type": "flash",
+   "word": "half",
+   "at": 13.3
+  },
+  {
+   "type": "flash",
+   "word": "each.",
+   "at": 24.16
+  }
+ ],
+ "sfx": [
+  {
+   "type": "ding",
+   "word": "charity?",
+   "at": 2.225
+  },
+  {
+   "type": "crowd",
+   "word": "touchdown...",
+   "at": 5.617
+  },
+  {
+   "type": "boom",
+   "word": "jumps",
+   "at": 6.756
+  },
+  {
+   "type": "whistle",
+   "word": "15-yard",
+   "at": 9.116
+  },
+  {
+   "type": "ding",
+   "word": "$21",
+   "at": 16.734
+  },
+  {
+   "type": "boom",
+   "word": "Fined",
+   "at": 19.81
+  },
+  {
+   "type": "boom",
+   "word": "jumps",
+   "at": 27.159
+  },
+  {
+   "type": "boom",
+   "word": "Fined",
+   "at": 28.269
+  }
+ ],
+ "headline": "NFL fined him $13,369 for giving $21",
+ "headline_end": 2.892
+}

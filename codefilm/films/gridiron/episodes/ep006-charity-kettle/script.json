@@ -1,0 +1,312 @@
+{
+ "title": "Why did the NFL fine a player for giving to charity?",
+ "headline": "NFL fined him $13,369 for giving $21",
+ "mood": "funny",
+ "length_scale": 0.86,
+ "people": [
+  "Ezekiel Elliott",
+  "Dak Prescott",
+  "Chase Brown"
+ ],
+ "teams": [
+  "Cowboys",
+  "Bengals",
+  "Buccaneers",
+  "Washington",
+  "Redskins",
+  "Commanders"
+ ],
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Why did the NFL fine a player for giving to charity?",
+   "scene": {
+    "type": "object",
+    "icon": "kettle",
+    "label": "$21 FOR CHARITY",
+    "sub": "fine: $13,369"
+   },
+   "fx": [
+    {
+     "type": "flash",
+     "word": "fine"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "ding",
+     "word": "charity?"
+    }
+   ],
+   "hot": [
+    "fine",
+    "charity?"
+   ]
+  },
+  {
+   "id": "rookie",
+   "text": "2016. Cowboys rookie Ezekiel Elliott scores a touchdown...",
+   "say": "Twenty sixteen. Cowboys rookie Ezekiel Elliott scores a touchdown...",
+   "scene": {
+    "type": "photo",
+    "asset": "elliott-run",
+    "zoom": [
+     1.05,
+     1.2
+    ],
+    "focus": 0.5,
+    "focus_y": 0.3,
+    "full": true,
+    "label": "ELLIOTT (2017 PHOTO)",
+    "shows": "Ezekiel Elliott, Cowboys #21, running with the ball at Washington, Oct 29 2017",
+    "fallback": {
+     "type": "object",
+     "icon": "jersey",
+     "number": "21",
+     "color": "#e8e8e8",
+     "label": "EZEKIEL ELLIOTT"
+    }
+   },
+   "sfx": [
+    {
+     "type": "crowd",
+     "word": "touchdown..."
+    }
+   ],
+   "hot": [
+    "Elliott"
+   ]
+  },
+  {
+   "id": "jump",
+   "text": "...and jumps into a giant Salvation Army kettle.",
+   "fx": [
+    {
+     "type": "shake",
+     "word": "jumps"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "boom",
+     "word": "jumps"
+    }
+   ],
+   "hot": [
+    "jumps",
+    "kettle."
+   ],
+   "scene": {
+    "type": "object",
+    "icon": "kettle",
+    "label": "GIANT RED KETTLE",
+    "sub": "behind the end zone"
+   }
+  },
+  {
+   "id": "flag",
+   "text": "15-yard flag. But no fine.",
+   "say": "Fifteen yard flag. But no fine.",
+   "scene": {
+    "type": "object",
+    "icon": "flag",
+    "label": "15 YARDS",
+    "sub": "but no fine"
+   },
+   "sfx": [
+    {
+     "type": "whistle",
+     "word": "15-yard"
+    }
+   ],
+   "hot": [
+    "flag.",
+    "no"
+   ]
+  },
+  {
+   "id": "gifts",
+   "text": "The charity? $182,000 in half a day.",
+   "say": "The charity? One hundred eighty two thousand dollars in half a day.",
+   "scene": {
+    "type": "bignum",
+    "value": "$182K",
+    "label": "DONATIONS",
+    "sub": "online, in about 12 hours",
+    "icon": "money"
+   },
+   "fx": [
+    {
+     "type": "flash",
+     "word": "half"
+    }
+   ],
+   "hot": [
+    "charity?"
+   ]
+  },
+  {
+   "id": "thanks",
+   "text": "Thanksgiving 2018: he drops $21 in the kettle.",
+   "say": "Thanksgiving twenty eighteen: he drops twenty one dollars in the kettle.",
+   "scenes": [
+    {
+     "type": "photo",
+     "asset": "elliott-was",
+     "zoom": [
+      1.0,
+      1.06
+     ],
+     "focus": 0.36,
+     "focus_y": 0.2,
+     "full": true,
+     "label": "ELLIOTT VS WASHINGTON, OCT 2018",
+     "shows": "Ezekiel Elliott running with the ball, Cowboys at Washington, Oct 21 2018",
+     "fallback": {
+      "type": "object",
+      "icon": "jersey",
+      "number": "21",
+      "color": "#e8e8e8",
+      "label": "ELLIOTT"
+     }
+    },
+    {
+     "type": "object",
+     "icon": "money",
+     "label": "$21",
+     "sub": "his jersey number",
+     "from": "drops"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "ding",
+     "word": "$21"
+    }
+   ],
+   "hot": [
+    "drops"
+   ]
+  },
+  {
+   "id": "fined",
+   "text": "This time? Fined $13,369.",
+   "say": "This time? Fined. Thirteen thousand, three sixty nine.",
+   "scene": {
+    "type": "rule",
+    "title": "UNSPORTSMANLIKE",
+    "text": "Kettle celebration. Fine: $13,369.",
+    "stamp": "FINED",
+    "stamp_at": 0.9
+   },
+   "sfx": [
+    {
+     "type": "boom",
+     "word": "Fined"
+    }
+   ],
+   "hot": [
+    "Fined"
+   ]
+  },
+  {
+   "id": "answer",
+   "text": "His answer? He and Dak Prescott gave $21,000 each.",
+   "say": "His answer? He and Dak Prescott gave twenty one grand each.",
+   "scene": {
+    "type": "bignum",
+    "value": "$21K",
+    "label": "EACH",
+    "sub": "Elliott and Prescott",
+    "icon": "money"
+   },
+   "fx": [
+    {
+     "type": "flash",
+     "word": "each."
+    }
+   ],
+   "hot": [
+    "Prescott"
+   ]
+  },
+  {
+   "id": "brown",
+   "text": "2024: Bengals back Chase Brown jumps in.",
+   "say": "Twenty twenty four: Bengals back Chase Brown jumps in.",
+   "sfx": [
+    {
+     "type": "boom",
+     "word": "jumps"
+    }
+   ],
+   "hot": [
+    "Brown",
+    "jumps"
+   ],
+   "scene": {
+    "type": "photo",
+    "asset": "chase-brown",
+    "zoom": [
+     1.0,
+     1.15
+    ],
+    "focus": 0.6,
+    "focus_y": 0.45,
+    "full": true,
+    "label": "CHASE BROWN (2026 PHOTO)",
+    "shows": "Chase Brown, Bengals #30, carrying the ball at Washington, Nov 23 2026",
+    "fallback": {
+     "type": "object",
+     "icon": "jersey",
+     "number": "30",
+     "color": "#fb4f14",
+     "label": "CHASE BROWN"
+    }
+   }
+  },
+  {
+   "id": "brownfine",
+   "text": "Fined $5,481.",
+   "say": "Fined fifty four eighty one.",
+   "scene": {
+    "type": "bignum",
+    "value": "$5,481",
+    "label": "FINE",
+    "sub": "for the kettle jump",
+    "icon": "money"
+   },
+   "sfx": [
+    {
+     "type": "boom",
+     "word": "Fined"
+    }
+   ],
+   "hot": [
+    "Fined"
+   ]
+  },
+  {
+   "id": "bait",
+   "text": "His verdict? \"It's bait.\"",
+   "scene": {
+    "type": "quote",
+    "text": "It's bait.",
+    "who": "Chase Brown, 2024"
+   },
+   "hot": [
+    "bait.\""
+   ]
+  },
+  {
+   "id": "loop",
+   "text": "So tell me...",
+   "scene": {
+    "type": "object",
+    "icon": "kettle",
+    "label": "$21 FOR CHARITY"
+   },
+   "gap_after": 0.0
+  }
+ ]
+}

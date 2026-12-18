@@ -56,6 +56,19 @@ Observations (not rules):
   (films/gridiron/out/<ep>_*.png): delete them before a re-run or the sheet shows stale shots. A full-frame landscape photo
   only shows ~37% of its width; a small subject (a kettle beside a person) cannot be framed: use a drawn scene instead.
 - E1 decision due ~2026-12-21, when EP5 and EP6 are 72 h old. Next experiment queued: E5 (real vs drawn).
+- 2026-12-18 (run 6, 08:21 UTC): EP6 (charity-kettle) uploaded 08:26 (losk539NCBM). Analytics arrived for the first time:
+  EP1 avg 75.7% (1,208 views, +2 subs), EP2 78.3% (1,239, 0 subs), EP3 66.1% (1,264, +1). Channel 8 subs, 5,332 views.
+  Observation (n=3): people who get shown the clip watch ~3/4 of it, so the body/pace is not the problem; the wall is how few
+  get shown it (the first test audience swipes before counting). EP3 (most lines, most numbers, real photos) held least (66%).
+  EP5 (first with a frame-0 headline) is 946 at 24 h vs EP4 1,132 at the same age: the headline alone did not break the wall.
+  Change today: the idea must be stranger in one glance and attached to a name people recognise, so EP7 = a current starting QB
+  (Mayfield) fined for wiping his nose, his own photo in frame 0 under the headline. Retention curves still missing at 67 h
+  (stats.py prints curve -): check on 2026-12-19 whether the Analytics retention call needs another scope.
+- EP7 (nose-wipe): E1 claim arm (E1 now 4 claim / 3 question), 2 real photos (no free photo of Irving or McBride on Commons:
+  McBride results are a high-school namesake), drawn for the rest. media_fit caught a name (Irving) said over a Mayfield photo:
+  moved the photo to the line that names only Mayfield. Only one episode made today (queue 1): fact-check had to run on search
+  snippets because news sites are blocked for fetch in this environment.
+- Engine: added `nosewipe` icon (profile face, finger under the nose). Rule-card `text` types out and clips past ~22 chars: keep it short.
 
 ## Rejected
 

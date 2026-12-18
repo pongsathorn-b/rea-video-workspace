@@ -2,13 +2,13 @@
  "width": 1080,
  "height": 1920,
  "fps": 30,
- "duration": 32.24,
+ "duration": 32.17,
  "mood": "funny",
  "shots": [
   {
    "line": "hook",
    "start": 0,
-   "end": 2.892,
+   "end": 2.881,
    "scene": {
     "type": "object",
     "icon": "kettle",
@@ -18,8 +18,8 @@
   },
   {
    "line": "rookie",
-   "start": 2.892,
-   "end": 6.491,
+   "start": 2.881,
+   "end": 6.398,
    "scene": {
     "type": "photo",
     "asset": "elliott-run",
@@ -43,8 +43,8 @@
   },
   {
    "line": "jump",
-   "start": 6.491,
-   "end": 9.056,
+   "start": 6.398,
+   "end": 8.905,
    "scene": {
     "type": "object",
     "icon": "kettle",
@@ -54,8 +54,8 @@
   },
   {
    "line": "flag",
-   "start": 9.056,
-   "end": 11.25,
+   "start": 8.905,
+   "end": 11.122,
    "scene": {
     "type": "object",
     "icon": "flag",
@@ -65,8 +65,8 @@
   },
   {
    "line": "gifts",
-   "start": 11.25,
-   "end": 14.616,
+   "start": 11.122,
+   "end": 14.488,
    "scene": {
     "type": "bignum",
     "value": "$182K",
@@ -77,8 +77,8 @@
   },
   {
    "line": "thanks",
-   "start": 14.616,
-   "end": 16.263,
+   "start": 14.488,
+   "end": 16.124,
    "scene": {
     "type": "photo",
     "asset": "elliott-was",
@@ -102,8 +102,8 @@
   },
   {
    "line": "thanks",
-   "start": 16.263,
-   "end": 18.423,
+   "start": 16.124,
+   "end": 18.273,
    "scene": {
     "type": "object",
     "icon": "money",
@@ -113,8 +113,8 @@
   },
   {
    "line": "fined",
-   "start": 18.423,
-   "end": 21.546,
+   "start": 18.273,
+   "end": 21.302,
    "scene": {
     "type": "rule",
     "title": "UNSPORTSMANLIKE",
@@ -125,8 +125,8 @@
   },
   {
    "line": "answer",
-   "start": 21.546,
-   "end": 24.785,
+   "start": 21.302,
+   "end": 24.68,
    "scene": {
     "type": "bignum",
     "value": "$21K",
@@ -137,8 +137,8 @@
   },
   {
    "line": "brown",
-   "start": 24.785,
-   "end": 28.209,
+   "start": 24.68,
+   "end": 27.93,
    "scene": {
     "type": "photo",
     "asset": "chase-brown",
@@ -162,8 +162,8 @@
   },
   {
    "line": "brownfine",
-   "start": 28.209,
-   "end": 29.741,
+   "start": 27.93,
+   "end": 29.613,
    "scene": {
     "type": "bignum",
     "value": "$5,481",
@@ -174,8 +174,8 @@
   },
   {
    "line": "bait",
-   "start": 29.741,
-   "end": 31.087,
+   "start": 29.613,
+   "end": 30.982,
    "scene": {
     "type": "quote",
     "text": "It's bait.",
@@ -184,8 +184,8 @@
   },
   {
    "line": "loop",
-   "start": 31.087,
-   "end": 32.24,
+   "start": 30.982,
+   "end": 32.17,
    "scene": {
     "type": "object",
     "icon": "kettle",
@@ -197,14 +197,14 @@
   {
    "text": "Why did the",
    "start": 0.12,
-   "end": 0.705,
+   "end": 0.702,
    "line": "hook",
    "hot": []
   },
   {
    "text": "NFL fine a",
-   "start": 0.705,
-   "end": 1.251,
+   "start": 0.702,
+   "end": 1.246,
    "line": "hook",
    "hot": [
     "fine"
@@ -212,22 +212,22 @@
   },
   {
    "text": "player for",
-   "start": 1.251,
-   "end": 1.758,
+   "start": 1.246,
+   "end": 1.75,
    "line": "hook",
    "hot": []
   },
   {
    "text": "giving to",
-   "start": 1.758,
-   "end": 2.225,
+   "start": 1.75,
+   "end": 2.216,
    "line": "hook",
    "hot": []
   },
   {
    "text": "charity?",
-   "start": 2.225,
-   "end": 2.932,
+   "start": 2.216,
+   "end": 2.921,
    "line": "hook",
    "hot": [
     "charity?"
@@ -235,8 +235,8 @@
   },
   {
    "text": "2016.",
-   "start": 2.952,
-   "end": 3.428,
+   "start": 2.941,
+   "end": 3.405,
    "line": "rookie",
    "hot": [
     "2016."
@@ -244,15 +244,15 @@
   },
   {
    "text": "Cowboys rookie",
-   "start": 3.428,
-   "end": 4.237,
+   "start": 3.405,
+   "end": 4.195,
    "line": "rookie",
    "hot": []
   },
   {
    "text": "Ezekiel Elliott",
-   "start": 4.237,
-   "end": 5.094,
+   "start": 4.195,
+   "end": 5.03,
    "line": "rookie",
    "hot": [
     "Elliott"
@@ -260,22 +260,22 @@
   },
   {
    "text": "scores a",
-   "start": 5.094,
-   "end": 5.617,
+   "start": 5.03,
+   "end": 5.541,
    "line": "rookie",
    "hot": []
   },
   {
    "text": "touchdown...",
-   "start": 5.617,
-   "end": 6.531,
+   "start": 5.541,
+   "end": 6.438,
    "line": "rookie",
    "hot": []
   },
   {
    "text": "...and jumps",
-   "start": 6.551,
-   "end": 7.044,
+   "start": 6.458,
+   "end": 6.939,
    "line": "jump",
    "hot": [
     "jumps"
@@ -283,22 +283,22 @@
   },
   {
    "text": "into a giant",
-   "start": 7.044,
-   "end": 7.703,
+   "start": 6.939,
+   "end": 7.581,
    "line": "jump",
    "hot": []
   },
   {
    "text": "Salvation Army",
-   "start": 7.703,
-   "end": 8.402,
+   "start": 7.581,
+   "end": 8.264,
    "line": "jump",
    "hot": []
   },
   {
    "text": "kettle.",
-   "start": 8.402,
-   "end": 9.096,
+   "start": 8.264,
+   "end": 8.945,
    "line": "jump",
    "hot": [
     "kettle."
@@ -306,8 +306,8 @@
   },
   {
    "text": "15-yard flag.",
-   "start": 9.116,
-   "end": 10.076,
+   "start": 8.965,
+   "end": 9.937,
    "line": "flag",
    "hot": [
     "15-yard",
@@ -316,8 +316,8 @@
   },
   {
    "text": "But no fine.",
-   "start": 10.076,
-   "end": 11.29,
+   "start": 9.937,
+   "end": 11.162,
    "line": "flag",
    "hot": [
     "no"
@@ -325,8 +325,8 @@
   },
   {
    "text": "The charity?",
-   "start": 11.31,
-   "end": 12.465,
+   "start": 11.182,
+   "end": 12.338,
    "line": "gifts",
    "hot": [
     "charity?"
@@ -334,8 +334,8 @@
   },
   {
    "text": "$182,000 in",
-   "start": 12.465,
-   "end": 13.3,
+   "start": 12.338,
+   "end": 13.172,
    "line": "gifts",
    "hot": [
     "$182,000"
@@ -343,22 +343,22 @@
   },
   {
    "text": "half a day.",
-   "start": 13.3,
-   "end": 14.656,
+   "start": 13.172,
+   "end": 14.528,
    "line": "gifts",
    "hot": []
   },
   {
    "text": "Thanksgiving",
-   "start": 14.676,
-   "end": 15.499,
+   "start": 14.548,
+   "end": 15.366,
    "line": "thanks",
    "hot": []
   },
   {
    "text": "2018:",
-   "start": 15.499,
-   "end": 16.087,
+   "start": 15.366,
+   "end": 15.951,
    "line": "thanks",
    "hot": [
     "2018:"
@@ -366,8 +366,8 @@
   },
   {
    "text": "he drops $21",
-   "start": 16.087,
-   "end": 17.028,
+   "start": 15.951,
+   "end": 16.885,
    "line": "thanks",
    "hot": [
     "drops",
@@ -376,22 +376,22 @@
   },
   {
    "text": "in the kettle.",
-   "start": 17.028,
-   "end": 18.463,
+   "start": 16.885,
+   "end": 18.313,
    "line": "thanks",
    "hot": []
   },
   {
    "text": "This time?",
-   "start": 18.483,
-   "end": 19.81,
+   "start": 18.333,
+   "end": 19.617,
    "line": "fined",
    "hot": []
   },
   {
    "text": "Fined $13,369.",
-   "start": 19.81,
-   "end": 21.586,
+   "start": 19.617,
+   "end": 21.342,
    "line": "fined",
    "hot": [
     "Fined",
@@ -400,22 +400,22 @@
   },
   {
    "text": "His answer?",
-   "start": 21.606,
-   "end": 22.395,
+   "start": 21.362,
+   "end": 22.188,
    "line": "answer",
    "hot": []
   },
   {
    "text": "He and Dak",
-   "start": 22.395,
-   "end": 23.046,
+   "start": 22.188,
+   "end": 22.868,
    "line": "answer",
    "hot": []
   },
   {
    "text": "Prescott gave",
-   "start": 23.046,
-   "end": 23.789,
+   "start": 22.868,
+   "end": 23.646,
    "line": "answer",
    "hot": [
     "Prescott"
@@ -423,8 +423,8 @@
   },
   {
    "text": "$21,000 each.",
-   "start": 23.789,
-   "end": 24.825,
+   "start": 23.646,
+   "end": 24.72,
    "line": "answer",
    "hot": [
     "$21,000"
@@ -432,8 +432,8 @@
   },
   {
    "text": "2024:",
-   "start": 24.845,
-   "end": 25.438,
+   "start": 24.74,
+   "end": 25.301,
    "line": "brown",
    "hot": [
     "2024:"
@@ -441,15 +441,15 @@
   },
   {
    "text": "Bengals back",
-   "start": 25.438,
-   "end": 26.328,
+   "start": 25.301,
+   "end": 26.143,
    "line": "brown",
    "hot": []
   },
   {
    "text": "Chase Brown",
-   "start": 26.328,
-   "end": 27.159,
+   "start": 26.143,
+   "end": 26.929,
    "line": "brown",
    "hot": [
     "Brown"
@@ -457,8 +457,8 @@
   },
   {
    "text": "jumps in.",
-   "start": 27.159,
-   "end": 28.249,
+   "start": 26.929,
+   "end": 27.97,
    "line": "brown",
    "hot": [
     "jumps"
@@ -466,8 +466,8 @@
   },
   {
    "text": "Fined $5,481.",
-   "start": 28.269,
-   "end": 29.781,
+   "start": 27.99,
+   "end": 29.653,
    "line": "brownfine",
    "hot": [
     "Fined",
@@ -476,15 +476,15 @@
   },
   {
    "text": "His verdict?",
-   "start": 29.801,
-   "end": 30.5,
+   "start": 29.673,
+   "end": 30.387,
    "line": "bait",
    "hot": []
   },
   {
    "text": "\"It's bait.\"",
-   "start": 30.5,
-   "end": 31.127,
+   "start": 30.387,
+   "end": 31.022,
    "line": "bait",
    "hot": [
     "bait.\""
@@ -492,8 +492,8 @@
   },
   {
    "text": "So tell me...",
-   "start": 31.147,
-   "end": 31.986,
+   "start": 31.042,
+   "end": 31.916,
    "line": "loop",
    "hot": []
   }
@@ -502,66 +502,66 @@
   {
    "type": "flash",
    "word": "fine",
-   "at": 0.9
+   "at": 0.896
   },
   {
    "type": "shake",
    "word": "jumps",
-   "at": 6.756
+   "at": 6.658
   },
   {
    "type": "flash",
    "word": "half",
-   "at": 13.3
+   "at": 13.172
   },
   {
    "type": "flash",
    "word": "each.",
-   "at": 24.16
+   "at": 24.034
   }
  ],
  "sfx": [
   {
    "type": "ding",
    "word": "charity?",
-   "at": 2.225
+   "at": 2.216
   },
   {
    "type": "crowd",
    "word": "touchdown...",
-   "at": 5.617
+   "at": 5.541
   },
   {
    "type": "boom",
    "word": "jumps",
-   "at": 6.756
+   "at": 6.658
   },
   {
    "type": "whistle",
    "word": "15-yard",
-   "at": 9.116
+   "at": 8.965
   },
   {
    "type": "ding",
    "word": "$21",
-   "at": 16.734
+   "at": 16.593
   },
   {
    "type": "boom",
    "word": "Fined",
-   "at": 19.81
+   "at": 19.617
   },
   {
    "type": "boom",
    "word": "jumps",
-   "at": 27.159
+   "at": 26.929
   },
   {
    "type": "boom",
    "word": "Fined",
-   "at": 28.269
+   "at": 27.99
   }
  ],
  "headline": "NFL fined him $13,369 for giving $21",
- "headline_end": 2.892
+ "headline_end": 2.881
 }

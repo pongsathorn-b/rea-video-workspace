@@ -1,0 +1,28 @@
+{
+ "title": "This QB got fined $14,491 for wiping his nose",
+ "description": "Baker Mayfield and Bucky Irving ended a touchdown handshake with a nose wipe. No flag in the game, but the NFL fined them $20,840 for a \"violent gesture\". Trey McBride paid $14,491 for the same move.\n\nIs a nose wipe really a violent gesture?\n\nNew weird football story every day: subscribe to Gridiron Oddities.\n\nPhotos:\n- Doctorindy, CC BY 4.0: https://commons.wikimedia.org/wiki/File:BakerMayfield-TampaBay-12-31-2023.jpg\n- WuTang94, CC BY 4.0: https://commons.wikimedia.org/wiki/File:Baker-Mayfield-vs-Bills-2_(cropped).jpg\n\n#shorts #nfl #football #buccaneers #nflfines",
+ "tags": [
+  "nfl",
+  "football",
+  "baker mayfield",
+  "bucky irving",
+  "trey mcbride",
+  "nose wipe",
+  "nfl fines",
+  "buccaneers",
+  "violent gesture",
+  "shorts"
+ ],
+ "categoryId": "17",
+ "first_comment": "The NFL says the nose wipe has gang connotations, which is why it is on the banned list. After the fines, Mayfield and Irving dropped the nose wipe from their handshake.",
+ "topic_formula": "fined-for-the-stupidest-reason",
+ "hook": "this QB got fined $14,491 for wiping his nose",
+ "experiment": {
+  "id": "E1",
+  "arm": "claim"
+ },
+ "hook_form": "claim",
+ "source_type": "news",
+ "ending": "loop",
+ "lesson_applied": "EP1-3 hold 66-78% avg view but all stall at ~1.2K, and EP5's frame-0 headline did not lift it (946 at 24 h): retention is fine, the click is not. So the topic itself must be stranger in one glance: 'fined for wiping his nose' + the player's own photo in frame 0; famous current QB name (Mayfield) for recognition; fresh-ish story (Dec 2025 season, not yet told 100 times)."
+}

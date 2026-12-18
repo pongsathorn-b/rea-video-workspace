@@ -1,0 +1,8 @@
+{
+ "hash": "8eee92fc5f27",
+ "shots": {
+  "0:hook": {"ok": true, "why": "Commons record names Baker Mayfield, Buccaneers 2023; #6 Bucs jersey and helmet stay in frame start to end; line is about Mayfield; nothing embarrassing."},
+  "1:game": {"ok": true, "why": "Record names Mayfield (Bucs at Bills, Nov 16 2025, same season as the story); MAYFIELD 6 on his back in frame the whole shot; label says NOV 2025, scoreboard after it gives the Cardinals game; line only says his name."},
+  "13:loop": {"ok": true, "why": "Same Mayfield photo as the hook (record names him); helmet/jersey in frame; line 'So yes...' loops to the hook about him."}
+ }
+}

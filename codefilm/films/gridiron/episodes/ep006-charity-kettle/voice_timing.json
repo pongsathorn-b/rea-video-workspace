@@ -1,480 +1,480 @@
 {
  "sr": 22050,
- "duration": 31.786,
+ "duration": 31.716,
  "lines": [
   {
    "id": "hook",
    "text": "Why did the NFL fine a player for giving to charity?",
    "start": 0.12,
-   "end": 2.732,
+   "end": 2.721,
    "words": [
     {
      "w": "Why",
      "start": 0.12,
-     "end": 0.315
+     "end": 0.314
     },
     {
      "w": "did",
-     "start": 0.315,
-     "end": 0.51
+     "start": 0.314,
+     "end": 0.508
     },
     {
      "w": "the",
-     "start": 0.51,
-     "end": 0.705
+     "start": 0.508,
+     "end": 0.702
     },
     {
      "w": "NFL",
-     "start": 0.705,
-     "end": 0.9
+     "start": 0.702,
+     "end": 0.896
     },
     {
      "w": "fine",
-     "start": 0.9,
-     "end": 1.134
+     "start": 0.896,
+     "end": 1.129
     },
     {
      "w": "a",
-     "start": 1.134,
-     "end": 1.251
+     "start": 1.129,
+     "end": 1.246
     },
     {
      "w": "player",
-     "start": 1.251,
-     "end": 1.563
+     "start": 1.246,
+     "end": 1.556
     },
     {
      "w": "for",
-     "start": 1.563,
-     "end": 1.758
+     "start": 1.556,
+     "end": 1.75
     },
     {
      "w": "giving",
-     "start": 1.758,
-     "end": 2.069
+     "start": 1.75,
+     "end": 2.061
     },
     {
      "w": "to",
-     "start": 2.069,
-     "end": 2.225
+     "start": 2.061,
+     "end": 2.216
     },
     {
      "w": "charity?",
-     "start": 2.225,
-     "end": 2.732
+     "start": 2.216,
+     "end": 2.721
     }
    ]
   },
   {
    "id": "rookie",
    "text": "2016. Cowboys rookie Ezekiel Elliott scores a touchdown...",
-   "start": 2.952,
-   "end": 6.331,
+   "start": 2.941,
+   "end": 6.238,
    "words": [
     {
      "w": "2016.",
-     "start": 2.952,
-     "end": 3.428
+     "start": 2.941,
+     "end": 3.405
     },
     {
      "w": "Cowboys",
-     "start": 3.428,
-     "end": 3.856
+     "start": 3.405,
+     "end": 3.823
     },
     {
      "w": "rookie",
-     "start": 3.856,
-     "end": 4.237
+     "start": 3.823,
+     "end": 4.195
     },
     {
      "w": "Ezekiel",
-     "start": 4.237,
-     "end": 4.665
+     "start": 4.195,
+     "end": 4.612
     },
     {
      "w": "Elliott",
-     "start": 4.665,
-     "end": 5.094
+     "start": 4.612,
+     "end": 5.03
     },
     {
      "w": "scores",
-     "start": 5.094,
-     "end": 5.474
+     "start": 5.03,
+     "end": 5.402
     },
     {
      "w": "a",
-     "start": 5.474,
-     "end": 5.617
+     "start": 5.402,
+     "end": 5.541
     },
     {
      "w": "touchdown...",
-     "start": 5.617,
-     "end": 6.331
+     "start": 5.541,
+     "end": 6.238
     }
    ]
   },
   {
    "id": "jump",
    "text": "...and jumps into a giant Salvation Army kettle.",
-   "start": 6.551,
-   "end": 8.896,
+   "start": 6.458,
+   "end": 8.745,
    "words": [
     {
      "w": "...and",
-     "start": 6.551,
-     "end": 6.756
+     "start": 6.458,
+     "end": 6.658
     },
     {
      "w": "jumps",
-     "start": 6.756,
-     "end": 7.044
+     "start": 6.658,
+     "end": 6.939
     },
     {
      "w": "into",
-     "start": 7.044,
-     "end": 7.291
+     "start": 6.939,
+     "end": 7.18
     },
     {
      "w": "a",
-     "start": 7.291,
-     "end": 7.415
+     "start": 7.18,
+     "end": 7.301
     },
     {
      "w": "giant",
-     "start": 7.415,
-     "end": 7.703
+     "start": 7.301,
+     "end": 7.581
     },
     {
      "w": "Salvation",
-     "start": 7.703,
-     "end": 8.155
+     "start": 7.581,
+     "end": 8.023
     },
     {
      "w": "Army",
-     "start": 8.155,
-     "end": 8.402
+     "start": 8.023,
+     "end": 8.264
     },
     {
      "w": "kettle.",
-     "start": 8.402,
-     "end": 8.896
+     "start": 8.264,
+     "end": 8.745
     }
    ]
   },
   {
    "id": "flag",
    "text": "15-yard flag. But no fine.",
-   "start": 9.116,
-   "end": 11.09,
+   "start": 8.965,
+   "end": 10.962,
    "words": [
     {
      "w": "15-yard",
-     "start": 9.116,
-     "end": 9.543
+     "start": 8.965,
+     "end": 9.397
     },
     {
      "w": "flag.",
-     "start": 9.543,
-     "end": 10.076
+     "start": 9.397,
+     "end": 9.937
     },
     {
      "w": "But",
-     "start": 10.076,
-     "end": 10.343
+     "start": 9.937,
+     "end": 10.206
     },
     {
      "w": "no",
-     "start": 10.343,
-     "end": 10.556
+     "start": 10.206,
+     "end": 10.422
     },
     {
      "w": "fine.",
-     "start": 10.556,
-     "end": 11.09
+     "start": 10.422,
+     "end": 10.962
     }
    ]
   },
   {
    "id": "gifts",
    "text": "The charity? $182,000 in half a day.",
-   "start": 11.31,
-   "end": 14.456,
+   "start": 11.182,
+   "end": 14.328,
    "words": [
     {
      "w": "The",
-     "start": 11.31,
-     "end": 11.631
+     "start": 11.182,
+     "end": 11.503
     },
     {
      "w": "charity?",
-     "start": 11.631,
-     "end": 12.465
+     "start": 11.503,
+     "end": 12.338
     },
     {
      "w": "$182,000",
-     "start": 12.465,
-     "end": 13.043
+     "start": 12.338,
+     "end": 12.916
     },
     {
      "w": "in",
-     "start": 13.043,
-     "end": 13.3
+     "start": 12.916,
+     "end": 13.172
     },
     {
      "w": "half",
-     "start": 13.3,
-     "end": 13.685
+     "start": 13.172,
+     "end": 13.558
     },
     {
      "w": "a",
-     "start": 13.685,
-     "end": 13.878
+     "start": 13.558,
+     "end": 13.75
     },
     {
      "w": "day.",
-     "start": 13.878,
-     "end": 14.456
+     "start": 13.75,
+     "end": 14.328
     }
    ]
   },
   {
    "id": "thanks",
    "text": "Thanksgiving 2018: he drops $21 in the kettle.",
-   "start": 14.676,
-   "end": 18.263,
+   "start": 14.548,
+   "end": 18.113,
    "words": [
     {
      "w": "Thanksgiving",
-     "start": 14.676,
-     "end": 15.499
+     "start": 14.548,
+     "end": 15.366
     },
     {
      "w": "2018:",
-     "start": 15.499,
-     "end": 16.087
+     "start": 15.366,
+     "end": 15.951
     },
     {
      "w": "he",
-     "start": 16.087,
-     "end": 16.323
+     "start": 15.951,
+     "end": 16.184
     },
     {
      "w": "drops",
-     "start": 16.323,
-     "end": 16.734
+     "start": 16.184,
+     "end": 16.593
     },
     {
      "w": "$21",
-     "start": 16.734,
-     "end": 17.028
+     "start": 16.593,
+     "end": 16.885
     },
     {
      "w": "in",
-     "start": 17.028,
-     "end": 17.264
+     "start": 16.885,
+     "end": 17.119
     },
     {
      "w": "the",
-     "start": 17.264,
-     "end": 17.558
+     "start": 17.119,
+     "end": 17.411
     },
     {
      "w": "kettle.",
-     "start": 17.558,
-     "end": 18.263
+     "start": 17.411,
+     "end": 18.113
     }
    ]
   },
   {
    "id": "fined",
    "text": "This time? Fined $13,369.",
-   "start": 18.483,
-   "end": 21.386,
+   "start": 18.333,
+   "end": 21.142,
    "words": [
     {
      "w": "This",
-     "start": 18.483,
-     "end": 18.981
+     "start": 18.333,
+     "end": 18.814
     },
     {
      "w": "time?",
-     "start": 18.981,
-     "end": 19.81
+     "start": 18.814,
+     "end": 19.617
     },
     {
      "w": "Fined",
-     "start": 19.81,
-     "end": 20.391
+     "start": 19.617,
+     "end": 20.179
     },
     {
      "w": "$13,369.",
-     "start": 20.391,
-     "end": 21.386
+     "start": 20.179,
+     "end": 21.142
     }
    ]
   },
   {
    "id": "answer",
    "text": "His answer? He and Dak Prescott gave $21,000 each.",
-   "start": 21.606,
-   "end": 24.625,
+   "start": 21.362,
+   "end": 24.52,
    "words": [
     {
      "w": "His",
-     "start": 21.606,
-     "end": 21.838
+     "start": 21.362,
+     "end": 21.605
     },
     {
      "w": "answer?",
-     "start": 21.838,
-     "end": 22.395
+     "start": 21.605,
+     "end": 22.188
     },
     {
      "w": "He",
-     "start": 22.395,
-     "end": 22.581
+     "start": 22.188,
+     "end": 22.382
     },
     {
      "w": "and",
-     "start": 22.581,
-     "end": 22.813
+     "start": 22.382,
+     "end": 22.625
     },
     {
      "w": "Dak",
-     "start": 22.813,
-     "end": 23.046
+     "start": 22.625,
+     "end": 22.868
     },
     {
      "w": "Prescott",
-     "start": 23.046,
-     "end": 23.51
+     "start": 22.868,
+     "end": 23.354
     },
     {
      "w": "gave",
-     "start": 23.51,
-     "end": 23.789
+     "start": 23.354,
+     "end": 23.646
     },
     {
      "w": "$21,000",
-     "start": 23.789,
-     "end": 24.16
+     "start": 23.646,
+     "end": 24.034
     },
     {
      "w": "each.",
-     "start": 24.16,
-     "end": 24.625
+     "start": 24.034,
+     "end": 24.52
     }
    ]
   },
   {
    "id": "brown",
    "text": "2024: Bengals back Chase Brown jumps in.",
-   "start": 24.845,
-   "end": 28.049,
+   "start": 24.74,
+   "end": 27.77,
    "words": [
     {
      "w": "2024:",
-     "start": 24.845,
-     "end": 25.438
+     "start": 24.74,
+     "end": 25.301
     },
     {
      "w": "Bengals",
-     "start": 25.438,
-     "end": 25.972
+     "start": 25.301,
+     "end": 25.806
     },
     {
      "w": "back",
-     "start": 25.972,
-     "end": 26.328
+     "start": 25.806,
+     "end": 26.143
     },
     {
      "w": "Chase",
-     "start": 26.328,
-     "end": 26.743
+     "start": 26.143,
+     "end": 26.536
     },
     {
      "w": "Brown",
-     "start": 26.743,
-     "end": 27.159
+     "start": 26.536,
+     "end": 26.929
     },
     {
      "w": "jumps",
-     "start": 27.159,
-     "end": 27.574
+     "start": 26.929,
+     "end": 27.321
     },
     {
      "w": "in.",
-     "start": 27.574,
-     "end": 28.049
+     "start": 27.321,
+     "end": 27.77
     }
    ]
   },
   {
    "id": "brownfine",
    "text": "Fined $5,481.",
-   "start": 28.269,
-   "end": 29.581,
+   "start": 27.99,
+   "end": 29.453,
    "words": [
     {
      "w": "Fined",
-     "start": 28.269,
-     "end": 28.779
+     "start": 27.99,
+     "end": 28.559
     },
     {
      "w": "$5,481.",
-     "start": 28.779,
-     "end": 29.581
+     "start": 28.559,
+     "end": 29.453
     }
    ]
   },
   {
    "id": "bait",
    "text": "His verdict? \"It's bait.\"",
-   "start": 29.801,
-   "end": 30.927,
+   "start": 29.673,
+   "end": 30.822,
    "words": [
     {
      "w": "His",
-     "start": 29.801,
-     "end": 29.995
+     "start": 29.673,
+     "end": 29.871
     },
     {
      "w": "verdict?",
-     "start": 29.995,
-     "end": 30.5
+     "start": 29.871,
+     "end": 30.387
     },
     {
      "w": "\"It's",
-     "start": 30.5,
-     "end": 30.694
+     "start": 30.387,
+     "end": 30.585
     },
     {
      "w": "bait.\"",
-     "start": 30.694,
-     "end": 30.927
+     "start": 30.585,
+     "end": 30.822
     }
    ]
   },
   {
    "id": "loop",
    "text": "So tell me...",
-   "start": 31.147,
-   "end": 31.786,
+   "start": 31.042,
+   "end": 31.716,
    "words": [
     {
      "w": "So",
-     "start": 31.147,
-     "end": 31.289
+     "start": 31.042,
+     "end": 31.192
     },
     {
      "w": "tell",
-     "start": 31.289,
-     "end": 31.502
+     "start": 31.192,
+     "end": 31.417
     },
     {
      "w": "me...",
-     "start": 31.502,
-     "end": 31.786
+     "start": 31.417,
+     "end": 31.716
     }
    ]
   }

@@ -1,0 +1,47 @@
+{
+ "items": [
+  {
+   "id": "mayfield-face",
+   "kind": "photo",
+   "file": "mayfield-face.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/BakerMayfield-TampaBay-12-31-2023.jpg/1280px-BakerMayfield-TampaBay-12-31-2023.jpg",
+   "licence": "CC BY 4.0",
+   "author": "Doctorindy",
+   "source": "https://commons.wikimedia.org/wiki/File:BakerMayfield-TampaBay-12-31-2023.jpg",
+   "title": "BakerMayfield-TampaBay-12-31-2023.jpg",
+   "provider": "commons",
+   "date": "2023-12-31",
+   "desc": "Baker Mayfield with the Tampa Bay Buccaneers 12-31-2023",
+   "tags": [
+    "Self-published work",
+    "2023 Tampa Bay Buccaneers season",
+    "Baker Mayfield in 2023",
+    "Number 6 on American football jerseys"
+   ],
+   "focus_x": 0.4,
+   "trim": 0.0
+  },
+  {
+   "id": "mayfield-back",
+   "kind": "photo",
+   "file": "mayfield-back.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Baker-Mayfield-vs-Bills-2_%28cropped%29.jpg/1920px-Baker-Mayfield-vs-Bills-2_%28cropped%29.jpg",
+   "licence": "CC BY 4.0",
+   "author": "WuTang94",
+   "source": "https://commons.wikimedia.org/wiki/File:Baker-Mayfield-vs-Bills-2_(cropped).jpg",
+   "title": "Baker-Mayfield-vs-Bills-2 (cropped).jpg",
+   "provider": "commons",
+   "date": "2025-11-16",
+   "desc": "Tampa Bay Buccaneers quarterback Baker Mayfield and center Graham Barton warming up before playing Buffalo Bills",
+   "tags": [
+    "Self-published work",
+    "Extracted images",
+    "Files with coordinates missing SDC location of creation",
+    "Baker Mayfield in 2025",
+    "Tampa Bay Buccaneers at Buffalo Bills (November 16, 2025)"
+   ],
+   "focus_x": 0.6,
+   "trim": 0.0
+  }
+ ]
+}

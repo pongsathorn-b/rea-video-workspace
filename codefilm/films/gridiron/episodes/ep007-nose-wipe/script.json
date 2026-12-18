@@ -1,0 +1,335 @@
+{
+ "title": "This QB got fined $14,491 for wiping his nose",
+ "headline": "NFL fined him $14,491 for wiping his nose",
+ "mood": "funny",
+ "length_scale": 0.86,
+ "people": [
+  "Baker Mayfield",
+  "Bucky Irving",
+  "Trey McBride"
+ ],
+ "teams": [
+  "Buccaneers",
+  "Cardinals",
+  "Bills",
+  "49ers"
+ ],
+ "lines": [
+  {
+   "id": "hook",
+   "text": "This QB got fined $14,491... for wiping his nose.",
+   "say": "This Q B got fined fourteen and a half grand... for wiping his nose.",
+   "scene": {
+    "type": "photo",
+    "asset": "mayfield-face",
+    "zoom": [
+     1.0,
+     1.12
+    ],
+    "focus": 0.45,
+    "focus_y": 0.25,
+    "full": true,
+    "label": "BAKER MAYFIELD",
+    "shows": "Baker Mayfield in a Buccaneers helmet and #6 jersey, Dec 31 2023",
+    "fallback": {
+     "type": "object",
+     "icon": "nosewipe",
+     "label": "NOSE WIPE",
+     "sub": "fine: $14,491"
+    }
+   },
+   "fx": [
+    {
+     "type": "flash",
+     "word": "nose."
+    }
+   ],
+   "sfx": [
+    {
+     "type": "ding",
+     "word": "nose."
+    }
+   ],
+   "hot": [
+    "fined",
+    "nose."
+   ]
+  },
+  {
+   "id": "game",
+   "text": "Baker Mayfield. Bucs beat the Cardinals 20-17.",
+   "say": "Baker Mayfield. Bucs beat the Cardinals, twenty to seventeen.",
+   "sfx": [
+    {
+     "type": "crowd",
+     "word": "beat"
+    }
+   ],
+   "hot": [
+    "Mayfield."
+   ],
+   "scenes": [
+    {
+     "type": "photo",
+     "asset": "mayfield-back",
+     "zoom": [
+      1.0,
+      1.1
+     ],
+     "focus": 0.62,
+     "focus_y": 0.3,
+     "full": true,
+     "label": "MAYFIELD (NOV 2025)",
+     "shows": "Baker Mayfield #6 warming up before Buccaneers at Bills, Nov 16 2025",
+     "fallback": {
+      "type": "object",
+      "icon": "jersey",
+      "number": "6",
+      "color": "#d50a0a",
+      "label": "MAYFIELD"
+     }
+    },
+    {
+     "type": "scoreboard",
+     "date": "NOV 30, 2025",
+     "teams": [
+      {
+       "abbr": "TB",
+       "name": "BUCS",
+       "score": 20,
+       "color": "#d50a0a"
+      },
+      {
+       "abbr": "ARI",
+       "name": "CARDINALS",
+       "score": 17,
+       "color": "#97233f"
+      }
+     ],
+     "clock": "FINAL",
+     "period": "WEEK 13",
+     "from": "Bucs"
+    }
+   ]
+  },
+  {
+   "id": "handshake",
+   "text": "After a touchdown, he and Bucky Irving do their handshake...",
+   "say": "After a touchdown, he and Bucky Irving do their handshake...",
+   "hot": [
+    "Irving"
+   ],
+   "scene": {
+    "type": "object",
+    "icon": "jersey",
+    "number": "7",
+    "color": "#d50a0a",
+    "label": "BUCKY IRVING",
+    "sub": "+ Mayfield: the handshake"
+   }
+  },
+  {
+   "id": "wipe",
+   "text": "...and end it with a little nose wipe.",
+   "scene": {
+    "type": "object",
+    "icon": "nosewipe",
+    "label": "THE NOSE WIPE",
+    "sub": "end of the handshake"
+   },
+   "fx": [
+    {
+     "type": "shake",
+     "word": "wipe."
+    }
+   ],
+   "sfx": [
+    {
+     "type": "scratch",
+     "word": "wipe."
+    }
+   ],
+   "hot": [
+    "nose",
+    "wipe."
+   ]
+  },
+  {
+   "id": "noflag",
+   "text": "No flag on the field.",
+   "scene": {
+    "type": "object",
+    "icon": "flag",
+    "label": "NO FLAG",
+    "sub": "not even a penalty"
+   },
+   "sfx": [
+    {
+     "type": "whistle",
+     "word": "No"
+    }
+   ],
+   "hot": [
+    "No",
+    "flag"
+   ]
+  },
+  {
+   "id": "fine1",
+   "text": "Then the NFL's letter: Mayfield, $14,491.",
+   "say": "Then the N F L's letter: Mayfield, fourteen four ninety one.",
+   "scene": {
+    "type": "rule",
+    "title": "VIOLENT GESTURE",
+    "text": "Nose wipe: $14,491.",
+    "stamp": "FINED",
+    "stamp_at": 0.75
+   },
+   "sfx": [
+    {
+     "type": "boom",
+     "word": "Mayfield,"
+    }
+   ],
+   "hot": [
+    "letter:"
+   ]
+  },
+  {
+   "id": "fine2",
+   "text": "Irving: $6,349.",
+   "say": "Irving: sixty three forty nine.",
+   "scene": {
+    "type": "bignum",
+    "value": "$6,349",
+    "label": "BUCKY IRVING",
+    "sub": "same nose wipe",
+    "icon": "money"
+   },
+   "sfx": [
+    {
+     "type": "boom",
+     "word": "Irving:"
+    }
+   ],
+   "hot": [
+    "Irving:"
+   ]
+  },
+  {
+   "id": "why",
+   "text": "Why? In 2025 the NFL banned the nose wipe. It calls it a violent gesture.",
+   "say": "Why? In twenty twenty five the N F L banned the nose wipe. It calls it a violent gesture.",
+   "scenes": [
+    {
+     "type": "rule",
+     "title": "RULE 12",
+     "text": "No nose wipe. 15 yards.",
+     "stamp": "BANNED",
+     "stamp_at": 0.8
+    },
+    {
+     "type": "object",
+     "icon": "nosewipe",
+     "label": "\"VIOLENT\"",
+     "sub": "says the NFL",
+     "from": "calls"
+    }
+   ],
+   "fx": [
+    {
+     "type": "stamp",
+     "word": "violent",
+     "text": "VIOLENT?"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "boom",
+     "word": "banned"
+    }
+   ],
+   "hot": [
+    "banned",
+    "violent"
+   ]
+  },
+  {
+   "id": "mcbride",
+   "text": "Trey McBride paid the same $14,491 for it, after a first down.",
+   "say": "Trey McBride paid the same fourteen four ninety one for it, after a first down.",
+   "sfx": [
+    {
+     "type": "ding",
+     "word": "same"
+    }
+   ],
+   "hot": [
+    "McBride",
+    "first"
+   ],
+   "scenes": [
+    {
+     "type": "object",
+     "icon": "jersey",
+     "number": "85",
+     "color": "#97233f",
+     "label": "TREY McBRIDE",
+     "sub": "Cardinals, Nov 2025"
+    },
+    {
+     "type": "object",
+     "icon": "ball",
+     "label": "AFTER A FIRST DOWN",
+     "sub": "flagged + fined",
+     "from": "after"
+    }
+   ]
+  },
+  {
+   "id": "total",
+   "text": "That's $20,840 for two noses.",
+   "say": "That's twenty grand and change for two noses.",
+   "scene": {
+    "type": "bignum",
+    "value": "$20.8K",
+    "label": "TWO NOSES",
+    "sub": "Mayfield + Irving",
+    "icon": "money"
+   },
+   "fx": [
+    {
+     "type": "money",
+     "word": "noses."
+    }
+   ],
+   "hot": [
+    "two",
+    "noses."
+   ]
+  },
+  {
+   "id": "loop",
+   "text": "So yes...",
+   "scene": {
+    "type": "photo",
+    "asset": "mayfield-face",
+    "zoom": [
+     1.12,
+     1.0
+    ],
+    "focus": 0.45,
+    "focus_y": 0.25,
+    "full": true,
+    "label": "BAKER MAYFIELD",
+    "shows": "Baker Mayfield in a Buccaneers helmet and #6 jersey, Dec 31 2023",
+    "fallback": {
+     "type": "object",
+     "icon": "nosewipe",
+     "label": "NOSE WIPE"
+    }
+   },
+   "gap_after": 0.0
+  }
+ ]
+}

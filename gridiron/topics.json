@@ -172,10 +172,11 @@
   },
   {
    "id": "nose-wipe-2026",
-   "lead": "Week 13-14 2026: Mayfield ($14,491) and Irving ($6,349) fined for a nose-wipe 'violent gesture'; Achane and Wright too (PFT, SI, Newsweek via search) - needs 2 fetched sources",
+   "lead": "Nov 30 2025 (Week 13, 2025 season): Mayfield ($14,491) and Irving ($6,349) fined for the nose-wipe 'violent gesture'; McBride $14,491 in Week 11",
    "formula": "fined-for-the-stupidest-reason",
-   "status": "idea",
-   "note": "news, fresh; check whether any fine was rescinded"
+   "status": "done",
+   "note": "news, fresh; check whether any fine was rescinded",
+   "ep": "ep007-nose-wipe"
   }
  ]
 }

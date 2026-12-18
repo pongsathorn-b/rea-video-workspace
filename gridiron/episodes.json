@@ -39,12 +39,30 @@
      "views": 1182,
      "likes": 27,
      "comments": 2
+    },
+    {
+     "at": "2026-12-18T08:22Z",
+     "age_h": 67.0,
+     "views": 1208,
+     "likes": 26,
+     "comments": 2
     }
    ],
    "url": "https://youtube.com/shorts/0QaKIDzXwY8",
    "uploaded_at": "2026-12-15T13:22:27Z",
    "made_for_kids": false,
-   "privacy": "public"
+   "privacy": "public",
+   "analytics": {
+    "at": "2026-12-18T08:22Z",
+    "age_h": 67.0,
+    "views": 1092,
+    "averageViewPercentage": 75.69,
+    "averageViewDuration": 20,
+    "subscribersGained": 2,
+    "shares": 0,
+    "likes": 25,
+    "comments": 1
+   }
   },
   {
    "id": "ep002-snowplow",
@@ -75,8 +93,26 @@
      "views": 1051,
      "likes": 31,
      "comments": 1
+    },
+    {
+     "at": "2026-12-18T08:22Z",
+     "age_h": 66.6,
+     "views": 1239,
+     "likes": 29,
+     "comments": 1
     }
-   ]
+   ],
+   "analytics": {
+    "at": "2026-12-18T08:22Z",
+    "age_h": 66.6,
+    "views": 1060,
+    "averageViewPercentage": 78.26,
+    "averageViewDuration": 23,
+    "subscribersGained": 0,
+    "shares": 0,
+    "likes": 27,
+    "comments": 1
+   }
   },
   {
    "id": "ep003-urlacher-hat",
@@ -107,10 +143,28 @@
      "views": 1265,
      "likes": 24,
      "comments": 0
+    },
+    {
+     "at": "2026-12-18T08:22Z",
+     "age_h": 62.8,
+     "views": 1264,
+     "likes": 24,
+     "comments": 1
     }
    ],
    "first_comment_posted": true,
-   "note": "first comment failed: YouTube quota exhausted; post it next run"
+   "note": "first comment failed: YouTube quota exhausted; post it next run",
+   "analytics": {
+    "at": "2026-12-18T08:22Z",
+    "age_h": 62.8,
+    "views": 1260,
+    "averageViewPercentage": 66.12,
+    "averageViewDuration": 19,
+    "subscribersGained": 1,
+    "shares": 0,
+    "likes": 23,
+    "comments": 0
+   }
   },
   {
    "id": "ep004-juice-fine",
@@ -135,6 +189,13 @@
      "views": 1129,
      "likes": 14,
      "comments": 1
+    },
+    {
+     "at": "2026-12-18T08:22Z",
+     "age_h": 38.8,
+     "views": 1138,
+     "likes": 16,
+     "comments": 1
     }
    ],
    "made_for_kids": false
@@ -156,8 +217,17 @@
    "privacy": "public",
    "date": "2026-12-17",
    "duration": 33.01,
-   "stats": [],
-   "first_comment_posted": true
+   "stats": [
+    {
+     "at": "2026-12-18T08:22Z",
+     "age_h": 24.0,
+     "views": 946,
+     "likes": 23,
+     "comments": 1
+    }
+   ],
+   "first_comment_posted": true,
+   "made_for_kids": false
   },
   {
    "id": "ep006-charity-kettle",
@@ -166,9 +236,27 @@
    "formula": "fined-for-the-stupidest-reason",
    "mood": "funny",
    "media": "3 real",
+   "status": "uploaded",
+   "made_by": "claude",
+   "queued_at": "2026-12-17T08:49:19Z",
+   "video_id": "losk539NCBM",
+   "url": "https://youtube.com/shorts/losk539NCBM",
+   "uploaded_at": "2026-12-18T08:26:29Z",
+   "privacy": "public",
+   "date": "2026-12-18",
+   "duration": 32.17,
+   "stats": []
+  },
+  {
+   "id": "ep007-nose-wipe",
+   "title": "This QB got fined $14,491 for wiping his nose",
+   "topic": "this QB got fined $14,491 for wiping his nose",
+   "formula": "fined-for-the-stupidest-reason",
+   "mood": "funny",
+   "media": "2 real",
    "status": "queued",
    "made_by": "claude",
-   "queued_at": "2026-12-17T08:49:19Z"
+   "queued_at": "2026-12-18T08:47:48Z"
   }
  ],
  "channel": [
@@ -195,6 +283,12 @@
    "subscriberCount": 7,
    "videoCount": 4,
    "viewCount": 4397
+  },
+  {
+   "at": "2026-12-18T08:22Z",
+   "subscriberCount": 8,
+   "videoCount": 5,
+   "viewCount": 5332
   }
  ]
 }

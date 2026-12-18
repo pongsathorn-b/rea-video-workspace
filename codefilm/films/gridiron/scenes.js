@@ -78,7 +78,13 @@
       path('M-200 -110 Q0 -330 200 -110', { stroke: '#2a2a2a', strokeWidth: 12, fill: 'none' }),
       g({ transform: 'translate(250 -150) rotate(18)' }, path('M-45 50 Q-45 -40 0 -45 Q45 -40 45 50 Z', { fill: '#e0a826', stroke: '#111', strokeWidth: 8 }),
         rect(-10, -80, 20, 40, { rx: 6, fill: '#5a3a1a', stroke: '#111', strokeWidth: 6 }), circle(0, 58, 12, { fill: '#e0a826', stroke: '#111', strokeWidth: 6 }))),
-    tv: () => g({}, rect(-230, -170, 460, 340, { rx: 30, fill: 'url(#wood)', stroke: '#24140a', strokeWidth: 8 }), rect(-200, -140, 320, 280, { rx: 30, fill: '#9fc4ff' }),
+    nosewipe: (c = '#c98b5e') => g({},
+      path('M-60 -260 Q120 -270 140 -90 L200 -20 Q215 5 185 15 L150 20 Q150 120 60 170 L-60 200 Q-200 170 -210 -20 Q-210 -230 -60 -260 Z', { fill: c, stroke: '#111', strokeWidth: 10 }),
+      path('M-200 -60 Q-200 -260 0 -262 Q120 -255 140 -150 Q40 -190 -60 -160 Q-140 -130 -200 -60 Z', { fill: '#2a1a10' }),
+      circle(70, -80, 16, { fill: '#111' }), path('M110 110 Q80 125 50 118', { stroke: '#111', strokeWidth: 8, fill: 'none', strokeLinecap: 'round' }),
+      path('M-10 150 Q-30 60 40 40 L250 40 Q275 62 250 84 L120 84 Q140 150 110 230 L0 230 Z', { fill: c, stroke: '#111', strokeWidth: 9 }),
+      path('M290 30 L370 30 M290 62 L390 62 M-250 40 L-310 40', { stroke: '#ffd400', strokeWidth: 12, strokeLinecap: 'round' })),
+    tv:() => g({}, rect(-230, -170, 460, 340, { rx: 30, fill: 'url(#wood)', stroke: '#24140a', strokeWidth: 8 }), rect(-200, -140, 320, 280, { rx: 30, fill: '#9fc4ff' }),
       circle(165, -80, 22, { fill: '#c9b48a' }), circle(165, 0, 22, { fill: '#c9b48a' })),
   };
 

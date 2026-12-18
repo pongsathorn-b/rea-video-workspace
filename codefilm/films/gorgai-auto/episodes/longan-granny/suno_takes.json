@@ -39,6 +39,43 @@
       "checked_at": "2026-12-18T00:55:37+00:00"
     },
     {
+      "id": "a49b1de4-4dc7-4c45-9722-4bc606718d60",
+      "created_at": "2026-12-18T08:37:48Z",
+      "source": "composio",
+      "account": "suno_mcp_oromo-getae",
+      "song_url": "https://suno.com/song/a49b1de4-4dc7-4c45-9722-4bc606718d60",
+      "status": "complete",
+      "duration": 106.4,
+      "model": "v6-mini",
+      "lyrics_chars": 931,
+      "alignment": {
+        "status": "complete",
+        "words": 214,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 1.279
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 135,
+        "key": "Bb minor",
+        "uk_garage": 0.85,
+        "singing": 0.94
+      },
+      "listen": {
+        "thai_clarity_score": 9,
+        "trap_words_distinct": true,
+        "energy_groove_score": 9,
+        "hook_start_sec": 0.0,
+        "issues": []
+      },
+      "intro_sec": 1.279,
+      "composite_score": 11.0,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-18T08:39:58+00:00"
+    },
+    {
       "id": "5eaafa0e-84e3-4c10-ac18-86c068e0de1f",
       "created_at": "2026-12-18T00:43:48Z",
       "source": "composio",
@@ -307,6 +344,45 @@
       "checked_at": "2026-12-18T08:24:41+00:00"
     },
     {
+      "id": "6a0bc6b6-3c60-4675-ada2-31f88b73feb8",
+      "created_at": "2026-12-18T08:38:07Z",
+      "source": "composio",
+      "account": "suno_mcp_oromo-getae",
+      "song_url": "https://suno.com/song/6a0bc6b6-3c60-4675-ada2-31f88b73feb8",
+      "status": "complete",
+      "duration": 94,
+      "model": "v6-mini",
+      "lyrics_chars": 931,
+      "alignment": {
+        "status": "complete",
+        "words": 232,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.169
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 134.9,
+        "key": "Bb minor",
+        "uk_garage": 0.97,
+        "singing": 0.94
+      },
+      "listen": {
+        "thai_clarity_score": 7,
+        "trap_words_distinct": true,
+        "energy_groove_score": 8,
+        "hook_start_sec": 0.0,
+        "issues": [
+          "ลาย/ไหล blur slightly in some rapid repetitions"
+        ]
+      },
+      "intro_sec": 0.169,
+      "composite_score": 9.35,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-18T08:39:58+00:00"
+    },
+    {
       "id": "42a51943-8cb8-4d5a-b4a6-1e1b5b14cfff",
       "created_at": "2026-12-18T00:43:45Z",
       "source": "composio",
@@ -466,6 +542,47 @@
       "checked_at": "2026-12-18T00:55:37+00:00"
     },
     {
+      "id": "bbb97ae4-a430-4685-b454-913a06ac96cb",
+      "created_at": "2026-12-18T08:37:48Z",
+      "source": "composio",
+      "account": "suno_mcp_oromo-getae",
+      "song_url": "https://suno.com/song/bbb97ae4-a430-4685-b454-913a06ac96cb",
+      "status": "complete",
+      "duration": 91.2,
+      "model": "v6-mini",
+      "lyrics_chars": 931,
+      "alignment": {
+        "status": "complete",
+        "words": 198,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.479
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 135.1,
+        "key": "Bb minor",
+        "uk_garage": 0.84,
+        "singing": 0.93
+      },
+      "listen": {
+        "thai_clarity_score": 6,
+        "trap_words_distinct": false,
+        "energy_groove_score": 8,
+        "hook_start_sec": 0.48,
+        "issues": [
+          "Rapid delivery blends the similar ยาย/ลาย/ไหล sounds.",
+          "Some ย้อย endings are cut short.",
+          "A later variation rearranges the hook words rather than singing the exact nine-syllable line."
+        ]
+      },
+      "intro_sec": 0.479,
+      "composite_score": 2.7,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-18T08:39:58+00:00"
+    },
+    {
       "id": "9ecfd1d0-c1eb-4600-82c4-f1dd29df95ea",
       "created_at": "2026-12-18T00:53:47Z",
       "source": "composio",
@@ -622,6 +739,41 @@
       "pass": false,
       "warnings": [],
       "checked_at": "2026-12-18T01:03:11+00:00"
+    },
+    {
+      "id": "2731e714-7838-45e9-97e3-91fc8f235522",
+      "created_at": "2026-12-18T08:38:07Z",
+      "source": "composio",
+      "account": "suno_mcp_oromo-getae",
+      "song_url": "https://suno.com/song/2731e714-7838-45e9-97e3-91fc8f235522",
+      "status": "complete",
+      "duration": 91.24,
+      "model": "v6-mini",
+      "lyrics_chars": 931,
+      "alignment": {
+        "status": "complete",
+        "words": 157,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.17
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 135.3,
+        "key": "Bb minor",
+        "uk_garage": 0.0,
+        "singing": 0.94
+      },
+      "listen": {
+        "error": "could not answer the question about this audio"
+      },
+      "intro_sec": 0.17,
+      "composite_score": -4.0,
+      "fails": [
+        "thai clarity 0 < 5"
+      ],
+      "pass": false,
+      "warnings": [],
+      "checked_at": "2026-12-18T08:39:58+00:00"
     }
   ],
   "best": "7f59c4ec-14ea-4c5b-9f15-9e3a4d60b9c0"

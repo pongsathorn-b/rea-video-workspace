@@ -76,6 +76,80 @@
       "checked_at": "2026-12-18T00:45:49+00:00"
     },
     {
+      "id": "6fd25582-ff92-4f68-908f-e04802fe461a",
+      "created_at": "2026-12-18T01:01:11Z",
+      "source": "composio",
+      "account": "suno_mcp_teem-gad",
+      "song_url": "https://suno.com/song/6fd25582-ff92-4f68-908f-e04802fe461a",
+      "status": "complete",
+      "duration": 76,
+      "model": "v6-mini",
+      "lyrics_chars": 1146,
+      "alignment": {
+        "status": "complete",
+        "words": 189,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.071
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 134.8,
+        "key": "F minor",
+        "uk_garage": 0.97,
+        "singing": 0.99
+      },
+      "listen": {
+        "thai_clarity_score": 8,
+        "trap_words_distinct": true,
+        "energy_groove_score": 9,
+        "hook_start_sec": 16.0,
+        "issues": []
+      },
+      "intro_sec": 0.071,
+      "composite_score": 10.35,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-18T01:03:11+00:00"
+    },
+    {
+      "id": "13d84fd1-099d-43be-83c0-8478c1ce4576",
+      "created_at": "2026-12-18T01:01:14Z",
+      "source": "composio",
+      "account": "suno_mcp_teem-gad",
+      "song_url": "https://suno.com/song/13d84fd1-099d-43be-83c0-8478c1ce4576",
+      "status": "complete",
+      "duration": 74,
+      "model": "v6-mini",
+      "lyrics_chars": 1146,
+      "alignment": {
+        "status": "complete",
+        "words": 209,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.059
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 134.6,
+        "key": "Bb minor",
+        "uk_garage": 0.9,
+        "singing": 0.98
+      },
+      "listen": {
+        "thai_clarity_score": 8,
+        "trap_words_distinct": true,
+        "energy_groove_score": 9,
+        "hook_start_sec": 16.0,
+        "issues": []
+      },
+      "intro_sec": 0.059,
+      "composite_score": 10.35,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-18T01:03:11+00:00"
+    },
+    {
       "id": "83ec2f27-14bf-4280-bfcb-b2d5401960b7",
       "created_at": "2026-12-18T00:43:45Z",
       "source": "composio",
@@ -152,6 +226,46 @@
       "pass": true,
       "warnings": [],
       "checked_at": "2026-12-18T00:55:37+00:00"
+    },
+    {
+      "id": "ba86a46a-cdea-4492-a218-3b9e55cdd2ff",
+      "created_at": "2026-12-18T01:01:14Z",
+      "source": "composio",
+      "account": "suno_mcp_teem-gad",
+      "song_url": "https://suno.com/song/ba86a46a-cdea-4492-a218-3b9e55cdd2ff",
+      "status": "complete",
+      "duration": 79.6,
+      "model": "v6-mini",
+      "lyrics_chars": 1146,
+      "alignment": {
+        "status": "complete",
+        "words": 158,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.125
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 134,
+        "key": "Bb minor",
+        "uk_garage": 0.95,
+        "singing": 0.98
+      },
+      "listen": {
+        "thai_clarity_score": 7,
+        "trap_words_distinct": true,
+        "energy_groove_score": 8,
+        "hook_start_sec": 0.0,
+        "issues": [
+          "The final ‘yoi’ is slightly clipped.",
+          "The yai/lai sounds are somewhat softened in the stylized delivery."
+        ]
+      },
+      "intro_sec": 0.125,
+      "composite_score": 9.35,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-18T01:03:11+00:00"
     },
     {
       "id": "42a51943-8cb8-4d5a-b4a6-1e1b5b14cfff",
@@ -312,6 +426,41 @@
       "pass": true,
       "warnings": [],
       "checked_at": "2026-12-18T00:55:37+00:00"
+    },
+    {
+      "id": "2d87452b-4e43-4d53-8c63-df1661dff8a7",
+      "created_at": "2026-12-18T01:01:11Z",
+      "source": "composio",
+      "account": "suno_mcp_teem-gad",
+      "song_url": "https://suno.com/song/2d87452b-4e43-4d53-8c63-df1661dff8a7",
+      "status": "complete",
+      "duration": 60.72,
+      "model": "v6-mini",
+      "lyrics_chars": 1146,
+      "alignment": {
+        "status": "complete",
+        "words": 161,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.197
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 134.2,
+        "key": "Bb minor",
+        "uk_garage": 0.0,
+        "singing": 0.99
+      },
+      "listen": {
+        "error": "The hook starts at about 0.2 seconds. The target line is generally clear and lively, with Yai, ลาย, and ไหล sounding distinct in the correct repetitions. One repetition around 41.3 seconds changes the word order and is wrong; the track also has English interludes, but they do not replace words insid"
+      },
+      "intro_sec": 0.197,
+      "composite_score": -4.0,
+      "fails": [
+        "thai clarity 0 < 5"
+      ],
+      "pass": false,
+      "warnings": [],
+      "checked_at": "2026-12-18T01:03:11+00:00"
     }
   ],
   "best": "7f59c4ec-14ea-4c5b-9f15-9e3a4d60b9c0"

@@ -268,6 +268,45 @@
       "checked_at": "2026-12-18T01:03:11+00:00"
     },
     {
+      "id": "68bb838c-c4eb-48ab-9e6c-0eda5367c275",
+      "created_at": "2026-12-18T08:22:43Z",
+      "source": "composio",
+      "account": "suno_mcp_teem-gad",
+      "song_url": "https://suno.com/song/68bb838c-c4eb-48ab-9e6c-0eda5367c275",
+      "status": "complete",
+      "duration": 76.8,
+      "model": "v6-mini",
+      "lyrics_chars": 1167,
+      "alignment": {
+        "status": "complete",
+        "words": 187,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.134
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 140,
+        "key": "Bb minor",
+        "uk_garage": 0.92,
+        "singing": 0.96
+      },
+      "listen": {
+        "thai_clarity_score": 7,
+        "trap_words_distinct": true,
+        "energy_groove_score": 8,
+        "hook_start_sec": 0.13,
+        "issues": [
+          "The rapid hook makes ยาย, ลาย, and ไหล less than crystal-clear in places; extra ย้อย syllables are added in some repetitions."
+        ]
+      },
+      "intro_sec": 0.134,
+      "composite_score": 9.35,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-18T08:24:41+00:00"
+    },
+    {
       "id": "42a51943-8cb8-4d5a-b4a6-1e1b5b14cfff",
       "created_at": "2026-12-18T00:43:45Z",
       "source": "composio",
@@ -306,6 +345,46 @@
       "pass": true,
       "warnings": [],
       "checked_at": "2026-12-18T00:45:49+00:00"
+    },
+    {
+      "id": "42fe5e41-8979-4173-bd56-cb5c46d1c187",
+      "created_at": "2026-12-18T08:22:47Z",
+      "source": "composio",
+      "account": "suno_mcp_teem-gad",
+      "song_url": "https://suno.com/song/42fe5e41-8979-4173-bd56-cb5c46d1c187",
+      "status": "complete",
+      "duration": 84.76,
+      "model": "v6-mini",
+      "lyrics_chars": 1167,
+      "alignment": {
+        "status": "complete",
+        "words": 212,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.06
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 140,
+        "key": "Bb minor",
+        "uk_garage": 0.0,
+        "singing": 0.96
+      },
+      "listen": {
+        "thai_clarity_score": 7,
+        "trap_words_distinct": false,
+        "energy_groove_score": 8,
+        "hook_start_sec": 0.06,
+        "issues": [
+          "At about 59–64 seconds, two repetitions change the hook to ยายกินน้ำลาย ลำไยไหลย้อย instead of the required nine-syllable wording.",
+          "Those altered repetitions shift the expected ลำไย and น้ำลาย syllables, so the trap words are not distinct as specified."
+        ]
+      },
+      "intro_sec": 0.06,
+      "composite_score": 3.35,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-18T08:24:41+00:00"
     },
     {
       "id": "5ffde9d1-eb18-413d-879d-7144047a0163",
@@ -426,6 +505,88 @@
       "pass": true,
       "warnings": [],
       "checked_at": "2026-12-18T00:55:37+00:00"
+    },
+    {
+      "id": "6311f6c4-e2e9-41a1-a7c9-0239ff9382f5",
+      "created_at": "2026-12-18T08:22:43Z",
+      "source": "composio",
+      "account": "suno_mcp_teem-gad",
+      "song_url": "https://suno.com/song/6311f6c4-e2e9-41a1-a7c9-0239ff9382f5",
+      "status": "complete",
+      "duration": 103.56,
+      "model": "v6-mini",
+      "lyrics_chars": 1167,
+      "alignment": {
+        "status": "complete",
+        "words": 250,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.151
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 140,
+        "key": "Bb minor",
+        "uk_garage": 0.0,
+        "singing": 0.81
+      },
+      "listen": {
+        "thai_clarity_score": 5,
+        "trap_words_distinct": false,
+        "energy_groove_score": 8,
+        "hook_start_sec": 0.15,
+        "issues": [
+          "Repeatedly skips the second ยาย in the hook",
+          "One phrase reorders the words: ยายกินน้ำลายลำไยไหลย้อย",
+          "ยาย, ลาย, and ไหล are not consistently distinct"
+        ]
+      },
+      "intro_sec": 0.151,
+      "composite_score": 2.05,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-18T08:24:41+00:00"
+    },
+    {
+      "id": "321aa5bd-87dc-461e-ab71-3932f2106ec4",
+      "created_at": "2026-12-18T08:22:47Z",
+      "source": "composio",
+      "account": "suno_mcp_teem-gad",
+      "song_url": "https://suno.com/song/321aa5bd-87dc-461e-ab71-3932f2106ec4",
+      "status": "complete",
+      "duration": 84.36,
+      "model": "v6-mini",
+      "lyrics_chars": 1167,
+      "alignment": {
+        "status": "complete",
+        "words": 168,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.078
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 140,
+        "key": "Bb minor",
+        "uk_garage": 0.0,
+        "singing": 0.94
+      },
+      "listen": {
+        "thai_clarity_score": 5,
+        "trap_words_distinct": false,
+        "energy_groove_score": 8,
+        "hook_start_sec": 14.0,
+        "issues": [
+          "Extra 'ya' filler syllables disrupt the exact nine-syllable count.",
+          "Final 'yoi' is repeated, adding syllables.",
+          "ยาย, ลาย, and ไหล are not clearly distinct in the rapid, processed delivery."
+        ]
+      },
+      "intro_sec": 0.078,
+      "composite_score": 2.05,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-18T08:24:41+00:00"
     },
     {
       "id": "2d87452b-4e43-4d53-8c63-df1661dff8a7",

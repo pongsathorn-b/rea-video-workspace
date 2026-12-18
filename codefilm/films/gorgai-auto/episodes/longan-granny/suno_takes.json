@@ -2,6 +2,43 @@
   "slug": "longan-granny",
   "takes": [
     {
+      "id": "7f59c4ec-14ea-4c5b-9f15-9e3a4d60b9c0",
+      "created_at": "2026-12-18T00:53:27Z",
+      "source": "composio",
+      "account": "suno_mcp_teem-gad",
+      "song_url": "https://suno.com/song/7f59c4ec-14ea-4c5b-9f15-9e3a4d60b9c0",
+      "status": "complete",
+      "duration": 72,
+      "model": "v6-mini",
+      "lyrics_chars": 987,
+      "alignment": {
+        "status": "complete",
+        "words": 192,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.389
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 134.5,
+        "key": "Bb minor",
+        "uk_garage": 0.94,
+        "singing": 0.99
+      },
+      "listen": {
+        "thai_clarity_score": 9,
+        "trap_words_distinct": true,
+        "energy_groove_score": 9,
+        "hook_start_sec": 0.0,
+        "issues": []
+      },
+      "intro_sec": 0.389,
+      "composite_score": 11.0,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-18T00:55:37+00:00"
+    },
+    {
       "id": "5eaafa0e-84e3-4c10-ac18-86c068e0de1f",
       "created_at": "2026-12-18T00:43:48Z",
       "source": "composio",
@@ -76,6 +113,45 @@
       "pass": true,
       "warnings": [],
       "checked_at": "2026-12-18T00:45:49+00:00"
+    },
+    {
+      "id": "4be68073-c3b4-4346-bd32-f24e2cf61b69",
+      "created_at": "2026-12-18T00:53:27Z",
+      "source": "composio",
+      "account": "suno_mcp_teem-gad",
+      "song_url": "https://suno.com/song/4be68073-c3b4-4346-bd32-f24e2cf61b69",
+      "status": "complete",
+      "duration": 68.36,
+      "model": "v6-mini",
+      "lyrics_chars": 987,
+      "alignment": {
+        "status": "complete",
+        "words": 217,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.165
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 134,
+        "key": "Bb minor",
+        "uk_garage": 0.99,
+        "singing": 0.99
+      },
+      "listen": {
+        "thai_clarity_score": 7,
+        "trap_words_distinct": true,
+        "energy_groove_score": 8,
+        "hook_start_sec": 0.0,
+        "issues": [
+          "The melodic delivery slightly flattens the distinction between ลาย and ไหล."
+        ]
+      },
+      "intro_sec": 0.165,
+      "composite_score": 9.35,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-18T00:55:37+00:00"
     },
     {
       "id": "42a51943-8cb8-4d5a-b4a6-1e1b5b14cfff",
@@ -155,7 +231,88 @@
       "pass": true,
       "warnings": [],
       "checked_at": "2026-12-18T00:45:49+00:00"
+    },
+    {
+      "id": "753aef40-3588-48cb-a96d-4cf4e56051e0",
+      "created_at": "2026-12-18T00:53:47Z",
+      "source": "composio",
+      "account": "suno_mcp_teem-gad",
+      "song_url": "https://suno.com/song/753aef40-3588-48cb-a96d-4cf4e56051e0",
+      "status": "complete",
+      "duration": 67.6,
+      "model": "v6-mini",
+      "lyrics_chars": 987,
+      "alignment": {
+        "status": "complete",
+        "words": 173,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.072
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 135,
+        "key": "Bb minor",
+        "uk_garage": 0.79,
+        "singing": 0.98
+      },
+      "listen": {
+        "thai_clarity_score": 6,
+        "trap_words_distinct": false,
+        "energy_groove_score": 8,
+        "hook_start_sec": 0.07,
+        "issues": [
+          "Final hook appears to end on ‘yo’ rather than the full ‘yoi’ syllable",
+          "Romanized transcription does not establish that ยาย, ลาย, and ไหล are consistently distinct"
+        ]
+      },
+      "intro_sec": 0.072,
+      "composite_score": 2.7,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-18T00:55:37+00:00"
+    },
+    {
+      "id": "9ecfd1d0-c1eb-4600-82c4-f1dd29df95ea",
+      "created_at": "2026-12-18T00:53:47Z",
+      "source": "composio",
+      "account": "suno_mcp_teem-gad",
+      "song_url": "https://suno.com/song/9ecfd1d0-c1eb-4600-82c4-f1dd29df95ea",
+      "status": "complete",
+      "duration": 68.6,
+      "model": "v6-mini",
+      "lyrics_chars": 987,
+      "alignment": {
+        "status": "complete",
+        "words": 224,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.158
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 134.1,
+        "key": "Bb minor",
+        "uk_garage": 0.95,
+        "singing": 0.99
+      },
+      "listen": {
+        "thai_clarity_score": 5,
+        "trap_words_distinct": false,
+        "energy_groove_score": 8,
+        "hook_start_sec": 0.0,
+        "issues": [
+          "Around 0:05, an early hook repetition substitutes English words for Thai words.",
+          "ยาย, ลาย, and ไหล are blurred and not consistently distinct.",
+          "Some final consonants are swallowed in the rapid delivery."
+        ]
+      },
+      "intro_sec": 0.158,
+      "composite_score": 2.05,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-18T00:55:37+00:00"
     }
   ],
-  "best": "5eaafa0e-84e3-4c10-ac18-86c068e0de1f"
+  "best": "7f59c4ec-14ea-4c5b-9f15-9e3a4d60b9c0"
 }

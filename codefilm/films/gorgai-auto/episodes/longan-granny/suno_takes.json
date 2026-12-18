@@ -1,0 +1,161 @@
+{
+  "slug": "longan-granny",
+  "takes": [
+    {
+      "id": "5eaafa0e-84e3-4c10-ac18-86c068e0de1f",
+      "created_at": "2026-12-18T00:43:48Z",
+      "source": "composio",
+      "account": "suno_mcp_tig-torch",
+      "song_url": "https://suno.com/song/5eaafa0e-84e3-4c10-ac18-86c068e0de1f",
+      "status": "complete",
+      "duration": 84.96,
+      "model": "v6-mini",
+      "lyrics_chars": 893,
+      "alignment": {
+        "status": "complete",
+        "words": 234,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.158
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 135,
+        "key": "Bb minor",
+        "uk_garage": 0.82,
+        "singing": 0.93
+      },
+      "listen": {
+        "thai_clarity_score": 8,
+        "trap_words_distinct": true,
+        "energy_groove_score": 9,
+        "hook_start_sec": 0.0,
+        "issues": []
+      },
+      "intro_sec": 0.158,
+      "composite_score": 10.35,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-18T00:45:49+00:00"
+    },
+    {
+      "id": "83ec2f27-14bf-4280-bfcb-b2d5401960b7",
+      "created_at": "2026-12-18T00:43:45Z",
+      "source": "composio",
+      "account": "suno_mcp_tig-torch",
+      "song_url": "https://suno.com/song/83ec2f27-14bf-4280-bfcb-b2d5401960b7",
+      "status": "complete",
+      "duration": 81.16,
+      "model": "v6-mini",
+      "lyrics_chars": 893,
+      "alignment": {
+        "status": "complete",
+        "words": 233,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.247
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 136,
+        "key": "Bb minor",
+        "uk_garage": 0.0,
+        "singing": 0.95
+      },
+      "listen": {
+        "thai_clarity_score": 7,
+        "trap_words_distinct": true,
+        "energy_groove_score": 9,
+        "hook_start_sec": 0.25,
+        "issues": [
+          "Around 60.7–63.2 s, the phrase is deliberately reordered from the target hook."
+        ]
+      },
+      "intro_sec": 0.247,
+      "composite_score": 9.7,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-18T00:45:49+00:00"
+    },
+    {
+      "id": "42a51943-8cb8-4d5a-b4a6-1e1b5b14cfff",
+      "created_at": "2026-12-18T00:43:45Z",
+      "source": "composio",
+      "account": "suno_mcp_tig-torch",
+      "song_url": "https://suno.com/song/42a51943-8cb8-4d5a-b4a6-1e1b5b14cfff",
+      "status": "complete",
+      "duration": 90.8,
+      "model": "v6-mini",
+      "lyrics_chars": 893,
+      "alignment": {
+        "status": "complete",
+        "words": 237,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.168
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 134.2,
+        "key": "Bb minor",
+        "uk_garage": 0.0,
+        "singing": 0.95
+      },
+      "listen": {
+        "thai_clarity_score": 7,
+        "trap_words_distinct": false,
+        "energy_groove_score": 8,
+        "hook_start_sec": 0.17,
+        "issues": [
+          "An extra ย้อย tag follows the nine-syllable hook on repeated lines.",
+          "The tonal distinction between ยาย, ลาย, and ไหล is not fully clear."
+        ]
+      },
+      "intro_sec": 0.168,
+      "composite_score": 3.35,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-18T00:45:49+00:00"
+    },
+    {
+      "id": "5ffde9d1-eb18-413d-879d-7144047a0163",
+      "created_at": "2026-12-18T00:43:48Z",
+      "source": "composio",
+      "account": "suno_mcp_tig-torch",
+      "song_url": "https://suno.com/song/5ffde9d1-eb18-413d-879d-7144047a0163",
+      "status": "complete",
+      "duration": 107.2,
+      "model": "v6-mini",
+      "lyrics_chars": 893,
+      "alignment": {
+        "status": "complete",
+        "words": 203,
+        "placed_ratio": 1.0,
+        "first_vocal_sec": 0.405
+      },
+      "analysis": {
+        "status": "complete",
+        "bpm": 136,
+        "key": "Bb minor",
+        "uk_garage": 0.92,
+        "singing": 0.94
+      },
+      "listen": {
+        "thai_clarity_score": 6,
+        "trap_words_distinct": false,
+        "energy_groove_score": 8,
+        "hook_start_sec": 7.0,
+        "issues": [
+          "Rapid, heavily processed delivery sometimes blurs ยาย (yai), ลาย (lai), and ไหล (lai); no hook syllables were skipped."
+        ]
+      },
+      "intro_sec": 0.405,
+      "composite_score": 2.7,
+      "fails": [],
+      "pass": true,
+      "warnings": [],
+      "checked_at": "2026-12-18T00:45:49+00:00"
+    }
+  ],
+  "best": "5eaafa0e-84e3-4c10-ac18-86c068e0de1f"
+}

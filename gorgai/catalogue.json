@@ -1458,23 +1458,43 @@
     "comment": "The OG Thai tongue-twister! Did you survive nam-lai yai lai yoi? 👵🍈"
    },
    "fail_line": {
-    "rom": "Yai kin nam-yai... lai yai yai...?!",
-    "th": "ยายกินน้ำยายไหล?!"
+    "rom": "Yai kin nam-lai... lam-yai lai yoi?!",
+    "th": "ยายกินน้ำลายลำไยไหลย้อย?!"
    },
    "verse": [
-    "Grandma at the fruit stall with a bag of sweet longan",
-    "Every kid in Thailand learns this banger when they're young",
-    "Yai and lai keep slipping like a juicy summer drip",
-    "Tried it three times fast and my tongue lost the fight"
+    "ยายนั่งแผงผลไม้แกะลำไยกินทีละพวง",
+    "พูดเร็วสามรอบน้ำลายไหลจนท่วมตลาด"
    ],
-   "theme": "fruit-stall",
+   "theme": "longan-granny",
    "scene": {
     "sign": "ลำไยสด",
     "accent": "#ffb52e",
     "actor_color": "#a870c8",
     "prop_a": "#d9a252",
     "prop_b": "#7fe0ff"
-   }
+   },
+   "syllables": [
+    "ยาย",
+    "กิน",
+    "ลำ",
+    "ไย",
+    "น้ำ",
+    "ลาย",
+    "ยาย",
+    "ไหล",
+    "ย้อย"
+   ],
+   "rom_syllables": [
+    "Yai",
+    "kin",
+    "lam",
+    "yai",
+    "nam",
+    "lai",
+    "yai",
+    "lai",
+    "yoi"
+   ]
   },
   {
    "slug": "monkey-comb",

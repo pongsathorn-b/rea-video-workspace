@@ -28,7 +28,7 @@
     "views": 5211,
     "likes": 48,
     "comments": 2,
-    "updated": "2026-12-18T10:00:59+00:00",
+    "updated": "2026-12-18T16:53:40+00:00",
     "views_48h": 4968
    },
    "thumb_final": "2026-12-06T14:51:10+00:00"
@@ -59,7 +59,7 @@
     "views": 1323,
     "likes": 16,
     "comments": 1,
-    "updated": "2026-12-18T10:00:59+00:00",
+    "updated": "2026-12-18T16:53:40+00:00",
     "views_48h": 1306
    },
    "comment_id": "UgwNhzUhyrBhX0OAEjp4AaABAg",
@@ -105,7 +105,7 @@
     "views": 1529,
     "likes": 16,
     "comments": 2,
-    "updated": "2026-12-18T10:00:59+00:00",
+    "updated": "2026-12-18T16:53:40+00:00",
     "views_48h": 1508
    },
    "thumb_final": "2026-12-06T14:51:19+00:00",
@@ -158,7 +158,7 @@
     "views": 1913,
     "likes": 36,
     "comments": 2,
-    "updated": "2026-12-18T10:00:59+00:00",
+    "updated": "2026-12-18T16:53:40+00:00",
     "views_48h": 1886
    },
    "thumb_final": "2026-12-06T14:51:22+00:00",
@@ -192,7 +192,7 @@
     "views": 50,
     "likes": 2,
     "comments": 1,
-    "updated": "2026-12-18T10:00:59+00:00",
+    "updated": "2026-12-18T16:53:40+00:00",
     "views_48h": 31
    },
    "thumb_final": "2026-12-06T19:28:30+00:00",
@@ -227,7 +227,7 @@
     "views": 1342,
     "likes": 15,
     "comments": 1,
-    "updated": "2026-12-18T10:00:59+00:00",
+    "updated": "2026-12-18T16:53:40+00:00",
     "views_48h": 1332
    },
    "thumb_final": "2026-12-08T00:44:38+00:00",
@@ -261,7 +261,7 @@
     "views": 1244,
     "likes": 9,
     "comments": 1,
-    "updated": "2026-12-18T10:00:59+00:00",
+    "updated": "2026-12-18T16:53:40+00:00",
     "views_48h": 1200
    },
    "thumb_final": "2026-12-09T17:19:59+00:00",
@@ -295,7 +295,7 @@
     "views": 1405,
     "likes": 11,
     "comments": 1,
-    "updated": "2026-12-18T10:00:59+00:00",
+    "updated": "2026-12-18T16:53:40+00:00",
     "views_48h": 1359
    },
    "thumb_final": "2026-12-10T01:42:38+00:00",
@@ -326,10 +326,10 @@
    "title": "3,589 Chops Into Pluto — Wait for Round 5 🤍",
    "thumbnail": true,
    "stats": {
-    "views": 1117,
+    "views": 1118,
     "likes": 7,
     "comments": 1,
-    "updated": "2026-12-18T10:00:59+00:00",
+    "updated": "2026-12-18T16:53:40+00:00",
     "views_48h": 1110
    },
    "thumb_final": "2026-12-11T04:39:58+00:00",
@@ -361,10 +361,10 @@
    "title": "What's Inside a Meteorite? 116 Million Cubes Later ☄️",
    "thumbnail": true,
    "stats": {
-    "views": 1559,
+    "views": 1560,
     "likes": 12,
     "comments": 2,
-    "updated": "2026-12-18T10:00:59+00:00",
+    "updated": "2026-12-18T16:53:40+00:00",
     "views_48h": 1548
    },
    "thumb_final": "2026-12-13T18:23:57+00:00",
@@ -397,10 +397,10 @@
    "title": "What's Inside a Rubik's Cube? 476 Million Cubes Later 🧩",
    "thumbnail": true,
    "stats": {
-    "views": 1087,
+    "views": 1089,
     "likes": 6,
     "comments": 1,
-    "updated": "2026-12-18T10:00:59+00:00",
+    "updated": "2026-12-18T16:53:40+00:00",
     "views_48h": 1082
    },
    "thumb_final": "2026-12-13T18:24:03+00:00",
@@ -432,10 +432,11 @@
    "title": "2,055 Chops Into a $1M Gold Bar — Wait for Round 5 🪙",
    "thumbnail": true,
    "stats": {
-    "views": 219,
+    "views": 241,
     "likes": 3,
     "comments": 1,
-    "updated": "2026-12-18T10:00:59+00:00"
+    "updated": "2026-12-18T16:53:40+00:00",
+    "views_48h": 241
    },
    "thumb_final": "2026-12-14T02:38:06+00:00",
    "comment_id": "Ugx_EDugRJn2PRSnjv54AaABAg"
@@ -466,10 +467,10 @@
    "title": "A Cheeseburger in 181 Million Pieces (3,137 Knife Cuts) 🍔",
    "thumbnail": true,
    "stats": {
-    "views": 1130,
+    "views": 1136,
     "likes": 8,
     "comments": 1,
-    "updated": "2026-12-18T10:00:59+00:00"
+    "updated": "2026-12-18T16:53:40+00:00"
    },
    "thumb_final": "2026-12-15T08:54:27+00:00",
    "comment_id": "UgwoDICwaAfxJTJQ8Z14AaABAg"
@@ -481,7 +482,7 @@
    "seed": 261158,
    "mode": "standard",
    "scale_fact": "One day on Venus is longer than its entire year!",
-   "status": "scheduled",
+   "status": "published",
    "planned_at": "2026-12-13T16:12:52+00:00",
    "why": [
     "category space drawn from food 10%, gems 29%, materials 24%, space 37% (learned)",
@@ -500,12 +501,13 @@
    "title": "I Sliced Venus Into 247 Million Microscopic Cubes ✨",
    "thumbnail": true,
    "stats": {
-    "views": 0,
-    "likes": 0,
+    "views": 1159,
+    "likes": 10,
     "comments": 0,
-    "updated": "2026-12-18T10:00:59+00:00"
+    "updated": "2026-12-18T16:53:40+00:00"
    },
-   "thumb_final": "2026-12-16T05:11:43+00:00"
+   "thumb_final": "2026-12-16T05:11:43+00:00",
+   "comment_id": "Ugx2se10rT0Cv5XyTJd4AaABAg"
   },
   {
    "date": "2026-12-19",
@@ -536,7 +538,7 @@
     "views": 0,
     "likes": 0,
     "comments": 0,
-    "updated": "2026-12-18T10:00:59+00:00"
+    "updated": "2026-12-18T16:53:40+00:00"
    },
    "thumb_final": "2026-12-17T10:29:37+00:00"
   },
@@ -569,7 +571,7 @@
     "views": 0,
     "likes": 0,
     "comments": 0,
-    "updated": "2026-12-18T10:00:59+00:00"
+    "updated": "2026-12-18T16:53:40+00:00"
    },
    "thumb_final": "2026-12-18T10:01:05+00:00"
   }

@@ -1,0 +1,705 @@
+{
+ "width": 1080,
+ "height": 1920,
+ "fps": 30,
+ "duration": 32.69,
+ "mood": "funny",
+ "shots": [
+  {
+   "line": "hook",
+   "start": 0,
+   "end": 3.484,
+   "scene": {
+    "type": "photo",
+    "asset": "marshall-motion",
+    "zoom": [
+     1.7,
+     1.85
+    ],
+    "focus": 0.86,
+    "focus_y": 0.3,
+    "full": true,
+    "label": "BRANDON MARSHALL",
+    "shows": "Brandon Marshall #15 lined up for the Bears vs Seahawks, Dec 2 2012",
+    "fallback": {
+     "type": "object",
+     "icon": "cleat",
+     "color": "#7CFC00",
+     "label": "GREEN SHOES",
+     "sub": "fine: $10,500"
+    }
+   }
+  },
+  {
+   "line": "why",
+   "start": 3.484,
+   "end": 4.451,
+   "scene": {
+    "type": "object",
+    "icon": "cleat",
+    "color": "#7CFC00",
+    "label": "LIME GREEN",
+    "sub": "Bears WR, Oct 2013"
+   }
+  },
+  {
+   "line": "why",
+   "start": 4.451,
+   "end": 5.864,
+   "scene": {
+    "type": "object",
+    "icon": "mic",
+    "color": "#7CFC00",
+    "label": "MENTAL HEALTH",
+    "sub": "awareness week"
+   }
+  },
+  {
+   "line": "td",
+   "start": 5.864,
+   "end": 8.054,
+   "scene": {
+    "type": "photo",
+    "asset": "marshall-practice",
+    "zoom": [
+     1.05,
+     1.15
+    ],
+    "focus": 0.92,
+    "focus_y": 0.35,
+    "full": true,
+    "label": "MARSHALL, BEARS CAMP 2012",
+    "shows": "Brandon Marshall #15 at Bears training camp, July 2012, next to Jay Cutler",
+    "fallback": {
+     "type": "object",
+     "icon": "jersey",
+     "number": "15",
+     "color": "#0b162a",
+     "label": "MARSHALL"
+    }
+   }
+  },
+  {
+   "line": "td",
+   "start": 8.054,
+   "end": 9.311,
+   "scene": {
+    "type": "photo",
+    "asset": "marshall-catch",
+    "zoom": [
+     1.0,
+     1.1
+    ],
+    "focus": 0.28,
+    "focus_y": 0.4,
+    "full": true,
+    "label": "MARSHALL, SOLDIER FIELD 2014",
+    "shows": "Brandon Marshall #15 going up for a ball at Soldier Field, Bears vs Vikings, Nov 16 2014",
+    "fallback": {
+     "type": "play",
+     "kind": "pass",
+     "td_at": 0.7,
+     "score": "TD"
+    }
+   }
+  },
+  {
+   "line": "score",
+   "start": 9.311,
+   "end": 12.178,
+   "scene": {
+    "type": "scoreboard",
+    "date": "OCT 10, 2013",
+    "teams": [
+     {
+      "abbr": "CHI",
+      "name": "BEARS",
+      "score": 27,
+      "color": "#0b162a"
+     },
+     {
+      "abbr": "NYG",
+      "name": "GIANTS",
+      "score": 21,
+      "color": "#0b2265"
+     }
+    ],
+    "clock": "FINAL",
+    "period": "THURSDAY NIGHT"
+   }
+  },
+  {
+   "line": "fine",
+   "start": 12.178,
+   "end": 15.823,
+   "scene": {
+    "type": "rule",
+    "title": "UNIFORM RULE",
+    "text": "Shoes: $10,500",
+    "stamp": "FINED",
+    "stamp_at": 0.7
+   }
+  },
+  {
+   "line": "match",
+   "start": 15.823,
+   "end": 17.205,
+   "scene": {
+    "type": "bignum",
+    "value": "$10.5K",
+    "label": "FINE: PAID",
+    "sub": "to the NFL",
+    "icon": "money"
+   }
+  },
+  {
+   "line": "match",
+   "start": 17.205,
+   "end": 19.48,
+   "scene": {
+    "type": "bignum",
+    "value": "$10.5K",
+    "label": "MATCHED",
+    "sub": "to mental health charity",
+    "icon": "money",
+    "color": "#7CFC00"
+   }
+  },
+  {
+   "line": "gay",
+   "start": 19.48,
+   "end": 23.367,
+   "scene": {
+    "type": "photo",
+    "asset": "gay",
+    "zoom": [
+     1.0,
+     1.1
+    ],
+    "focus": 0.45,
+    "focus_y": 0.3,
+    "full": true,
+    "label": "WILLIAM GAY",
+    "shows": "William Gay #22 in a white Steelers jersey, Jan 2016 playoff game in Denver",
+    "fallback": {
+     "type": "object",
+     "icon": "jersey",
+     "number": "22",
+     "color": "#ffb612",
+     "label": "WILLIAM GAY"
+    }
+   }
+  },
+  {
+   "line": "gay",
+   "start": 23.367,
+   "end": 24.286,
+   "scene": {
+    "type": "object",
+    "icon": "cleat",
+    "color": "#8a2be2",
+    "label": "PURPLE: $5,787",
+    "sub": "Steelers, Oct 2015"
+   }
+  },
+  {
+   "line": "twist",
+   "start": 24.286,
+   "end": 27.908,
+   "scene": {
+    "type": "rule",
+    "title": "MY CAUSE MY CLEATS",
+    "text": "Cause cleats: OK",
+    "stamp": "ALLOWED",
+    "stamp_at": 0.75
+   }
+  },
+  {
+   "line": "500",
+   "start": 27.908,
+   "end": 31.483,
+   "scene": {
+    "type": "bignum",
+    "value": "500+",
+    "label": "PLAYERS",
+    "sub": "custom cause cleats",
+    "icon": "cleat"
+   }
+  },
+  {
+   "line": "loop",
+   "start": 31.483,
+   "end": 32.69,
+   "scene": {
+    "type": "photo",
+    "asset": "marshall-motion",
+    "zoom": [
+     1.85,
+     1.7
+    ],
+    "focus": 0.86,
+    "focus_y": 0.3,
+    "full": true,
+    "label": "BRANDON MARSHALL",
+    "shows": "Brandon Marshall #15 lined up for the Bears vs Seahawks, Dec 2 2012",
+    "fallback": {
+     "type": "object",
+     "icon": "cleat",
+     "color": "#7CFC00",
+     "label": "GREEN SHOES"
+    }
+   }
+  }
+ ],
+ "captions": [
+  {
+   "text": "Why did the",
+   "start": 0.12,
+   "end": 0.807,
+   "line": "hook",
+   "hot": []
+  },
+  {
+   "text": "NFL fine a",
+   "start": 0.807,
+   "end": 1.448,
+   "line": "hook",
+   "hot": [
+    "fine"
+   ]
+  },
+  {
+   "text": "star $10,500...",
+   "start": 1.448,
+   "end": 2.271,
+   "line": "hook",
+   "hot": [
+    "$10,500..."
+   ]
+  },
+  {
+   "text": "for green",
+   "start": 2.271,
+   "end": 2.821,
+   "line": "hook",
+   "hot": [
+    "green"
+   ]
+  },
+  {
+   "text": "shoes?",
+   "start": 2.821,
+   "end": 3.524,
+   "line": "hook",
+   "hot": [
+    "shoes?"
+   ]
+  },
+  {
+   "text": "They were lime",
+   "start": 3.544,
+   "end": 4.125,
+   "line": "why",
+   "hot": [
+    "lime"
+   ]
+  },
+  {
+   "text": "green for",
+   "start": 4.125,
+   "end": 4.511,
+   "line": "why",
+   "hot": [
+    "green"
+   ]
+  },
+  {
+   "text": "Mental Health",
+   "start": 4.511,
+   "end": 5.027,
+   "line": "why",
+   "hot": [
+    "Mental",
+    "Health"
+   ]
+  },
+  {
+   "text": "Awareness Week.",
+   "start": 5.027,
+   "end": 5.904,
+   "line": "why",
+   "hot": []
+  },
+  {
+   "text": "Brandon",
+   "start": 5.924,
+   "end": 6.27,
+   "line": "td",
+   "hot": []
+  },
+  {
+   "text": "Marshall wore",
+   "start": 6.27,
+   "end": 6.884,
+   "line": "td",
+   "hot": [
+    "Marshall"
+   ]
+  },
+  {
+   "text": "them on",
+   "start": 6.884,
+   "end": 7.269,
+   "line": "td",
+   "hot": []
+  },
+  {
+   "text": "Thursday night",
+   "start": 7.269,
+   "end": 7.922,
+   "line": "td",
+   "hot": []
+  },
+  {
+   "text": "and caught 2",
+   "start": 7.922,
+   "end": 8.537,
+   "line": "td",
+   "hot": [
+    "2"
+   ]
+  },
+  {
+   "text": "touchdowns.",
+   "start": 8.537,
+   "end": 9.351,
+   "line": "td",
+   "hot": [
+    "touchdowns."
+   ]
+  },
+  {
+   "text": "Bears beat the",
+   "start": 9.371,
+   "end": 10.695,
+   "line": "score",
+   "hot": [
+    "beat"
+   ]
+  },
+  {
+   "text": "Giants 27-21.",
+   "start": 10.695,
+   "end": 12.218,
+   "line": "score",
+   "hot": [
+    "27-21."
+   ]
+  },
+  {
+   "text": "Then the NFL's",
+   "start": 12.238,
+   "end": 13.242,
+   "line": "fine",
+   "hot": []
+  },
+  {
+   "text": "letter:",
+   "start": 13.242,
+   "end": 13.951,
+   "line": "fine",
+   "hot": [
+    "letter:"
+   ]
+  },
+  {
+   "text": "$10,500 for the",
+   "start": 13.951,
+   "end": 15.014,
+   "line": "fine",
+   "hot": [
+    "$10,500"
+   ]
+  },
+  {
+   "text": "shoes.",
+   "start": 15.014,
+   "end": 15.863,
+   "line": "fine",
+   "hot": [
+    "shoes."
+   ]
+  },
+  {
+   "text": "His reply?",
+   "start": 15.883,
+   "end": 16.45,
+   "line": "match",
+   "hot": []
+  },
+  {
+   "text": "He paid it...",
+   "start": 16.45,
+   "end": 17.088,
+   "line": "match",
+   "hot": [
+    "paid"
+   ]
+  },
+  {
+   "text": "and gave the",
+   "start": 17.088,
+   "end": 17.655,
+   "line": "match",
+   "hot": []
+  },
+  {
+   "text": "same amount to",
+   "start": 17.655,
+   "end": 18.293,
+   "line": "match",
+   "hot": [
+    "same"
+   ]
+  },
+  {
+   "text": "mental health",
+   "start": 18.293,
+   "end": 18.859,
+   "line": "match",
+   "hot": []
+  },
+  {
+   "text": "charity.",
+   "start": 18.859,
+   "end": 19.52,
+   "line": "match",
+   "hot": [
+    "charity."
+   ]
+  },
+  {
+   "text": "2 years later,",
+   "start": 19.54,
+   "end": 20.457,
+   "line": "gay",
+   "hot": [
+    "2"
+   ]
+  },
+  {
+   "text": "William Gay",
+   "start": 20.457,
+   "end": 21.069,
+   "line": "gay",
+   "hot": [
+    "Gay"
+   ]
+  },
+  {
+   "text": "wore purple for",
+   "start": 21.069,
+   "end": 21.898,
+   "line": "gay",
+   "hot": [
+    "purple"
+   ]
+  },
+  {
+   "text": "domestic",
+   "start": 21.898,
+   "end": 22.335,
+   "line": "gay",
+   "hot": []
+  },
+  {
+   "text": "violence",
+   "start": 22.335,
+   "end": 22.772,
+   "line": "gay",
+   "hot": []
+  },
+  {
+   "text": "awareness.",
+   "start": 22.772,
+   "end": 23.427,
+   "line": "gay",
+   "hot": []
+  },
+  {
+   "text": "Fined too.",
+   "start": 23.427,
+   "end": 24.326,
+   "line": "gay",
+   "hot": [
+    "Fined"
+   ]
+  },
+  {
+   "text": "Then in 2016,",
+   "start": 24.346,
+   "end": 25.361,
+   "line": "twist",
+   "hot": [
+    "2016,"
+   ]
+  },
+  {
+   "text": "the NFL",
+   "start": 25.361,
+   "end": 25.869,
+   "line": "twist",
+   "hot": []
+  },
+  {
+   "text": "launched My",
+   "start": 25.869,
+   "end": 26.58,
+   "line": "twist",
+   "hot": [
+    "launched"
+   ]
+  },
+  {
+   "text": "Cause My",
+   "start": 26.58,
+   "end": 27.138,
+   "line": "twist",
+   "hot": [
+    "Cause"
+   ]
+  },
+  {
+   "text": "Cleats.",
+   "start": 27.138,
+   "end": 27.948,
+   "line": "twist",
+   "hot": [
+    "Cleats."
+   ]
+  },
+  {
+   "text": "Now 500+",
+   "start": 27.968,
+   "end": 28.468,
+   "line": "500",
+   "hot": [
+    "500+"
+   ]
+  },
+  {
+   "text": "players wear",
+   "start": 28.468,
+   "end": 29.22,
+   "line": "500",
+   "hot": []
+  },
+  {
+   "text": "cleats for",
+   "start": 29.22,
+   "end": 29.871,
+   "line": "500",
+   "hot": []
+  },
+  {
+   "text": "causes,",
+   "start": 29.871,
+   "end": 30.472,
+   "line": "500",
+   "hot": [
+    "causes,"
+   ]
+  },
+  {
+   "text": "on purpose.",
+   "start": 30.472,
+   "end": 31.523,
+   "line": "500",
+   "hot": [
+    "purpose."
+   ]
+  },
+  {
+   "text": "So,",
+   "start": 31.543,
+   "end": 31.836,
+   "line": "loop",
+   "hot": []
+  },
+  {
+   "text": "again...",
+   "start": 31.836,
+   "end": 32.44,
+   "line": "loop",
+   "hot": []
+  }
+ ],
+ "fx": [
+  {
+   "type": "flash",
+   "word": "shoes?",
+   "at": 2.821
+  },
+  {
+   "type": "touchdown",
+   "word": "touchdowns.",
+   "text": "TOUCHDOWN",
+   "at": 8.537
+  },
+  {
+   "type": "money",
+   "word": "same",
+   "at": 17.655
+  },
+  {
+   "type": "stamp",
+   "word": "Fined",
+   "text": "FINED",
+   "at": 23.427
+  },
+  {
+   "type": "flash",
+   "word": "purpose.",
+   "at": 30.672
+  }
+ ],
+ "sfx": [
+  {
+   "type": "ding",
+   "word": "shoes?",
+   "at": 2.821
+  },
+  {
+   "type": "scratch",
+   "word": "green",
+   "at": 4.125
+  },
+  {
+   "type": "crowd",
+   "word": "touchdowns.",
+   "at": 8.537
+  },
+  {
+   "type": "boom",
+   "word": "letter:",
+   "at": 13.242
+  },
+  {
+   "type": "boom",
+   "word": "Fined",
+   "at": 23.427
+  },
+  {
+   "type": "riser",
+   "word": "launched",
+   "at": 25.869
+  },
+  {
+   "type": "ding",
+   "word": "purpose.",
+   "at": 30.672
+  }
+ ],
+ "headline": "NFL fined him $10,500 for green shoes",
+ "headline_end": 3.484
+}

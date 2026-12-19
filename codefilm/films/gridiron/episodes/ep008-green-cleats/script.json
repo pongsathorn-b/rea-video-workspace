@@ -1,0 +1,112 @@
+{
+ "title": "Why did the NFL fine him $10,500 for green shoes?",
+ "headline": "NFL fined him $10,500 for green shoes",
+ "mood": "funny",
+ "length_scale": 0.86,
+ "people": ["Brandon Marshall", "William Gay"],
+ "teams": ["Bears", "Giants", "Steelers"],
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Why did the NFL fine a star $10,500... for green shoes?",
+   "say": "Why did the N F L fine a star ten grand... for green shoes?",
+   "scene": {"type": "photo", "asset": "marshall-motion", "zoom": [1.7, 1.85], "focus": 0.86, "focus_y": 0.3, "full": true,
+     "label": "BRANDON MARSHALL", "shows": "Brandon Marshall #15 lined up for the Bears vs Seahawks, Dec 2 2012",
+     "fallback": {"type": "object", "icon": "cleat", "color": "#7CFC00", "label": "GREEN SHOES", "sub": "fine: $10,500"}},
+   "fx": [{"type": "flash", "word": "shoes?"}],
+   "sfx": [{"type": "ding", "word": "shoes?"}],
+   "hot": ["fine", "green", "shoes?"]
+  },
+  {
+   "id": "why",
+   "text": "They were lime green for Mental Health Awareness Week.",
+   "scenes": [
+    {"type": "object", "icon": "cleat", "color": "#7CFC00", "label": "LIME GREEN", "sub": "Bears WR, Oct 2013"},
+    {"type": "object", "icon": "mic", "color": "#7CFC00", "label": "MENTAL HEALTH", "sub": "awareness week", "from": "Mental"}
+   ],
+   "sfx": [{"type": "scratch", "word": "green"}],
+   "hot": ["lime", "green", "Mental", "Health"]
+  },
+  {
+   "id": "td",
+   "text": "Brandon Marshall wore them on Thursday night and caught 2 touchdowns.",
+   "say": "Brandon Marshall wore them on Thursday night and caught two touchdowns.",
+   "scenes": [
+    {"type": "photo", "asset": "marshall-practice", "zoom": [1.05, 1.15], "focus": 0.92, "focus_y": 0.35, "full": true,
+     "label": "MARSHALL, BEARS CAMP 2012", "shows": "Brandon Marshall #15 at Bears training camp, July 2012, next to Jay Cutler",
+     "fallback": {"type": "object", "icon": "jersey", "number": "15", "color": "#0b162a", "label": "MARSHALL"}},
+    {"type": "photo", "asset": "marshall-catch", "zoom": [1.0, 1.1], "focus": 0.28, "focus_y": 0.4, "full": true, "from": "caught",
+     "label": "MARSHALL, SOLDIER FIELD 2014", "shows": "Brandon Marshall #15 going up for a ball at Soldier Field, Bears vs Vikings, Nov 16 2014",
+     "fallback": {"type": "play", "kind": "pass", "td_at": 0.7, "score": "TD"}}
+   ],
+   "fx": [{"type": "touchdown", "word": "touchdowns.", "text": "TOUCHDOWN"}],
+   "sfx": [{"type": "crowd", "word": "touchdowns."}],
+   "hot": ["Marshall", "touchdowns."]
+  },
+  {
+   "id": "score",
+   "text": "Bears beat the Giants 27-21.",
+   "say": "Bears beat the Giants, twenty seven to twenty one.",
+   "scene": {"type": "scoreboard", "date": "OCT 10, 2013", "teams": [{"abbr": "CHI", "name": "BEARS", "score": 27, "color": "#0b162a"}, {"abbr": "NYG", "name": "GIANTS", "score": 21, "color": "#0b2265"}], "clock": "FINAL", "period": "THURSDAY NIGHT"},
+   "hot": ["beat"]
+  },
+  {
+   "id": "fine",
+   "text": "Then the NFL's letter: $10,500 for the shoes.",
+   "say": "Then the N F L's letter: ten thousand five hundred, for the shoes.",
+   "scene": {"type": "rule", "title": "UNIFORM RULE", "text": "Shoes: $10,500", "stamp": "FINED", "stamp_at": 0.7},
+   "sfx": [{"type": "boom", "word": "letter:"}],
+   "hot": ["letter:", "shoes."]
+  },
+  {
+   "id": "match",
+   "text": "His reply? He paid it... and gave the same amount to mental health charity.",
+   "say": "His reply? He paid it... and gave the same amount to mental health charity.",
+   "scenes": [
+    {"type": "bignum", "value": "$10.5K", "label": "FINE: PAID", "sub": "to the NFL", "icon": "money"},
+    {"type": "bignum", "value": "$10.5K", "label": "MATCHED", "sub": "to mental health charity", "icon": "money", "color": "#7CFC00", "from": "gave"}
+   ],
+   "fx": [{"type": "money", "word": "same"}],
+   "hot": ["paid", "same", "charity."]
+  },
+  {
+   "id": "gay",
+   "text": "2 years later, William Gay wore purple for domestic violence awareness. Fined too.",
+   "say": "Two years later, William Gay wore purple for domestic violence awareness. Fined too.",
+   "scenes": [
+    {"type": "photo", "asset": "gay", "zoom": [1.0, 1.1], "focus": 0.45, "focus_y": 0.3, "full": true,
+     "label": "WILLIAM GAY", "shows": "William Gay #22 in a white Steelers jersey, Jan 2016 playoff game in Denver",
+     "fallback": {"type": "object", "icon": "jersey", "number": "22", "color": "#ffb612", "label": "WILLIAM GAY"}},
+    {"type": "object", "icon": "cleat", "color": "#8a2be2", "label": "PURPLE: $5,787", "sub": "Steelers, Oct 2015", "from": "Fined"}
+   ],
+   "fx": [{"type": "stamp", "word": "Fined", "text": "FINED"}],
+   "sfx": [{"type": "boom", "word": "Fined"}],
+   "hot": ["Gay", "purple", "Fined"]
+  },
+  {
+   "id": "twist",
+   "text": "Then in 2016, the NFL launched My Cause My Cleats.",
+   "say": "Then in twenty sixteen, the N F L launched My Cause My Cleats.",
+   "scene": {"type": "rule", "title": "MY CAUSE MY CLEATS", "text": "Cause cleats: OK", "stamp": "ALLOWED", "stamp_at": 0.75},
+   "sfx": [{"type": "riser", "word": "launched"}],
+   "hot": ["launched", "Cause", "Cleats."]
+  },
+  {
+   "id": "500",
+   "text": "Now 500+ players wear cleats for causes, on purpose.",
+   "say": "Now over five hundred players wear cleats for causes, on purpose.",
+   "scene": {"type": "bignum", "value": "500+", "label": "PLAYERS", "sub": "custom cause cleats", "icon": "cleat"},
+   "fx": [{"type": "flash", "word": "purpose."}],
+   "sfx": [{"type": "ding", "word": "purpose."}],
+   "hot": ["causes,", "purpose."]
+  },
+  {
+   "id": "loop",
+   "text": "So, again...",
+   "scene": {"type": "photo", "asset": "marshall-motion", "zoom": [1.85, 1.7], "focus": 0.86, "focus_y": 0.3, "full": true,
+     "label": "BRANDON MARSHALL", "shows": "Brandon Marshall #15 lined up for the Bears vs Seahawks, Dec 2 2012",
+     "fallback": {"type": "object", "icon": "cleat", "color": "#7CFC00", "label": "GREEN SHOES"}},
+   "gap_after": 0.0
+  }
+ ]
+}

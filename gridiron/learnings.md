@@ -69,6 +69,18 @@ Observations (not rules):
   moved the photo to the line that names only Mayfield. Only one episode made today (queue 1): fact-check had to run on search
   snippets because news sites are blocked for fetch in this environment.
 - Engine: added `nosewipe` icon (profile face, finger under the nose). Rule-card `text` types out and clips past ~22 chars: keep it short.
+- 2026-12-19 (run 7, 08:21 UTC): EP7 (nose-wipe) uploaded 08:26 (mFQlBQ_nCsc). Channel 8 subs, 7,087 views.
+  EP4 avg 72.5% (1,289 at 63 h). EP5 951 at 48 h, EP6 1,160 at 24 h. Still every clip 0.95-1.29K: no hit after 6.
+  Retention curves arrived (EP1-EP3; the Analytics scope was fine, they just needed 72 h). Same shape in all three:
+  ~1.4x at 0 % (replays of the start), still >1.0 until ~16-20 % of the clip, then the steepest fall of the whole curve
+  between ~16 % and ~30 % (1.2 -> 0.8), i.e. seconds ~5-9: the "who/when/setup" line right after the hook
+  (EP1 worst line "who", EP3 "when", EP2 "hook"). After 30 % the curve is almost flat. Observation (n=3, same shape 3/3):
+  the viewers we lose, we lose on the background line after the hook. Fix applied in EP8: no name/date/setup line
+  after the hook; line 2 is already the escalation (the money or the twist) and the context rides inside it as a label.
+- E1 decided (READY TO DECIDE, n=3/3): no difference in views (gap 0.09), question +5 avg% (EP3 claim outlier).
+  Verdict in experiments.json. E5 (real vs drawn) could not start: Commons had only 4 usable photos for EP8 (5/14 shots real, not >= 50 %). E6 (title number) started instead; EP8 = number arm ($10,500 in title).
+- EP8 (green-cleats, Brandon Marshall 2013, $10,500 for mental-health cleats, then the NFL's 2016 My Cause My Cleats) queued.
+  Engine notes: rule-card text clips past ~18 chars ("Green shoes: $10,500" did); bignum "+$10.5K" clips at the left edge, drop the +.
 
 ## Rejected
 

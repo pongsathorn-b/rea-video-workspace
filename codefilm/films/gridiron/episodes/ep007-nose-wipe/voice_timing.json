@@ -1,497 +1,497 @@
 {
  "sr": 22050,
- "duration": 31.206,
+ "duration": 31.047,
  "lines": [
   {
    "id": "hook",
    "text": "This QB got fined $14,491... for wiping his nose.",
    "start": 0.12,
-   "end": 3.557,
+   "end": 3.58,
    "words": [
     {
      "w": "This",
      "start": 0.12,
-     "end": 0.453
+     "end": 0.455
     },
     {
      "w": "QB",
-     "start": 0.453,
-     "end": 0.674
+     "start": 0.455,
+     "end": 0.678
     },
     {
      "w": "got",
-     "start": 0.674,
-     "end": 0.951
+     "start": 0.678,
+     "end": 0.957
     },
     {
      "w": "fined",
-     "start": 0.951,
-     "end": 1.339
+     "start": 0.957,
+     "end": 1.348
     },
     {
      "w": "$14,491...",
-     "start": 1.339,
-     "end": 2.005
+     "start": 1.348,
+     "end": 2.017
     },
     {
      "w": "for",
-     "start": 2.005,
-     "end": 2.282
+     "start": 2.017,
+     "end": 2.296
     },
     {
      "w": "wiping",
-     "start": 2.282,
-     "end": 2.725
+     "start": 2.296,
+     "end": 2.743
     },
     {
      "w": "his",
-     "start": 2.725,
-     "end": 3.002
+     "start": 2.743,
+     "end": 3.022
     },
     {
      "w": "nose.",
-     "start": 3.002,
-     "end": 3.557
+     "start": 3.022,
+     "end": 3.58
     }
    ]
   },
   {
    "id": "game",
    "text": "Baker Mayfield. Bucs beat the Cardinals 20-17.",
-   "start": 3.777,
-   "end": 7.027,
+   "start": 3.8,
+   "end": 6.83,
    "words": [
     {
      "w": "Baker",
-     "start": 3.777,
-     "end": 4.162
+     "start": 3.8,
+     "end": 4.159
     },
     {
      "w": "Mayfield.",
-     "start": 4.162,
-     "end": 4.934
+     "start": 4.159,
+     "end": 4.878
     },
     {
      "w": "Bucs",
-     "start": 4.934,
-     "end": 5.264
+     "start": 4.878,
+     "end": 5.186
     },
     {
      "w": "beat",
-     "start": 5.264,
-     "end": 5.595
+     "start": 5.186,
+     "end": 5.495
     },
     {
      "w": "the",
-     "start": 5.595,
-     "end": 5.87
+     "start": 5.495,
+     "end": 5.751
     },
     {
      "w": "Cardinals",
-     "start": 5.87,
-     "end": 6.476
+     "start": 5.751,
+     "end": 6.316
     },
     {
      "w": "20-17.",
-     "start": 6.476,
-     "end": 7.027
+     "start": 6.316,
+     "end": 6.83
     }
    ]
   },
   {
    "id": "handshake",
    "text": "After a touchdown, he and Bucky Irving do their handshake...",
-   "start": 7.247,
-   "end": 9.674,
+   "start": 7.05,
+   "end": 9.511,
    "words": [
     {
      "w": "After",
-     "start": 7.247,
-     "end": 7.474
+     "start": 7.05,
+     "end": 7.28
     },
     {
      "w": "a",
-     "start": 7.474,
-     "end": 7.571
+     "start": 7.28,
+     "end": 7.378
     },
     {
      "w": "touchdown,",
-     "start": 7.571,
-     "end": 8.056
+     "start": 7.378,
+     "end": 7.87
     },
     {
      "w": "he",
-     "start": 8.056,
-     "end": 8.186
+     "start": 7.87,
+     "end": 8.002
     },
     {
      "w": "and",
-     "start": 8.186,
-     "end": 8.347
+     "start": 8.002,
+     "end": 8.166
     },
     {
      "w": "Bucky",
-     "start": 8.347,
-     "end": 8.574
+     "start": 8.166,
+     "end": 8.395
     },
     {
      "w": "Irving",
-     "start": 8.574,
-     "end": 8.833
+     "start": 8.395,
+     "end": 8.658
     },
     {
      "w": "do",
-     "start": 8.833,
-     "end": 8.962
+     "start": 8.658,
+     "end": 8.789
     },
     {
      "w": "their",
-     "start": 8.962,
-     "end": 9.189
+     "start": 8.789,
+     "end": 9.019
     },
     {
      "w": "handshake...",
-     "start": 9.189,
-     "end": 9.674
+     "start": 9.019,
+     "end": 9.511
     }
    ]
   },
   {
    "id": "wipe",
    "text": "...and end it with a little nose wipe.",
-   "start": 9.894,
-   "end": 11.392,
+   "start": 9.731,
+   "end": 11.21,
    "words": [
     {
      "w": "...and",
-     "start": 9.894,
-     "end": 10.053
+     "start": 9.731,
+     "end": 9.889
     },
     {
      "w": "end",
-     "start": 10.053,
-     "end": 10.212
+     "start": 9.889,
+     "end": 10.046
     },
     {
      "w": "it",
-     "start": 10.212,
-     "end": 10.34
+     "start": 10.046,
+     "end": 10.172
     },
     {
      "w": "with",
-     "start": 10.34,
-     "end": 10.531
+     "start": 10.172,
+     "end": 10.36
     },
     {
      "w": "a",
-     "start": 10.531,
-     "end": 10.627
+     "start": 10.36,
+     "end": 10.455
     },
     {
      "w": "little",
-     "start": 10.627,
-     "end": 10.882
+     "start": 10.455,
+     "end": 10.707
     },
     {
      "w": "nose",
-     "start": 10.882,
-     "end": 11.073
+     "start": 10.707,
+     "end": 10.895
     },
     {
      "w": "wipe.",
-     "start": 11.073,
-     "end": 11.392
+     "start": 10.895,
+     "end": 11.21
     }
    ]
   },
   {
    "id": "noflag",
    "text": "No flag on the field.",
-   "start": 11.612,
-   "end": 12.784,
+   "start": 11.43,
+   "end": 12.626,
    "words": [
     {
      "w": "No",
-     "start": 11.612,
-     "end": 11.768
+     "start": 11.43,
+     "end": 11.589
     },
     {
      "w": "flag",
-     "start": 11.768,
-     "end": 12.002
+     "start": 11.589,
+     "end": 11.828
     },
     {
      "w": "on",
-     "start": 12.002,
-     "end": 12.159
+     "start": 11.828,
+     "end": 11.988
     },
     {
      "w": "the",
-     "start": 12.159,
-     "end": 12.354
+     "start": 11.988,
+     "end": 12.187
     },
     {
      "w": "field.",
-     "start": 12.354,
-     "end": 12.784
+     "start": 12.187,
+     "end": 12.626
     }
    ]
   },
   {
    "id": "fine1",
    "text": "Then the NFL's letter: Mayfield, $14,491.",
-   "start": 13.004,
-   "end": 16.499,
+   "start": 12.846,
+   "end": 16.282,
    "words": [
     {
      "w": "Then",
-     "start": 13.004,
-     "end": 13.385
+     "start": 12.846,
+     "end": 13.221
     },
     {
      "w": "the",
-     "start": 13.385,
-     "end": 13.703
+     "start": 13.221,
+     "end": 13.533
     },
     {
      "w": "NFL's",
-     "start": 13.703,
-     "end": 14.084
+     "start": 13.533,
+     "end": 13.908
     },
     {
      "w": "letter:",
-     "start": 14.084,
-     "end": 14.847
+     "start": 13.908,
+     "end": 14.658
     },
     {
      "w": "Mayfield,",
-     "start": 14.847,
-     "end": 15.736
+     "start": 14.658,
+     "end": 15.532
     },
     {
      "w": "$14,491.",
-     "start": 15.736,
-     "end": 16.499
+     "start": 15.532,
+     "end": 16.282
     }
    ]
   },
   {
    "id": "fine2",
    "text": "Irving: $6,349.",
-   "start": 16.719,
-   "end": 18.507,
+   "start": 16.502,
+   "end": 18.313,
    "words": [
     {
      "w": "Irving:",
-     "start": 16.719,
-     "end": 17.652
+     "start": 16.502,
+     "end": 17.447
     },
     {
      "w": "$6,349.",
-     "start": 17.652,
-     "end": 18.507
+     "start": 17.447,
+     "end": 18.313
     }
    ]
   },
   {
    "id": "why",
    "text": "Why? In 2025 the NFL banned the nose wipe. It calls it a violent gesture.",
-   "start": 18.727,
-   "end": 23.336,
+   "start": 18.533,
+   "end": 23.201,
    "words": [
     {
      "w": "Why?",
-     "start": 18.727,
-     "end": 19.15
+     "start": 18.533,
+     "end": 18.962
     },
     {
      "w": "In",
-     "start": 19.15,
-     "end": 19.338
+     "start": 18.962,
+     "end": 19.153
     },
     {
      "w": "2025",
-     "start": 19.338,
-     "end": 19.62
+     "start": 19.153,
+     "end": 19.438
     },
     {
      "w": "the",
-     "start": 19.62,
-     "end": 19.855
+     "start": 19.438,
+     "end": 19.676
     },
     {
      "w": "NFL",
-     "start": 19.855,
-     "end": 20.091
+     "start": 19.676,
+     "end": 19.915
     },
     {
      "w": "banned",
-     "start": 20.091,
-     "end": 20.467
+     "start": 19.915,
+     "end": 20.296
     },
     {
      "w": "the",
-     "start": 20.467,
-     "end": 20.702
+     "start": 20.296,
+     "end": 20.534
     },
     {
      "w": "nose",
-     "start": 20.702,
-     "end": 20.984
+     "start": 20.534,
+     "end": 20.819
     },
     {
      "w": "wipe.",
-     "start": 20.984,
-     "end": 21.455
+     "start": 20.819,
+     "end": 21.296
     },
     {
      "w": "It",
-     "start": 21.455,
-     "end": 21.643
+     "start": 21.296,
+     "end": 21.486
     },
     {
      "w": "calls",
-     "start": 21.643,
-     "end": 21.972
+     "start": 21.486,
+     "end": 21.82
     },
     {
      "w": "it",
-     "start": 21.972,
-     "end": 22.16
+     "start": 21.82,
+     "end": 22.01
     },
     {
      "w": "a",
-     "start": 22.16,
-     "end": 22.301
+     "start": 22.01,
+     "end": 22.153
     },
     {
      "w": "violent",
-     "start": 22.301,
-     "end": 22.724
+     "start": 22.153,
+     "end": 22.582
     },
     {
      "w": "gesture.",
-     "start": 22.724,
-     "end": 23.336
+     "start": 22.582,
+     "end": 23.201
     }
    ]
   },
   {
    "id": "mcbride",
    "text": "Trey McBride paid the same $14,491 for it, after a first down.",
-   "start": 23.556,
-   "end": 27.805,
+   "start": 23.421,
+   "end": 27.693,
    "words": [
     {
      "w": "Trey",
-     "start": 23.556,
-     "end": 23.875
+     "start": 23.421,
+     "end": 23.741
     },
     {
      "w": "McBride",
-     "start": 23.875,
-     "end": 24.353
+     "start": 23.741,
+     "end": 24.222
     },
     {
      "w": "paid",
-     "start": 24.353,
-     "end": 24.671
+     "start": 24.222,
+     "end": 24.542
     },
     {
      "w": "the",
-     "start": 24.671,
-     "end": 24.937
+     "start": 24.542,
+     "end": 24.809
     },
     {
      "w": "same",
-     "start": 24.937,
-     "end": 25.256
+     "start": 24.809,
+     "end": 25.13
     },
     {
      "w": "$14,491",
-     "start": 25.256,
-     "end": 25.68
+     "start": 25.13,
+     "end": 25.557
     },
     {
      "w": "for",
-     "start": 25.68,
-     "end": 25.946
+     "start": 25.557,
+     "end": 25.824
     },
     {
      "w": "it,",
-     "start": 25.946,
-     "end": 26.371
+     "start": 25.824,
+     "end": 26.251
     },
     {
      "w": "after",
-     "start": 26.371,
-     "end": 26.743
+     "start": 26.251,
+     "end": 26.625
     },
     {
      "w": "a",
-     "start": 26.743,
-     "end": 26.902
+     "start": 26.625,
+     "end": 26.785
     },
     {
      "w": "first",
-     "start": 26.902,
-     "end": 27.274
+     "start": 26.785,
+     "end": 27.159
     },
     {
      "w": "down.",
-     "start": 27.274,
-     "end": 27.805
+     "start": 27.159,
+     "end": 27.693
     }
    ]
   },
   {
    "id": "total",
    "text": "That's $20,840 for two noses.",
-   "start": 28.025,
-   "end": 30.37,
+   "start": 27.913,
+   "end": 30.212,
    "words": [
     {
      "w": "That's",
-     "start": 28.025,
-     "end": 28.481
+     "start": 27.913,
+     "end": 28.36
     },
     {
      "w": "$20,840",
-     "start": 28.481,
-     "end": 29.002
+     "start": 28.36,
+     "end": 28.871
     },
     {
      "w": "for",
-     "start": 29.002,
-     "end": 29.328
+     "start": 28.871,
+     "end": 29.19
     },
     {
      "w": "two",
-     "start": 29.328,
-     "end": 29.654
+     "start": 29.19,
+     "end": 29.509
     },
     {
      "w": "noses.",
-     "start": 29.654,
-     "end": 30.37
+     "start": 29.509,
+     "end": 30.212
     }
    ]
   },
   {
    "id": "loop",
    "text": "So yes...",
-   "start": 30.59,
-   "end": 31.206,
+   "start": 30.432,
+   "end": 31.047,
    "words": [
     {
      "w": "So",
-     "start": 30.59,
-     "end": 30.78
+     "start": 30.432,
+     "end": 30.621
     },
     {
      "w": "yes...",
-     "start": 30.78,
-     "end": 31.206
+     "start": 30.621,
+     "end": 31.047
     }
    ]
   }

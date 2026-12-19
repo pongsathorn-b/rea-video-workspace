@@ -1,0 +1,28 @@
+{
+ "title": "Why did the NFL fine him $10,500 for green shoes?",
+ "description": "In 2013 Brandon Marshall wore lime-green cleats for Mental Health Awareness Week, caught 2 touchdowns, and got a $10,500 fine. He matched it with a donation. Three years later the NFL launched My Cause My Cleats.\n\nShould the NFL have refunded the early fines?\n\nNew weird football story every day: subscribe to Gridiron Oddities.\n\nPhotos:\n- bradhoc from USA, CC BY 2.0: https://commons.wikimedia.org/wiki/File:Marshall_in_motion_(8243340542).jpg\n- 416th Theater Engineer Command Army Reserve, Public domain: https://commons.wikimedia.org/wiki/File:Military_service_members_honored_during_Chicago_bears_game_(15784645616).jpg\n- Mjglasgow, CC BY-SA 3.0: https://commons.wikimedia.org/wiki/File:Jay_Cutler_and_Brandon_Marshall.jpg\n- Jeffrey Beall, CC BY 3.0: https://commons.wikimedia.org/wiki/File:William_Gay_(cornerback).JPG\n\n#shorts #nfl #football #bears #mycausemycleats",
+ "tags": [
+  "nfl",
+  "football",
+  "brandon marshall",
+  "green cleats",
+  "my cause my cleats",
+  "nfl fines",
+  "chicago bears",
+  "william gay",
+  "mental health awareness",
+  "shorts"
+ ],
+ "categoryId": "17",
+ "first_comment": "Marshall was fined again the next year: $15,000 for orange cleats. Both pairs went to auction for charity.",
+ "topic_formula": "fined-for-the-stupidest-reason",
+ "hook": "why did the NFL fine him $10,500 for green shoes?",
+ "experiment": {
+  "id": "E6",
+  "arm": "number"
+ },
+ "hook_form": "question",
+ "source_type": "evergreen",
+ "ending": "loop",
+ "lesson_applied": "Retention curves (EP1-3, first time) all fall hardest at ~16-30% of the clip = the name/date setup line after the hook. EP8 has no setup line: line 2 is already the reason (mental health), name + game ride inside the escalation. E1 closed (no view difference, question +5 avg%) so the hook is a question; E5 could not start (only 5/14 shots real), so E6 (title number) starts with the number arm ($10,500)."
+}

@@ -141,8 +141,9 @@
    "id": "cleats-fines",
    "lead": "Players fined for custom cleats (causes, colours) before 'My Cause My Cleats' (2016)",
    "formula": "fined-for-the-stupidest-reason",
-   "status": "idea",
-   "note": "True.'s top topic (5.4M); find a different player/angle"
+   "status": "done",
+   "note": "True.'s top topic (5.4M); find a different player/angle",
+   "ep": "ep008-green-cleats"
   },
   {
    "id": "bert-emanuel",

@@ -10,12 +10,14 @@
     "question"
    ],
    "min_n": 3,
-   "status": "running",
+   "status": "done",
    "example": {
     "claim": "This NFL player was so good, they banned his glue.",
     "question": "Why did the NFL ban one player's glue?"
    },
-   "why": "True.'s top Shorts used both: claim (5.4M cleat) and question (2.1M dumbest rule)."
+   "why": "True.'s top Shorts used both: claim (5.4M cleat) and question (2.1M dumbest rule).",
+   "winner": "no difference",
+   "verdict": "2026-12-19: claim n=3 median score -0.05, avg% 69.9; question n=3 median score +0.04, avg% 74.8. Score gap 0.09 (< 0.5) = no difference in views; question held ~5 pts more avg% (EP3, a claim, is the low outlier at 66%). Use whichever form states the oddity most plainly; question slightly preferred for retention."
   },
   {
    "id": "E2",
@@ -63,7 +65,8 @@
    ],
    "min_n": 3,
    "status": "next",
-   "why": "Since 2026-12-15 real media is default practice (LoC masters are sharp). E5 confirms it with data: run it right after E1; if 'mostly drawn' wins, go back."
+   "why": "Since 2026-12-15 real media is default practice (LoC masters are sharp). E5 confirms it with data: run it right after E1; if 'mostly drawn' wins, go back.",
+   "note": "Run it when a story has >= 50% real-photo shots available (Commons rarely has more than 4-5 photos of one player); EP8 only reached 5/14 real."
   },
   {
    "id": "E6",
@@ -74,7 +77,7 @@
     "no number"
    ],
    "min_n": 3,
-   "status": "queued",
+   "status": "running",
    "why": "Numbers are concrete; test it."
   }
  ]

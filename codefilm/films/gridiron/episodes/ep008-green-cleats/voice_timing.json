@@ -1,0 +1,546 @@
+{
+ "sr": 22050,
+ "duration": 32.24,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Why did the NFL fine a star $10,500... for green shoes?",
+   "start": 0.12,
+   "end": 3.324,
+   "words": [
+    {
+     "w": "Why",
+     "start": 0.12,
+     "end": 0.349
+    },
+    {
+     "w": "did",
+     "start": 0.349,
+     "end": 0.578
+    },
+    {
+     "w": "the",
+     "start": 0.578,
+     "end": 0.807
+    },
+    {
+     "w": "NFL",
+     "start": 0.807,
+     "end": 1.036
+    },
+    {
+     "w": "fine",
+     "start": 1.036,
+     "end": 1.31
+    },
+    {
+     "w": "a",
+     "start": 1.31,
+     "end": 1.448
+    },
+    {
+     "w": "star",
+     "start": 1.448,
+     "end": 1.722
+    },
+    {
+     "w": "$10,500...",
+     "start": 1.722,
+     "end": 2.271
+    },
+    {
+     "w": "for",
+     "start": 2.271,
+     "end": 2.5
+    },
+    {
+     "w": "green",
+     "start": 2.5,
+     "end": 2.821
+    },
+    {
+     "w": "shoes?",
+     "start": 2.821,
+     "end": 3.324
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "text": "They were lime green for Mental Health Awareness Week.",
+   "start": 3.544,
+   "end": 5.704,
+   "words": [
+    {
+     "w": "They",
+     "start": 3.544,
+     "end": 3.738
+    },
+    {
+     "w": "were",
+     "start": 3.738,
+     "end": 3.931
+    },
+    {
+     "w": "lime",
+     "start": 3.931,
+     "end": 4.125
+    },
+    {
+     "w": "green",
+     "start": 4.125,
+     "end": 4.35
+    },
+    {
+     "w": "for",
+     "start": 4.35,
+     "end": 4.511
+    },
+    {
+     "w": "Mental",
+     "start": 4.511,
+     "end": 4.769
+    },
+    {
+     "w": "Health",
+     "start": 4.769,
+     "end": 5.027
+    },
+    {
+     "w": "Awareness",
+     "start": 5.027,
+     "end": 5.382
+    },
+    {
+     "w": "Week.",
+     "start": 5.382,
+     "end": 5.704
+    }
+   ]
+  },
+  {
+   "id": "td",
+   "text": "Brandon Marshall wore them on Thursday night and caught 2 touchdowns.",
+   "start": 5.924,
+   "end": 9.151,
+   "words": [
+    {
+     "w": "Brandon",
+     "start": 5.924,
+     "end": 6.27
+    },
+    {
+     "w": "Marshall",
+     "start": 6.27,
+     "end": 6.654
+    },
+    {
+     "w": "wore",
+     "start": 6.654,
+     "end": 6.884
+    },
+    {
+     "w": "them",
+     "start": 6.884,
+     "end": 7.115
+    },
+    {
+     "w": "on",
+     "start": 7.115,
+     "end": 7.269
+    },
+    {
+     "w": "Thursday",
+     "start": 7.269,
+     "end": 7.653
+    },
+    {
+     "w": "night",
+     "start": 7.653,
+     "end": 7.922
+    },
+    {
+     "w": "and",
+     "start": 7.922,
+     "end": 8.114
+    },
+    {
+     "w": "caught",
+     "start": 8.114,
+     "end": 8.421
+    },
+    {
+     "w": "2",
+     "start": 8.421,
+     "end": 8.537
+    },
+    {
+     "w": "touchdowns.",
+     "start": 8.537,
+     "end": 9.151
+    }
+   ]
+  },
+  {
+   "id": "score",
+   "text": "Bears beat the Giants 27-21.",
+   "start": 9.371,
+   "end": 12.018,
+   "words": [
+    {
+     "w": "Bears",
+     "start": 9.371,
+     "end": 9.886
+    },
+    {
+     "w": "beat",
+     "start": 9.886,
+     "end": 10.327
+    },
+    {
+     "w": "the",
+     "start": 10.327,
+     "end": 10.695
+    },
+    {
+     "w": "Giants",
+     "start": 10.695,
+     "end": 11.283
+    },
+    {
+     "w": "27-21.",
+     "start": 11.283,
+     "end": 12.018
+    }
+   ]
+  },
+  {
+   "id": "fine",
+   "text": "Then the NFL's letter: $10,500 for the shoes.",
+   "start": 12.238,
+   "end": 15.663,
+   "words": [
+    {
+     "w": "Then",
+     "start": 12.238,
+     "end": 12.593
+    },
+    {
+     "w": "the",
+     "start": 12.593,
+     "end": 12.888
+    },
+    {
+     "w": "NFL's",
+     "start": 12.888,
+     "end": 13.242
+    },
+    {
+     "w": "letter:",
+     "start": 13.242,
+     "end": 13.951
+    },
+    {
+     "w": "$10,500",
+     "start": 13.951,
+     "end": 14.423
+    },
+    {
+     "w": "for",
+     "start": 14.423,
+     "end": 14.719
+    },
+    {
+     "w": "the",
+     "start": 14.719,
+     "end": 15.014
+    },
+    {
+     "w": "shoes.",
+     "start": 15.014,
+     "end": 15.663
+    }
+   ]
+  },
+  {
+   "id": "match",
+   "text": "His reply? He paid it... and gave the same amount to mental health charity.",
+   "start": 15.883,
+   "end": 19.32,
+   "words": [
+    {
+     "w": "His",
+     "start": 15.883,
+     "end": 16.061
+    },
+    {
+     "w": "reply?",
+     "start": 16.061,
+     "end": 16.45
+    },
+    {
+     "w": "He",
+     "start": 16.45,
+     "end": 16.592
+    },
+    {
+     "w": "paid",
+     "start": 16.592,
+     "end": 16.805
+    },
+    {
+     "w": "it...",
+     "start": 16.805,
+     "end": 17.088
+    },
+    {
+     "w": "and",
+     "start": 17.088,
+     "end": 17.265
+    },
+    {
+     "w": "gave",
+     "start": 17.265,
+     "end": 17.478
+    },
+    {
+     "w": "the",
+     "start": 17.478,
+     "end": 17.655
+    },
+    {
+     "w": "same",
+     "start": 17.655,
+     "end": 17.867
+    },
+    {
+     "w": "amount",
+     "start": 17.867,
+     "end": 18.151
+    },
+    {
+     "w": "to",
+     "start": 18.151,
+     "end": 18.293
+    },
+    {
+     "w": "mental",
+     "start": 18.293,
+     "end": 18.576
+    },
+    {
+     "w": "health",
+     "start": 18.576,
+     "end": 18.859
+    },
+    {
+     "w": "charity.",
+     "start": 18.859,
+     "end": 19.32
+    }
+   ]
+  },
+  {
+   "id": "gay",
+   "text": "2 years later, William Gay wore purple for domestic violence awareness. Fined too.",
+   "start": 19.54,
+   "end": 24.126,
+   "words": [
+    {
+     "w": "2",
+     "start": 19.54,
+     "end": 19.671
+    },
+    {
+     "w": "years",
+     "start": 19.671,
+     "end": 19.977
+    },
+    {
+     "w": "later,",
+     "start": 19.977,
+     "end": 20.457
+    },
+    {
+     "w": "William",
+     "start": 20.457,
+     "end": 20.85
+    },
+    {
+     "w": "Gay",
+     "start": 20.85,
+     "end": 21.069
+    },
+    {
+     "w": "wore",
+     "start": 21.069,
+     "end": 21.331
+    },
+    {
+     "w": "purple",
+     "start": 21.331,
+     "end": 21.68
+    },
+    {
+     "w": "for",
+     "start": 21.68,
+     "end": 21.898
+    },
+    {
+     "w": "domestic",
+     "start": 21.898,
+     "end": 22.335
+    },
+    {
+     "w": "violence",
+     "start": 22.335,
+     "end": 22.772
+    },
+    {
+     "w": "awareness.",
+     "start": 22.772,
+     "end": 23.427
+    },
+    {
+     "w": "Fined",
+     "start": 23.427,
+     "end": 23.733
+    },
+    {
+     "w": "too.",
+     "start": 23.733,
+     "end": 24.126
+    }
+   ]
+  },
+  {
+   "id": "twist",
+   "text": "Then in 2016, the NFL launched My Cause My Cleats.",
+   "start": 24.346,
+   "end": 27.748,
+   "words": [
+    {
+     "w": "Then",
+     "start": 24.346,
+     "end": 24.651
+    },
+    {
+     "w": "in",
+     "start": 24.651,
+     "end": 24.854
+    },
+    {
+     "w": "2016,",
+     "start": 24.854,
+     "end": 25.361
+    },
+    {
+     "w": "the",
+     "start": 25.361,
+     "end": 25.615
+    },
+    {
+     "w": "NFL",
+     "start": 25.615,
+     "end": 25.869
+    },
+    {
+     "w": "launched",
+     "start": 25.869,
+     "end": 26.377
+    },
+    {
+     "w": "My",
+     "start": 26.377,
+     "end": 26.58
+    },
+    {
+     "w": "Cause",
+     "start": 26.58,
+     "end": 26.935
+    },
+    {
+     "w": "My",
+     "start": 26.935,
+     "end": 27.138
+    },
+    {
+     "w": "Cleats.",
+     "start": 27.138,
+     "end": 27.748
+    }
+   ]
+  },
+  {
+   "id": "500",
+   "text": "Now 500+ players wear cleats for causes, on purpose.",
+   "start": 27.968,
+   "end": 31.323,
+   "words": [
+    {
+     "w": "Now",
+     "start": 27.968,
+     "end": 28.218
+    },
+    {
+     "w": "500+",
+     "start": 28.218,
+     "end": 28.468
+    },
+    {
+     "w": "players",
+     "start": 28.468,
+     "end": 28.919
+    },
+    {
+     "w": "wear",
+     "start": 28.919,
+     "end": 29.22
+    },
+    {
+     "w": "cleats",
+     "start": 29.22,
+     "end": 29.62
+    },
+    {
+     "w": "for",
+     "start": 29.62,
+     "end": 29.871
+    },
+    {
+     "w": "causes,",
+     "start": 29.871,
+     "end": 30.472
+    },
+    {
+     "w": "on",
+     "start": 30.472,
+     "end": 30.672
+    },
+    {
+     "w": "purpose.",
+     "start": 30.672,
+     "end": 31.323
+    }
+   ]
+  },
+  {
+   "id": "loop",
+   "text": "So, again...",
+   "start": 31.543,
+   "end": 32.24,
+   "words": [
+    {
+     "w": "So,",
+     "start": 31.543,
+     "end": 31.836
+    },
+    {
+     "w": "again...",
+     "start": 31.836,
+     "end": 32.24
+    }
+   ]
+  }
+ ]
+}

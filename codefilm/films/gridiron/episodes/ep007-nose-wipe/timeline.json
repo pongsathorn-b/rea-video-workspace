@@ -2,13 +2,13 @@
  "width": 1080,
  "height": 1920,
  "fps": 30,
- "duration": 31.66,
+ "duration": 31.5,
  "mood": "funny",
  "shots": [
   {
    "line": "hook",
    "start": 0,
-   "end": 3.717,
+   "end": 3.74,
    "scene": {
     "type": "photo",
     "asset": "mayfield-face",
@@ -31,8 +31,8 @@
   },
   {
    "line": "game",
-   "start": 3.717,
-   "end": 4.874,
+   "start": 3.74,
+   "end": 4.818,
    "scene": {
     "type": "photo",
     "asset": "mayfield-back",
@@ -56,8 +56,8 @@
   },
   {
    "line": "game",
-   "start": 4.874,
-   "end": 7.187,
+   "start": 4.818,
+   "end": 6.99,
    "scene": {
     "type": "scoreboard",
     "date": "NOV 30, 2025",
@@ -81,8 +81,8 @@
   },
   {
    "line": "handshake",
-   "start": 7.187,
-   "end": 9.834,
+   "start": 6.99,
+   "end": 9.671,
    "scene": {
     "type": "object",
     "icon": "jersey",
@@ -94,8 +94,8 @@
   },
   {
    "line": "wipe",
-   "start": 9.834,
-   "end": 11.552,
+   "start": 9.671,
+   "end": 11.37,
    "scene": {
     "type": "object",
     "icon": "nosewipe",
@@ -105,8 +105,8 @@
   },
   {
    "line": "noflag",
-   "start": 11.552,
-   "end": 12.944,
+   "start": 11.37,
+   "end": 12.786,
    "scene": {
     "type": "object",
     "icon": "flag",
@@ -116,8 +116,8 @@
   },
   {
    "line": "fine1",
-   "start": 12.944,
-   "end": 16.659,
+   "start": 12.786,
+   "end": 16.442,
    "scene": {
     "type": "rule",
     "title": "VIOLENT GESTURE",
@@ -128,8 +128,8 @@
   },
   {
    "line": "fine2",
-   "start": 16.659,
-   "end": 18.667,
+   "start": 16.442,
+   "end": 18.473,
    "scene": {
     "type": "bignum",
     "value": "$6,349",
@@ -140,8 +140,8 @@
   },
   {
    "line": "why",
-   "start": 18.667,
-   "end": 21.583,
+   "start": 18.473,
+   "end": 21.426,
    "scene": {
     "type": "rule",
     "title": "RULE 12",
@@ -152,8 +152,8 @@
   },
   {
    "line": "why",
-   "start": 21.583,
-   "end": 23.496,
+   "start": 21.426,
+   "end": 23.361,
    "scene": {
     "type": "object",
     "icon": "nosewipe",
@@ -163,8 +163,8 @@
   },
   {
    "line": "mcbride",
-   "start": 23.496,
-   "end": 26.311,
+   "start": 23.361,
+   "end": 26.191,
    "scene": {
     "type": "object",
     "icon": "jersey",
@@ -176,8 +176,8 @@
   },
   {
    "line": "mcbride",
-   "start": 26.311,
-   "end": 27.965,
+   "start": 26.191,
+   "end": 27.853,
    "scene": {
     "type": "object",
     "icon": "ball",
@@ -187,8 +187,8 @@
   },
   {
    "line": "total",
-   "start": 27.965,
-   "end": 30.53,
+   "start": 27.853,
+   "end": 30.372,
    "scene": {
     "type": "bignum",
     "value": "$20.8K",
@@ -199,8 +199,8 @@
   },
   {
    "line": "loop",
-   "start": 30.53,
-   "end": 31.66,
+   "start": 30.372,
+   "end": 31.5,
    "scene": {
     "type": "photo",
     "asset": "mayfield-face",
@@ -225,14 +225,14 @@
   {
    "text": "This QB got",
    "start": 0.12,
-   "end": 0.951,
+   "end": 0.957,
    "line": "hook",
    "hot": []
   },
   {
    "text": "fined",
-   "start": 0.951,
-   "end": 1.339,
+   "start": 0.957,
+   "end": 1.348,
    "line": "hook",
    "hot": [
     "fined"
@@ -240,8 +240,8 @@
   },
   {
    "text": "$14,491...",
-   "start": 1.339,
-   "end": 2.005,
+   "start": 1.348,
+   "end": 2.017,
    "line": "hook",
    "hot": [
     "$14,491..."
@@ -249,15 +249,15 @@
   },
   {
    "text": "for wiping his",
-   "start": 2.005,
-   "end": 3.002,
+   "start": 2.017,
+   "end": 3.022,
    "line": "hook",
    "hot": []
   },
   {
    "text": "nose.",
-   "start": 3.002,
-   "end": 3.757,
+   "start": 3.022,
+   "end": 3.78,
    "line": "hook",
    "hot": [
     "nose."
@@ -265,8 +265,8 @@
   },
   {
    "text": "Baker Mayfield.",
-   "start": 3.777,
-   "end": 4.934,
+   "start": 3.8,
+   "end": 4.878,
    "line": "game",
    "hot": [
     "Mayfield."
@@ -274,22 +274,22 @@
   },
   {
    "text": "Bucs beat the",
-   "start": 4.934,
-   "end": 5.87,
+   "start": 4.878,
+   "end": 5.751,
    "line": "game",
    "hot": []
   },
   {
    "text": "Cardinals",
-   "start": 5.87,
-   "end": 6.476,
+   "start": 5.751,
+   "end": 6.316,
    "line": "game",
    "hot": []
   },
   {
    "text": "20-17.",
-   "start": 6.476,
-   "end": 7.227,
+   "start": 6.316,
+   "end": 7.03,
    "line": "game",
    "hot": [
     "20-17."
@@ -297,29 +297,29 @@
   },
   {
    "text": "After a",
-   "start": 7.247,
-   "end": 7.571,
+   "start": 7.05,
+   "end": 7.378,
    "line": "handshake",
    "hot": []
   },
   {
    "text": "touchdown,",
-   "start": 7.571,
-   "end": 8.056,
+   "start": 7.378,
+   "end": 7.87,
    "line": "handshake",
    "hot": []
   },
   {
    "text": "he and Bucky",
-   "start": 8.056,
-   "end": 8.574,
+   "start": 7.87,
+   "end": 8.395,
    "line": "handshake",
    "hot": []
   },
   {
    "text": "Irving do their",
-   "start": 8.574,
-   "end": 9.189,
+   "start": 8.395,
+   "end": 9.019,
    "line": "handshake",
    "hot": [
     "Irving"
@@ -327,29 +327,29 @@
   },
   {
    "text": "handshake...",
-   "start": 9.189,
-   "end": 9.874,
+   "start": 9.019,
+   "end": 9.711,
    "line": "handshake",
    "hot": []
   },
   {
    "text": "...and end it",
-   "start": 9.894,
-   "end": 10.34,
+   "start": 9.731,
+   "end": 10.172,
    "line": "wipe",
    "hot": []
   },
   {
    "text": "with a little",
-   "start": 10.34,
-   "end": 10.882,
+   "start": 10.172,
+   "end": 10.707,
    "line": "wipe",
    "hot": []
   },
   {
    "text": "nose wipe.",
-   "start": 10.882,
-   "end": 11.592,
+   "start": 10.707,
+   "end": 11.41,
    "line": "wipe",
    "hot": [
     "nose",
@@ -358,8 +358,8 @@
   },
   {
    "text": "No flag on",
-   "start": 11.612,
-   "end": 12.159,
+   "start": 11.43,
+   "end": 11.988,
    "line": "noflag",
    "hot": [
     "No",
@@ -368,22 +368,22 @@
   },
   {
    "text": "the field.",
-   "start": 12.159,
-   "end": 12.984,
+   "start": 11.988,
+   "end": 12.826,
    "line": "noflag",
    "hot": []
   },
   {
    "text": "Then the NFL's",
-   "start": 13.004,
-   "end": 14.084,
+   "start": 12.846,
+   "end": 13.908,
    "line": "fine1",
    "hot": []
   },
   {
    "text": "letter:",
-   "start": 14.084,
-   "end": 14.847,
+   "start": 13.908,
+   "end": 14.658,
    "line": "fine1",
    "hot": [
     "letter:"
@@ -391,15 +391,15 @@
   },
   {
    "text": "Mayfield,",
-   "start": 14.847,
-   "end": 15.736,
+   "start": 14.658,
+   "end": 15.532,
    "line": "fine1",
    "hot": []
   },
   {
    "text": "$14,491.",
-   "start": 15.736,
-   "end": 16.699,
+   "start": 15.532,
+   "end": 16.482,
    "line": "fine1",
    "hot": [
     "$14,491."
@@ -407,8 +407,8 @@
   },
   {
    "text": "Irving:",
-   "start": 16.719,
-   "end": 17.652,
+   "start": 16.502,
+   "end": 17.447,
    "line": "fine2",
    "hot": [
     "Irving:"
@@ -416,8 +416,8 @@
   },
   {
    "text": "$6,349.",
-   "start": 17.652,
-   "end": 18.707,
+   "start": 17.447,
+   "end": 18.513,
    "line": "fine2",
    "hot": [
     "$6,349."
@@ -425,15 +425,15 @@
   },
   {
    "text": "Why?",
-   "start": 18.727,
-   "end": 19.15,
+   "start": 18.533,
+   "end": 18.962,
    "line": "why",
    "hot": []
   },
   {
    "text": "In 2025 the",
-   "start": 19.15,
-   "end": 19.855,
+   "start": 18.962,
+   "end": 19.676,
    "line": "why",
    "hot": [
     "2025"
@@ -441,8 +441,8 @@
   },
   {
    "text": "NFL banned the",
-   "start": 19.855,
-   "end": 20.702,
+   "start": 19.676,
+   "end": 20.534,
    "line": "why",
    "hot": [
     "banned"
@@ -450,22 +450,22 @@
   },
   {
    "text": "nose wipe.",
-   "start": 20.702,
-   "end": 21.455,
+   "start": 20.534,
+   "end": 21.296,
    "line": "why",
    "hot": []
   },
   {
    "text": "It calls it",
-   "start": 21.455,
-   "end": 22.16,
+   "start": 21.296,
+   "end": 22.01,
    "line": "why",
    "hot": []
   },
   {
    "text": "a violent",
-   "start": 22.16,
-   "end": 22.724,
+   "start": 22.01,
+   "end": 22.582,
    "line": "why",
    "hot": [
     "violent"
@@ -473,15 +473,15 @@
   },
   {
    "text": "gesture.",
-   "start": 22.724,
-   "end": 23.536,
+   "start": 22.582,
+   "end": 23.401,
    "line": "why",
    "hot": []
   },
   {
    "text": "Trey McBride",
-   "start": 23.556,
-   "end": 24.353,
+   "start": 23.421,
+   "end": 24.222,
    "line": "mcbride",
    "hot": [
     "McBride"
@@ -489,15 +489,15 @@
   },
   {
    "text": "paid the same",
-   "start": 24.353,
-   "end": 25.256,
+   "start": 24.222,
+   "end": 25.13,
    "line": "mcbride",
    "hot": []
   },
   {
    "text": "$14,491 for it,",
-   "start": 25.256,
-   "end": 26.371,
+   "start": 25.13,
+   "end": 26.251,
    "line": "mcbride",
    "hot": [
     "$14,491"
@@ -505,8 +505,8 @@
   },
   {
    "text": "after a first",
-   "start": 26.371,
-   "end": 27.274,
+   "start": 26.251,
+   "end": 27.159,
    "line": "mcbride",
    "hot": [
     "first"
@@ -514,15 +514,15 @@
   },
   {
    "text": "down.",
-   "start": 27.274,
-   "end": 28.005,
+   "start": 27.159,
+   "end": 27.893,
    "line": "mcbride",
    "hot": []
   },
   {
    "text": "That's $20,840",
-   "start": 28.025,
-   "end": 29.002,
+   "start": 27.913,
+   "end": 28.871,
    "line": "total",
    "hot": [
     "$20,840"
@@ -530,8 +530,8 @@
   },
   {
    "text": "for two noses.",
-   "start": 29.002,
-   "end": 30.57,
+   "start": 28.871,
+   "end": 30.412,
    "line": "total",
    "hot": [
     "two",
@@ -540,8 +540,8 @@
   },
   {
    "text": "So yes...",
-   "start": 30.59,
-   "end": 31.406,
+   "start": 30.432,
+   "end": 31.247,
    "line": "loop",
    "hot": []
   }
@@ -550,67 +550,67 @@
   {
    "type": "flash",
    "word": "nose.",
-   "at": 3.002
+   "at": 3.022
   },
   {
    "type": "shake",
    "word": "wipe.",
-   "at": 11.073
+   "at": 10.895
   },
   {
    "type": "stamp",
    "word": "violent",
    "text": "VIOLENT?",
-   "at": 22.301
+   "at": 22.153
   },
   {
    "type": "money",
    "word": "noses.",
-   "at": 29.654
+   "at": 29.509
   }
  ],
  "sfx": [
   {
    "type": "ding",
    "word": "nose.",
-   "at": 3.002
+   "at": 3.022
   },
   {
    "type": "crowd",
    "word": "beat",
-   "at": 5.264
+   "at": 5.186
   },
   {
    "type": "scratch",
    "word": "wipe.",
-   "at": 11.073
+   "at": 10.895
   },
   {
    "type": "whistle",
    "word": "No",
-   "at": 11.612
+   "at": 11.43
   },
   {
    "type": "boom",
    "word": "Mayfield,",
-   "at": 14.847
+   "at": 14.658
   },
   {
    "type": "boom",
    "word": "Irving:",
-   "at": 16.719
+   "at": 16.502
   },
   {
    "type": "boom",
    "word": "banned",
-   "at": 20.091
+   "at": 19.915
   },
   {
    "type": "ding",
    "word": "same",
-   "at": 24.937
+   "at": 24.809
   }
  ],
  "headline": "NFL fined him $14,491 for wiping his nose",
- "headline_end": 3.717
+ "headline_end": 3.74
 }

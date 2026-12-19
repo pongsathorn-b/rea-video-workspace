@@ -1,0 +1,10 @@
+{
+ "hash": "b7741ab4f9c0",
+ "shots": {
+  "0:hook": {"ok": true, "why": "Commons record names Brandon Marshall (Seahawks at Bears, Dec 2 2012); #15 Bears jersey centred start to end; the line names no game, only 'a star', so the Seahawks opponent does not contradict it; nothing embarrassing."},
+  "3:td": {"ok": true, "why": "Record names Marshall (Bears training camp 2012, with Cutler); #15 Bears jersey in frame the whole shot; label says BEARS CAMP 2012 so it is not passed off as the 2013 game; line only names him."},
+  "4:td": {"ok": true, "why": "Record tags Marshall, Vikings at Bears Nov 16 2014 at Soldier Field (same stadium as the Giants game); #15 going up for the ball stays in frame after the refocus; label SOLDIER FIELD 2014 says what it really is, the scoreboard right after gives the real Giants game."},
+  "9:gay": {"ok": true, "why": "Record names William Gay, 2015 Steelers season (Jan 2016) - the same season as his Oct 2015 purple-cleats fine; #22 Steelers jersey fills the frame start to end; respectful, no mention of his family."},
+  "13:loop": {"ok": true, "why": "Same Marshall photo as the hook; #15 in frame; 'So, again...' loops into the hook question about him."}
+ }
+}

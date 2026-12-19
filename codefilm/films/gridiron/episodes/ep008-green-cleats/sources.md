@@ -1,0 +1,23 @@
+# ep008-green-cleats: sources
+
+- Brandon Marshall (Bears WR) wore lime-green cleats in the Thursday night game vs the Giants, Oct 10, 2013, for Mental Health / Mental Illness Awareness Week:
+  - https://www.cbssports.com/nfl/news/photo-bears-wr-brandon-marshall-wears-green-shoes-vs-giants/
+  - https://abcnews.go.com/blogs/health/2013/10/11/nfl-star-fined-for-wearing-green-to-raise-awareness-for-mental-illness/
+  - https://bleacherreport.com/articles/1806931-brandon-marshall-picks-perfect-night-to-showcase-his-green-cleats
+- Bears won 27-21; Marshall 9 catches, 87 yards, 2 TDs:
+  - https://www.foxsports.com/stories/nfl/marshall-rocks-green-cleats-giants
+  - https://bleacherreport.com/articles/1806931-brandon-marshall-picks-perfect-night-to-showcase-his-green-cleats
+- NFL fined him $10,500 (uniform violation):
+  - https://chicago.suntimes.com/news/2013/10/16/18582416/brandon-marshall-fined-10-500-for-his-lime-green-cleats
+  - https://www.si.com/si-wire/2013/10/16/brandon-marshall-bears-fined-green-shoes
+  - https://www.cbssports.com/nfl/news/look-nfl-fines-brandon-marshall-10500-for-green-shoes
+- He had said he expected the fine and would match it with a donation to mental-health charity; auctioned the cleats for his foundation:
+  - https://fansided.com/2013/10/16/brandon-marshall-okay-10500-fine-wearing-green-mental-health-awareness-cleats/
+  - https://nesn.com/2013/10/brandon-marshall-selling-illegal-green-shoes-from-thursdays-game-for-charity-photo
+- 2015: Steelers' William Gay fined $5,787 for purple cleats (Domestic Violence Awareness Month); he did not appeal:
+  - https://www.si.com/nfl/2015/10/28/pittsburgh-steelers-william-gay-fined-nfl-domestic-violence
+  - https://www.espn.com/nfl/story/_/id/13991743/nfl-fines-pittsburgh-steelers-deangelo-williams-william-gay-uniform-violations
+- 2016: the NFL launched "My Cause My Cleats" (Week 13): 500+ players wore custom cleats for causes:
+  - https://abc11.com/post/nfl-players-to-wear-custom-cleats-for-causes-of-choice-in-week-13/1631323/
+  - https://www.si.com/nfl/2016/12/05/nfl-custom-cleats-week-under-review
+  - https://operations.nfl.com/updates/the-players/nfl-players-causes-take-the-field-with-my-cause-my-cleats-campaign

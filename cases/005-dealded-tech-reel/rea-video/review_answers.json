@@ -1,0 +1,983 @@
+{
+ "by": "claude",
+ "shots": [
+  {
+   "id": "shot_001",
+   "time": "0.00-2.00",
+   "label_probs": {
+    "static_hold": 0.8,
+    "still_motion": 0.1,
+    "code_render": 0.1
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Seller-style product photo on white (piggy-bank figure in its box) with dimension arrows (16.5cm, 17cm, 10cm) and a header label: a shop listing image",
+    "No motion inside the picture; only the burned-in Thai title changes (วิธีการสร้างรูปสินค้า -> จากแบบนี้)"
+   ],
+   "description": "0-2s: the plain shop photo held on black, title text over it: \"วิธีการสร้างรูปสินค้า / จากแบบนี้\" (the BEFORE of the hook)",
+   "narrative": {
+    "role": "hook",
+    "point": "Before: a plain Shopee product photo"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_002",
+   "time": "2.00-3.13",
+   "label_probs": {
+    "static_hold": 0.85,
+    "code_render": 0.05,
+    "still_motion": 0.1
+   },
+   "image_source": "ai_image",
+   "evidence": [
+    "A 2x2 grid of lifestyle shots of the same figure (desk, coins, back view, close-up) with handwritten-style Thai callouts and arrows; it is the ChatGPT image result shown later on the phone",
+    "Held still for 1.1 s with the title \"ให้กลายเป็นน่ารักแบบนี้\""
+   ],
+   "description": "2-3.1s: the AFTER: a 4-panel UGC-style image with cute Thai callouts (กระปุกชินจัง, หยอดเหรียญตรงนี้, วางบนโต๊ะแล้วน่ารักดี)",
+   "narrative": {
+    "role": "hook",
+    "point": "After: the same product as a cute 4-panel pin picture"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_003",
+   "time": "3.13-6.97",
+   "label_probs": {
+    "live_action": 0.92,
+    "screen_capture": 0.05,
+    "ai_video": 0.03
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real phone camera filming a phone/laptop screen: moiré-free but soft focus, hand-held sway, real fingers with natural motion blur, keyboard and plants in the background",
+    "Screen UI text (Shopee, ChatGPT, Thai prompt) is legible and stable across frames: not AI video"
+   ],
+   "description": "3.1-7.0s: a phone held in front of a laptop (keyboard and the creator IG profile visible behind), scrolling the Shopee app; burned-in title on top",
+   "narrative": {
+    "role": "demo",
+    "point": "a phone held in front of a laptop (keyboard and the creator IG profile visible b"
+   },
+   "embedded_assets": [
+    {
+     "type": "screen",
+     "what": "Shopee / ChatGPT / Instagram UI filmed off a screen"
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_004",
+   "time": "6.97-8.63",
+   "label_probs": {
+    "live_action": 0.92,
+    "screen_capture": 0.05,
+    "ai_video": 0.03
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real phone camera filming a phone/laptop screen: moiré-free but soft focus, hand-held sway, real fingers with natural motion blur, keyboard and plants in the background",
+    "Screen UI text (Shopee, ChatGPT, Thai prompt) is legible and stable across frames: not AI video"
+   ],
+   "description": "7.0-8.6s: a finger taps the product listing and saves the product photo (\"เสร็จแล้วผมก็กดเซฟ\")",
+   "narrative": {
+    "role": "demo",
+    "point": "a finger taps the product listing and saves the product photo (\"เสร็จแล้วผมก็กดเ"
+   },
+   "embedded_assets": [
+    {
+     "type": "screen",
+     "what": "Shopee / ChatGPT / Instagram UI filmed off a screen"
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_005",
+   "time": "8.63-13.77",
+   "label_probs": {
+    "live_action": 0.92,
+    "screen_capture": 0.05,
+    "ai_video": 0.03
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real phone camera filming a phone/laptop screen: moiré-free but soft focus, hand-held sway, real fingers with natural motion blur, keyboard and plants in the background",
+    "Screen UI text (Shopee, ChatGPT, Thai prompt) is legible and stable across frames: not AI video"
+   ],
+   "description": "8.6-13.8s: phone gallery, picking the saved photos (\"หลังจากนั้น\")",
+   "narrative": {
+    "role": "demo",
+    "point": "phone gallery, picking the saved photos (\"หลังจากนั้น\")"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_006",
+   "time": "13.77-22.57",
+   "label_probs": {
+    "live_action": 0.92,
+    "screen_capture": 0.05,
+    "ai_video": 0.03
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real phone camera filming a phone/laptop screen: moiré-free but soft focus, hand-held sway, real fingers with natural motion blur, keyboard and plants in the background",
+    "Screen UI text (Shopee, ChatGPT, Thai prompt) is legible and stable across frames: not AI video"
+   ],
+   "description": "13.8-22.6s: ChatGPT app on the phone: photo attached, a Thai prompt typed/pasted (asks for a 4-panel UGC image with minimal cute Thai text for affiliate posts); voice says the prompt is in his ฿299 course",
+   "narrative": {
+    "role": "demo",
+    "point": "ChatGPT app on the phone: photo attached, a Thai prompt typed/pasted (asks for a"
+   },
+   "embedded_assets": [
+    {
+     "type": "screen",
+     "what": "Shopee / ChatGPT / Instagram UI filmed off a screen"
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_007",
+   "time": "22.57-23.77",
+   "label_probs": {
+    "live_action": 0.92,
+    "screen_capture": 0.05,
+    "ai_video": 0.03
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real phone camera filming a phone/laptop screen: moiré-free but soft focus, hand-held sway, real fingers with natural motion blur, keyboard and plants in the background",
+    "Screen UI text (Shopee, ChatGPT, Thai prompt) is legible and stable across frames: not AI video"
+   ],
+   "description": "22.6-23.8s: ChatGPT answers \"Worked for 46s\", the 4-panel image appears; title \"จากในคอร์สเรียนได้นะครับ\"",
+   "narrative": {
+    "role": "demo",
+    "point": "ChatGPT answers \"Worked for 46s\", the 4-panel image appears; title \"จากในคอร์สเร"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_008",
+   "time": "23.77-45.50",
+   "label_probs": {
+    "live_action": 0.92,
+    "screen_capture": 0.05,
+    "ai_video": 0.03
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real phone camera filming a phone/laptop screen: moiré-free but soft focus, hand-held sway, real fingers with natural motion blur, keyboard and plants in the background",
+    "Screen UI text (Shopee, ChatGPT, Thai prompt) is legible and stable across frames: not AI video"
+   ],
+   "description": "23.8-45.5s: long take on the result; long-press menu -> Save to photos; captions: ChatGPT จะทำรูปภาพ / ตัวหนังสือน่ารักแบบนี้ให้ / ไซเชียลของตัวเอง / แล้วก็สามารถปักตะกร้าได้ / วิธีนี้สามารถทำสลับกับการโพสต์คลิปวิดีโอได้; ends on the IG profile on the laptop",
+   "narrative": {
+    "role": "demo",
+    "point": "long take on the result; long-press menu -> Save to photos; captions: ChatGPT จะ"
+   },
+   "embedded_assets": [
+    {
+     "type": "screen",
+     "what": "Shopee / ChatGPT / Instagram UI filmed off a screen"
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_009",
+   "time": "45.50-49.30",
+   "label_probs": {
+    "live_action": 0.7,
+    "still_motion": 0.2,
+    "screen_capture": 0.1
+   },
+   "image_source": "screenshot",
+   "evidence": [
+    "Real phone camera filming a phone/laptop screen: moiré-free but soft focus, hand-held sway, real fingers with natural motion blur, keyboard and plants in the background",
+    "Screen UI text (Shopee, ChatGPT, Thai prompt) is legible and stable across frames: not AI video"
+   ],
+   "description": "45.5-49.3s: phone films the laptop screen: Shopee listing for socks (second example)",
+   "narrative": {
+    "role": "demo",
+    "point": "phone films the laptop screen: Shopee listing for socks (second example)"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_010",
+   "time": "49.30-51.37",
+   "label_probs": {
+    "live_action": 0.92,
+    "screen_capture": 0.05,
+    "ai_video": 0.03
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real phone camera filming a phone/laptop screen: moiré-free but soft focus, hand-held sway, real fingers with natural motion blur, keyboard and plants in the background",
+    "Screen UI text (Shopee, ChatGPT, Thai prompt) is legible and stable across frames: not AI video"
+   ],
+   "description": "49.3-51.4s: ChatGPT on the laptop: socks photos attached, the same Thai prompt in a blue bubble, a finger points at it",
+   "narrative": {
+    "role": "demo",
+    "point": "ChatGPT on the laptop: socks photos attached, the same Thai prompt in a blue bub"
+   },
+   "embedded_assets": [
+    {
+     "type": "screen",
+     "what": "Shopee / ChatGPT / Instagram UI filmed off a screen"
+    }
+   ],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_011",
+   "time": "51.37-54.47",
+   "label_probs": {
+    "live_action": 0.92,
+    "screen_capture": 0.05,
+    "ai_video": 0.03
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real phone camera filming a phone/laptop screen: moiré-free but soft focus, hand-held sway, real fingers with natural motion blur, keyboard and plants in the background",
+    "Screen UI text (Shopee, ChatGPT, Thai prompt) is legible and stable across frames: not AI video"
+   ],
+   "description": "51.4-54.5s: the prompt sent, ChatGPT working",
+   "narrative": {
+    "role": "demo",
+    "point": "the prompt sent, ChatGPT working"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_012",
+   "time": "54.47-60.47",
+   "label_probs": {
+    "live_action": 0.92,
+    "screen_capture": 0.05,
+    "ai_video": 0.03
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real phone camera filming a phone/laptop screen: moiré-free but soft focus, hand-held sway, real fingers with natural motion blur, keyboard and plants in the background",
+    "Screen UI text (Shopee, ChatGPT, Thai prompt) is legible and stable across frames: not AI video"
+   ],
+   "description": "54.5-60.5s: the 4-panel socks result appears on the laptop",
+   "narrative": {
+    "role": "demo",
+    "point": "the 4-panel socks result appears on the laptop"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "shot_013",
+   "time": "60.47-68.03",
+   "label_probs": {
+    "live_action": 0.92,
+    "screen_capture": 0.05,
+    "ai_video": 0.03
+   },
+   "image_source": "photo",
+   "evidence": [
+    "Real phone camera filming a phone/laptop screen: moiré-free but soft focus, hand-held sway, real fingers with natural motion blur, keyboard and plants in the background",
+    "Screen UI text (Shopee, ChatGPT, Thai prompt) is legible and stable across frames: not AI video"
+   ],
+   "description": "60.5-68.0s: CTA on the IG profile page: \"ทุกอย่างนี้ผมเตรียมให้หมดแล้วครับ ในคอร์สสอนทำคลิปปักตะกร้า 299 ใครสนใจคอมเมนต์ว่าสนใจ\"",
+   "narrative": {
+    "role": "cta",
+    "point": "CTA on the IG profile page: \"ทุกอย่างนี้ผมเตรียมให้หมดแล้วครับ ในคอร์สสอนทำคลิปป"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "",
+    "emotion": "",
+    "intensity": "",
+    "face": "",
+    "body": "",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": ""
+   }
+  }
+ ],
+ "aspects": {
+  "camera": {
+   "setups": "",
+   "gear_guess": ""
+  },
+  "lighting": {
+   "lighting_overall": ""
+  },
+  "grade": {
+   "grade_overall": ""
+  },
+  "editing": {
+   "editing": ""
+  },
+  "format": {
+   "format": ""
+  }
+ },
+ "story": {
+  "summary": "",
+  "hook": "",
+  "highlights": [
+   ""
+  ]
+ },
+ "cast": {
+  "style": "",
+  "characters": [
+   {
+    "id": "A",
+    "name": "",
+    "kind": "",
+    "look": "",
+    "role": "",
+    "voice": "",
+    "shots": []
+   }
+  ],
+  "scenes": [
+   {
+    "id": "S1",
+    "where": "",
+    "when": "",
+    "look": "",
+    "shots": []
+   }
+  ],
+  "props": [
+   {
+    "name": "",
+    "note": "",
+    "shots": []
+   }
+  ]
+ },
+ "packaging": {
+  "stickers": [],
+  "text": [
+   {
+    "id": "text_001",
+    "kind": ""
+   },
+   {
+    "id": "text_002",
+    "kind": ""
+   },
+   {
+    "id": "text_004",
+    "kind": ""
+   },
+   {
+    "id": "text_005",
+    "kind": ""
+   },
+   {
+    "id": "text_006",
+    "kind": ""
+   },
+   {
+    "id": "text_007",
+    "kind": ""
+   },
+   {
+    "id": "text_008",
+    "kind": ""
+   },
+   {
+    "id": "text_003",
+    "kind": ""
+   },
+   {
+    "id": "text_009",
+    "kind": ""
+   },
+   {
+    "id": "text_010",
+    "kind": ""
+   },
+   {
+    "id": "text_012",
+    "kind": ""
+   },
+   {
+    "id": "text_013",
+    "kind": ""
+   },
+   {
+    "id": "text_014",
+    "kind": ""
+   },
+   {
+    "id": "text_015",
+    "kind": ""
+   },
+   {
+    "id": "text_016",
+    "kind": ""
+   },
+   {
+    "id": "text_017",
+    "kind": ""
+   },
+   {
+    "id": "text_018",
+    "kind": ""
+   },
+   {
+    "id": "text_019",
+    "kind": ""
+   },
+   {
+    "id": "text_021",
+    "kind": ""
+   },
+   {
+    "id": "text_020",
+    "kind": ""
+   },
+   {
+    "id": "text_022",
+    "kind": ""
+   },
+   {
+    "id": "text_026",
+    "kind": ""
+   },
+   {
+    "id": "text_027",
+    "kind": ""
+   },
+   {
+    "id": "text_030",
+    "kind": ""
+   },
+   {
+    "id": "text_031",
+    "kind": ""
+   },
+   {
+    "id": "text_033",
+    "kind": ""
+   },
+   {
+    "id": "text_035",
+    "kind": ""
+   },
+   {
+    "id": "text_037",
+    "kind": ""
+   },
+   {
+    "id": "text_039",
+    "kind": ""
+   },
+   {
+    "id": "text_040",
+    "kind": ""
+   },
+   {
+    "id": "text_041",
+    "kind": ""
+   },
+   {
+    "id": "text_042",
+    "kind": ""
+   },
+   {
+    "id": "text_044",
+    "kind": ""
+   },
+   {
+    "id": "text_043",
+    "kind": ""
+   },
+   {
+    "id": "text_046",
+    "kind": ""
+   },
+   {
+    "id": "text_045",
+    "kind": ""
+   },
+   {
+    "id": "text_050",
+    "kind": ""
+   },
+   {
+    "id": "text_049",
+    "kind": ""
+   },
+   {
+    "id": "text_047",
+    "kind": ""
+   },
+   {
+    "id": "text_048",
+    "kind": ""
+   },
+   {
+    "id": "text_053",
+    "kind": ""
+   },
+   {
+    "id": "text_055",
+    "kind": ""
+   },
+   {
+    "id": "text_054",
+    "kind": ""
+   },
+   {
+    "id": "text_056",
+    "kind": ""
+   },
+   {
+    "id": "text_023",
+    "kind": ""
+   },
+   {
+    "id": "text_025",
+    "kind": ""
+   },
+   {
+    "id": "text_024",
+    "kind": ""
+   },
+   {
+    "id": "text_028",
+    "kind": ""
+   },
+   {
+    "id": "text_029",
+    "kind": ""
+   },
+   {
+    "id": "text_032",
+    "kind": ""
+   },
+   {
+    "id": "text_034",
+    "kind": ""
+   },
+   {
+    "id": "text_036",
+    "kind": ""
+   },
+   {
+    "id": "text_038",
+    "kind": ""
+   },
+   {
+    "id": "text_051",
+    "kind": ""
+   },
+   {
+    "id": "text_052",
+    "kind": ""
+   },
+   {
+    "id": "text_057",
+    "kind": ""
+   },
+   {
+    "id": "text_058",
+    "kind": ""
+   },
+   {
+    "id": "text_060",
+    "kind": ""
+   },
+   {
+    "id": "text_061",
+    "kind": ""
+   },
+   {
+    "id": "text_063",
+    "kind": ""
+   },
+   {
+    "id": "text_064",
+    "kind": ""
+   },
+   {
+    "id": "text_065",
+    "kind": ""
+   },
+   {
+    "id": "text_066",
+    "kind": ""
+   },
+   {
+    "id": "text_067",
+    "kind": ""
+   },
+   {
+    "id": "text_068",
+    "kind": ""
+   },
+   {
+    "id": "text_070",
+    "kind": ""
+   },
+   {
+    "id": "text_071",
+    "kind": ""
+   },
+   {
+    "id": "text_069",
+    "kind": ""
+   },
+   {
+    "id": "text_072",
+    "kind": ""
+   },
+   {
+    "id": "text_059",
+    "kind": ""
+   },
+   {
+    "id": "text_062",
+    "kind": ""
+   },
+   {
+    "id": "text_073",
+    "kind": ""
+   },
+   {
+    "id": "text_074",
+    "kind": ""
+   },
+   {
+    "id": "text_075",
+    "kind": ""
+   },
+   {
+    "id": "text_076",
+    "kind": ""
+   },
+   {
+    "id": "text_077",
+    "kind": ""
+   },
+   {
+    "id": "text_078",
+    "kind": ""
+   },
+   {
+    "id": "text_079",
+    "kind": ""
+   },
+   {
+    "id": "text_081",
+    "kind": ""
+   },
+   {
+    "id": "text_080",
+    "kind": ""
+   }
+  ],
+  "missed": []
+ }
+}

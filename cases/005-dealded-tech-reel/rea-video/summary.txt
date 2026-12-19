@@ -1,0 +1,39 @@
+ref.mp4 | 68.033s 720x1280 30.0fps
+Verdict: Mixed production: live action 90% + still image + pan/zoom 6% + code / template render 5%; overlays: styled text, text labels, subtitles, title (composited in code / an editor); real material used: live footage (61.1s), screen recording (3.8s), UI screenshot (3.8s); audio: voice + music 132.5BPM (to confirm, leaning stock library music) + 6 sound effects; packaging: 16 subtitle lines, styled text ×3, text labels ×1198, 5 sound effects land on text / sticker pops
+Confidence: 0.709
+VLM: claude reviewed 13/13 shots by eye; merged into the verdict
+Narrative: #1-2 grab attention → #3 a phone held in  → #4 a finger taps th → #5 phone gallery, p → #6 ChatGPT app on t → #7 ChatGPT answers  → #8 long take on the → #9 phone films the  → #10 ChatGPT on the l → #11 the prompt sent, → #12 the 4-panel sock → #13 call to action
+
+# 1    0.00-   2.00 code_render    0.63 (runner-up ai_video 0.13) | material:rendered by the creator | overlays:- | static | 1 motion events, element crops shots/shot_001_elements.jpg
+# 2    2.00-   3.13 code_render    0.56 (runner-up ai_video 0.17) | material:rendered by the creator | overlays:- | static  ← low confidence, review it | 1 motion events, element crops shots/shot_002_elements.jpg
+# 3    3.13-   6.97 live_action    0.67 (runner-up ai_video 0.13) | material:the user's real material | overlays:huazi,label,subtitle,title | smooth_move | medium close-up; moving camera; three-quarter key + fill (standard set-up)
+# 4    6.97-   8.63 live_action    0.68 (runner-up ai_video 0.12) | material:the user's real material | overlays:label,subtitle,title | static | medium shot; fixed camera; three-quarter key + fill (standard set-up)
+# 5    8.63-  13.77 live_action    0.70 (runner-up ai_video 0.12) | material:the user's real material | overlays:label,subtitle | smooth_move | medium shot; moving camera; soft frontal light (flat light)
+# 6   13.77-  22.57 live_action    0.74 (runner-up ai_video 0.09) | material:the user's real material | overlays:label,subtitle,title | handheld_like | medium close-up; handheld; backlit / background brighter than subject
+# 7   22.57-  23.77 live_action    0.66 (runner-up ai_video 0.13) | material:the user's real material | overlays:label,subtitle,title | smooth_move | medium shot; moving camera; backlit / background brighter than subject
+# 8   23.77-  45.50 live_action    0.74 (runner-up screen_capture 0.09) | material:the user's real material | overlays:huazi,subtitle | handheld_like | medium shot; handheld; backlit / background brighter than subject
+# 9   45.50-  49.30 still_motion   0.76 (runner-up ai_video 0.16) | material:the user's real material | overlays:subtitle | planar_zoom_pan  ← disputed: Tools say still image + pan/zoom, the image review says live action; on the AI / live-action axis the fusion follows the tools (eval-calibrated): check the frames to see whether the review's evidence is really visible
+#10   49.30-  51.37 live_action    0.63 (runner-up ai_video 0.14) | material:the user's real material | overlays:subtitle | smooth_move | medium close-up; moving camera; backlit / background brighter than subject
+#11   51.37-  54.47 live_action    0.61 (runner-up ai_video 0.14) | material:the user's real material | overlays:label,subtitle | smooth_move | medium shot; moving camera; soft frontal light (flat light)
+#12   54.47-  60.47 live_action    0.70 (runner-up ai_video 0.11) | material:the user's real material | overlays:label,subtitle,title | smooth_move | medium close-up; moving camera; soft frontal light (flat light)
+#13   60.47-  68.03 live_action    0.70 (runner-up ai_video 0.12) | material:the user's real material | overlays:subtitle,title | smooth_move | medium shot; moving camera; soft frontal light (flat light)
+
+Framing: shot size medium shot 66%, medium close-up 34%; subject is the in-focus region (no face; shot size is an estimate)
+Camera: handheld 50%, moving camera (gimbal / handheld pan) 47%, fixed camera (tripod / mount / on the desk) 3%; typical move pull-out
+Lighting: backlit / background brighter than subject. Key light frame right, three-quarter front, from above (ceiling light / street lamp / high source); lighting ratio about 1.5:1 (0.5 stops); soft light (wide lit-to-shadow ramp); colour temperature cool (daylight / cool-white LED); background clearly blurred (shallow depth of field / portrait mode)
+Grade: natural (close to the original colours); low saturation, high contrast, normal blacks, overall neutral
+Editing: 10.6 cuts per minute, 6.11s average live-action shot; 5 camera set-up(s) / location(s); 0 jump cut(s) and 1 punch-in(s) within the same set-up; inserts (screenshots / screen recordings / cards / stock) take 10%; 25% of cuts land in pauses of the speech
+Format: handheld product shots (unboxing / selling / POV) (face as subject 0%, objects / hands as subject 100%, handheld 97%)
+
+Voice: True (0.829) | Music: True 132.5BPM Fmajor | SFX: 8 | beat-synced: False
+Sound sources: Video type: live footage (location sound + music added in post) → voice: human recording; music: stock library music (leaning, to confirm); SFX: location sound
+Stems: stems/original.wav (original) stems/vocals.wav (voice) stems/music.wav (music)
+
+Packaging: 16 subtitle lines (middle/top, up to 2 rows): white text, black outline, line height 3.9%; entrance: hard in×11, fade in×2; keywords change colour as they are spoken
+Packaging: styled text ×3 (multi-colour / gradient, thick outline, pop-in entrance, large size, tilted): "<2un where is", "2:34", "Iwaof Afllit t"
+Packaging: text label ×1198 (76 of them follow an object): "<O", "cebook", "aiissoeasy95", "U:ASU", "auninin", "uñ < 4 . " …
+Packaging: counter ×2: "919", "7"
+Packaging: SFX hits on: text label in ×5
+Packaging: Placed by spoken line ×1 (with new wording they follow the line, not the old second): styled text "2:34" → 0.4s after "299"
+Packaging: 1 persistent layers (unchanged across cuts: lay each on once for its span, not per shot): text label "Messages" 6.0–14.1s (2 spans)
+Packaging files: packaging/subtitles.srt packaging/overlays.ass packaging/timeline.json

@@ -114,12 +114,18 @@
     {
       "slug": "pillow-swim",
       "line_th": "หมอนลอยน้ำมาว่ายน้ำไปถอยหมอน",
-      "status": "approved",
+      "status": "rendering",
       "priority": 1,
       "approved_by": "owner",
       "approved_at": "2026-12-15",
       "trap_hook": "ถอยหมอน -> ผวน/ลิ้นพันหลุดเป็น 'ถอนหมอย' (DM-Share สูง)",
-      "scene_idea": "Set 1 คลองไทยแดดจัด (ไม่ใช้ตึกแถวเดิม) หมอนยักษ์ลอยน้ำ + DJ Gor Gai กระโดดว่ายน้ำไล่ถอยหมอน -> Set 2 เรือแห่นีออน/งานวัดกลางน้ำ + FAIL หมอนแตกขนเป็ดปลิวเต็มจอ"
+      "scene_idea": "Set 1 คลองไทยแดดจัด (ไม่ใช้ตึกแถวเดิม) หมอนยักษ์ลอยน้ำ + DJ Gor Gai กระโดดว่ายน้ำไล่ถอยหมอน -> Set 2 เรือแห่นีออน/งานวัดกลางน้ำ + FAIL หมอนแตกขนเป็ดปลิวเต็มจอ",
+      "created_by": "gemini-neon",
+      "suno_clip_id": "04f63d6f-f727-47ba-afaf-c64692bf9565",
+      "suno_url": "https://suno.com/song/04f63d6f-f727-47ba-afaf-c64692bf9565",
+      "bpm": 138.7,
+      "duration_sec": 78.5,
+      "note": "Created by Gemini Neon: 138.7 BPM crisp-Thai UK Garage (saved as new default style in gorgai/config.json) + 2-Set Thai Canal Pier & Neon Floating Party Raft slapstick world."
     },
     {
       "slug": "hia-lee",

@@ -1,0 +1,20 @@
+{
+  "slug": "pillow-swim",
+  "created_by": "gemini-neon",
+  "best": "04f63d6f-f727-47ba-afaf-c64692bf9565",
+  "selected_by": "owner",
+  "takes": [
+    {
+      "id": "04f63d6f-f727-47ba-afaf-c64692bf9565",
+      "url": "https://suno.com/song/04f63d6f-f727-47ba-afaf-c64692bf9565",
+      "bpm": 138.7,
+      "key": "Bb minor",
+      "raw_duration_sec": 94.29,
+      "trimmed_duration_sec": 78.5,
+      "clarity": 8,
+      "groove": 9,
+      "issues": [],
+      "note": "Owner-approved Take 1. Saved 138 BPM crisp-Thai UKG style to gorgai/config.json."
+    }
+  ]
+}

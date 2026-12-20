@@ -584,7 +584,7 @@
    "seed": 261161,
    "mode": "standard",
    "scale_fact": "20+ paper-thin crepe layers stacked by hand with matcha cream!",
-   "status": "rendered",
+   "status": "approved",
    "planned_at": "2026-12-20T08:24:19+00:00",
    "why": [
     "\"materials\" ran 2 days in a row: skipped today",
@@ -594,7 +594,8 @@
    ],
    "release": "ep-2026-12-21",
    "rendered_at": "2026-12-20T09:18:47+00:00",
-   "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/50601521099"
+   "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/50601521099",
+   "approved_at": "2026-12-20T09:19:16+00:00"
   },
   {
    "date": "2026-12-22",
@@ -603,7 +604,7 @@
    "seed": 261162,
    "mode": "cake",
    "scale_fact": "Granite crystals grew slowly from deep molten magma!",
-   "status": "rendered",
+   "status": "approved",
    "planned_at": "2026-12-20T08:24:19+00:00",
    "why": [
     "category materials drawn from food 14%, gems 20%, materials 27%, space 39% (learned)",
@@ -612,7 +613,8 @@
    ],
    "release": "ep-2026-12-22",
    "rendered_at": "2026-12-20T09:18:47+00:00",
-   "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/50601521099"
+   "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/50601521099",
+   "approved_at": "2026-12-20T09:19:16+00:00"
   },
   {
    "date": "2026-12-23",
@@ -621,7 +623,7 @@
    "seed": 261163,
    "mode": "unbreakable",
    "scale_fact": "Mohs hardness 10 — pure carbon under 50,000 atm!",
-   "status": "rendered",
+   "status": "approved",
    "planned_at": "2026-12-20T08:24:19+00:00",
    "why": [
     "category gems drawn from food 14%, gems 20%, materials 27%, space 39% (learned)",
@@ -630,7 +632,8 @@
    ],
    "release": "ep-2026-12-23",
    "rendered_at": "2026-12-20T09:18:47+00:00",
-   "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/50601521099"
+   "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/50601521099",
+   "approved_at": "2026-12-20T09:19:16+00:00"
   },
   {
    "date": "2026-12-24",
@@ -639,7 +642,7 @@
    "seed": 261164,
    "mode": "standard",
    "scale_fact": "85% of Mercury is a giant solid-liquid iron core!",
-   "status": "rendered",
+   "status": "approved",
    "planned_at": "2026-12-20T08:24:19+00:00",
    "why": [
     "category space drawn from food 14%, gems 20%, materials 27%, space 39% (learned)",
@@ -648,7 +651,8 @@
    ],
    "release": "ep-2026-12-24",
    "rendered_at": "2026-12-20T09:18:47+00:00",
-   "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/50601521099"
+   "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/50601521099",
+   "approved_at": "2026-12-20T09:19:16+00:00"
   },
   {
    "date": "2026-12-25",
@@ -657,7 +661,7 @@
    "seed": 261165,
    "mode": "standard",
    "scale_fact": "Every ring marks one full year of a tree's life!",
-   "status": "rendered",
+   "status": "approved",
    "planned_at": "2026-12-20T08:24:19+00:00",
    "why": [
     "category materials drawn from food 14%, gems 20%, materials 27%, space 39% (learned)",
@@ -666,7 +670,8 @@
    ],
    "release": "ep-2026-12-25",
    "rendered_at": "2026-12-20T09:18:47+00:00",
-   "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/50601521099"
+   "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/50601521099",
+   "approved_at": "2026-12-20T09:19:16+00:00"
   },
   {
    "date": "2026-12-26",
@@ -692,7 +697,7 @@
    "seed": 261167,
    "mode": "standard",
    "scale_fact": "It takes about 21 pounds of fresh milk to make 1 pound of butter!",
-   "status": "rendered",
+   "status": "approved",
    "planned_at": "2026-12-20T08:24:19+00:00",
    "why": [
     "category food drawn from food 19%, gems 28%, space 53% (learned)",
@@ -701,7 +706,8 @@
    ],
    "release": "ep-2026-12-27",
    "rendered_at": "2026-12-20T09:18:47+00:00",
-   "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/50601521099"
+   "run": "https://github.com/pongsathorn-b/rea-video-workspace/actions/runs/50601521099",
+   "approved_at": "2026-12-20T09:19:16+00:00"
   }
  ]
 }

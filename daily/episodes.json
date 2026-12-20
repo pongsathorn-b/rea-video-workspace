@@ -576,6 +576,112 @@
     "updated": "2026-12-19T16:01:45+00:00"
    },
    "thumb_final": "2026-12-18T10:01:05+00:00"
+  },
+  {
+   "date": "2026-12-21",
+   "obj": "mille_crepe",
+   "category": "food",
+   "seed": 261161,
+   "mode": "standard",
+   "scale_fact": "20+ paper-thin crepe layers stacked by hand with matcha cream!",
+   "status": "planned",
+   "planned_at": "2026-12-20T08:24:19+00:00",
+   "why": [
+    "\"materials\" ran 2 days in a row: skipped today",
+    "category food drawn from food 19%, gems 28%, space 53% (learned)",
+    "mille_crepe: never used, tag score +0.00",
+    "standard escalating slice + scale fact"
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "obj": "stone",
+   "category": "materials",
+   "seed": 261162,
+   "mode": "cake",
+   "scale_fact": "Granite crystals grew slowly from deep molten magma!",
+   "status": "planned",
+   "planned_at": "2026-12-20T08:24:19+00:00",
+   "why": [
+    "category materials drawn from food 14%, gems 20%, materials 27%, space 39% (learned)",
+    "stone: never used, tag score -0.01",
+    "surprise plot twist (18% cake_eligible chance)"
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "obj": "diamond",
+   "category": "gems",
+   "seed": 261163,
+   "mode": "unbreakable",
+   "scale_fact": "Mohs hardness 10 — pure carbon under 50,000 atm!",
+   "status": "planned",
+   "planned_at": "2026-12-20T08:24:19+00:00",
+   "why": [
+    "category gems drawn from food 14%, gems 20%, materials 27%, space 39% (learned)",
+    "diamond: never used, tag score +0.01",
+    "unbreakable object -> steel shatter + plasma blade mode"
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "obj": "mercury",
+   "category": "space",
+   "seed": 261164,
+   "mode": "standard",
+   "scale_fact": "85% of Mercury is a giant solid-liquid iron core!",
+   "status": "planned",
+   "planned_at": "2026-12-20T08:24:19+00:00",
+   "why": [
+    "category space drawn from food 14%, gems 20%, materials 27%, space 39% (learned)",
+    "mercury: never used, tag score +0.13",
+    "standard escalating slice + scale fact"
+   ]
+  },
+  {
+   "date": "2026-12-25",
+   "obj": "wood",
+   "category": "materials",
+   "seed": 261165,
+   "mode": "standard",
+   "scale_fact": "Every ring marks one full year of a tree's life!",
+   "status": "planned",
+   "planned_at": "2026-12-20T08:24:19+00:00",
+   "why": [
+    "category materials drawn from food 14%, gems 20%, materials 27%, space 39% (learned)",
+    "wood: never used, tag score -0.01",
+    "standard escalating slice + scale fact"
+   ]
+  },
+  {
+   "date": "2026-12-26",
+   "obj": "red_cabbage",
+   "category": "food",
+   "seed": 261166,
+   "mode": "standard",
+   "scale_fact": "Red cabbage changes color with pH — it's a natural science indicator!",
+   "status": "planned",
+   "planned_at": "2026-12-20T08:24:19+00:00",
+   "why": [
+    "category food drawn from food 19%, gems 28%, space 53% (learned)",
+    "red_cabbage: never used, tag score -0.01",
+    "standard escalating slice + scale fact"
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "obj": "butter",
+   "category": "food",
+   "seed": 261167,
+   "mode": "standard",
+   "scale_fact": "It takes about 21 pounds of fresh milk to make 1 pound of butter!",
+   "status": "planned",
+   "planned_at": "2026-12-20T08:24:19+00:00",
+   "why": [
+    "category food drawn from food 19%, gems 28%, space 53% (learned)",
+    "butter: never used, tag score -0.03",
+    "standard escalating slice + scale fact"
+   ]
   }
  ]
 }

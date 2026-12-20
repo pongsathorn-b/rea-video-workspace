@@ -114,7 +114,7 @@
     {
       "slug": "pillow-swim",
       "line_th": "หมอนลอยน้ำมาว่ายน้ำไปถอยหมอน",
-      "status": "rendering",
+      "status": "published",
       "priority": 1,
       "approved_by": "owner",
       "approved_at": "2026-12-15",
@@ -125,7 +125,20 @@
       "suno_url": "https://suno.com/song/04f63d6f-f727-47ba-afaf-c64692bf9565",
       "bpm": 138.7,
       "duration_sec": 78.5,
-      "note": "Created by Gemini Neon: 138.7 BPM crisp-Thai UK Garage (saved as new default style in gorgai/config.json) + 2-Set Thai Canal Pier & Neon Floating Party Raft slapstick world."
+      "note": "Created by Gemini Neon: 138.7 BPM crisp-Thai UK Garage (saved as new default style in gorgai/config.json) + 2-Set Thai Canal Pier & Neon Floating Party Raft slapstick world.",
+      "published_at": "2026-12-20T18:54:12+00:00",
+      "qa_ok": true,
+      "file_mb": 35.0,
+      "release_tag": "gorgai-pillow-swim",
+      "video_url": "https://github.com/pongsathorn-b/rea-video-workspace/releases/download/gorgai-pillow-swim/pillow-swim.mp4",
+      "cover_url": "https://github.com/pongsathorn-b/rea-video-workspace/releases/download/gorgai-pillow-swim/pillow-swim-cover.jpg",
+      "contact_url": "https://github.com/pongsathorn-b/rea-video-workspace/releases/download/gorgai-pillow-swim/contact.jpg",
+      "ig_media_id": "18359654905264035",
+      "permalink": "https://www.instagram.com/reel/DhLl3HnBclf/",
+      "first_comment_id": "18437042536148716",
+      "youtube_video_id": "pYiE4B8qT2U",
+      "youtube_url": "https://youtube.com/shorts/pYiE4B8qT2U",
+      "youtube_channel_id": "UC2jSpXIE4QcaRBUFY1WyxKA"
     },
     {
       "slug": "hia-lee",

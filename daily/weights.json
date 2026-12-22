@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T20:24:36+00:00",
+ "updated": "2026-12-22T10:44:44+00:00",
  "videos": 15,
  "categories": {
   "food": 0.116,
@@ -9,9 +9,9 @@
  },
  "category_scores": {
   "food": -0.441,
-  "gems": -0.183,
+  "gems": -0.182,
   "materials": -0.012,
-  "space": 0.195
+  "space": 0.196
  },
  "tags": {
   "amethyst": 0.137,
@@ -22,15 +22,15 @@
   "dwarf planet": -0.035,
   "earth": 0.343,
   "food": -0.022,
-  "fruit": -0.621,
+  "fruit": -0.622,
   "gaming": -0.013,
   "gem": -0.113,
   "glassy": 0.137,
   "gold": -0.365,
   "hard": -0.03,
   "icy": -0.035,
-  "juicy": -0.621,
-  "kiwi": -0.795,
+  "juicy": -0.622,
+  "kiwi": -0.796,
   "layers": 0.155,
   "mango": 0.019,
   "mars": 0.024,
@@ -42,7 +42,7 @@
   "planet": 0.245,
   "pluto": -0.035,
   "retro": -0.024,
-  "rocky": 0.243,
+  "rocky": 0.244,
   "rubiks": -0.045,
   "satisfying": 0.062,
   "see-through": 0.137,

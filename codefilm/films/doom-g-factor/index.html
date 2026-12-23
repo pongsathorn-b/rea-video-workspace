@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="codefilm-raster" content="cpu">
+<title>เลข 2.0024 ของ Doom ผิดระดับจักรวาล — a film made only with code</title>
+<style>
+  @font-face { font-family: 'Kanit'; font-weight: 400; src: url('../../fonts/Kanit-Regular.ttf'); }
+  @font-face { font-family: 'Kanit'; font-weight: 500; src: url('../../fonts/Kanit-Medium.ttf'); }
+  @font-face { font-family: 'Kanit'; font-weight: 600; src: url('../../fonts/Kanit-SemiBold.ttf'); }
+  @font-face { font-family: 'Stix'; src: url('fonts/stix-two-text-latin-600-italic.woff2'); unicode-range: U+0000-00FF, U+2212, U+2248; }
+  @font-face { font-family: 'Stix'; src: url('fonts/stix-two-text-greek-600-italic.woff2'); unicode-range: U+0370-03FF; }
+  html, body { margin: 0; background: #07100d; overflow: hidden; }
+  #stage svg { display: block; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script src="../../engine/lib.js"></script>
+<script src="timeline.js"></script>
+<script src="props.js"></script>
+<script src="shots.js"></script>
+<script>
+(function () {
+  const { g, el, rect, circle, clamp, prog, ease } = CF;
+  const stage = document.getElementById('stage');
+
+  // "a *b* c|d" -> lines of tspans, starred words in gold
+  function subtitle(t) {
+    for (const s of TL.scenes) for (const p of s.phrases) {
+      if (t < p.t - 0.05 || t >= p.end) continue;
+      const k = ease.outBack(clamp((t - p.t + 0.05) / 0.16));
+      let gold = false;
+      const lines = p.text.split('|').map((ln) => ln.split('*').map((part, i) => {
+        if (i) gold = !gold;
+        return part ? `<tspan fill="${gold ? '#ffd166' : '#ffffff'}">${part}</tspan>` : '';
+      }).join(''));
+      const y0 = 1440 - (lines.length - 1) * 42;
+      return g({ transform: `translate(540 ${1440}) scale(${CF.lerp(0.9, 1, k)}) translate(-540 ${-1440})`, opacity: clamp((t - p.t + 0.05) / 0.08) },
+        lines.map((ln, i) => el('text', { x: 540, y: y0 + i * 84, 'xml:space': 'preserve', fontFamily: 'Kanit', fontWeight: 600, fontSize: 64, textAnchor: 'middle',
+          stroke: '#050a08', strokeWidth: 16, paintOrder: 'stroke', strokeLinejoin: 'round' }, ln)));
+    }
+    return '';
+  }
+
+  function frame(t) {
+    let i = TL.scenes.findIndex((s) => t >= s.start && t < s.end);
+    if (i < 0) i = TL.scenes.length - 1;
+    const s = TL.scenes[i];
+    const a = i === 0 ? 1 : ease.outCubic(prog(t, s.start, s.start + 0.32));
+    const b = i === TL.scenes.length - 1 ? 0 : ease.inCubic(prog(t, s.end - 0.16, s.end));
+    const z = CF.lerp(0.9, 1, a) + 0.08 * b;
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">${PROPS.defs()}${PROPS.backdrop(t)}` +
+      g({ opacity: a * (1 - b), transform: `translate(540 850) scale(${z}) translate(-540 -850)` }, SHOTS[i](t, s)) +
+      subtitle(t) + PROPS.credit(t) +
+      rect(0, 0, 1080, 1920, { fill: 'url(#vig)' }) +
+      rect(0, 0, 1080, 1920, { fill: '#000', opacity: prog(t, TL.duration - 0.35, TL.duration) }) + '</svg>';
+  }
+
+  window.FILM = { duration: TL.duration, fps: TL.fps, width: TL.width, height: TL.height,
+    seek(t) { stage.innerHTML = frame(t); }, events: () => SFX() };
+  window.FILM_READY = Promise.all([document.fonts.load('400 20px Kanit', 'กa'), document.fonts.load('500 20px Kanit', 'กa'),
+    document.fonts.load('600 20px Kanit', 'กa'), document.fonts.load('20px Stix', 'g'), document.fonts.load('20px Stix', 'α')]).then(() => FILM.seek(0));
+})();
+</script>
+</body>
+</html>

@@ -115,7 +115,9 @@ async function main() {
   const srv = await serve(ROOT);
   const url = `http://127.0.0.1:${srv.address().port}/${rel}/index.html` + (args.query ? `?${args.query}` : '');   // --query obj=cheese
   // WebGL films (three.js) need a software GL in headless mode; SwiftShader via ANGLE works everywhere.
-  const glArgs = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'];
+  // Pure SVG films can opt out with <meta name="codefilm-raster" content="cpu">: plain CPU raster is ~8x faster than drawing 2D through SwiftShader.
+  const cpu = /<meta name="codefilm-raster" content="cpu">/.test(fs.readFileSync(path.join(filmDir, 'index.html'), 'utf8'));
+  const glArgs = cpu ? ['--disable-gpu'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'];
   async function launch() {
     try { return await chromium.launch({ args: glArgs }); }
     catch (e) {   // the npm playwright may expect a browser build that is not downloaded; use a preinstalled Chromium

@@ -240,11 +240,13 @@ function rain(t, front = true) {
 // --- characters ------------------------------------------------------------
 // A figure is drawn from shapes only: head, hair, torso, two arms, two legs.
 // `pose`: call (phone at the ear) | reach (arm out) | run | kneel
-function figure({ x, y, h = 620, pal, pose = 'call', flip = false, phone = true, t = 0, dark = 0.55 }) {
+const STYLE = process.env.STYLE || 'silhouette';   // 'silhouette' | 'anime'
+function figure({ x, y, h = 620, pal, pose = 'call', flip = false, phone = true, t = 0, dark = 0.55, style = STYLE }) {
   const s = h / 620;
-  // silhouette palette: a near-black body, a hint of the coat's colour in the lit edge
+  const drawn = style === 'anime';
+  // silhouette: a near-black body, only the rim carries colour.  anime: lit skin, coat and hair.
   const body = '#060a0f';
-  const skin = body, coat = body, hair = body;
+  const skin = drawn ? pal.skin : body, coat = drawn ? pal.coat : body, hair = drawn ? pal.hair : body;
   const limbC = body;
   const rim = pal.rim || '#a8e2ff';
   const g = [];
@@ -290,6 +292,22 @@ function figure({ x, y, h = 620, pal, pose = 'call', flip = false, phone = true,
 
   // hair: cap over the crown, fringe falling to the brow, longer at the back
   g.push(`<path d="M ${f(x - headR * 0.95)} ${f(headY + headR * 0.2)} q ${f(headR * 0.02)} ${f(-headR * 1.5)} ${f(headR * 0.98)} ${f(-headR * 1.28)} q ${f(headR * 0.95)} ${f(0.15 * headR)} ${f(headR * 1.0)} ${f(headR * 1.34)} q ${f(-0.16 * headR)} ${f(-0.62 * headR)} ${f(-0.62 * headR)} ${f(-0.62 * headR)} q ${f(-0.5 * headR)} ${f(0.02 * headR)} ${f(-0.72 * headR)} ${f(0.3 * headR)} q ${f(-0.34 * headR)} ${f(0.1 * headR)} ${f(-0.64 * headR)} ${f(0.16 * headR)} z" fill="${hair}"/>`);
+  if (drawn) {
+    // anime-ish face: almond eyes with iris + specular, brows, nose shadow, open mouth
+    const ex = headR * 0.36, ey = headY + headR * 0.06;
+    const eye = (cx0) => `
+      <path d="M ${f(cx0 - headR * 0.2)} ${f(ey)} q ${f(headR * 0.2)} ${f(-headR * 0.22)} ${f(headR * 0.4)} 0 q ${f(-headR * 0.2)} ${f(headR * 0.24)} ${f(-headR * 0.4)} 0 z" fill="#f7fbff"/>
+      <circle cx="${f(cx0)}" cy="${f(ey + headR * 0.03)}" r="${f(headR * 0.11)}" fill="#2a1d18"/>
+      <circle cx="${f(cx0 + headR * 0.04)}" cy="${f(ey - headR * 0.01)}" r="${f(headR * 0.04)}" fill="#ffffff" opacity="0.95"/>
+      <path d="M ${f(cx0 - headR * 0.2)} ${f(ey - headR * 0.02)} q ${f(headR * 0.2)} ${f(-headR * 0.2)} ${f(headR * 0.4)} ${f(-headR * 0.02)}" fill="none" stroke="${hair}" stroke-width="${f(4 * s)}" stroke-linecap="round"/>`;
+    g.push(eye(x - ex) + eye(x + ex));
+    g.push(`<path d="M ${f(x - ex - headR * 0.18)} ${f(headY - headR * 0.34)} q ${f(headR * 0.18)} ${f(-headR * 0.1)} ${f(headR * 0.36)} 0 M ${f(x + ex - headR * 0.18)} ${f(headY - headR * 0.34)} q ${f(headR * 0.18)} ${f(-headR * 0.1)} ${f(headR * 0.36)} 0" fill="none" stroke="${hair}" stroke-width="${f(5 * s)}" stroke-linecap="round" opacity="0.9"/>`);
+    g.push(`<path d="M ${f(x + headR * 0.06)} ${f(headY + headR * 0.16)} q ${f(headR * 0.08)} ${f(headR * 0.12)} ${f(-headR * 0.04)} ${f(headR * 0.14)}" fill="none" stroke="#8a5f46" stroke-width="${f(3 * s)}" opacity="0.55" stroke-linecap="round"/>`);
+    g.push(`<path d="M ${f(x - headR * 0.15)} ${f(headY + headR * 0.5)} q ${f(headR * 0.16)} ${f(headR * 0.3)} ${f(headR * 0.32)} 0 q ${f(-headR * 0.16)} ${f(-headR * 0.12)} ${f(-headR * 0.32)} 0 z" fill="#4a1f22"/>`);
+    // cheeks catch the phone light
+    g.push(`<ellipse cx="${f(x + headR * 0.55)}" cy="${f(headY + headR * 0.3)}" rx="${f(headR * 0.3)}" ry="${f(headR * 0.34)}" fill="#ffe6cf" opacity="0.12"/>`);
+  }
+
   // a sliver of the phone's light on the cheek, and nothing else — the face stays in shadow
   g.push(`<path d="M ${f(x + headR * 0.28)} ${f(headY - headR * 0.35)} q ${f(headR * 0.5)} ${f(headR * 0.55)} ${f(headR * 0.12)} ${f(headR * 1.1)} q ${f(-headR * 0.34)} ${f(-headR * 0.25)} ${f(-headR * 0.25)} ${f(-headR * 0.9)} z" fill="#cdeaff" opacity="0.14"/>`);
   // rim light: a bright edge on the lit side of the silhouette
@@ -438,7 +456,7 @@ function frame(t) {
       `${glow(W * 0.85, H * 0.22, 400, 320, "glowC", 0.75)}`;
     scene += rain(t, true);
     const pal = shot.who === 'sister' ? sister : brother;
-    scene += figure({ x: W * 0.52, y: H * 1.0, h: 1150, pal, pose: shot.who === 'sister' ? 'call' : 'call', flip: shot.who === 'brother', t });
+    scene += figure({ x: W * 0.52, y: H * 1.0, h: 1150, pal, pose: 'call', flip: shot.who === 'brother', t });
     scene += `<rect width="${W}" height="${H}" fill="url(#vign)"/>`;
   } else if (kind === 'detail') {
     scene += `<rect width="${W}" height="${H}" fill="#03070c"/>` + city(t) + water(t, zoom);

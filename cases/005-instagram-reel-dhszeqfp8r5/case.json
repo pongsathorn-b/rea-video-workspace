@@ -1,18 +1,18 @@
 {
   "id": "005-instagram-reel-dhszeqfp8r5",
-  "title": "Instagram reel DhSZeqfP8r5 (not yet identified)",
+  "title": "เลือกข้าง ep.1: Shopee-affiliate story reel (rain, flood, A/B product choice) — remade as a code series",
   "reference": {
     "url": "https://www.instagram.com/reel/DhSZeqfP8r5/",
-    "creator": "",
+    "creator": "Shopee affiliate creator (unidentified; file supplied by the channel)",
     "platform": "Instagram",
-    "format": "9:16"
+    "format": "9:16 · 720x1280 · 87.3 s · 30 fps"
   },
-  "analysed": "",
-  "made_with": "",
+  "analysed": "2026-12-24",
+  "made_with": "3 acts, 3 cameras: live-action proof (affiliate list + a ChatGPT prompt), an AI-generated illustrated story (labelled ภาพจำลอง), then a phone screen recording of the posting flow. Story act: ~50 cuts in 59 s, one female narrator over rain + pad, dialogue subtitles, A/B product cards with prices as the comment bait",
   "remake": {
-    "film": "",
-    "video": "",
-    "title": ""
+    "film": "codefilm/films/story-choice",
+    "video": "media/story-choice-night-flood.mp4",
+    "title": "เลือกข้าง ep.1 คืนน้ำท่วม (32 s, 1080×1920, code-only silhouettes + synthesised score)"
   },
-  "status": "waiting for video (download blocked: Instagram unreachable from this sandbox — TLS egress to instagram.com refused)"
+  "status": "done"
 }

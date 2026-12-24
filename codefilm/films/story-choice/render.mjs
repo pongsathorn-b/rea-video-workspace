@@ -1,0 +1,505 @@
+#!/usr/bin/env node
+// story-choice: a code-rendered 9:16 "crisis + A/B product choice" episode.
+//
+// Every frame is an SVG string built from the episode JSON, rasterised with resvg (no browser needed),
+// then piped into ffmpeg.  Nothing is drawn from the reference video: characters, city, rain and
+// products are all shapes and gradients generated here.
+//
+//   node films/story-choice/render.mjs --episode night-flood --stills 1,4,7,12,20,26
+//   node films/story-choice/render.mjs --episode night-flood --events
+//   node films/story-choice/render.mjs --episode night-flood --audio out/audio.wav --out out/video.mp4
+//
+// Options: --episode <name> (file in episodes/)  --fps N  --scale 0.5  --from S  --to S
+//          --stills a,b,c  --events  --audio file.wav  --out file.mp4  --crf N
+import fs from 'node:fs';
+import path from 'node:path';
+import { spawn } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const { Resvg } = require('@resvg/resvg-js');
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const OUT = path.join(HERE, 'out');
+const FONTS = ['Kanit-SemiBold.ttf', 'Kanit-Medium.ttf', 'Kanit-Regular.ttf'].map((f) => path.join(HERE, '../../fonts', f));
+
+const args = { episode: 'night-flood', fps: null, scale: 1, from: 0, to: null, stills: null, events: false, audio: null, out: null, crf: 18 };
+for (let i = 2; i < process.argv.length; i++) {
+  const k = process.argv[i];
+  if (k === '--episode') args.episode = process.argv[++i];
+  else if (k === '--fps') args.fps = +process.argv[++i];
+  else if (k === '--scale') args.scale = +process.argv[++i];
+  else if (k === '--from') args.from = +process.argv[++i];
+  else if (k === '--to') args.to = +process.argv[++i];
+  else if (k === '--stills') args.stills = process.argv[++i].split(',').map(Number);
+  else if (k === '--events') args.events = true;
+  else if (k === '--audio') args.audio = process.argv[++i];
+  else if (k === '--out') args.out = process.argv[++i];
+  else if (k === '--crf') args.crf = +process.argv[++i];
+}
+const EP = JSON.parse(fs.readFileSync(path.join(HERE, 'episodes', args.episode + '.json'), 'utf8'));
+const W = EP.size[0], H = EP.size[1], FPS = args.fps || EP.fps || 30, DUR = EP.duration;
+const SHOTS = EP.shots;
+
+// ---------------------------------------------------------------- helpers
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const easeOut = (k) => 1 - Math.pow(1 - k, 3);
+const easeIn = (k) => k * k * k;
+const GRAIN_B64 = (() => {
+  try { return fs.readFileSync(path.join(HERE, 'grain.png')).toString('base64'); } catch { return null; }
+})();
+
+function mulberry(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const f = (n) => Math.round(n * 10) / 10;
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+function shotAt(t) {
+  let i = 0;
+  for (let k = 0; k < SHOTS.length; k++) if (SHOTS[k].t <= t + 1e-6) i = k;
+  const s = SHOTS[i], next = SHOTS[i + 1];
+  const t0 = s.t, t1 = next ? next.t : DUR;
+  return { i, shot: s, next, t0, t1, p: clamp((t - t0) / (t1 - t0)) };
+}
+
+// Deterministic scene furniture, generated once for the whole film.
+const rnd = mulberry(20261224);
+const RAIN = Array.from({ length: 190 }, () => ({
+  x: rnd() * (W + 400) - 200, y: rnd() * (H + 300), sp: 1500 + rnd() * 1300, len: 26 + rnd() * 46, w: 1 + rnd() * 1.6, o: 0.1 + rnd() * 0.22,
+}));
+const SPLASH = Array.from({ length: 46 }, () => ({ x: rnd() * W, y: H * 0.78 + rnd() * H * 0.2, ph: rnd(), sp: 1.4 + rnd() * 1.3, r: 6 + rnd() * 16 }));
+const FAR = Array.from({ length: 16 }, () => ({ x: rnd() * W, w: 46 + rnd() * 90, h: 220 + rnd() * 330, lit: 0.25 + rnd() * 0.5 }));
+const NEAR = Array.from({ length: 9 }, () => ({ x: rnd() * W, w: 90 + rnd() * 120, h: 360 + rnd() * 420 }));
+const WINDOWS = (() => {
+  const r = mulberry(77), out = [];
+  for (const b of FAR) {
+    for (let y = 30; y < b.h - 20; y += 26) for (let x = 8; x < b.w - 10; x += 18) {
+      const v = r();
+      if (v < b.lit * 0.5) out.push({ x: b.x + x, y: H * 0.62 - b.h + y, w: 7, h: 11, c: v < 0.12 ? '#ffd9a0' : v < 0.24 ? '#a7d8ff' : '#f7c8e0', o: 0.35 + r() * 0.5 });
+    }
+  }
+  return out;
+})();
+const NEON = [
+  { x: 120, y: 690, w: 150, h: 54, c: '#ff4d6d', t: 'มินิมาร์ท' },
+  { x: 800, y: 760, w: 130, h: 48, c: '#39d0ff', t: 'ซ่อมรถ' },
+  { x: 60, y: 900, w: 120, h: 44, c: '#ffd166', t: 'ก๋วยเตี๋ยว' },
+];
+
+// ---------------------------------------------------------------- drawing blocks
+// A soft glow is a circle of radius 100 painted with a user-space radial gradient, then scaled.
+// (objectBoundingBox gradients on wide ellipses came out with a hard rim, so every glow is a
+//  uniform circle scaled by the caller instead.)
+const soft = (id, r, g, b, a) => `
+  <radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="100">
+    <stop offset="0" stop-color="rgb(${r},${g},${b})" stop-opacity="${a}"/>
+    <stop offset="1" stop-color="rgb(${r},${g},${b})" stop-opacity="0"/>
+  </radialGradient>`;
+
+const defs = () => `
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#04060c"/><stop offset="0.4" stop-color="#08131e"/><stop offset="0.75" stop-color="#12222e"/><stop offset="1" stop-color="#0a1620"/>
+  </linearGradient>
+  <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#11222d"/><stop offset="0.3" stop-color="#08141c"/><stop offset="1" stop-color="#02070b"/>
+  </linearGradient>
+  <linearGradient id="fog" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#5f8ba6" stop-opacity="0"/><stop offset="0.5" stop-color="#5f8ba6" stop-opacity="0.13"/><stop offset="1" stop-color="#5f8ba6" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="vign" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#000" stop-opacity="0.6"/><stop offset="0.32" stop-color="#000" stop-opacity="0"/>
+    <stop offset="0.72" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.75"/>
+  </linearGradient>
+  <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#16242f"/><stop offset="1" stop-color="#080f16"/>
+  </linearGradient>
+  <linearGradient id="coat" x1="0" y1="0" x2="1" y2="0.2">
+    <stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="0.45" stop-color="#000" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="rainfall" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#9fd0ea" stop-opacity="0.55"/><stop offset="1" stop-color="#9fd0ea" stop-opacity="0.12"/>
+  </linearGradient>
+  ${GRAIN_B64 ? `<pattern id="grain" width="128" height="128" patternUnits="userSpaceOnUse"><image href="data:image/png;base64,${GRAIN_B64}" width="128" height="128"/></pattern>` : ''}
+  ${soft('glowM', 255, 45, 120, 0.42)}${soft('glowC', 57, 208, 255, 0.36)}${soft('glowW', 255, 199, 130, 0.55)}${soft('glowP', 190, 230, 255, 0.5)}
+</defs>`;
+
+// Ellipse-shaped glow: one radial gradient with 24 stops following a quadratic falloff.
+// (Stacking many low-opacity ellipses looked right on paper but resvg rounds each opacity up,
+//  so the stack came out far brighter than asked; a fine-grained gradient ramp is exact.)
+const GLOW = { glowM: ['255,45,120', 0.30], glowC: ['57,208,255', 0.26], glowW: ['255,199,130', 0.42], glowP: ['190,230,255', 0.5] };
+let GID = 0;
+function glow(cx, cy, rx, ry, id, op = 1) {
+  const [rgb, base0] = GLOW[id] || ['255,255,255', 0.3];
+  const base = base0 * op;
+  if (base <= 0.004 || rx <= 0.5 || ry <= 0.5) return '';
+  const N = 24;
+  let stops = '';
+  for (let i = 0; i <= N; i++) {
+    const o = i / N;
+    stops += `<stop offset="${o.toFixed(3)}" stop-color="rgb(${rgb})" stop-opacity="${(base * (1 - o) * (1 - o)).toFixed(4)}"/>`;
+  }
+  const uid = 'gl' + GID++;
+  return `<defs><radialGradient id="${uid}" cx="0.5" cy="0.5" r="0.5">${stops}</radialGradient></defs>` +
+    `<ellipse cx="${f(cx)}" cy="${f(cy)}" rx="${f(rx)}" ry="${f(ry)}" fill="url(#${uid})"/>`;
+}
+
+
+function city(t, { far = true } = {}) {
+  let s = '';
+  if (far) {
+    s += glow(W * 0.18, H * 0.6, 470, 250, 'glowM', 0.34) + glow(W * 0.84, H * 0.58, 430, 230, 'glowC', 0.3);
+  }
+  const list = far ? FAR : NEAR;
+  for (const b of list) {
+    const y = H * 0.62 - b.h;
+    s += `<rect x="${f(b.x)}" y="${f(y)}" width="${f(b.w)}" height="${f(b.h)}" fill="${far ? '#060c13' : '#03070b'}"/>`;
+    // a thin lit roof line so the silhouettes separate from the sky
+    s += `<rect x="${f(b.x)}" y="${f(y)}" width="${f(b.w)}" height="3" fill="#1d3444" opacity="0.8"/>`;
+    if (!far) s += `<rect x="${f(b.x)}" y="${f(y)}" width="${f(b.w)}" height="16" fill="#0b141c"/>`;
+  }
+  if (far) {
+    for (const w of WINDOWS) s += `<rect x="${f(w.x)}" y="${f(w.y)}" width="${w.w}" height="${w.h}" fill="${w.c}" opacity="${f(w.o * 0.5)}"/>`;
+    // elevated track (BTS) crossing the frame
+    s += `<rect x="0" y="${f(H * 0.5)}" width="${W}" height="20" fill="#03070b"/>` +
+      `<rect x="0" y="${f(H * 0.5 - 6)}" width="${W}" height="6" fill="#101d26" opacity="0.7"/>` +
+      `<rect x="0" y="${f(H * 0.5 + 20)}" width="${W}" height="14" fill="#000" opacity="0.55"/>`;
+    for (let x = 40; x < W; x += 150) s += `<rect x="${x}" y="${f(H * 0.5 + 18)}" width="24" height="${f(H * 0.12 - 18)}" fill="#04090e"/>`;
+  }
+  return s;
+}
+
+function neon(t) {
+  let s = '';
+  for (const n of NEON) {
+    const flick = 0.72 + 0.28 * Math.sin(t * 9 + n.x) * Math.sin(t * 2.3 + n.y);
+    s += glow(n.x + n.w / 2, n.y + n.h / 2, n.w * 0.62, n.h * 0.95, n.c === '#39d0ff' ? 'glowC' : 'glowM', 0.55 * flick);
+    s += `<rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="8" fill="#050b11" opacity="0.85"/>` +
+      `<rect x="${n.x + 3}" y="${n.y + 3}" width="${n.w - 6}" height="${n.h - 6}" rx="6" fill="none" stroke="${n.c}" stroke-width="2" opacity="${f(0.7 * flick)}"/>` +
+      `<text x="${n.x + n.w / 2}" y="${n.y + n.h * 0.68}" font-family="Kanit" font-size="${n.h * 0.46}" fill="${n.c}" opacity="${f(0.92 * flick)}" text-anchor="middle">${esc(n.t)}</text>`;
+  }
+  // one street lamp
+  s += glow(W * 0.62, H * 0.47, 300, 200, 'glowW', 0.5);
+  s += `<rect x="${W * 0.615}" y="${H * 0.44}" width="8" height="${H * 0.18}" fill="#04080c"/>` +
+    `<rect x="${W * 0.575}" y="${H * 0.435}" width="70" height="9" rx="4" fill="#0a1017"/>` +
+    `<ellipse cx="${W * 0.62}" cy="${H * 0.442}" rx="15" ry="6" fill="#ffe9c4"/>`;
+  return s;
+}
+
+function water(t, cam) {
+  const y0 = H * 0.62;
+  let s = `<rect x="0" y="${f(y0)}" width="${W}" height="${f(H - y0)}" fill="url(#water)"/>`;
+  // neon reflections smearing down into the flood water
+  s += glow(W * 0.5, y0 + 6, 620, 46, 'glowC', 0.16);
+  s += glow(W * 0.16, y0 + 110, 64, 230, 'glowM', 0.16) + glow(W * 0.79, y0 + 100, 56, 200, 'glowC', 0.14) +
+    glow(W * 0.575, y0 + 90, 44, 250, 'glowW', 0.09);
+  // ripples
+  for (let i = 0; i < 12; i++) {
+    const yy = y0 + 18 + i * 26 + Math.sin(t * 1.7 + i) * 3;
+    const off = -60 + ((t * 30 + i * 110) % 180);
+    s += `<path d="M ${f(off)} ${f(yy)} q 70 ${f(-3 - i * 0.15)} 160 0 t 160 0 t 160 0 t 160 0" fill="none" stroke="#8fdcff" stroke-width="1.5" opacity="${f(0.05 + 0.02 * Math.sin(i * 1.7))}"/>`;
+  }
+  // the downpour hitting the water
+  for (const sp of SPLASH) {
+    const k = (t * sp.sp + sp.ph) % 1;
+    const r = sp.r * (0.3 + k * 1.6), o = (1 - k) * 0.26;
+    s += `<ellipse cx="${f(sp.x)}" cy="${f(sp.y)}" rx="${f(r)}" ry="${f(r * 0.2)}" fill="none" stroke="#c9ecff" stroke-width="1.3" opacity="${f(o)}"/>`;
+  }
+  return s;
+}
+
+// Depth haze: two wide, very soft bands. Without these the flat shapes read as stickers.
+function haze(t, strong = 1) {
+  return glow(W * 0.5, H * 0.6, 760, 150, 'glowC', 0.16 * strong) +
+    glow(W * 0.2, H * 0.53, 520, 120, 'glowP', 0.1 * strong) +
+    glow(W * 0.8, H * 0.55, 520, 120, 'glowM', 0.08 * strong);
+}
+
+function rain(t, front = true) {
+  let s = '';
+  for (const d of RAIN) {
+    if ((d.w > 1.7) !== front) continue;
+    const span = H + 360;
+    const y = ((d.y + t * d.sp) % span) - 200;
+    const x = d.x + y * 0.16;
+    s += `<line x1="${f(x)}" y1="${f(y)}" x2="${f(x - d.len * 0.16)}" y2="${f(y + d.len)}" stroke="url(#rainfall)" stroke-width="${f(d.w)}" opacity="${f(d.o)}" stroke-linecap="round"/>`;
+  }
+  return s;
+}
+
+// --- characters ------------------------------------------------------------
+// A figure is drawn from shapes only: head, hair, torso, two arms, two legs.
+// `pose`: call (phone at the ear) | reach (arm out) | run | kneel
+function figure({ x, y, h = 620, pal, pose = 'call', flip = false, phone = true, t = 0, dark = 0.55 }) {
+  const s = h / 620;
+  // silhouette palette: a near-black body, a hint of the coat's colour in the lit edge
+  const body = '#060a0f';
+  const skin = body, coat = body, hair = body;
+  const limbC = body;
+  const rim = pal.rim || '#a8e2ff';
+  const g = [];
+  const shadow = `<g opacity="${dark}">`; // shading pass, drawn under the rim light
+  const limb = (x1, y1, x2, y2, w, c) =>
+    g.push(`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${c}" stroke-width="${f(w)}" stroke-linecap="round"/>`);
+
+  const headR = 52 * s;
+  const headY = y - h + headR + 10 * s;
+  const shoulderY = y - h * 0.775;
+  const hipY = y - h * 0.44;
+
+  // legs, sunk into the water
+  if (pose === 'run') {
+    limb(x - 8 * s, hipY, x - 52 * s, y - 8 * s, 30 * s, limbC);
+    limb(x + 8 * s, hipY, x + 62 * s, y - 30 * s, 30 * s, limbC);
+  } else if (pose === 'kneel') {
+    limb(x, hipY + 40 * s, x - 44 * s, y - 4 * s, 30 * s, limbC);
+    limb(x, hipY + 40 * s, x + 38 * s, y - 4 * s, 30 * s, limbC);
+  } else {
+    limb(x - 13 * s, hipY, x - 21 * s, y - 4 * s, 31 * s, limbC);
+    limb(x + 13 * s, hipY, x + 23 * s, y - 4 * s, 31 * s, limbC);
+  }
+  // coat: shoulders → waist → hem, a little wider at the bottom
+  g.push(`<path d="M ${f(x - 66 * s)} ${f(shoulderY)} q ${f(66 * s)} ${f(-30 * s)} ${f(132 * s)} 0 l ${f(22 * s)} ${f(h * 0.36)} q ${f(-30 * s)} ${f(11 * s)} ${f(-56 * s)} ${f(2 * s)} q ${f(-30 * s)} ${f(16 * s)} ${f(-60 * s)} ${f(3 * s)} q ${f(-34 * s)} ${f(-9 * s)} ${f(-60 * s)} ${f(-5 * s)} z" fill="${coat}"/>`);
+  // a vertical shadow so the coat has volume instead of reading as a flat slab
+  g.push(`<path d="M ${f(x - 66 * s)} ${f(shoulderY)} q ${f(66 * s)} ${f(-30 * s)} ${f(132 * s)} 0 l ${f(22 * s)} ${f(h * 0.36)} q ${f(-88 * s)} ${f(26 * s)} ${f(-176 * s)} 0 z" fill="url(#coat)"/>`);
+  // arms
+  if (pose === 'reach') {
+    limb(x + 40 * s, shoulderY + 22 * s, x + 156 * s, shoulderY + 56 * s, 25 * s, coat);
+    limb(x - 40 * s, shoulderY + 22 * s, x - 48 * s, shoulderY + 126 * s, 25 * s, coat);
+  } else if (pose === 'run') {
+    limb(x + 44 * s, shoulderY + 20 * s, x + 98 * s, shoulderY + 96 * s, 25 * s, coat);
+    limb(x - 44 * s, shoulderY + 20 * s, x - 96 * s, shoulderY + 82 * s, 25 * s, coat);
+  } else {
+    limb(x - 47 * s, shoulderY + 22 * s, x - 36 * s, shoulderY + 136 * s, 25 * s, coat);
+    limb(x + 47 * s, shoulderY + 22 * s, x + headR * 0.95, headY + 46 * s, 25 * s, coat); // hand up to the ear
+  }
+  // neck + head
+  g.push(`<rect x="${f(x - 15 * s)}" y="${f(shoulderY - 20 * s)}" width="${f(30 * s)}" height="${f(32 * s)}" fill="${skin}"/>`);
+  g.push(`<ellipse cx="${f(x)}" cy="${f(headY)}" rx="${f(headR * 0.88)}" ry="${f(headR)}" fill="${skin}"/>`);
+  // jaw/nose shadow keeps the face from being a bare oval
+
+  // hair: cap over the crown, fringe falling to the brow, longer at the back
+  g.push(`<path d="M ${f(x - headR * 0.95)} ${f(headY + headR * 0.2)} q ${f(headR * 0.02)} ${f(-headR * 1.5)} ${f(headR * 0.98)} ${f(-headR * 1.28)} q ${f(headR * 0.95)} ${f(0.15 * headR)} ${f(headR * 1.0)} ${f(headR * 1.34)} q ${f(-0.16 * headR)} ${f(-0.62 * headR)} ${f(-0.62 * headR)} ${f(-0.62 * headR)} q ${f(-0.5 * headR)} ${f(0.02 * headR)} ${f(-0.72 * headR)} ${f(0.3 * headR)} q ${f(-0.34 * headR)} ${f(0.1 * headR)} ${f(-0.64 * headR)} ${f(0.16 * headR)} z" fill="${hair}"/>`);
+  // a sliver of the phone's light on the cheek, and nothing else — the face stays in shadow
+  g.push(`<path d="M ${f(x + headR * 0.28)} ${f(headY - headR * 0.35)} q ${f(headR * 0.5)} ${f(headR * 0.55)} ${f(headR * 0.12)} ${f(headR * 1.1)} q ${f(-headR * 0.34)} ${f(-headR * 0.25)} ${f(-headR * 0.25)} ${f(-headR * 0.9)} z" fill="#cdeaff" opacity="0.14"/>`);
+  // rim light: a bright edge on the lit side of the silhouette
+  g.push(`<path d="M ${f(x - headR * 0.9)} ${f(headY - headR * 0.45)} q ${f(headR * 0.16)} ${f(-headR * 0.95)} ${f(headR * 1.2)} ${f(-headR * 0.7)}" fill="none" stroke="${rim}" stroke-width="${f(3.4 * s)}" opacity="0.55" stroke-linecap="round"/>`);
+  g.push(`<path d="M ${f(x - 66 * s)} ${f(shoulderY + 6 * s)} q ${f(-6 * s)} ${f(h * 0.16)} ${f(-2 * s)} ${f(h * 0.34)}" fill="none" stroke="${rim}" stroke-width="${f(3 * s)}" opacity="0.32"/>`);
+  g.push(`<path d="M ${f(x + 68 * s)} ${f(shoulderY + 6 * s)} q ${f(10 * s)} ${f(h * 0.14)} ${f(16 * s)} ${f(h * 0.3)}" fill="none" stroke="${rim}" stroke-width="${f(2.4 * s)}" opacity="0.22"/>`);
+  // phone, its light on the cheek, and a wet reflection under the feet
+  if (phone) {
+    const px = x + headR * 1.02, py = headY + 42 * s;
+    g.push(glow(px, py, 150 * s, 150 * s, 'glowP', 0.75));
+    g.push(`<rect x="${f(px - 9 * s)}" y="${f(py - 17 * s)}" width="${f(18 * s)}" height="${f(34 * s)}" rx="${f(4 * s)}" fill="#0a1016" stroke="#bfe9ff" stroke-width="${f(1.8 * s)}"/>`);
+  }
+  // feet just under the surface, and the wet ring they make
+  g.push(`<ellipse cx="${f(x - 22 * s)}" cy="${f(y - 2 * s)}" rx="${f(17 * s)}" ry="${f(8 * s)}" fill="#05090e"/>` +
+    `<ellipse cx="${f(x + 24 * s)}" cy="${f(y - 2 * s)}" rx="${f(17 * s)}" ry="${f(8 * s)}" fill="#05090e"/>`);
+  g.push(`<ellipse cx="${f(x)}" cy="${f(y + 8 * s)}" rx="${f(76 * s)}" ry="${f(13 * s)}" fill="#000" opacity="0.45"/>`);
+  g.push(`<ellipse cx="${f(x)}" cy="${f(y + 10 * s)}" rx="${f(104 * s)}" ry="${f(17 * s)}" fill="none" stroke="#8fdcff" stroke-width="${f(1.6 * s)}" opacity="0.22"/>`);
+  return `<g transform="${flip ? `translate(${f(2 * x)} 0) scale(-1 1)` : ''}">${g.join('')}</g>`;
+}
+
+// --- UI: subtitles, product cards, end card --------------------------------
+function subtitle(text) {
+  if (!text) return '';
+  const words = text.split(' ');
+  const size = text.length > 26 ? 58 : 66;
+  const y = H * 0.845;
+  const parts = words.map((w) => (w === 'A' || w === 'B' || w === 'A/B' ? `<tspan fill="#ffd166">${esc(w)}</tspan>` : esc(w))).join(' ');
+  return `<g>
+    <text x="${W / 2 + 3}" y="${y + 4}" font-family="Kanit" font-size="${size}" font-weight="600" fill="#000" opacity="0.55" text-anchor="middle" style="paint-order:stroke" stroke="#000" stroke-width="10" stroke-linejoin="round">${parts}</text>
+    <text x="${W / 2}" y="${y}" font-family="Kanit" font-size="${size}" font-weight="600" fill="#ffffff" text-anchor="middle" style="paint-order:stroke" stroke="#05070a" stroke-width="10" stroke-linejoin="round" letter-spacing="0.5">${parts}</text>
+  </g>`;
+}
+
+function productGlyph(kind, cx, cy, w, h) {
+  if (kind === 'speaker') {
+    return `<g>
+      <rect x="${cx - w / 2}" y="${cy - h / 2}" width="${w}" height="${h}" rx="${w * 0.14}" fill="#1c2733" stroke="#3c4d5e" stroke-width="2"/>
+      <rect x="${cx - w / 2 + 8}" y="${cy - h / 2 + 8}" width="${w - 16}" height="${h - 16}" rx="${w * 0.1}" fill="#131c25"/>
+      <circle cx="${cx}" cy="${cy + h * 0.08}" r="${h * 0.19}" fill="#0b1319" stroke="#4b6274" stroke-width="3"/>
+      <circle cx="${cx}" cy="${cy + h * 0.08}" r="${h * 0.09}" fill="#22313d"/>
+      <text x="${cx}" y="${cy - h * 0.2}" font-family="Kanit" font-size="${h * 0.16}" fill="#cfdae4" text-anchor="middle">JMAX</text>
+    </g>`;
+  }
+  // remote-control truck: body, cabin, four wheels
+  const bw = w * 0.86, bh = h * 0.46;
+  return `<g>
+    <rect x="${cx - bw / 2}" y="${cy - bh * 0.15}" width="${bw}" height="${bh}" rx="${bh * 0.22}" fill="#2b1f4a" stroke="#6f5ad6" stroke-width="2"/>
+    <rect x="${cx - bw * 0.22}" y="${cy - bh * 0.72}" width="${bw * 0.5}" height="${bh * 0.62}" rx="${bh * 0.2}" fill="#3a2a63" stroke="#6f5ad6" stroke-width="2"/>
+    <rect x="${cx - bw * 0.16}" y="${cy - bh * 0.62}" width="${bw * 0.34}" height="${bh * 0.4}" rx="6" fill="#8ff2ff" opacity="0.55"/>
+    ${[-1, 1].map((sx) => [-1, 1].map((sy) => `<circle cx="${cx + sx * bw * 0.3}" cy="${cy + bh * 0.5 + sy * 6}" r="${bh * 0.34}" fill="#0c0f14" stroke="#5c6b7a" stroke-width="3"/>`).join('')).join('')}
+  </g>`;
+}
+
+function card(p, side, cy) {
+  const cw = W * 0.4, ch = 470;
+  const cx = side === 'A' ? W * 0.28 : W * 0.72;
+  const accent = side === 'A' ? '#39d0ff' : '#ff4d6d';
+  return `<g>
+    <rect x="${cx - cw / 2}" y="${cy - ch / 2}" width="${cw}" height="${ch}" rx="28" fill="url(#card)" stroke="${accent}" stroke-width="4" opacity="0.97"/>
+    <rect x="${cx - cw / 2}" y="${cy - ch / 2}" width="${cw}" height="72" rx="28" fill="${accent}" opacity="0.9"/>
+    <text x="${cx}" y="${cy - ch / 2 + 52}" font-family="Kanit" font-size="46" fill="#06121a" text-anchor="middle" font-weight="600">${side}</text>
+    ${productGlyph(p.kind, cx, cy - ch / 2 + 200, cw * 0.62, 170)}
+    <text x="${cx}" y="${cy - ch / 2 + 330}" font-family="Kanit" font-size="34" fill="#eaf4ff" text-anchor="middle">${esc(p.name)}</text>
+    <text x="${cx}" y="${cy - ch / 2 + 372}" font-family="Kanit" font-size="26" fill="#9fb6c8" text-anchor="middle">${esc(p.tag)}</text>
+    <text x="${cx}" y="${cy - ch / 2 + 428}" font-family="Kanit" font-size="40" fill="#ffd166" text-anchor="middle">${esc(p.price)}</text>
+  </g>`;
+}
+
+// ---------------------------------------------------------------- composition
+function frame(t) {
+  const { shot, t0, p } = shotAt(t);
+  const zoom = (shot.cam ? shot.cam[0] : 1) + 0.02 * p;
+  const panY = (shot.cam ? shot.cam[1] : 0) * H + p * 8;
+  const shake = Math.sin(t * 13.7) * 1.6 + Math.sin(t * 31.1) * 0.9;
+  const kind = shot.kind;
+
+  const cam = (inner) =>
+    `<g transform="translate(${f(W / 2 + shake)} ${f(H / 2 + panY)}) scale(${f(zoom * 100) / 100}) translate(${f(-W / 2)} ${f(-H / 2)})">${inner}</g>`;
+
+  const recent = clamp((t - t0) / 0.25); // 0..1 after a cut, used for a quick fade-in
+  let scene = '';
+
+  if (kind === 'black') {
+    scene = `<rect width="${W}" height="${H}" fill="#02040a"/>` +
+      `<text x="${W / 2}" y="${H * 0.46}" font-family="Kanit" font-size="76" fill="#ffffff" text-anchor="middle" font-weight="600" opacity="${f(clamp(p * 6))}">${esc(shot.text)}</text>`;
+    return wrap(scene, t, { hideSub: true });
+  }
+
+  const brother = EP.cast.brother, sister = EP.cast.sister;
+
+  if (kind === 'wide' || kind === 'tool' || kind === 'split') {
+    scene += city(t) + water(t, zoom) + neon(t) + haze(t);
+    const who = shot.who;
+    if (kind === 'split' || who === 'both') {
+      // wider shot: brother at the shelter on the right, sister lit in a doorway on the left
+      scene += `<g opacity="0.95">${figure({ x: W * 0.3, y: H * 0.755, h: 470, pal: sister, pose: 'call', flip: false, t })}</g>`;
+      scene += figure({ x: W * 0.66, y: H * 0.79, h: 560, pal: brother, pose: 'reach', flip: true, t });
+    } else {
+      scene += figure({ x: W * 0.5, y: H * 0.83, h: 700, pal: brother, pose: kind === 'tool' ? 'reach' : 'call', flip: false, t });
+    }
+    scene += rain(t, true);
+    if (kind === 'tool') {
+      // the two boxes of the choice, floating in the rain
+      scene += `<g opacity="${f(clamp((p - 0.15) * 5))}">${card(EP.products.A, 'A', H * 0.36)}${card(EP.products.B, 'B', H * 0.36)}</g>`;
+    }
+    if (kind === 'split') scene += `<rect width="${W}" height="${H}" fill="#000" opacity="0.25"/>`;
+  } else if (kind === 'face') {
+    // close-up: the street stays behind, out of focus, so the silhouette reads against it
+    scene += `<rect width="${W}" height="${H}" fill="#050a10"/>`;
+    scene += city(t) + water(t, zoom) + neon(t) + haze(t, 1.5);
+    scene += `${glow(W * 0.2, H * 0.3, 420, 340, "glowM", 0.8)}` +
+      `${glow(W * 0.85, H * 0.22, 400, 320, "glowC", 0.75)}`;
+    scene += rain(t, true);
+    const pal = shot.who === 'sister' ? sister : brother;
+    scene += figure({ x: W * 0.52, y: H * 1.0, h: 1150, pal, pose: shot.who === 'sister' ? 'call' : 'call', flip: shot.who === 'brother', t });
+    scene += `<rect width="${W}" height="${H}" fill="url(#vign)"/>`;
+  } else if (kind === 'detail') {
+    scene += `<rect width="${W}" height="${H}" fill="#03070c"/>` + city(t) + water(t, zoom);
+    scene += rain(t, true);
+    // phone in hand, screen 3%
+    scene += `<g transform="rotate(-8 ${W / 2} ${H * 0.5})">
+      <rect x="${W * 0.24}" y="${H * 0.3}" width="${W * 0.52}" height="${H * 0.44}" rx="46" fill="#0a1016" stroke="#31414f" stroke-width="6"/>
+      <rect x="${W * 0.28}" y="${H * 0.318}" width="${W * 0.44}" height="${H * 0.404}" rx="34" fill="#e9f6ff" opacity="0.06"/>
+      <text x="${W / 2}" y="${H * 0.55}" font-family="Kanit" font-size="150" fill="#ff6b6b" text-anchor="middle">3%</text>
+      <rect x="${W * 0.34}" y="${H * 0.6}" width="${W * 0.32}" height="18" rx="9" fill="#22303c"/>
+      <rect x="${W * 0.34}" y="${H * 0.6}" width="${W * 0.32 * 0.03}" height="18" rx="9" fill="#ff6b6b"/>
+      <text x="${W / 2}" y="${H * 0.66}" font-family="Kanit" font-size="34" fill="#9fb6c8" text-anchor="middle">โทรศัพท์ใกล้ดับ</text>
+    </g>`;
+  } else if (kind === 'cards') {
+    scene += `<rect width="${W}" height="${H}" fill="#05090f"/>` + city(t) + water(t, zoom) + haze(t, 0.8) + `<rect width="${W}" height="${H}" fill="#000" opacity="0.5"/>`;
+    const pop = easeOut(clamp(p * 3));
+    scene += `<g opacity="${f(pop)}" transform="translate(0 ${f((1 - pop) * 60)})">
+      <text x="${W / 2}" y="${H * 0.2}" font-family="Kanit" font-size="64" fill="#ffffff" text-anchor="middle" font-weight="600">ถ้าเลือกได้ 1 อย่าง</text>
+      ${card(EP.products.A, 'A', H * 0.34)}${card(EP.products.B, 'B', H * 0.34)}
+      <text x="${W / 2}" y="${H * 0.71}" font-family="Kanit" font-size="52" fill="#ffd166" text-anchor="middle">คอมเมนต์ A หรือ B</text>
+    </g>`;
+  } else if (kind === 'endcard') {
+    scene += `<rect width="${W}" height="${H}" fill="#04070c"/>` + city(t) + water(t, zoom) + haze(t, 0.7) + `<rect width="${W}" height="${H}" fill="#000" opacity="0.7"/>`;
+    scene += `<g opacity="${f(clamp(p * 4))}">
+      <text x="${W / 2}" y="${H * 0.36}" font-family="Kanit" font-size="44" fill="#9fb6c8" text-anchor="middle">${esc(EP.series)} · EP.1</text>
+      <text x="${W / 2}" y="${H * 0.44}" font-family="Kanit" font-size="88" fill="#ffffff" text-anchor="middle" font-weight="600">A หรือ B?</text>
+      <text x="${W / 2}" y="${H * 0.52}" font-family="Kanit" font-size="46" fill="#ffd166" text-anchor="middle">คอมเมนต์แล้วเจอกันตอนหน้า</text>
+      <text x="${W / 2}" y="${H * 0.66}" font-family="Kanit" font-size="34" fill="#7f93a4" text-anchor="middle">ภาพจำลอง สร้างด้วยโค้ดทั้งหมด</text>
+      <text x="${W / 2}" y="${H * 0.72}" font-family="Kanit" font-size="30" fill="#5e7183" text-anchor="middle">ไม่ใช้ภาพหรือเสียงของเจ้าของคลิปต้นแบบ</text>
+    </g>`;
+  }
+
+  let out = cam(scene);
+  // quick fade-in after a cut so hard cuts do not strobe
+  if (recent < 1) out += `<rect width="${W}" height="${H}" fill="#000" opacity="${f((1 - recent) * 0.55)}"/>`;
+  out += rain(t, false);
+  out += `<rect width="${W}" height="${H}" fill="url(#vign)" opacity="0.62"/>`;
+  // series chip, top-left
+  out += `<g opacity="0.55"><rect x="34" y="60" width="250" height="52" rx="26" fill="#000" opacity="0.5"/>
+    <text x="159" y="96" font-family="Kanit" font-size="26" fill="#cfe3f3" text-anchor="middle">EP.1 · ภาพจำลอง</text></g>`;
+  if (!shot.hideSub) out += subtitle(shot.text);
+  return wrap(out, t, {});
+}
+
+function wrap(inner, t, { hideSub }) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${defs()}${inner}</svg>`;
+}
+
+// ---------------------------------------------------------------- resvg + output
+const resvgOpts = {
+  font: { fontFiles: FONTS, loadSystemFonts: false, defaultFontFamily: 'Kanit' },
+  fitTo: { mode: 'width', value: Math.round(W * args.scale) },
+};
+function png(t) {
+  return new Resvg(frame(t), resvgOpts).render().asPng();
+}
+
+fs.mkdirSync(OUT, { recursive: true });
+
+if (args.events) {
+  const cues = [];
+  for (const s of SHOTS) {
+    if (s.kind !== 'black') cues.push({ t: s.t, k: 'whoosh' });
+    if (s.kind === 'black') cues.push({ t: s.t, k: 'sting' });
+    if (s.kind === 'cards') cues.push({ t: s.t, k: 'riser' }, { t: s.t + 0.55, k: 'impact' });
+    if (s.kind === 'detail') cues.push({ t: s.t, k: 'battery' });
+    if (s.kind === 'endcard') cues.push({ t: s.t, k: 'shimmer' });
+  }
+  cues.push({ t: 4.0, k: 'thunder' }, { t: 21.0, k: 'thunder' });
+  fs.writeFileSync(path.join(OUT, 'events.json'), JSON.stringify({ duration: DUR, cues }, null, 1));
+  console.log('events ->', path.join(OUT, 'events.json'), cues.length);
+} else if (args.stills) {
+  for (const t of args.stills) {
+    const p = path.join(OUT, `still_${t}.png`);
+    fs.writeFileSync(p, png(t));
+    console.log('still', t, '->', p);
+  }
+} else {
+  const dur = (args.to || DUR) - args.from;
+  const frames = Math.round(dur * FPS);
+  const outFile = args.out || path.join(OUT, 'video.mp4');
+  const ffArgs = ['-hide_banner', '-loglevel', 'error', '-y', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-'];
+  if (args.audio) ffArgs.push('-i', args.audio);
+  ffArgs.push('-c:v', 'libx264', '-crf', String(args.crf), '-preset', 'medium', '-pix_fmt', 'yuv420p', '-movflags', '+faststart');
+  if (args.audio) ffArgs.push('-c:a', 'aac', '-b:a', '160k', '-shortest');
+  ffArgs.push(outFile);
+  const ff = spawn(process.env.FFMPEG || 'ffmpeg', ffArgs, { stdio: ['pipe', 'inherit', 'inherit'] });
+  let i = 0;
+  const started = Date.now();
+  for (i = 0; i < frames; i++) {
+    const buf = png(args.from + i / FPS);
+    if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once('drain', r));
+    if (i % 60 === 0) process.stdout.write(`\r${i}/${frames} frames  ${((Date.now() - started) / 1000).toFixed(0)}s`);
+  }
+  ff.stdin.end();
+  await new Promise((r) => ff.on('close', r));
+  console.log(`\ndone ${frames} frames -> ${outFile}  ${((Date.now() - started) / 1000).toFixed(1)}s`);
+}

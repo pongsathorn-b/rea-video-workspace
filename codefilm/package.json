@@ -10,9 +10,12 @@
     "render": "python3 films/rain-noodle/audio.py && node engine/render.mjs films/rain-noodle --workers 4 --audio films/rain-noodle/out/audio.wav --out ../media/rain-noodle.mp4",
     "sheet": "node engine/render.mjs films/_character-sheet --still 0",
     "carrot:still": "node engine/render.mjs films/carrot-slice --stills 3.4,11,43.5,61",
-    "carrot:render": "node engine/render.mjs films/carrot-slice --events && python3 films/carrot-slice/audio.py && node engine/render.mjs films/carrot-slice --workers 4 --audio films/carrot-slice/out/audio.wav --out ../media/carrot-slice.mp4"
+    "carrot:render": "node engine/render.mjs films/carrot-slice --events && python3 films/carrot-slice/audio.py && node engine/render.mjs films/carrot-slice --workers 4 --audio films/carrot-slice/out/audio.wav --out ../media/carrot-slice.mp4",
+    "story:still": "node films/story-choice/render.mjs --episode ep01-blackout --stills 5,13.5,20.8,24,30.5,35.5,40.5",
+    "story:render": "node films/story-choice/render.mjs --episode ep01-blackout --events && python3 films/story-choice/audio.py --episode ep01-blackout && node films/story-choice/render.mjs --episode ep01-blackout --audio films/story-choice/out/audio.wav --out ../media/story-choice-ep01-blackout.mp4"
   },
   "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
     "playwright": "^1.50.0",
     "three": "^0.170.0"
   }

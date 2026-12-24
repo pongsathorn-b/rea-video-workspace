@@ -5,6 +5,7 @@
 และทุกอย่างวาด + สังเคราะห์จากโค้ด ไม่มี AI สร้างภาพ ไม่มีภาพ/เสียงของเจ้าของคลิปต้นแบบ
 
 ep.1 ที่เรนเดอร์แล้ว: [`media/story-choice-ep01-blackout.mp4`](../../../media/story-choice-ep01-blackout.mp4) (47 วิ, 1080×1920, 30 fps) · ปก: `story-choice-ep01-blackout-cover.jpg`
+เทกแรก (32 วิ, สินค้ายืมจากคลิปต้นแบบ): [`media/story-choice-pilot-night-flood.mp4`](../../../media/story-choice-pilot-night-flood.mp4) · `episodes/ep00-pilot-night-flood.json`
 
 ## สินค้าใน ep.1 — คัดจาก dealded.com
 

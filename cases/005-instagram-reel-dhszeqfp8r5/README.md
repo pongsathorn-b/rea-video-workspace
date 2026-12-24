@@ -7,6 +7,10 @@ Remake: [`media/story-choice-ep01-blackout.mp4`](../../media/story-choice-ep01-b
 (`codefilm/films/story-choice/`), with new characters and a new crisis. **Only the animated act is remade** (no handheld proof, no posting tutorial),
 and the two products are real items from **dealded.com**. No frame, image, voice or bar of music from the reference is used.
 
+There is an earlier 32 s take, kept for comparison: [`media/story-choice-pilot-night-flood.mp4`](../../media/story-choice-pilot-night-flood.mp4)
+(JMAX speaker vs TinyLion RC car, the products the reference itself used; episode file `episodes/ep00-pilot-night-flood.json`).
+Same engine, shorter arc — the current ep.1 replaces the borrowed products with real dealded ones and adds the two "how it would work" beats.
+
 ## 0. What the reel actually is
 
 Not a story clip: a **three-part meta reel that teaches the story-clip format while showing one**, made by a Shopee affiliate creator.

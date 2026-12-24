@@ -333,6 +333,40 @@ function productGlyph(kind, cx, cy, w, h) {
       <text x="${cx}" y="${cy - h * 0.2}" font-family="Kanit" font-size="${h * 0.16}" fill="#cfdae4" text-anchor="middle">JMAX</text>
     </g>`;
   }
+  if (kind === 'ledstring') {
+    // a garland of bulbs on a wavy cable, with the small controller box at one end
+    const n = 10, x0 = cx - w * 0.46, x1 = cx + w * 0.36;
+    const pt = (i) => {
+      const u = i / (n - 1);
+      return [x0 + (x1 - x0) * u, cy + Math.sin(u * Math.PI * 2.4) * h * 0.2];
+    };
+    let cable = `M ${f(x0)} ${f(pt(0)[1])}`;
+    for (let i = 1; i < n; i++) cable += ` L ${f(pt(i)[0])} ${f(pt(i)[1])}`;
+    const bulbs = Array.from({ length: n }, (_, i) => {
+      const [x, y] = pt(i);
+      return `<circle cx="${f(x)}" cy="${f(y)}" r="${f(h * 0.075)}" fill="#ffd166" opacity="0.22"/>` +
+        `<circle cx="${f(x)}" cy="${f(y)}" r="${f(h * 0.04)}" fill="#ffeab5"/>`;
+    }).join('');
+    return `<g>
+      <path d="${cable}" fill="none" stroke="#33475a" stroke-width="${f(h * 0.035)}" stroke-linejoin="round"/>
+      ${bulbs}
+      <rect x="${f(x1 + w * 0.02)}" y="${f(cy - h * 0.12)}" width="${f(w * 0.16)}" height="${f(h * 0.24)}" rx="${f(h * 0.05)}" fill="#1c2933" stroke="#4b6274" stroke-width="2"/>
+      <rect x="${f(x1 + w * 0.06)}" y="${f(cy - h * 0.05)}" width="${f(w * 0.08)}" height="${f(h * 0.1)}" rx="3" fill="#8ff2ff" opacity="0.55"/>
+    </g>`;
+  }
+  if (kind === 'longbrush') {
+    // telescopic handle with an angled hexagonal head and bristles
+    const L = w * 0.86;
+    return `<g>
+      <rect x="${cx - L / 2}" y="${cy - h * 0.05}" width="${L}" height="${h * 0.1}" rx="${h * 0.05}" fill="#33475a"/>
+      <rect x="${cx - L / 2}" y="${cy - h * 0.05}" width="${L * 0.42}" height="${h * 0.1}" rx="${h * 0.05}" fill="#4d6478"/>
+      <rect x="${cx + L / 2 - w * 0.02}" y="${cy - h * 0.05}" width="${w * 0.1}" height="${h * 0.1}" rx="4" fill="#8a9dae"/>
+      <g transform="rotate(-18 ${cx + L / 2} ${cy})">
+        <path d="M ${f(cx + L / 2)} ${f(cy - h * 0.16)} l ${f(w * 0.2)} ${f(-h * 0.02)} l ${f(w * 0.05)} ${f(h * 0.16)} l ${f(-w * 0.2)} ${f(h * 0.1)} z" fill="#2a3f4e" stroke="#6f8699" stroke-width="2.5"/>
+        ${Array.from({ length: 5 }, (_, i) => `<line x1="${f(cx + L / 2 + w * 0.03 + i * w * 0.04)}" y1="${f(cy + h * 0.14)}" x2="${f(cx + L / 2 + w * 0.02 + i * w * 0.04)}" y2="${f(cy + h * 0.24)}" stroke="#9fb6c6" stroke-width="2" opacity="0.8"/>`).join('')}
+      </g>
+    </g>`;
+  }
   // remote-control truck: body, cabin, four wheels
   const bw = w * 0.86, bh = h * 0.46;
   return `<g>
@@ -351,7 +385,7 @@ function card(p, side, cy) {
     <rect x="${cx - cw / 2}" y="${cy - ch / 2}" width="${cw}" height="${ch}" rx="28" fill="url(#card)" stroke="${accent}" stroke-width="4" opacity="0.97"/>
     <rect x="${cx - cw / 2}" y="${cy - ch / 2}" width="${cw}" height="72" rx="28" fill="${accent}" opacity="0.9"/>
     <text x="${cx}" y="${cy - ch / 2 + 52}" font-family="Kanit" font-size="46" fill="#06121a" text-anchor="middle" font-weight="600">${side}</text>
-    ${productGlyph(p.kind, cx, cy - ch / 2 + 200, cw * 0.62, 170)}
+    ${productGlyph(p.kind, cx, cy - ch / 2 + 205, cw * 0.66, 190)}
     <text x="${cx}" y="${cy - ch / 2 + 330}" font-family="Kanit" font-size="34" fill="#eaf4ff" text-anchor="middle">${esc(p.name)}</text>
     <text x="${cx}" y="${cy - ch / 2 + 372}" font-family="Kanit" font-size="26" fill="#9fb6c8" text-anchor="middle">${esc(p.tag)}</text>
     <text x="${cx}" y="${cy - ch / 2 + 428}" font-family="Kanit" font-size="40" fill="#ffd166" text-anchor="middle">${esc(p.price)}</text>
@@ -418,6 +452,20 @@ function frame(t) {
       <rect x="${W * 0.34}" y="${H * 0.6}" width="${W * 0.32 * 0.03}" height="18" rx="9" fill="#ff6b6b"/>
       <text x="${W / 2}" y="${H * 0.66}" font-family="Kanit" font-size="34" fill="#9fb6c8" text-anchor="middle">โทรศัพท์ใกล้ดับ</text>
     </g>`;
+  } else if (kind === 'use') {
+    const pr = EP.products[shot.which];
+    const accent = shot.which === 'A' ? '#39d0ff' : '#ff4d6d';
+    scene += `<rect width="${W}" height="${H}" fill="#060b12"/>` + city(t) + water(t, zoom) + haze(t, 1.2) +
+      `<rect width="${W}" height="${H}" fill="#000" opacity="0.6"/>`;
+    const k = clamp((t - shot.t) / 0.8);
+    scene += `<g opacity="${f(k)}" transform="translate(0 ${f((1 - k) * 40)})">
+      <rect x="${W * 0.08}" y="${H * 0.2}" width="${W * 0.84}" height="${H * 0.34}" rx="26" fill="#0d1721" stroke="${accent}" stroke-width="3"/>
+      <text x="${W / 2}" y="${H * 0.245}" font-family="Kanit" font-size="34" fill="${accent}" text-anchor="middle">${shot.which} · ${esc(pr.name)}</text>
+      ${productGlyph(pr.kind, W / 2, H * 0.35, W * 0.62, 240)}
+      <text x="${W / 2}" y="${H * 0.49}" font-family="Kanit" font-size="28" fill="#93a9ba" text-anchor="middle">${esc(pr.tag)} · ${esc(pr.price)}</text>
+      <path d="M ${W * 0.18} ${H * 0.62} q ${W * 0.3} ${-H * 0.06} ${W * 0.64} ${H * 0.02}" fill="none" stroke="${accent}" stroke-width="3" stroke-dasharray="12 12" opacity="0.75"/>
+      <circle cx="${W * 0.18}" cy="${H * 0.62}" r="10" fill="${accent}"/>
+    </g>`;
   } else if (kind === 'cards') {
     scene += `<rect width="${W}" height="${H}" fill="#05090f"/>` + city(t) + water(t, zoom) + haze(t, 0.8) + `<rect width="${W}" height="${H}" fill="#000" opacity="0.5"/>`;
     const pop = easeOut(clamp(p * 3));
@@ -433,7 +481,8 @@ function frame(t) {
       <text x="${W / 2}" y="${H * 0.44}" font-family="Kanit" font-size="88" fill="#ffffff" text-anchor="middle" font-weight="600">A หรือ B?</text>
       <text x="${W / 2}" y="${H * 0.52}" font-family="Kanit" font-size="46" fill="#ffd166" text-anchor="middle">คอมเมนต์แล้วเจอกันตอนหน้า</text>
       <text x="${W / 2}" y="${H * 0.66}" font-family="Kanit" font-size="34" fill="#7f93a4" text-anchor="middle">ภาพจำลอง สร้างด้วยโค้ดทั้งหมด</text>
-      <text x="${W / 2}" y="${H * 0.72}" font-family="Kanit" font-size="30" fill="#5e7183" text-anchor="middle">ไม่ใช้ภาพหรือเสียงของเจ้าของคลิปต้นแบบ</text>
+      <text x="${W / 2}" y="${H * 0.72}" font-family="Kanit" font-size="30" fill="#5e7183" text-anchor="middle">สินค้าคัดจาก dealded.com</text>
+      <text x="${W / 2}" y="${H * 0.77}" font-family="Kanit" font-size="26" fill="#4b5c6b" text-anchor="middle">วาดและทำเสียงจากโค้ดทั้งหมด</text>
     </g>`;
   }
 

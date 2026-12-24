@@ -8,11 +8,11 @@
     "format": "9:16 · 720x1280 · 87.3 s · 30 fps"
   },
   "analysed": "2026-12-24",
-  "made_with": "3 acts, 3 cameras: live-action proof (affiliate list + a ChatGPT prompt), an AI-generated illustrated story (labelled ภาพจำลอง), then a phone screen recording of the posting flow. Story act: ~50 cuts in 59 s, one female narrator over rain + pad, dialogue subtitles, A/B product cards with prices as the comment bait",
+  "made_with": "3 acts, 3 cameras: live-action proof (affiliate list + a ChatGPT prompt), an AI-generated illustrated story (labelled ภาพจำลอง), then a phone screen recording of the posting flow. Story act: ~50 cuts in 59 s, one female narrator over rain + pad, dialogue subtitles, A/B product cards with prices as the comment bait. Remake keeps only the animated act and swaps the products for two from dealded.com (LED string ฿59 vs long-handled brush ฿388), both code-drawn",
   "remake": {
     "film": "codefilm/films/story-choice",
-    "video": "media/story-choice-night-flood.mp4",
-    "title": "เลือกข้าง ep.1 คืนน้ำท่วม (32 s, 1080×1920, code-only silhouettes + synthesised score)"
+    "video": "media/story-choice-ep01-blackout.mp4",
+    "title": "เลือกข้าง ep.1 ไฟดับ (47 s, 1080×1920, animation ท่อนเดียว, เงาดำ+แสงนีออนจากโค้ด, สินค้าจาก dealded.com)"
   },
   "status": "done"
 }

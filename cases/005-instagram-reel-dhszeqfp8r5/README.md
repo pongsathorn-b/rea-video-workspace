@@ -3,8 +3,9 @@
 Reference: <https://www.instagram.com/reel/DhSZeqfP8r5/> (the `?evlk=` part of the shared link is a share token, not part of the reel).
 The copy analysed here is the one the channel owner sent by Google Drive: **87.3 s, 720×1280 (9:16), 30 fps, H.264 1.21 Mbps + AAC 66 kbps**.
 Creator not identified from the file (Instagram is unreachable from this sandbox, see *How this case was unblocked*).
-Remake: [`media/story-choice-night-flood.mp4`](../../media/story-choice-night-flood.mp4) — **32 s, 1080×1920, 30 fps**, drawn and scored entirely by code
-(`codefilm/films/story-choice/`), with new characters and a new crisis. No frame, image, voice or bar of music from the reference is used.
+Remake: [`media/story-choice-ep01-blackout.mp4`](../../media/story-choice-ep01-blackout.mp4) — **47 s, 1080×1920, 30 fps**, drawn and scored entirely by code
+(`codefilm/films/story-choice/`), with new characters and a new crisis. **Only the animated act is remade** (no handheld proof, no posting tutorial),
+and the two products are real items from **dealded.com**. No frame, image, voice or bar of music from the reference is used.
 
 ## 0. What the reel actually is
 
@@ -46,30 +47,40 @@ The measurements below come from ffmpeg + the beat/signal scripts instead; the `
 ## 3. The remake
 
 `codefilm/films/story-choice/` — a small **series engine**, not a one-off film:
-`episodes/night-flood.json` holds the cast, the shot list, the dialogue and the two products; `render.mjs` turns that into SVG frames
+`episodes/ep01-blackout.json` holds the cast, the shot list, the dialogue and the two products; `render.mjs` turns that into SVG frames
 (rasterised with resvg, so no browser is needed) and `audio.py` synthesises the whole track from the same cue list.
 
 | File | What it does |
 |---|---|
-| `episodes/night-flood.json` | **the episode**: 12 shots with kind (`black` / `wide` / `face` / `detail` / `tool` / `cards` / `endcard`), camera push, speaker, subtitle line, and the two products (name, claim, price) |
-| `render.mjs` | rain, wet street, neon, elevated track, rim-lit silhouettes, subtitle bar, A/B cards, end card → PNG per frame → ffmpeg. `--events` dumps the cue list, `--stills` renders checks |
-| `audio.py` | rain bed, heartbeat that accelerates 66→104 BPM, minor pad, thunder, whooshes on cuts, riser + impact on the reveal, low-battery beeps; −14 LUFS |
-| `grain.png` | one 128×128 dither tile (kept out of the picture until the glows were rebuilt — see lessons) |
+| `episodes/ep01-blackout.json` | **the episode**: 14 shots with kind (`black` / `wide` / `face` / `detail` / `tool` / `cards` / `use` / `endcard`), camera push, speaker, subtitle line, and the two products |
+| `render.mjs` | rain, wet street, neon, elevated track, rim-lit silhouettes, subtitle bar, A/B cards, the "how each one would work" panel, end card → PNG per frame → ffmpeg |
+| `audio.py` | rain bed, heartbeat 66→106 BPM, minor pad, thunder, whooshes on cuts, riser + impact on the reveal, low-battery beeps; −14 LUFS |
+| `grain.png` | one 128×128 dither tile (unused now that the glows were rebuilt — see lessons) |
+
+The two products, taken from [dealded.com](https://dealded.com) with their own claims and prices:
+
+| | product | price | the claim used in the plot | what it does in the story |
+|---|---|---|---|---|
+| **A** | ไฟประดับ LED 10 ม. (8 modes, many colours) | ฿59 | bulbs sealed with hot glue, rain-proof, outdoor use | tie the end to the air vent and lower it: the string becomes the light that shows her the way out |
+| **B** | BOOMJOY bathroom cleaning brush, 58 cm handle | ฿388 | handle extends, head tilts | push the shaft through the window grille and shove the stuck door latch from outside |
+
+Both solve the same crisis in a **different physics** (light vs reach), at prices 7× apart, and neither sounds like rescue equipment — which is exactly the argument the comments are for.
 
 Remake vs reference, on purpose:
 
 | | reference | remake |
 |---|---|---|
-| cast | AI-illustrated anime faces, zombies | rim-lit silhouettes, a flood (no monsters: same pressure, everyday danger) |
-| crisis | zombie siege | blackout + rising water + 3 % battery |
-| products | JMAX speaker vs TinyLion RC car | **the same two products**, because they are the ones on this channel's list |
-| where the product sits | hero shots | the choice happens in the plot: lower the speaker on a rope, or drive the car across the water |
-| length | 87 s (59 s of story) | 32 s — the owner's own note says about a minute is enough; this is the tight version |
+| acts | 3 (proof → story → how-to) | **1 — the animated act only**, as asked |
+| cast | AI-illustrated anime faces, zombies | rim-lit silhouettes, a flood and a blackout (no monsters: same pressure, everyday danger) |
+| products | JMAX speaker vs TinyLion RC car | LED string ฿59 vs long-handled brush ฿388, both from dealded.com |
+| where the product sits | hero shots | inside the plot: A is the light line, B is the reaching arm |
+| length | 87 s (59 s of story) | 47 s of story |
 | making | AI images/video + CapCut | code only, every pixel a shape, every sound a waveform |
 
 ## 4. Lessons
 
 - **The three-camera structure is the trick, not the animation.** Proof → drama → workshop. Any one of them alone is a weaker clip.
+- **Take the product list, not the product fantasy.** dealded.com lists what actually sells (beauty, household, cheap gadgets), so the crisis has to be written *after* the products, not before: pick the two items first, then invent a night where those two are the only things in the car. Writing the story first and hunting for products second always ends with a product that does not fit.
 - **Silhouettes beat bad faces.** The first pass drew faces in SVG; at 1080 px they looked like dolls and killed the tension. Removing the face (rim light + phone glow only) made it read as a thriller and is honest about being code.
 - **Write the A/B into the crisis, not after it.** The remake's dialogue is built so that "which gadget?" is the plot's question at 0:18, not an ad break.
 - **Technical: resvg banded large radial gradients into visible rings, and stacked low-opacity ellipses came out far brighter than asked (resvg rounds each opacity up).** One gradient with 24 stops on a true quadratic ramp fixed both. Worth knowing for every future code film.

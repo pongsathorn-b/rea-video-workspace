@@ -4,7 +4,7 @@
 ทำตามสไตล์ของเคส [`005`](../../../cases/005-instagram-reel-dhszeqfp8r5/README.md) — **เอาเฉพาะท่อน animation** (ไม่มีท่อนถ่ายจริง/สอนโพสต์)
 และทุกอย่างวาด + สังเคราะห์จากโค้ด ไม่มี AI สร้างภาพ ไม่มีภาพ/เสียงของเจ้าของคลิปต้นแบบ
 
-ep.1 ที่เรนเดอร์แล้ว: [`media/story-choice-ep01-blackout.mp4`](../../../media/story-choice-ep01-blackout.mp4) (47 วิ, 1080×1920, 30 fps) · ปก: `story-choice-ep01-blackout-cover.jpg`
+ep.1 ที่เรนเดอร์แล้ว: [`media/story-choice-ep01-blackout.mp4`](../../../media/story-choice-ep01-blackout.mp4) (48 วิ, 23 ช็อต, 1080×1920, 30 fps) · ปก: `story-choice-ep01-blackout-cover.jpg`
 เทกแรก (32 วิ, สินค้ายืมจากคลิปต้นแบบ): [`media/story-choice-pilot-night-flood.mp4`](../../../media/story-choice-pilot-night-flood.mp4) · `episodes/ep00-pilot-night-flood.json`
 
 ## สินค้าใน ep.1 — คัดจาก dealded.com
@@ -37,6 +37,7 @@ node render.mjs --episode ep02-ตลาดเช้า --audio out/audio.wav --
 | `duration` | ความยาว | 45–55 วิ คือช่วงที่ท่อน animation ล้วนยังไม่ยืด |
 
 `kind` ที่มีให้ใช้: `black` (ไทเทิลบนดำ), `wide` (ถนน+ฝน), `face` (โคลสอัป), `detail` (ของชิ้นเดียวเต็มจอ เช่นแบต 3%),
+`insert` (ช็อตแทรกของใกล้ ๆ: `which` = `latch` ประตูที่กลอนค้าง / `debris` ขยะลอยน้ำ / `water` ขาแช่น้ำ / `hand` มือกำลูกกรง),
 `tool` (การ์ดลอยเหนือพระเอก), `cards` (การ์ด A/B เต็มจอ), `use` (โชว์วิธีใช้ของ A หรือ B), `endcard`
 
 ## ทำไมภาพหน้าตาแบบนี้

@@ -3,7 +3,7 @@
 Reference: <https://www.instagram.com/reel/DhSZeqfP8r5/> (the `?evlk=` part of the shared link is a share token, not part of the reel).
 The copy analysed here is the one the channel owner sent by Google Drive: **87.3 s, 720×1280 (9:16), 30 fps, H.264 1.21 Mbps + AAC 66 kbps**.
 Creator not identified from the file (Instagram is unreachable from this sandbox, see *How this case was unblocked*).
-Remake: [`media/story-choice-ep01-blackout.mp4`](../../media/story-choice-ep01-blackout.mp4) — **47 s, 1080×1920, 30 fps**, drawn and scored entirely by code
+Remake: [`media/story-choice-ep01-blackout.mp4`](../../media/story-choice-ep01-blackout.mp4) — **48 s, 1080×1920, 30 fps, 23 cuts**, drawn and scored entirely by code
 (`codefilm/films/story-choice/`), with new characters and a new crisis. **Only the animated act is remade** (no handheld proof, no posting tutorial),
 and the two products are real items from **dealded.com**. No frame, image, voice or bar of music from the reference is used.
 
@@ -56,7 +56,7 @@ The measurements below come from ffmpeg + the beat/signal scripts instead; the `
 
 | File | What it does |
 |---|---|
-| `episodes/ep01-blackout.json` | **the episode**: 14 shots with kind (`black` / `wide` / `face` / `detail` / `tool` / `cards` / `use` / `endcard`), camera push, speaker, subtitle line, and the two products |
+| `episodes/ep01-blackout.json` | **the episode**: 23 shots with kind (`black` / `wide` / `face` / `detail` / `insert` / `cards` / `use` / `split` / `endcard`), camera push, speaker, subtitle line, and the two products |
 | `render.mjs` | rain, wet street, neon, elevated track, rim-lit silhouettes, subtitle bar, A/B cards, the "how each one would work" panel, end card → PNG per frame → ffmpeg |
 | `audio.py` | rain bed, heartbeat 66→106 BPM, minor pad, thunder, whooshes on cuts, riser + impact on the reveal, low-battery beeps; −14 LUFS |
 | `grain.png` | one 128×128 dither tile (unused now that the glows were rebuilt — see lessons) |
@@ -78,7 +78,8 @@ Remake vs reference, on purpose:
 | cast | AI-illustrated anime faces, zombies | rim-lit silhouettes, a flood and a blackout (no monsters: same pressure, everyday danger) |
 | products | JMAX speaker vs TinyLion RC car | LED string ฿59 vs long-handled brush ฿388, both from dealded.com |
 | where the product sits | hero shots | inside the plot: A is the light line, B is the reaching arm |
-| length | 87 s (59 s of story) | 47 s of story |
+| length | 87 s (59 s of story) | 48 s of story, 23 shots |
+| cutting | ~1.2 s per shot in the drama | ~2.1 s per shot (was 3.4 s in the first pass) |
 | making | AI images/video + CapCut | code only, every pixel a shape, every sound a waveform |
 
 ## 4. Lessons

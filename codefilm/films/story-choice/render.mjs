@@ -114,6 +114,18 @@ const defs = () => `
   <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0" stop-color="#11222d"/><stop offset="0.3" stop-color="#08141c"/><stop offset="1" stop-color="#02070b"/>
   </linearGradient>
+  <linearGradient id="waterLit" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#244a5d"/><stop offset="0.22" stop-color="#122a37"/><stop offset="0.6" stop-color="#0a1922"/><stop offset="1" stop-color="#040c11"/>
+  </linearGradient>
+  <linearGradient id="wall" x1="0" y1="0" x2="1" y2="0.4">
+    <stop offset="0" stop-color="#101d27"/><stop offset="0.55" stop-color="#0a141c"/><stop offset="1" stop-color="#060d13"/>
+  </linearGradient>
+  <linearGradient id="legA" x1="0" y1="0" x2="1" y2="0.25">
+    <stop offset="0" stop-color="#2a4b5c"/><stop offset="0.35" stop-color="#132833"/><stop offset="1" stop-color="#050b10"/>
+  </linearGradient>
+  <linearGradient id="legB" x1="0" y1="0" x2="1" y2="0.25">
+    <stop offset="0" stop-color="#1c3745"/><stop offset="0.4" stop-color="#0d1d26"/><stop offset="1" stop-color="#04090d"/>
+  </linearGradient>
   <linearGradient id="fog" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0" stop-color="#5f8ba6" stop-opacity="0"/><stop offset="0.5" stop-color="#5f8ba6" stop-opacity="0.13"/><stop offset="1" stop-color="#5f8ba6" stop-opacity="0"/>
   </linearGradient>
@@ -225,6 +237,55 @@ function haze(t, strong = 1) {
     glow(W * 0.8, H * 0.55, 520, 120, 'glowM', 0.08 * strong);
 }
 
+// Lightning: a hard flash, then a weaker flicker — lit from behind the skyline.
+function lightning(t, times) {
+  let o = 0;
+  for (const t0 of times) {
+    const d = t - t0;
+    if (d < 0 || d > 0.9) continue;
+    const a = d < 0.06 ? 1 : d < 0.13 ? 0.35 : d < 0.2 ? 0.8 : Math.max(0, 0.5 - (d - 0.2) * 1.1);
+    o = Math.max(o, a);
+  }
+  if (o <= 0.01) return '';
+  return `<rect width="${W}" height="${H}" fill="#cfe4ff" opacity="${f(o * 0.16)}"/>` +
+    glow(W * 0.62, H * 0.42, W * 0.9, H * 0.35, 'glowP', 0.55 * o);
+}
+
+// Foreground layer: out-of-focus droplets, a railing in silhouette and coloured bokeh.
+// This is what gives the wide shots depth instead of a flat backdrop.
+function foreground(t, gust = 1) {
+  let s = '';
+  const drops = [[0.1, 0.14, 46], [0.78, 0.22, 38], [0.3, 0.72, 52], [0.86, 0.66, 44]];
+  for (const [x, y, r] of drops) {
+    const yy = ((y + t * 0.035 * gust) % 1.1) - 0.05;
+    s += `<circle cx="${f(x * W)}" cy="${f(yy * H)}" r="${r}" fill="#dcefff" opacity="0.028"/>` +
+      `<circle cx="${f(x * W - r * 0.28)}" cy="${f(yy * H - r * 0.34)}" r="${f(r * 0.26)}" fill="#ffffff" opacity="0.05"/>`;
+  }
+  for (const [x, y, r, c] of [[0.14, 0.3, 46, 'glowM'], [0.86, 0.24, 40, 'glowC'], [0.74, 0.58, 34, 'glowW']]) {
+    s += glow(x * W, y * H + Math.sin(t * 0.6 + x * 9) * 6, r, r, c, 0.5);
+  }
+  // a railing the camera is looking over (only in the wide shots)
+  if (gust > 1.1) {
+    s += `<g opacity="0.9"><rect x="${-40}" y="${f(H * 0.86)}" width="${f(W + 80)}" height="14" fill="#04070b"/>` +
+      `<rect x="${-40}" y="${f(H * 0.895)}" width="${f(W + 80)}" height="9" fill="#020509"/>` +
+      `<rect x="${f(W * 0.14)}" y="${f(H * 0.86)}" width="12" height="${f(H * 0.14)}" fill="#04070b"/>` +
+      `<rect x="${f(W * 0.72)}" y="${f(H * 0.86)}" width="12" height="${f(H * 0.14)}" fill="#04070b"/>` +
+      `<rect x="${-40}" y="${f(H * 0.858)}" width="${f(W + 80)}" height="3" fill="#7fd7ff" opacity="0.12"/></g>`;
+  }
+  return s;
+}
+
+// Water spray lifted off the surface by the rain.
+function spray(t) {
+  let s = '';
+  for (let i = 0; i < 9; i++) {
+    const x = ((i * 137 + t * 24 * (1 + (i % 3) * 0.2)) % (W + 120)) - 60;
+    const y = H * 0.64 + Math.sin(t * 1.3 + i) * 10 + (i % 4) * 14;
+    s += glow(x, y, 120 + (i % 3) * 40, 26, 'glowP', 0.14);
+  }
+  return s;
+}
+
 function rain(t, front = true) {
   let s = '';
   for (const d of RAIN) {
@@ -246,7 +307,7 @@ function figure({ x, y, h = 620, pal, pose = 'call', flip = false, phone = true,
   const drawn = style === 'anime';
   // silhouette: a near-black body, only the rim carries colour.  anime: lit skin, coat and hair.
   const body = '#060a0f';
-  const skin = drawn ? pal.skin : body, coat = drawn ? pal.coat : body, hair = drawn ? pal.hair : body;
+  const skin = drawn ? pal.skin : body, coat = drawn ? pal.coat : body, hair = drawn ? pal.hair : '#0c141d';
   const limbC = body;
   const rim = pal.rim || '#a8e2ff';
   const g = [];
@@ -308,8 +369,31 @@ function figure({ x, y, h = 620, pal, pose = 'call', flip = false, phone = true,
     g.push(`<ellipse cx="${f(x + headR * 0.55)}" cy="${f(headY + headR * 0.3)}" rx="${f(headR * 0.3)}" ry="${f(headR * 0.34)}" fill="#ffe6cf" opacity="0.12"/>`);
   }
 
+  if (!drawn) {
+    // half-lit face: sockets, a lash line and a wet glint so it reads as a scared person,
+    // never a smiley — the mouth is open, the brows are up at the inner end
+    const ey = headY + headR * 0.02, ex = headR * 0.3;
+    for (const sx of [-1, 1]) {
+      const cx0 = x + sx * ex;
+      g.push(`<ellipse cx="${f(cx0)}" cy="${f(ey)}" rx="${f(headR * 0.16)}" ry="${f(headR * 0.11)}" fill="#04080d" opacity="0.5"/>`);
+      g.push(`<path d="M ${f(cx0 - headR * 0.14)} ${f(ey - headR * 0.04)} q ${f(headR * 0.14)} ${f(-headR * 0.09)} ${f(headR * 0.28)} ${f(-headR * 0.01)}" fill="none" stroke="#02060a" stroke-width="${f(5 * s)}" stroke-linecap="round"/>`);
+      g.push(`<ellipse cx="${f(cx0)}" cy="${f(ey + headR * 0.005)}" rx="${f(headR * 0.07)}" ry="${f(headR * 0.045)}" fill="#e4f2fb" opacity="0.58"/>`);
+      g.push(`<circle cx="${f(cx0 - sx * headR * 0.015)}" cy="${f(ey)}" r="${f(headR * 0.024)}" fill="#080f15"/>`);
+      g.push(`<ellipse cx="${f(cx0)}" cy="${f(ey + headR * 0.05)}" rx="${f(headR * 0.085)}" ry="${f(headR * 0.018)}" fill="#9fd0ea" opacity="0.2"/>`);
+      g.push(`<path d="M ${f(cx0 - sx * headR * 0.19)} ${f(headY - headR * 0.19)} q ${f(sx * headR * 0.13)} ${f(-headR * 0.11)} ${f(sx * headR * 0.31)} ${f(-headR * 0.02)}" fill="none" stroke="#8fc4dd" stroke-width="${f(4 * s)}" opacity="0.26" stroke-linecap="round"/>`);
+    }
+    // nose shadow, then the open mouth
+    g.push(`<path d="M ${f(x + headR * 0.03)} ${f(headY + headR * 0.05)} q ${f(headR * 0.09)} ${f(headR * 0.15)} ${f(-headR * 0.03)} ${f(headR * 0.2)}" fill="none" stroke="#04080d" stroke-width="${f(4.5 * s)}" opacity="0.45" stroke-linecap="round"/>`);
+    g.push(`<ellipse cx="${f(x)}" cy="${f(headY + headR * 0.46)}" rx="${f(headR * 0.1)}" ry="${f(headR * 0.065)}" fill="#050a0e"/>`);
+    g.push(`<path d="M ${f(x - headR * 0.09)} ${f(headY + headR * 0.415)} q ${f(headR * 0.09)} ${f(-headR * 0.06)} ${f(headR * 0.18)} 0" fill="none" stroke="#cfe9f7" stroke-width="${f(2.4 * s)}" opacity="0.2" stroke-linecap="round"/>`);
+    // the fringe edge, so the hair reads as hair and not a headband
+    g.push(`<path d="M ${f(x - headR * 0.62)} ${f(headY - headR * 0.34)} q ${f(headR * 0.18)} ${f(headR * 0.24)} ${f(headR * 0.5)} ${f(headR * 0.1)} q ${f(headR * 0.3)} ${f(-headR * 0.08)} ${f(headR * 0.52)} ${f(0.04 * headR)}" fill="none" stroke="#1d2c3a" stroke-width="${f(3.2 * s)}" opacity="0.75" stroke-linecap="round"/>`);
+    // jaw and chin catch a little of the street, so the head is not a sticker
+    g.push(`<path d="M ${f(x - headR * 0.78)} ${f(headY + headR * 0.2)} q ${f(headR * 0.28)} ${f(headR * 0.86)} ${f(headR * 0.9)} ${f(headR * 0.66)}" fill="none" stroke="${rim}" stroke-width="${f(2.6 * s)}" opacity="0.18" stroke-linecap="round"/>`);
+  }
+
   // a sliver of the phone's light on the cheek, and nothing else — the face stays in shadow
-  g.push(`<path d="M ${f(x + headR * 0.28)} ${f(headY - headR * 0.35)} q ${f(headR * 0.5)} ${f(headR * 0.55)} ${f(headR * 0.12)} ${f(headR * 1.1)} q ${f(-headR * 0.34)} ${f(-headR * 0.25)} ${f(-headR * 0.25)} ${f(-headR * 0.9)} z" fill="#cdeaff" opacity="0.14"/>`);
+  g.push(`<path d="M ${f(x + headR * 0.28)} ${f(headY - headR * 0.35)} q ${f(headR * 0.5)} ${f(headR * 0.55)} ${f(headR * 0.12)} ${f(headR * 1.1)} q ${f(-headR * 0.34)} ${f(-headR * 0.25)} ${f(-headR * 0.25)} ${f(-headR * 0.9)} z" fill="#cdeaff" opacity="0.08"/>`);
   // rim light: a bright edge on the lit side of the silhouette
   g.push(`<path d="M ${f(x - headR * 0.9)} ${f(headY - headR * 0.45)} q ${f(headR * 0.16)} ${f(-headR * 0.95)} ${f(headR * 1.2)} ${f(-headR * 0.7)}" fill="none" stroke="${rim}" stroke-width="${f(3.4 * s)}" opacity="0.55" stroke-linecap="round"/>`);
   g.push(`<path d="M ${f(x - 66 * s)} ${f(shoulderY + 6 * s)} q ${f(-6 * s)} ${f(h * 0.16)} ${f(-2 * s)} ${f(h * 0.34)}" fill="none" stroke="${rim}" stroke-width="${f(3 * s)}" opacity="0.32"/>`);
@@ -329,6 +413,194 @@ function figure({ x, y, h = 620, pal, pose = 'call', flip = false, phone = true,
 }
 
 // --- UI: subtitles, product cards, end card --------------------------------
+// Insert shots — these are what let the film cut every 1.5 s without new characters.
+// Each one is lit from a single source so the shape reads in a dark frame.
+const place = (x, y, rot, inner) => `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(rot)})">${inner}</g>`;
+
+// shared backdrop for the insert shots: dark grade, one bright band at the waterline
+function insertStage(t, wy, warm = 0.4) {
+  let g = `<rect width="${W}" height="${H}" fill="#05090e"/>`;
+  g += glow(W * 0.5, wy - 20, W * 0.95, H * 0.22, 'glowC', 0.5);
+  g += glow(W * 0.12, wy + 30, W * 0.5, H * 0.1, 'glowW', warm);
+  g += `<rect x="0" y="${f(wy)}" width="${W}" height="${f(H - wy)}" fill="url(#waterLit)"/>`;
+  g += `<rect x="0" y="${f(wy)}" width="${W}" height="7" fill="#d6f2ff" opacity="0.3"/>`;
+  for (let i = 0; i < 9; i++) {
+    const yy = wy + 26 + i * (H - wy) * 0.1;
+    const off = -90 + ((t * 42 + i * 130) % 240);
+    g += `<path d="M ${f(off)} ${f(yy)} q 140 ${f(-4)} 280 0 t 280 0 t 280 0" fill="none" stroke="#9fe4ff" stroke-width="2.5" opacity="${f(0.2 - i * 0.017)}"/>`;
+  }
+  return g;
+}
+
+function insert(t, which) {
+  const jit = Math.sin(t * 9.3) * 3;
+
+  if (which === 'latch') {
+    // inside the room: the shut door, lit from below by the phone in her hand
+    const wy = H * 0.8;
+    const dx = W * 0.22, dw = W * 0.56, dy = -60, dh = wy - dy;
+    const lit = '#b9e2f6';
+    let g = insertStage(t, wy, 0.55);
+    g += glow(W * 0.06, H * 0.94, W * 0.55, H * 0.3, 'glowP', 0.5);
+    g += `<g transform="translate(${f(jit)} 0)">`;
+    // wall + frame
+    g += `<rect x="0" y="0" width="${W}" height="${f(wy)}" fill="url(#wall)"/>`;
+    g += `<rect x="${f(dx - 26)}" y="${f(dy - 30)}" width="${f(dw + 52)}" height="${f(dh + 40)}" fill="#060b11"/>`;
+    g += `<rect x="${f(dx)}" y="${f(dy)}" width="${f(dw)}" height="${f(dh)}" fill="#1a2a36"/>`;
+    // paint: recessed panels, wet streaks
+    g += `<rect x="${f(dx + dw * 0.1)}" y="${f(dy + dh * 0.05)}" width="${f(dw * 0.8)}" height="${f(dh * 0.27)}" fill="none" stroke="#243a48" stroke-width="8"/>`;
+    g += `<rect x="${f(dx + dw * 0.1)}" y="${f(dy + dh * 0.39)}" width="${f(dw * 0.8)}" height="${f(dh * 0.34)}" fill="none" stroke="#243a48" stroke-width="8"/>`;
+    for (let i = 0; i < 5; i++) {
+      g += `<rect x="${f(dx + dw * (0.2 + i * 0.15))}" y="${f(dy + dh * 0.1)}" width="5" height="${f(dh * (0.16 + (i % 3) * 0.12))}" rx="2.5" fill="${lit}" opacity="0.08"/>`;
+    }
+    // hinges on the left jamb
+    for (const fy of [0.16, 0.5, 0.84]) {
+      g += `<rect x="${f(dx - 30)}" y="${f(dy + dh * fy)}" width="46" height="104" rx="9" fill="#1e2f3b" stroke="#4d6b7e" stroke-width="3.5"/>` +
+        `<circle cx="${f(dx + 4)}" cy="${f(dy + dh * fy + 26)}" r="7" fill="#8fb2c6"/><circle cx="${f(dx + 4)}" cy="${f(dy + dh * fy + 78)}" r="7" fill="#8fb2c6"/>`;
+    }
+    // deadbolt + lever on the right
+    const px = dx + dw * 0.62, pw = dw * 0.28, py = dy + dh * 0.4, ph = dh * 0.15;
+    g += `<rect x="${f(px)}" y="${f(py)}" width="${f(pw)}" height="${f(ph)}" rx="12" fill="#22333f" stroke="#7fa6bd" stroke-width="4"/>`;
+    g += `<circle cx="${f(px + pw * 0.5)}" cy="${f(py + ph * 0.33)}" r="13" fill="#080f15" stroke="${lit}" stroke-width="3" opacity="0.95"/>`;
+    g += `<rect x="${f(px + pw * 0.5 - 8)}" y="${f(py + ph * 0.42)}" width="16" height="26" rx="5" fill="#080f15"/>`;
+    g += `<rect x="${f(px + pw + 4)}" y="${f(py + ph * 0.55)}" width="118" height="34" rx="17" fill="#2a3d4b" stroke="#8fb2c6" stroke-width="3.5"/>`;
+    g += `<rect x="${f(px + pw + 12)}" y="${f(py + ph * 0.55)}" width="100" height="10" rx="5" fill="${lit}" opacity="0.4"/>`;
+    // the chain, from the door round to the jamb plate, slack in the middle
+    const jx = dx + dw + 18;
+    g += `<rect x="${f(jx)}" y="${f(dy + dh * 0.24)}" width="54" height="86" rx="10" fill="#22333f" stroke="#7fa6bd" stroke-width="3.5"/>`;
+    const a = [dx + dw - 4, dy + dh * 0.32], b = [jx + 27, dy + dh * 0.31];
+    for (let i = 0; i < 9; i++) {
+      const u = i / 8;
+      const x = a[0] + (b[0] - a[0]) * u;
+      const y = a[1] + (b[1] - a[1]) * u + Math.sin(Math.PI * u) * 54 + Math.sin(t * 2.2 + i * 0.8) * 1.5;
+      g += `<ellipse cx="${f(x)}" cy="${f(y)}" rx="${i % 2 ? 10 : 17}" ry="${i % 2 ? 17 : 10}" fill="none" stroke="#9fc6da" stroke-width="4.5"/>`;
+    }
+    // water squeezing in under the door
+    g += `<path d="M ${f(dx)} ${f(wy - 6)} l ${f(dw)} 0 l ${f(dw * 0.08)} ${f(H * 0.06)} l ${f(-dw * 1.16)} 0 z" fill="#cdeeff" opacity="0.14"/>`;
+    g += `<rect x="${f(dx)}" y="${f(wy - 6)}" width="${f(dw)}" height="7" fill="#e6f7ff" opacity="0.55"/>`;
+    g += `</g>`;
+    return g + rain(t, true);
+  }
+
+  if (which === 'water') {
+    // wading: a pair of legs in the flood, seen low and close from the front
+    const wy = H * 0.58;
+    let g = insertStage(t, wy, 0.5);
+    const leg = (cx, w, ph, fill, sc) => {
+      const yTop = H * 0.02, yKnee = H * 0.3, yAnkle = H * 0.5;
+      const sway = Math.sin(t * 1.5 + ph) * 6;
+      const tw = w * 1.15, kw = w, aw = w * 0.62;
+      const d = `M ${-tw / 2} ${yTop} L ${tw / 2} ${yTop} L ${kw * 0.5} ${yKnee - 40} ` +
+        `Q ${kw * 0.55} ${yKnee} ${kw * 0.46} ${yKnee + 60} L ${aw * 0.42} ${yAnkle} ` +
+        `L ${-aw * 0.42} ${yAnkle} L ${-kw * 0.46} ${yKnee + 60} ` +
+        `Q ${-kw * 0.55} ${yKnee} ${-kw * 0.5} ${yKnee - 40} Z`;
+      let s = `<g transform="translate(${f(cx + sway)} 0)">`;
+      // foot under the surface
+      s += `<ellipse cx="0" cy="${f(yAnkle + 54)}" rx="${f(aw * 0.62)}" ry="${f(aw * 0.34)}" fill="#071018" opacity="0.9"/>`;
+      s += `<path d="${d}" fill="url(#${fill})"/>`;
+      // shorts hem, so the shape reads as a person and not a post
+      s += `<rect x="${f(-tw * 0.66)}" y="${f(yTop - 10)}" width="${f(tw * 1.32)}" height="64" rx="14" fill="#050a0f"/>`;
+      s += `<rect x="${f(-tw * 0.66)}" y="${f(yTop + 46)}" width="${f(tw * 1.32)}" height="7" fill="#8fc4dd" opacity="0.3"/>`;
+      // wet rim light down the lit edge
+      s += `<path d="M ${f(-tw * 0.5 + 4)} ${f(yTop)} L ${f(-kw * 0.5 + 6)} ${f(yKnee - 40)} Q ${f(-kw * 0.5 + 8)} ${f(yKnee)} ${f(-kw * 0.44)} ${f(yKnee + 60)} L ${f(-aw * 0.4)} ${f(yAnkle)}" fill="none" stroke="#d6f2ff" stroke-width="8" opacity="0.6" stroke-linecap="round"/>`;
+      s += `<path d="M ${f(tw * 0.5 - 4)} ${f(yTop)} L ${f(kw * 0.5 - 8)} ${f(yKnee - 40)} Q ${f(kw * 0.5 - 10)} ${f(yKnee)} ${f(kw * 0.44)} ${f(yKnee + 60)} L ${f(aw * 0.4)} ${f(yAnkle)}" fill="none" stroke="#6fb4d2" stroke-width="5" opacity="0.32" stroke-linecap="round"/>`;
+      s += `<ellipse cx="${f(-w * 0.06)}" cy="${f(yKnee - 6)}" rx="${f(w * 0.3)}" ry="${f(w * 0.16)}" fill="#bfe6f8" opacity="0.1"/>`;
+      s += `</g>`;
+      return s;
+    };
+    g += leg(W * 0.62, 176, 0, 'legB');
+    g += leg(W * 0.36, 160, 1.6, 'legA');
+    // the surface breaks around the legs
+    for (const [cx, w, ph] of [[W * 0.36, 160, 1.6], [W * 0.62, 176, 0]]) {
+      const x = cx + Math.sin(t * 1.5 + ph) * 6;
+      const rw = w * 0.55;
+      g += `<ellipse cx="${f(x)}" cy="${f(wy)}" rx="${f(rw * 1.2)}" ry="${f(rw * 0.4)}" fill="#e8f8ff" opacity="0.32"/>`;
+      g += `<ellipse cx="${f(x)}" cy="${f(wy + 4)}" rx="${f(rw)}" ry="${f(rw * 0.26)}" fill="#0a1a24" opacity="0.55"/>`;
+      for (let i = 0; i < 4; i++) {
+        const u = (t * 0.5 + i / 4 + ph * 0.1) % 1;
+        g += `<ellipse cx="${f(x)}" cy="${f(wy + 6)}" rx="${f(rw * (0.9 + u * 2))}" ry="${f(rw * (0.24 + u * 0.5))}" fill="none" stroke="#d6f2ff" stroke-width="3" opacity="${f(0.3 * (1 - u))}"/>`;
+      }
+    }
+    g += spray(t);
+    return g + rain(t, true);
+  }
+
+  if (which === 'hand') {
+    // a fist closed on the wet railing, seen from the side
+    const barY = H * 0.64;
+    let g = insertStage(t, H * 0.9, 0.45);
+    g += glow(W * 0.5, H * 0.55, W * 0.9, H * 0.3, 'glowW', 0.2);
+    g += glow(W * 0.12, H * 0.32, W * 0.6, H * 0.3, 'glowC', 0.28);
+    g += `<g transform="translate(${f(jit * 0.4)} ${f(Math.sin(t * 3.1) * 2)}">`;
+    // rail
+    g += `<rect x="-40" y="${f(barY)}" width="${W + 80}" height="58" rx="29" fill="#0e1a22"/>`;
+    g += `<rect x="-40" y="${f(barY)}" width="${W + 80}" height="14" rx="7" fill="#cfe9f7" opacity="0.5"/>`;
+    g += `<rect x="-40" y="${f(barY + 44)}" width="${W + 80}" height="14" rx="7" fill="#000" opacity="0.55"/>`;
+    // forearm, from the bottom left, tapering into the wrist
+    g += `<path d="M ${f(-40)} ${f(barY + 300)} L ${f(W * 0.24)} ${f(barY + 96)} L ${f(W * 0.52)} ${f(barY + 24)} L ${f(W * 0.6)} ${f(barY + 210)} L ${f(W * 0.3)} ${f(H)} Z" fill="#0b141b"/>`;
+    g += `<path d="M ${f(-40)} ${f(barY + 296)} L ${f(W * 0.22)} ${f(barY + 92)}" stroke="#8fc4dd" stroke-width="7" opacity="0.35"/>`;
+    // the fist: back of the hand above the bar
+    g += `<path d="M ${f(W * 0.2)} ${f(barY + 6)} Q ${f(W * 0.24)} ${f(barY - 170)} ${f(W * 0.44)} ${f(barY - 168)} Q ${f(W * 0.62)} ${f(barY - 166)} ${f(W * 0.64)} ${f(barY + 4)} Q ${f(W * 0.42)} ${f(barY + 40)} ${f(W * 0.2)} ${f(barY + 6)} Z" fill="#0f1c25" stroke="#42606f" stroke-width="3.5"/>`;
+    // knuckle ridges
+    for (let i = 0; i < 4; i++) {
+      const x = W * (0.28 + i * 0.085);
+      g += `<ellipse cx="${f(x)}" cy="${f(barY - 128 + (i % 2) * 6)}" rx="${f(W * 0.04)}" ry="${f(H * 0.022)}" fill="#132430" stroke="#42606f" stroke-width="2.5"/>`;
+    }
+    // fingers curled round the front of the bar, tips tucked under
+    for (let i = 0; i < 4; i++) {
+      const x = W * (0.275 + i * 0.088);
+      const fw = W * 0.072;
+      g += `<rect x="${f(x)}" y="${f(barY + 30 + i * 4)}" width="${f(fw)}" height="${f(64 + i * 4)}" rx="${f(fw * 0.45)}" fill="#0d1a22" stroke="#42606f" stroke-width="3"/>`;
+      g += `<rect x="${f(x + fw * 0.18)}" y="${f(barY + 40 + i * 4)}" width="6" height="${f(44)}" rx="3" fill="#bfe0f2" opacity="0.3"/>`;
+    }
+    // thumb laid along the top of the bar
+    g += `<path d="M ${f(W * 0.22)} ${f(barY - 24)} Q ${f(W * 0.1)} ${f(barY + 46)} ${f(W * 0.3)} ${f(barY + 70)} Q ${f(W * 0.44)} ${f(barY + 84)} ${f(W * 0.46)} ${f(barY + 30)} Q ${f(W * 0.34)} ${f(barY + 8)} ${f(W * 0.22)} ${f(barY - 24)} Z" fill="#0f1c25" stroke="#42606f" stroke-width="3.5"/>`;
+    g += `<path d="M ${f(W * 0.225)} ${f(barY - 16)} Q ${f(W * 0.13)} ${f(barY + 42)} ${f(W * 0.3)} ${f(barY + 62)}" fill="none" stroke="#bfe0f2" stroke-width="6" opacity="0.35"/>`;
+    g += `</g>`;
+    return g + rain(t, true);
+  }
+
+  // debris drifting on the flood: things you can actually name
+  const wy = H * 0.6;
+  let g = insertStage(t, wy, 0.4);
+  const items = [
+    { sp: 26, y: wy + 70, sc: 1.5, kind: 'thong', rot: -14 },
+    { sp: 44, y: wy + 250, sc: 1.25, kind: 'bottle', rot: 16 },
+    { sp: 18, y: wy + 470, sc: 1.7, kind: 'bag', rot: 7 },
+    { sp: 34, y: wy + 690, sc: 1.1, kind: 'cup', rot: -9 },
+  ];
+  const bits = items.map((it, i) => {
+    const x = ((i * 380 + t * it.sp) % (W + 620)) - 310;
+    const bob = Math.sin(t * 1.1 + i * 1.7) * 8;
+    const rot = it.rot + Math.sin(t * 0.7 + i) * 8;
+    let inner = '';
+    if (it.kind === 'thong') {
+      inner += `<rect x="-96" y="-40" width="192" height="80" rx="40" fill="#0e1b23" stroke="#6d93a9" stroke-width="5"/>`;
+      inner += `<path d="M -74 -22 L 74 -22" stroke="#9fc6da" stroke-width="5" opacity="0.5"/>`;
+      inner += `<path d="M -42 -16 L 2 2 L 44 -16" fill="none" stroke="#7fa6bd" stroke-width="9" stroke-linecap="round"/>`;
+      inner += `<circle cx="2" cy="2" r="8" fill="#b9e2f6"/>`;
+    } else if (it.kind === 'bottle') {
+      inner += `<rect x="-34" y="-86" width="68" height="152" rx="24" fill="#0e1b23" stroke="#6d93a9" stroke-width="5"/>`;
+      inner += `<rect x="-17" y="-118" width="34" height="36" rx="7" fill="#0e1b23" stroke="#6d93a9" stroke-width="5"/>`;
+      inner += `<rect x="-22" y="-136" width="44" height="22" rx="8" fill="#1b2c37" stroke="#9fc6da" stroke-width="3.5"/>`;
+      inner += `<rect x="-27" y="-52" width="11" height="92" rx="5.5" fill="#cfeaff" opacity="0.35"/>`;
+      inner += `<rect x="-88" y="-70" width="34" height="34" rx="8" fill="none" stroke="#6d93a9" stroke-width="4" opacity="0.55"/>`;
+    } else if (it.kind === 'bag') {
+      inner += `<path d="M -92 -34 Q -104 30 -44 38 Q 14 46 48 22 Q 88 36 94 -8 Q 98 -48 42 -44 Q -32 -56 -92 -34 Z" fill="#0e1b23" stroke="#6d93a9" stroke-width="5"/>`;
+      inner += `<path d="M -76 -28 Q -6 -36 66 -12" fill="none" stroke="#cfeaff" stroke-width="5" opacity="0.35"/>`;
+      inner += `<path d="M -22 -36 l 14 -30 l 10 28" fill="none" stroke="#6d93a9" stroke-width="6"/>`;
+    } else {
+      inner += `<path d="M -36 -62 L 36 -62 L 50 50 L -50 50 Z" fill="#0e1b23" stroke="#6d93a9" stroke-width="5"/>`;
+      inner += `<ellipse cx="0" cy="-64" rx="38" ry="13" fill="#1b2c37" stroke="#9fc6da" stroke-width="3.5"/>`;
+      inner += `<rect x="-31" y="-32" width="9" height="62" rx="4.5" fill="#cfeaff" opacity="0.32"/>`;
+    }
+    return `<ellipse cx="${f(x)}" cy="${f(it.y + 46 + bob)}" rx="${f(104 * it.sc)}" ry="${f(20 * it.sc)}" fill="#000" opacity="0.5"/>` +
+      `<ellipse cx="${f(x)}" cy="${f(it.y + 44 + bob)}" rx="${f(126 * it.sc)}" ry="${f(30 * it.sc)}" fill="none" stroke="#bfe9ff" stroke-width="3" opacity="0.2"/>` +
+      place(x, it.y + bob, rot, `<g transform="scale(${f(it.sc)})">${inner}</g>`);
+  });
+  return g + bits.join('') + spray(t) + rain(t, true);
+}
+
 function subtitle(text) {
   if (!text) return '';
   const words = text.split(' ');
@@ -432,7 +704,13 @@ function frame(t) {
 
   const brother = EP.cast.brother, sister = EP.cast.sister;
 
-  if (kind === 'wide' || kind === 'tool' || kind === 'split') {
+  const FLASHES = [6.2, 15.1, 27.4, 41.0];
+
+  if (kind === 'insert') {
+    scene += insert(t, shot.which || 'debris');
+    scene += `<rect width="${W}" height="${H}" fill="url(#vign)" opacity="0.5"/>`;
+    scene += foreground(t, 1.0);
+  } else if (kind === 'wide' || kind === 'tool' || kind === 'split') {
     scene += city(t) + water(t, zoom) + neon(t) + haze(t);
     const who = shot.who;
     if (kind === 'split' || who === 'both') {
@@ -442,7 +720,7 @@ function frame(t) {
     } else {
       scene += figure({ x: W * 0.5, y: H * 0.83, h: 700, pal: brother, pose: kind === 'tool' ? 'reach' : 'call', flip: false, t });
     }
-    scene += rain(t, true);
+    scene += rain(t, true) + spray(t);
     if (kind === 'tool') {
       // the two boxes of the choice, floating in the rain
       scene += `<g opacity="${f(clamp((p - 0.15) * 5))}">${card(EP.products.A, 'A', H * 0.36)}${card(EP.products.B, 'B', H * 0.36)}</g>`;
@@ -505,9 +783,11 @@ function frame(t) {
   }
 
   let out = cam(scene);
+  out += lightning(t, FLASHES);
   // quick fade-in after a cut so hard cuts do not strobe
-  if (recent < 1) out += `<rect width="${W}" height="${H}" fill="#000" opacity="${f((1 - recent) * 0.55)}"/>`;
+  if (recent < 1) out += `<rect width="${W}" height="${H}" fill="#000" opacity="${f((1 - recent) * 0.5)}"/>`;
   out += rain(t, false);
+  if (kind !== 'insert') out += foreground(t, kind === 'wide' || kind === 'split' ? 1.25 : 0.9);
   out += `<rect width="${W}" height="${H}" fill="url(#vign)" opacity="0.62"/>`;
   // series chip, top-left
   out += `<g opacity="0.55"><rect x="34" y="60" width="250" height="52" rx="26" fill="#000" opacity="0.5"/>
@@ -540,7 +820,7 @@ if (args.events) {
     if (s.kind === 'detail') cues.push({ t: s.t, k: 'battery' });
     if (s.kind === 'endcard') cues.push({ t: s.t, k: 'shimmer' });
   }
-  cues.push({ t: 4.0, k: 'thunder' }, { t: 21.0, k: 'thunder' });
+  cues.push({ t: 6.8, k: 'thunder' }, { t: 15.7, k: 'thunder' }, { t: 28.0, k: 'thunder' }, { t: 41.6, k: 'thunder' });
   fs.writeFileSync(path.join(OUT, 'events.json'), JSON.stringify({ duration: DUR, cues }, null, 1));
   console.log('events ->', path.join(OUT, 'events.json'), cues.length);
 } else if (args.stills) {

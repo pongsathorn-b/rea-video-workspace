@@ -12,7 +12,8 @@
   "remake": {
     "film": "codefilm/films/story-choice",
     "video": "media/story-choice-ep01-blackout.mp4",
-    "title": "เลือกข้าง ep.1 ไฟดับ (47 s, 1080×1920, animation ท่อนเดียว, เงาดำ+แสงนีออนจากโค้ด, สินค้าจาก dealded.com)"
+    "title": "เลือกข้าง ep.1 ไฟดับ (48 s, 23 ช็อต, 1080×1920, animation ท่อนเดียว, เงาดำ+แสงนีออน+ฟ้าแลบจากโค้ด, สินค้าจาก dealded.com)",
+    "notes": "second pass chasing the reference's rhythm: 23 shots in 48 s (~2.1 s/shot), insert shots (stuck door latch, debris drifting on the flood), lightning flashes, foreground rain, and a face that reads in the dark (sockets, lash line, open mouth) instead of a blank oval"
   },
   "status": "done"
 }

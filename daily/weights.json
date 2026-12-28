@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T12:22:12+00:00",
+ "updated": "2026-12-28T21:39:57+00:00",
  "videos": 22,
  "categories": {
   "food": 0.057,
@@ -8,22 +8,22 @@
   "space": 0.432
  },
  "category_scores": {
-  "food": -0.806,
+  "food": -0.812,
   "gems": -0.118,
   "materials": -0.004,
   "space": 0.204
  },
  "tags": {
-  "amethyst": 0.152,
-  "asmr": -1.076,
+  "amethyst": 0.151,
+  "asmr": -1.087,
   "bedrock": 0.002,
   "burger": -0.007,
-  "butter": -1.076,
+  "butter": -1.087,
   "candle": -0.042,
   "colorful": -0.03,
   "craters": -0.007,
   "crisp": 0.041,
-  "dairy": -1.076,
+  "dairy": -1.087,
   "dessert": -0.023,
   "diamond": 0.021,
   "dwarf planet": -0.02,
@@ -59,20 +59,20 @@
   "see-through": 0.138,
   "snap": -0.03,
   "soap": 0.077,
-  "soft": -0.681,
+  "soft": -0.689,
   "space": 0.074,
   "stone": -0.007,
   "toy": -0.03,
   "unbreakable": 0.009,
   "vegetable": 0.041,
   "venus": 0.015,
-  "viral": -0.414,
+  "viral": -0.417,
   "wax": -0.042,
   "wood": -0.0
  },
  "modes": {
   "cake": 0.022,
-  "standard": -0.317,
+  "standard": -0.319,
   "unbreakable": 0.009
  }
 }

@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-29T19:02:07+00:00",
+ "updated": "2026-12-30T11:13:24+00:00",
  "videos": 22,
  "categories": {
-  "food": 0.057,
+  "food": 0.056,
   "gems": 0.227,
   "materials": 0.285,
   "space": 0.432
  },
  "category_scores": {
-  "food": -0.812,
+  "food": -0.813,
   "gems": -0.118,
   "materials": -0.004,
   "space": 0.204
@@ -29,7 +29,7 @@
   "dwarf planet": -0.02,
   "earth": 0.358,
   "food": -0.007,
-  "fruit": -0.602,
+  "fruit": -0.603,
   "gaming": 0.002,
   "gem": -0.059,
   "glassy": 0.138,
@@ -37,8 +37,8 @@
   "granite": -0.007,
   "hard": -0.009,
   "icy": -0.02,
-  "juicy": -0.602,
-  "kiwi": -0.786,
+  "juicy": -0.603,
+  "kiwi": -0.788,
   "layers": 0.142,
   "mango": 0.034,
   "mars": 0.039,
@@ -72,7 +72,7 @@
  },
  "modes": {
   "cake": 0.022,
-  "standard": -0.319,
+  "standard": -0.32,
   "unbreakable": 0.009
  }
 }
